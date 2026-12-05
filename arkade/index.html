@@ -681,7 +681,7 @@ function setLabel(html, color){ label.innerHTML = html; label.style.setProperty(
 /* ================= YouTube, hidden ================= */
 let player = null, ready = false, pend = null;
 let curNum = null, curId = null, altIdx = 0, retries = 0, clipLen = 25, clipStart = 0, seeked = false, tick = null, playing = false, clipDone = false, stopped = true;
-let onPlayCb = null, randomStart = false, watchT = null;
+let onPlayCb = null, randomStart = false, watchT = null, syncT = null;
 const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
 function makePlayer(){
   ready = false;
@@ -705,10 +705,19 @@ function playSong(n, opts = {}){
 }
 function loadNow(p){
   try { player.loadVideoById(p.id); } catch(e) {}
-  clearTimeout(watchT);
-  watchT = setTimeout(() => { if (!playing && !stopped && !clipDone) { $('tap').hidden = false; anim(wobble, [{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], {duration:500, iterations:2}); } }, 3200);
+  clearTimeout(watchT); clearInterval(syncT);
+  // Some browsers miss the first "playing" event from the hidden player. If the time moves, treat it as playing.
+  let lastT = -1, polls = 0;
+  syncT = setInterval(() => {
+    polls++;
+    if (stopped || playing || clipDone || polls > 40) { clearInterval(syncT); return; }
+    let t = -1; try { t = player.getCurrentTime() || 0; } catch(e) {}
+    if (lastT >= 0 && t > lastT + 0.15 && player.getPlayerState() !== YT.PlayerState.PAUSED) { clearInterval(syncT); onState({ data: YT.PlayerState.PLAYING }); return; }
+    lastT = t;
+  }, 300);
+  watchT = setTimeout(() => { if (!playing && !stopped && !clipDone) { $('tap').hidden = false; anim(wobble, [{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], {duration:500, iterations:2}); } }, 3600);
 }
-function stopSong(){ stopped = true; clearTimeout(watchT); stopTick(); try { if (player && ready) player.pauseVideo(); } catch(e) {} setPlaying(false); setArm(A_REST, 700); $('tap').hidden = true; }
+function stopSong(){ stopped = true; clearTimeout(watchT); clearInterval(syncT); stopTick(); try { if (player && ready) player.pauseVideo(); } catch(e) {} setPlaying(false); setArm(A_REST, 700); $('tap').hidden = true; }
 function onYtError(e){
   const code = e.data;
   if ((code === 2 || code === 5) && retries < 2) {
@@ -747,7 +756,7 @@ function stopTick(){ if (tick) clearInterval(tick); tick = null; }
 function endClip(){ clipDone = true; setArm(A_REST, 1100); pop(label); }
 function togglePlay(){
   if (!player || !ready || curId == null) return;
-  if (player.getPlayerState() === YT.PlayerState.PLAYING) { player.pauseVideo(); return; }
+  if (player.getPlayerState() === YT.PlayerState.PLAYING || playing) { player.pauseVideo(); return; }
   stopped = false;
   if (clipDone) { seeked = true; player.seekTo(clipStart, true); clipDone = false; setRing(0); }
   if (player.getPlayerState() === YT.PlayerState.CUED || player.getPlayerState() === -1) player.playVideo(); else player.playVideo();
