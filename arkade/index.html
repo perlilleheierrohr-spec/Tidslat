@@ -173,6 +173,13 @@ main{flex:1;width:100%;position:relative}
 .deck.on .eq{transform:none}
 .deck.on .eq i{animation-play-state:running}
 @keyframes eq{0%{transform:scaleY(.2)}100%{transform:scaleY(1)}}
+.pstat{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:5px 12px;max-width:min(92vw,360px);line-height:1.25;text-align:left;margin-top:12px;border-radius:99px;background:var(--deep);font-size:13px;font-weight:800;transition:background .3s,color .3s}
+.pstat i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.7}
+.pstat.load i,.pstat.ad i{animation:blink 1s steps(2) infinite}
+.pstat.song{background:var(--green)}
+.pstat.song i{background:#fff;opacity:1}
+.pstat.ad{background:var(--mustard);color:var(--ink)}
+.pstat.ad i{background:var(--ink)}
 .tap{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%);white-space:nowrap;background:#fff;color:var(--ink);font-weight:800;font-size:14px;padding:6px 12px;border-radius:99px;z-index:4;pointer-events:none;animation:bob 1s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translate(-50%,calc(100% - 6px))}}
 
@@ -363,6 +370,31 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .lb-pts small{display:block;font-weight:600;font-stretch:100%;font-size:11.5px;opacity:.75;margin-top:2px}
 .lb-empty{opacity:.85;font-size:15px;line-height:1.45;padding:10px 2px}
 
+/* ================= full-screen leaderboard ================= */
+.sheet.full{top:0;max-width:none;max-height:none;height:100%;border-radius:0;padding:0;background:var(--cobalt);display:flex;flex-direction:column}
+.lbwrap{flex:1;overflow-y:auto;width:100%;max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px 110px}
+.lbhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lbhead h2{margin:0;font-weight:800;font-stretch:75%;font-size:clamp(46px,13vw,84px);line-height:.9;letter-spacing:-.02em}
+.lbtabs{margin-top:14px}
+.lbinfo{margin:2px 0 6px;font-size:14.5px;line-height:1.4;opacity:.85}
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:10px;margin:22px 0 18px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.pod .av{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:23px;background:#fff;color:var(--ink);box-shadow:0 0 0 4px var(--pc),0 10px 20px rgba(8,12,70,.35)}
+.pod.p1 .av{width:74px;height:74px;font-size:30px}
+.pod .crown{position:absolute;top:-24px;left:50%;width:30px;transform:translateX(-50%) rotate(-8deg);fill:var(--mustard);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.pod b{font-size:15px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .sc{font-weight:800;font-stretch:80%;font-size:22px;line-height:1;color:var(--mustard)}
+.pod .sc small{display:block;font-size:11px;font-stretch:100%;color:#fff;opacity:.75;font-weight:700}
+.pod .ped{width:100%;border-radius:14px 14px 4px 4px;background:var(--pc);color:var(--ink);font-weight:800;font-stretch:75%;font-size:44px;line-height:1;display:flex;justify-content:center;padding-top:8px;transform-origin:bottom;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.pod.p1 .ped{height:124px} .pod.p2 .ped{height:90px} .pod.p3 .ped{height:68px}
+.pod.empty .av{background:rgba(255,255,255,.15);color:rgba(255,255,255,.6);box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+.pod.empty .ped{opacity:.35}
+.pod.me .av{background:var(--mustard)}
+.lbrows{display:flex;flex-direction:column;gap:8px}
+.lb-row{background:var(--deep)}
+.mebar{position:absolute;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(14,23,102,.95) 30%)}
+.mebar .lb-row{max-width:684px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+
 /* ================= splash & wipe ================= */
 .splash{position:fixed;inset:0;z-index:40;pointer-events:none;display:grid;place-items:center;overflow:hidden}
 .sbands{position:absolute;inset:0;display:flex}
@@ -372,7 +404,7 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .stitle .w span{display:inline-block;opacity:0}
 .stitle .k{font-weight:800;font-size:clamp(20px,5vw,40px);color:var(--ink);background:var(--mustard);padding:4px 16px 3px;border-radius:12px;opacity:0;transform:rotate(-4deg)}
 .wipe{position:fixed;inset:0;z-index:45;display:flex;pointer-events:none}
-.wipe i{flex:1;transform:scaleY(0)}
+.wipe i{flex:1;transform:translateY(101%)}
 .note{position:fixed;width:26px;height:26px;z-index:61;pointer-events:none}
 .confetti{position:fixed;width:10px;height:14px;z-index:62;pointer-events:none;border-radius:2px}
 .flash{position:fixed;inset:0;z-index:29;pointer-events:none;box-shadow:inset 0 0 0 0 var(--red)}
@@ -505,6 +537,7 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
           <span class="tap" id="tap" hidden>Trykk på platen for å spille</span>
         </div>
         <div class="eq" aria-hidden="true"><i style="animation-duration:.62s"></i><i style="animation-duration:.94s"></i><i style="animation-duration:.51s"></i><i style="animation-duration:.78s"></i><i style="animation-duration:1.05s"></i><i style="animation-duration:.58s"></i><i style="animation-duration:.86s"></i><i style="animation-duration:.69s"></i><i style="animation-duration:.98s"></i></div>
+        <span class="pstat" id="pstat" hidden aria-live="polite"><i></i><span id="pstatT"></span></span>
       </div>
       <div class="qbox" id="qbox"></div>
     </div>
@@ -528,11 +561,14 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 </main>
 
 <div class="scrim" id="scrim"></div>
-<section class="sheet" id="lbSheet" aria-hidden="true" aria-label="Toppliste">
-  <h2>Toppliste</h2>
-  <div class="lbtabs" id="lbTabs"></div>
-  <div class="lb-list" id="lbList"></div>
-  <button class="done-btn" data-close>Lukk</button>
+<section class="sheet full" id="lbSheet" aria-hidden="true" aria-label="Toppliste">
+  <div class="lbwrap">
+    <div class="lbhead"><h2>Toppliste</h2><button class="icon" data-close aria-label="Lukk topplista"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="lbtabs" id="lbTabs"></div>
+    <p class="lbinfo" id="lbInfo"></p>
+    <div id="lbList"></div>
+  </div>
+  <div class="mebar" id="meBar" hidden></div>
 </section>
 <section class="sheet" id="meSheet" aria-hidden="true" aria-label="Profil">
   <div id="meBody"></div>
@@ -692,18 +728,23 @@ function cardHTML(n, extra = ''){
 
 /* ================= views & transitions ================= */
 let view = 'hub';
-async function show(v, viaWipe = true){
-  const go = () => {
-    ['hub', 'game', 'result', 'book', 'duel'].forEach(id => $(id).hidden = id !== v);
-    view = v; scrollTo(0, 0);
-  };
-  if (!viaWipe || reduce) { go(); return; }
-  const w = $('wipe'), bars = [...w.children]; w.hidden = false;
-  await Promise.all(bars.map((b, i) => b.animate([{transform:'scaleY(0)', transformOrigin:'bottom'},{transform:'scaleY(1)', transformOrigin:'bottom'}], {duration:300, delay:i * 28, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'}).finished));
-  go();
-  await Promise.all(bars.map((b, i) => { b.getAnimations().forEach(a => a.cancel());
-    return b.animate([{transform:'scaleY(1)', transformOrigin:'top'},{transform:'scaleY(0)', transformOrigin:'top'}], {duration:340, delay:i * 28, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'}).finished; }));
-  bars.forEach(b => b.getAnimations().forEach(a => a.cancel())); w.hidden = true;
+let wiping = null;
+function show(v, viaWipe = true){
+  const go = () => { ['hub', 'game', 'result', 'book', 'duel'].forEach(id => $(id).hidden = id !== v); view = v; scrollTo(0, 0); };
+  if (!viaWipe || reduce) { go(); return Promise.resolve(); }
+  if (wiping) { wiping.then(go); return wiping; }
+  const w = $('wipe'), bars = [...w.children], n = bars.length;
+  const IN = 340, HOLD = 110, OUT = 380, ST = 28, E = 'cubic-bezier(.65,0,.35,1)';
+  const covered = IN + (n - 1) * ST;                       // every bar is up
+  w.hidden = false;
+  const anims = bars.map((b, i) => {
+    const d = i * ST, o = covered + HOLD + i * ST, total = o + OUT - d;
+    return b.animate([{transform:'translateY(101%)', easing:E},{transform:'translateY(0)', offset:IN / total},{transform:'translateY(0)', offset:(o - d) / total, easing:E},{transform:'translateY(-101%)'}],
+                     {duration:total, delay:d, easing:'linear', fill:'both'});
+  });
+  setTimeout(go, covered + HOLD / 2);
+  wiping = Promise.all(anims.map(a => a.finished.catch(() => {}))).then(() => { anims.forEach(a => a.cancel()); w.hidden = true; wiping = null; });
+  return new Promise(r => setTimeout(r, covered + HOLD + 120));   // callers may start the next view's animations as the curtain opens
 }
 
 /* ================= hub ================= */
@@ -768,7 +809,7 @@ function setLabel(html, color){ label.innerHTML = html; label.style.setProperty(
 /* ================= YouTube, hidden ================= */
 let player = null, ready = false, pend = null;
 let curNum = null, curId = null, altIdx = 0, retries = 0, clipLen = 25, clipStart = 0, seeked = false, tick = null, playing = false, clipDone = false, stopped = true;
-let onPlayCb = null, randomStart = false, watchT = null, syncT = null;
+let onPlayCb = null, randomStart = false, watchT = null, syncT = null, monT = null, loadAt = 0, realSeen = false;
 const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
 function makePlayer(){
   ready = false;
@@ -782,10 +823,43 @@ function setPlaying(on){
   playing = on; stage.classList.toggle('on', on); deck.classList.toggle('on', on); rampTo(on ? 1 : 0, on ? 900 : 1100);
   if (on) $('tap').hidden = true;
 }
+function setPstat(kind, text){
+  const el = $('pstat'); if (!el) return;
+  if (!kind) { el.hidden = true; el.dataset.k = ''; return; }
+  if (el.dataset.k === kind && $('pstatT').textContent === text) return;
+  const was = el.dataset.k; el.hidden = false; el.className = 'pstat ' + kind; el.dataset.k = kind; $('pstatT').textContent = text;
+  if (was !== kind) anim(el, [{transform:'scale(.85)', opacity:.4},{transform:'none', opacity:1}], {duration:260, easing:'cubic-bezier(.3,1.5,.5,1)'});
+}
+// YouTube does not say when an ad plays. We watch the clock instead: the song only counts as playing when
+// its own time moves forward. Until then the chip says "loading or ad", and the answer timer waits.
+function startMonitor(){
+  clearInterval(monT); loadAt = performance.now(); realSeen = false;
+  let lastT = -1, still = 0;
+  setPstat('load', 'Laster låta …');
+  monT = setInterval(() => {
+    if (stopped) { setPstat(null); clearInterval(monT); return; }
+    let t = 0, st = -1, dur = 0;
+    try { t = player.getCurrentTime() || 0; st = player.getPlayerState(); dur = player.getDuration() || 0; } catch(e) {}
+    const moving = lastT >= 0 && t > lastT + 0.12;
+    still = moving ? 0 : still + 1;
+    lastT = t;
+    if (clipDone) { setPstat('load', 'Ferdig. Trykk på platen for å høre igjen.'); return; }
+    if (moving && dur > 0 && st !== 2) {
+      if (!realSeen) { realSeen = true; if (onPlayCb) { const cb = onPlayCb; onPlayCb = null; cb(); } }
+      setPstat('song', 'Låta spilles');
+      return;
+    }
+    if (st === 2 && realSeen) { setPstat('load', 'Pause. Trykk på platen for å fortsette.'); return; }
+    const waited = performance.now() - loadAt;
+    if (!realSeen && waited > 2200) setPstat('ad', 'Reklame eller lasting. Tiden står stille så lenge.');
+    else if (realSeen && still > 4 && st !== 2) setPstat('ad', 'Reklame eller lasting …');
+  }, 300);
+}
 function playSong(n, opts = {}){
   curNum = n; curId = CARDS[n]; altIdx = 0; retries = 0; seeked = false; clipDone = false; stopped = false;
   clipLen = opts.clip || 25; onPlayCb = opts.onPlay || null; randomStart = opts.random ?? $('optRandom').checked;
   setRing(0); stopTick(); $('tap').hidden = true;
+  startMonitor();
   const p = { id: curId };
   if (!ready) { pend = p; return; }
   loadNow(p);
@@ -804,7 +878,7 @@ function loadNow(p){
   }, 300);
   watchT = setTimeout(() => { if (!playing && !stopped && !clipDone) { $('tap').hidden = false; anim(wobble, [{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], {duration:500, iterations:2}); } }, 3600);
 }
-function stopSong(){ stopped = true; clearTimeout(watchT); clearInterval(syncT); stopTick(); try { if (player && ready) player.pauseVideo(); } catch(e) {} setPlaying(false); setArm(A_REST, 700); $('tap').hidden = true; }
+function stopSong(){ stopped = true; clearTimeout(watchT); clearInterval(syncT); clearInterval(monT); setPstat(null); stopTick(); try { if (player && ready) player.pauseVideo(); } catch(e) {} setPlaying(false); setArm(A_REST, 700); $('tap').hidden = true; }
 function onYtError(e){
   const code = e.data;
   if ((code === 2 || code === 5) && retries < 2) {
@@ -828,7 +902,6 @@ function onState(e){
       const dur = player.getDuration() || 0;
       if (randomStart && dur > 60) { const t = Math.floor(dur * (.15 + Math.random() * .45)); player.seekTo(t, true); clipStart = t; }
       else clipStart = player.getCurrentTime() || 0;
-      if (onPlayCb) { const cb = onPlayCb; onPlayCb = null; cb(); }
     }
     setPlaying(true); first ? needleDrop() : setArm(armAngle(), 700); startTick();
   } else if (e.data === Y.PAUSED || e.data === Y.ENDED) {
@@ -1390,49 +1463,75 @@ async function flushPending(){
 }
 let lbMode = 'samlet';
 const LBTABS = [{ id:'samlet', name:'Samlet', c:'#ffffff' }, { id:'duell', name:'1 mot 1', c:'#ff8fc8' }, ...MODES];
+const LBINFO = {
+  samlet: 'Rekordene dine i alle de åtte spillene lagt sammen. Jo flere spill du spiller, jo høyere kommer du.',
+  duell: 'Flest seire i 1 mot 1. Ved likt antall seire vinner den som har spilt flest dueller.',
+  prove: 'Beste resultat på Lytteprøven. 4 poeng per låt, 40 til sammen.',
+  tidslinje: 'Flest riktig plasserte låter i Tidslinje, med bonus for mange på rad.'
+};
+const PCOL = ['#f4b400', '#c9d0e8', '#d9925b'];
+const CROWN = '<svg class="crown" viewBox="0 0 24 16"><path d="M2 14L0 3l6 5 6-8 6 8 6-5-2 11z"/></svg>';
+let lbToken = 0;
 async function lbOpen(mode){
   if (mode) lbMode = mode;
+  const token = ++lbToken;
   $('lbTabs').innerHTML = LBTABS.map(m => `<button data-m="${m.id}" aria-pressed="${m.id === lbMode}"><i style="background:${m.c}"></i>${m.name}</button>`).join('');
-  $('lbTabs').querySelectorAll('button').forEach(b => b.onclick = () => lbOpen(b.dataset.m));
+  $('lbTabs').querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.m !== lbMode) lbOpen(b.dataset.m); });
+  const m = LBTABS.find(x => x.id === lbMode);
+  $('lbInfo').textContent = LBINFO[lbMode] || `Beste resultat i ${m.name}. Raske riktige svar og svar på rad gir flest poeng.`;
   if (openEl !== $('lbSheet')) openSheet($('lbSheet'));
   const tab = $('lbTabs').querySelector('[aria-pressed=true]'); if (tab) tab.scrollIntoView({ inline: 'center', block: 'nearest' });
-  const list = $('lbList');
-  if (!FB.ready) { list.innerHTML = `<div class="lb-empty">${FB.err ? 'Fikk ikke kontakt med topplista. Sjekk nettet og prøv igjen.' : 'Henter topplista …'}</div>`; if (!FB.err) setTimeout(() => openEl === $('lbSheet') && lbOpen(), 900); return; }
+  const list = $('lbList'); $('meBar').hidden = true;
+  if (!FB.ready) { list.innerHTML = `<div class="lb-empty">${FB.err ? 'Fikk ikke kontakt med topplista. Sjekk nettet og prøv igjen.' : 'Henter topplista …'}</div>`; if (!FB.err) setTimeout(() => openEl === $('lbSheet') && token === lbToken && lbOpen(), 900); return; }
   list.innerHTML = '<div class="lb-empty">Henter topplista …</div>';
   try {
-    const { fs, db } = FB.api;
-    if (lbMode === 'samlet') { await lbTotal(list); return; }
-    const snap = await fs.getDocs(fs.query(fs.collection(db, 'boards', lbMode, 'scores'), fs.orderBy('score', 'desc'), fs.limit(50)));
-    const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    const me = FB.user && FB.user.uid, m = lbMode === 'duell' ? { kind:'duel', name:'1 mot 1' } : MODE[lbMode];
-    list.innerHTML = rows.length ? rows.map((r, i) => `<div class="lb-row ${i < 3 ? 'g' + (i + 1) : ''} ${r.id === me ? 'me' : ''}">
-      <span class="lb-rank">${i + 1}</span><span class="lb-name">${esc(r.name)}<small>${m.kind === 'duel' ? r.correct + ' seire av ' + r.total + ' dueller' : m.kind === 'exam' ? (r.score / 100).toFixed(1).replace('.', ',') + ' av 40 poeng' : m.kind === 'timeline' ? r.correct + ' kort plassert' : r.correct + ' av ' + r.total + ' riktige'}</small></span>
-      <span class="lb-pts">${m.kind === 'duel' ? r.correct : r.score}<small>${m.kind === 'duel' ? 'seire' : 'poeng'}</small></span></div>`).join('')
-      : `<div class="lb-empty">Ingen har spilt ${esc(m.name)} ennå. Bli den første på lista!</div>`;
-    lbAnimate(list);
-  } catch(e) { list.innerHTML = '<div class="lb-empty">Fikk ikke hentet topplista. Sjekk nettet og prøv igjen.</div>'; }
+    const rows = lbMode === 'samlet' ? await lbTotalRows() : await lbModeRows(lbMode);
+    if (token !== lbToken) return;
+    lbRender(rows);
+  } catch(e) { console.warn(e); if (token === lbToken) list.innerHTML = '<div class="lb-empty">Fikk ikke hentet topplista. Sjekk nettet og prøv igjen.</div>'; }
 }
-function lbAnimate(list){
-  list.querySelectorAll('.lb-row').forEach((el, i) => anim(el, [{opacity:0, transform:'translateX(-18px)'},{opacity:1, transform:'none'}], {duration:360, delay:Math.min(i, 12) * 45, easing:'cubic-bezier(.2,.9,.25,1)', fill:'backwards'}));
-  const mine = list.querySelector('.lb-row.me'); if (mine) setTimeout(() => mine.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }), 400);
+async function lbModeRows(mode){
+  const { fs, db } = FB.api;
+  const snap = await fs.getDocs(fs.query(fs.collection(db, 'boards', mode, 'scores'), fs.orderBy('score', 'desc'), fs.limit(100)));
+  const m = mode === 'duell' ? { kind:'duel' } : MODE[mode];
+  return snap.docs.map(d => { const r = d.data();
+    return { id: d.id, name: r.name, big: m.kind === 'duel' ? r.correct : r.score, unit: m.kind === 'duel' ? 'seire' : 'poeng',
+      sub: m.kind === 'duel' ? `${r.correct} seire av ${r.total} dueller` : m.kind === 'exam' ? (r.score / 100).toFixed(1).replace('.', ',') + ' av 40 poeng' : m.kind === 'timeline' ? r.correct + ' låter plassert' : r.correct + ' av ' + r.total + ' riktige' }; });
 }
-// Samlet: summen av beste resultat i hvert av de åtte spillene
-async function lbTotal(list){
+async function lbTotalRows(){
   const { fs, db } = FB.api;
   const snaps = await Promise.all(MODES.map(m => fs.getDocs(fs.query(fs.collection(db, 'boards', m.id, 'scores'), fs.orderBy('score', 'desc'), fs.limit(300)))));
   const tot = {};
-  snaps.forEach((snap, mi) => snap.docs.forEach(d => { const r = d.data(); const t = tot[d.id] || (tot[d.id] = { id: d.id, name: r.name, score: 0, modes: new Set() }); t.score += r.score; t.modes.add(MODES[mi].id); }));
-  const rows = Object.values(tot).sort((a, b) => b.score - a.score).slice(0, 100);
-  const me = FB.user && FB.user.uid;
-  list.innerHTML = `<p class="lb-empty" style="padding:0 2px 4px">Rekordene dine i alle de åtte spillene lagt sammen. Jo flere spill du spiller, jo høyere kommer du.</p>` + (rows.length ? rows.map((r, i) => `<div class="lb-row ${i < 3 ? 'g' + (i + 1) : ''} ${r.id === me ? 'me' : ''}">
-      <span class="lb-rank">${i + 1}</span><span class="lb-name">${esc(r.name)}<small>${r.modes.size} av 8 spill</small><span class="lb-sum">${MODES.map(m => `<i class="${r.modes.has(m.id) ? 'on' : ''}" title="${m.name}"></i>`).join('')}</span></span>
-      <span class="lb-pts">${r.score}<small>poeng</small></span></div>`).join('') : '<div class="lb-empty">Ingen har kommet på topplista ennå. Bli den første!</div>');
-  lbAnimate(list);
+  snaps.forEach((snap, mi) => snap.docs.forEach(d => { const r = d.data(); const t = tot[d.id] || (tot[d.id] = { id: d.id, name: r.name, big: 0, modes: new Set() }); t.big += r.score; t.modes.add(MODES[mi].id); }));
+  return Object.values(tot).sort((a, b) => b.big - a.big).map(t => ({ ...t, unit: 'poeng', sub: `${t.modes.size} av 8 spill`,
+    extra: `<span class="lb-sum">${MODES.map(m => `<i class="${t.modes.has(m.id) ? 'on' : ''}" title="${m.name}"></i>`).join('')}</span>` }));
 }
-async function lbOld(){ try {
-    list.querySelectorAll('.lb-row').forEach((el, i) => anim(el, [{opacity:0, transform:'translateX(-18px)'},{opacity:1, transform:'none'}], {duration:360, delay:Math.min(i, 12) * 45, easing:'cubic-bezier(.2,.9,.25,1)', fill:'backwards'}));
-    const mine = list.querySelector('.lb-row.me'); if (mine) setTimeout(() => mine.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }), 400);
-  } catch(e) { list.innerHTML = '<div class="lb-empty">Fikk ikke hentet topplista. Sjekk nettet og prøv igjen.</div>'; }
+function lbRender(rows){
+  const me = FB.user && FB.user.uid, list = $('lbList');
+  const top = [0, 1, 2].map(i => rows[i]);
+  const pod = i => { const r = top[i];
+    return `<div class="pod p${i + 1} ${r ? '' : 'empty'} ${r && r.id === me ? 'me' : ''}" style="--pc:${PCOL[i]}">
+      <span class="av">${i === 0 && r ? CROWN : ''}${r ? esc((r.name || '?')[0].toUpperCase()) : '?'}</span>
+      <b>${r ? esc(r.name) : 'Ledig plass'}</b><span class="sc">${r ? r.big : '–'}<small>${r ? r.unit : ''}</small></span>
+      <span class="ped">${i + 1}</span></div>`; };
+  const row = (r, i) => `<div class="lb-row ${r.id === me ? 'me' : ''}"><span class="lb-rank">${i + 1}</span><span class="lb-name">${esc(r.name)}<small>${r.sub}</small>${r.extra || ''}</span><span class="lb-pts">${r.big}<small>${r.unit}</small></span></div>`;
+  list.innerHTML = `<div class="podium">${pod(1)}${pod(0)}${pod(2)}</div>
+    ${rows.length > 3 ? `<div class="lbrows">${rows.slice(3, 100).map((r, i) => row(r, i + 3)).join('')}</div>` : rows.length ? '' : '<p class="lb-empty" style="text-align:center">Ingen er på lista ennå. Spill en runde og ta førsteplassen!</p>'}`;
+  // podium: pedestals grow, players drop in
+  list.querySelectorAll('.pod').forEach(el => {
+    const i = +el.className.match(/p(\d)/)[1] - 1, order = [1, 0, 2].indexOf(i);
+    const d = [260, 0, 460][i];
+    anim(el.querySelector('.ped'), [{transform:'scaleY(0)'},{transform:'scaleY(1.06)', offset:.75},{transform:'none'}], {duration:620, delay:d, easing:'cubic-bezier(.3,1.2,.5,1)', fill:'backwards'});
+    anim(el.querySelector('.av'), [{opacity:0, transform:'translateY(-50px) scale(.6)'},{opacity:1, transform:'none'}], {duration:520, delay:d + 380, easing:'cubic-bezier(.3,1.6,.5,1)', fill:'backwards'});
+    [...el.querySelectorAll('b,.sc')].forEach(x => anim(x, [{opacity:0},{opacity:1}], {duration:300, delay:d + 560, fill:'backwards'}));
+  });
+  if (rows[0] && !reduce) setTimeout(() => { const c = list.querySelector('.pod.p1 .av'); if (c && openEl === $('lbSheet')) notesFrom(c, 10); }, 950);
+  list.querySelectorAll('.lb-row').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(14px)'},{opacity:1, transform:'none'}], {duration:360, delay:700 + Math.min(i, 12) * 45, easing:'cubic-bezier(.2,.9,.25,1)', fill:'backwards'}));
+  // your own place, pinned at the bottom
+  const mi = me ? rows.findIndex(r => r.id === me) : -1, bar = $('meBar');
+  if (mi >= 0) { bar.innerHTML = row(rows[mi], mi).replace('lb-row', 'lb-row me'); bar.hidden = false;
+    anim(bar.firstChild, [{transform:'translateY(120%)'},{transform:'none'}], {duration:500, delay:900, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'}); }
+  else if (FB.user) { bar.innerHTML = `<div class="lb-row me"><span class="lb-rank">–</span><span class="lb-name">${esc(FB.name || 'Deg')}<small>Spill en runde for å komme på lista</small></span><span class="lb-pts"></span></div>`; bar.hidden = false; }
 }
 
 /* ================= 1 mot 1 ================= */
