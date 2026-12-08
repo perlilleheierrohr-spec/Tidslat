@@ -362,6 +362,72 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .note{position:fixed;width:26px;height:26px;z-index:61;pointer-events:none}
 .confetti{position:fixed;width:10px;height:14px;z-index:62;pointer-events:none;border-radius:2px}
 .flash{position:fixed;inset:0;z-index:29;pointer-events:none;box-shadow:inset 0 0 0 0 var(--red)}
+/* boot: nothing shows before the intro */
+.booting header,.booting main{opacity:0}
+.splash.cover{background:var(--cobalt)}
+
+/* 1 mot 1 banner */
+.vsb{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:100%;margin:4px 0 18px;padding:18px 18px 18px 20px;border-radius:8px;background:var(--ink);color:#fff;text-align:left;overflow:hidden;box-shadow:0 16px 34px rgba(8,12,70,.45);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.vsb:hover{transform:translateY(-3px) rotate(-.4deg)}
+.vsb:active{transform:scale(.98)}
+.vsb .h{display:block;font-weight:800;font-stretch:75%;font-size:clamp(40px,11vw,70px);line-height:.85;letter-spacing:-.02em}
+.vsb .h em{font-style:normal;color:var(--mustard)}
+.vsb .p{display:block;font-size:14.5px;font-weight:600;line-height:1.3;margin-top:8px;max-width:22em;opacity:.9}
+.vsb .live{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:800;background:var(--red);padding:3px 10px;border-radius:99px}
+.vsb .live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.vsb .recs{position:relative;width:clamp(110px,30vw,200px);aspect-ratio:1.5}
+.vsb .recs i{position:absolute;top:0;width:66%;aspect-ratio:1;border-radius:50%;animation:spin 2.6s linear infinite;
+  background:radial-gradient(circle,var(--c) 0 20%,#0b0b10 21%),repeating-radial-gradient(circle,#0b0b10 0 1.3px,#22222c 1.3px 2.6px);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.vsb .recs i:first-child{left:0;--c:var(--mustard)}
+.vsb .recs i:last-child{right:0;--c:#dc3389;animation-direction:reverse}
+.vsb .recs b{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-8deg);z-index:2;font-weight:800;font-stretch:75%;font-size:30px;background:#fff;color:var(--ink);padding:2px 10px 0;border-radius:8px}
+
+/* duel */
+.duel{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.duel h1{margin:0;font-weight:800;font-stretch:75%;font-size:clamp(46px,13vw,80px);line-height:.85;letter-spacing:-.02em}
+.duel h1 em{font-style:normal;color:var(--mustard)}
+.duel p{margin:0;font-size:16px;line-height:1.45;opacity:.92}
+.dbox{background:var(--deep);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.dbox b{font-size:17px}
+.dbox .bigbtn{justify-content:center}
+.codef{display:flex;gap:8px}
+.codef input{flex:1;min-width:0;height:56px;border-radius:14px;border:2px solid transparent;background:#fff;color:var(--ink);padding:0 14px;font-size:24px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.codef input:focus{outline:none;border-color:var(--mustard)}
+.codef button{height:56px;padding:0 20px;border-radius:14px;background:var(--mustard);color:var(--ink);font-weight:800;font-size:17px}
+.code{display:flex;gap:8px;justify-content:center}
+.code span{width:54px;height:70px;border-radius:14px;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:800;font-stretch:75%;font-size:46px}
+.waitrec{display:flex;justify-content:center;gap:0;margin:8px 0}
+.waitrec i{width:110px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--mustard) 0 20%,#0b0b10 21%),repeating-radial-gradient(circle,#0b0b10 0 1.3px,#22222c 1.3px 2.6px);animation:spin 1.6s linear infinite}
+.waitrec i:last-child{margin-left:-20px;background:radial-gradient(circle,rgba(255,255,255,.2) 0 20%,transparent 21%);border:3px dashed rgba(255,255,255,.35);animation:spin 6s linear infinite reverse}
+.vsscreen{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:10px 0}
+.plate{border-radius:16px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.plate.me{background:var(--mustard);color:var(--ink)}
+.plate.op{background:#dc3389;color:#fff}
+.plate .av{width:58px;height:58px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:26px}
+.plate.op .av{background:#fff;color:#dc3389}
+.plate b{font-size:17px;line-height:1.1;overflow-wrap:anywhere}
+.plate small{font-size:12.5px;font-weight:700;opacity:.8}
+.vsword{font-weight:800;font-stretch:75%;font-size:48px;color:#fff;text-shadow:0 6px 0 var(--ink)}
+.err2{color:#ffc2c2;font-weight:700;font-size:14.5px;min-height:1.2em}
+.vsbar{display:flex;align-items:center;gap:8px;width:100%;background:var(--deep);border-radius:14px;padding:6px 10px}
+.vsbar .who{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;min-width:0}
+.vsbar .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:7em}
+.vsbar .who b{font-stretch:80%;font-size:20px;color:var(--mustard)}
+.vsbar .op b{color:#ff8fc8}
+.vsbar .mid{flex:1;height:8px;border-radius:4px;background:#dc3389;overflow:hidden}
+.vsbar .mid i{display:block;height:100%;width:50%;background:var(--mustard);transition:width .6s cubic-bezier(.3,1.3,.5,1)}
+.dwait{display:flex;align-items:center;gap:10px;background:var(--deep);border-radius:14px;padding:10px 12px;font-weight:700;font-size:15px}
+.dwait .dot{width:10px;height:10px;border-radius:50%;background:#ff8fc8;animation:blink 1s steps(2) infinite}
+.dwait.ok .dot,.dwait.no .dot{animation:none}
+.dwait.ok .dot{background:var(--green)} .dwait.no .dot{background:var(--red)}
+.rl2{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;background:var(--deep);border-radius:12px;padding:8px 12px;font-size:14px}
+.rl2 b{display:block;font-weight:700} .rl2 span{opacity:.75;font-size:13px}
+.rl2 i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.rl2 i.ok{background:var(--green)} .rl2 i.no{background:var(--red)} .rl2 i.me{box-shadow:0 0 0 2px var(--mustard)} .rl2 i.op{box-shadow:0 0 0 2px #ff8fc8}
+.lb-sum{display:flex;gap:3px;margin-top:4px}
+.lb-sum i{width:8px;height:8px;border-radius:50%;opacity:.25;background:currentColor}
+.lb-sum i.on{opacity:1}
 #yt-wrap{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){
@@ -370,7 +436,7 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 }
 </style>
 </head>
-<body>
+<body class="booting">
 <header id="head" class="pre">
   <a class="mark" href="#" id="home">Tidslåt <small>Arkade</small></a>
   <div class="icons">
@@ -390,6 +456,7 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
         <span class="mbars" id="mbars"></span>
       </button>
     </div>
+    <button class="vsb" id="duelBtn"><span><span class="h">1 <em>mot</em> 1</span><span class="p">Duell mot en venn eller en tilfeldig spiller. Samme låter, samme spørsmål, live poeng.</span><span class="live"><i></i>LIVE</span></span><span class="recs"><i></i><i></i><b>VS</b></span></button>
     <div class="wall" id="wall"></div>
     <div class="study">
       <button class="bigbtn" id="bookBtn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Låtboka: alle 34 låter</button>
@@ -433,6 +500,8 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
   <section class="view" id="result" hidden><div class="res" id="res"></div></section>
 
   <!-- ================= BOOK ================= -->
+  <section class="view" id="duel" hidden><div class="duel" id="duelBody"></div></section>
+
   <section class="view" id="book" hidden>
     <div class="booktop">
       <button class="icon" id="bookBack" aria-label="Tilbake"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -457,7 +526,7 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
   <button class="done-btn" data-close>Lukk</button>
 </section>
 
-<div class="splash" id="splash" hidden aria-hidden="true">
+<div class="splash cover" id="splash" aria-hidden="true">
   <div class="sbands"><i style="background:#d6333a"></i><i style="background:#ed7821"></i><i style="background:#edb31a"></i><i style="background:#dc3389"></i><i style="background:#8545c7"></i><i style="background:#2e6be0"></i><i style="background:#129e9e"></i><i style="background:#38a854"></i></div>
   <div class="stitle"><div class="w" id="stw"></div><div class="k" id="stk">Arkade</div></div>
 </div>
@@ -611,7 +680,7 @@ function cardHTML(n, extra = ''){
 let view = 'hub';
 async function show(v, viaWipe = true){
   const go = () => {
-    ['hub', 'game', 'result', 'book'].forEach(id => $(id).hidden = id !== v);
+    ['hub', 'game', 'result', 'book', 'duel'].forEach(id => $(id).hidden = id !== v);
     view = v; scrollTo(0, 0);
   };
   if (!viaWipe || reduce) { go(); return; }
@@ -625,7 +694,7 @@ async function show(v, viaWipe = true){
 
 /* ================= hub ================= */
 function bestOf(id){ return (store.get('best', {})[id]) || null; }
-function renderHub(){
+function renderHub(animate = true){
   $('wall').innerHTML = MODES.map(m => {
     const b = bestOf(m.id);
     return `<button class="sl ${m.feat ? 'feat' : ''} ${m.light ? 'light' : ''}" data-mode="${m.id}" style="--c:${m.c}">
@@ -638,18 +707,20 @@ function renderHub(){
   }).join('');
   $('wall').querySelectorAll('.sl').forEach((el, i) => {
     el.onclick = () => startGame(el.dataset.mode, el);
+    if (!animate) return;
     anim(el, [{opacity:0, transform:'translateY(40px) rotate(4deg) scale(.92)'},{opacity:1, transform:'none'}], {duration:620, delay:120 + i * 70, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
     anim(el.querySelector('.rec'), [{transform:'translateX(0) rotate(0)'},{transform:'translateX(30%) rotate(120deg)'},{transform:'translateX(0) rotate(200deg)'}], {duration:1100, delay:500 + i * 70, easing:'cubic-bezier(.4,0,.2,1)'});
   });
-  renderMastery();
+  if (animate) anim($('duelBtn'), [{opacity:0, transform:'translateX(-40px) skewX(-6deg)'},{opacity:1, transform:'none'}], {duration:620, delay:60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
+  renderMastery(animate);
 }
-function renderMastery(){
+function renderMastery(animate = true){
   const sorted = NUMS.slice().sort((a, b) => S(a).y - S(b).y || a - b);
   const sure = NUMS.filter(n => songLevel(n) === 3).length;
   $('mText').textContent = `${sure} av 34 låter sitter`;
   $('mbars').innerHTML = sorted.map(n => `<i title="${esc(S(n).t)}"><b style="background:${DCOL[S(n).d]};height:0"></b></i>`).join('');
   requestAnimationFrame(() => $('mbars').querySelectorAll('b').forEach((b, i) => { const n = sorted[i]; const lv = songLevel(n);
-    setTimeout(() => { b.style.height = (lv ? 18 + lv * 27 : (M[n] ? 10 : 0)) + '%'; }, reduce ? 0 : 300 + i * 18); }));
+    setTimeout(() => { b.style.height = (lv ? 18 + lv * 27 : (M[n] ? 10 : 0)) + '%'; }, (reduce || !animate) ? 0 : 500 + i * 18); }));
 }
 $('home').onclick = e => { e.preventDefault(); if (view === 'game') return quitTap(); goHub(); };
 $('mastery').onclick = $('bookBtn').onclick = () => openBook();
@@ -768,6 +839,7 @@ let G = null;
 function hud(){
   const m = G.M; $('gName').firstChild.textContent = m.name;
   let html = '';
+  if (m.kind === 'duel') html += duelBar();
   if (m.lives) html += `<span class="lives" id="lives">${Array.from({length:m.lives}, (_, i) => `<i class="${i >= G.lives ? 'gone' : ''}"></i>`).join('')}</span>`;
   if (m.timer) html += `<span class="pillc"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm1 9.4V7h-2v6.2l4.3 2.6 1-1.7z"/></svg><span class="clock" id="clock">${Math.ceil(G.timeLeft)}</span></span>`;
   if (m.n) html += `<span class="qprog" id="qprog">${Array.from({length:m.n}, (_, i) => `<i class="${G.marks[i] || (i === G.qi - 1 ? 'now' : '')}"></i>`).join('')}</span>`;
@@ -792,7 +864,7 @@ function quitTap(){
   quitArmed = false; endGame(true);
 }
 $('quit').onclick = quitTap;
-function goHub(){ stopSong(); G = null; renderHub(); show('hub'); }
+function goHub(){ stopSong(); duelLeave(); G = null; renderHub(); show('hub'); }
 
 /* ---------- quiz modes ---------- */
 let qTimerRaf = null, lynRaf = null;
@@ -801,12 +873,13 @@ function overlevParams(){ const lv = G.level; return { time: Math.max(8, 20 - lv
 function nextQ(){
   if (G.over) return;
   const m = G.M;
+  if (m.kind === 'duel' && G.qi >= m.n) return duelFinish();
   if (m.n && G.qi >= m.n) return endGame();
-  if (!G.deck || G.deck.length === 0) G.deck = smartDeck(m.n || 34);
-  const n = G.deck.shift(); G.qi++;
-  const type = pickType();
+  let n, type, preset = null;
+  if (m.kind === 'duel') { const qd = D.room.qs[G.qi]; n = qd.n; type = qd.type; preset = qd.opts || null; G.qi++; }
+  else { if (!G.deck || G.deck.length === 0) G.deck = smartDeck(m.n || 34); n = G.deck.shift(); G.qi++; type = pickType(); }
   const p = m.id === 'overlev' ? overlevParams() : { time: m.time, clip: m.clip };
-  G.q = { n, type, t0: null, done: false, time: p.time };
+  G.q = { n, type, t0: null, done: false, time: p.time, preset };
   setLabel(`<span class="no">${G.qi}</span><span class="sm">${m.n ? 'av ' + m.n : 'låt'}</span>`, m.c);
   playSong(n, { clip: p.clip, random: p.random ?? undefined, onPlay: () => { if (G && G.q && G.q.n === n && !G.q.t0) { G.q.t0 = performance.now(); startQTimer(); } } });
   renderQ(); hud();
@@ -859,10 +932,10 @@ function renderQ(){
   const q = G.q, n = q.n, box = $('qbox');
   let body = '';
   if (q.type === 'dec') body = decChips();
-  else if (q.type === 'artist' || q.type === 'title') { q.opts = optionsFor(n, q.type === 'artist' ? 'a' : 't'); body = `<div class="opts" id="opts">${q.opts.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join('')}</div>`; }
-  else if (q.type === 'traits') { q.opts = traitOptions(n); body = `<div class="opts one" id="opts">${q.opts.map((k, i) => `<button data-i="${i}"><ul>${S(k).k.map(x => `<li>${esc(x)}</li>`).join('')}</ul></button>`).join('')}</div>`; }
+  else if (q.type === 'artist' || q.type === 'title') { q.opts = q.preset || optionsFor(n, q.type === 'artist' ? 'a' : 't'); body = `<div class="opts" id="opts">${q.opts.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join('')}</div>`; }
+  else if (q.type === 'traits') { q.opts = q.preset || traitOptions(n); body = `<div class="opts one" id="opts">${q.opts.map((k, i) => `<button data-i="${i}"><ul>${S(k).k.map(x => `<li>${esc(x)}</li>`).join('')}</ul></button>`).join('')}</div>`; }
   else if (q.type === 'titleType') body = `<form class="typer" id="typer" autocomplete="off"><input id="tin" placeholder="Skriv tittelen" enterkeyhint="done" autocapitalize="off" spellcheck="false"><button>Svar</button></form><button class="linkbtn" id="dunno">Vet ikke</button>`;
-  box.innerHTML = `<h2>${QTEXT[q.type]}</h2><p class="sub">${G.M.id === 'lyn' ? 'Svar på rad gir mer poeng.' : 'Hør på låta. Trykk på platen for å pause eller høre igjen.'}</p><div class="tbar"><i id="tbar"></i></div>${body}<div id="after"></div>`;
+  box.innerHTML = `<h2>${QTEXT[q.type]}</h2><p class="sub">${G.M.kind === 'duel' ? 'Samme spørsmål som motstanderen. Fort og riktig vinner.' : G.M.id === 'lyn' ? 'Svar på rad gir mer poeng.' : 'Hør på låta. Trykk på platen for å pause eller høre igjen.'}</p><div class="tbar"><i id="tbar"></i></div>${body}<div id="after"></div>`;
   box.querySelectorAll('#opts button').forEach((b, i) => {
     anim(b, [{opacity:0, transform:'translateY(14px) scale(.94)'},{opacity:1, transform:'none'}], {duration:360, delay:60 + i * 45, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
     b.onclick = () => choose(b);
@@ -923,6 +996,12 @@ function answer(ok, el, why, half){
   setLabel(`<span class="no" style="font-size:calc(var(--D)*.1)">${s.y}</span><span class="sm">${DNAME[s.d]}</span>`, DCOL[s.d]);
   const verdict = ok ? `<div class="verdict ok">Riktig! <span>+${pts}</span></div>` : half ? `<div class="verdict half">Nesten! <span>+${pts}, tiåret ved siden av</span></div>` : `<div class="verdict no">${why || 'Feil'}</div>`;
   const last = (m.n && G.qi >= m.n) || (m.lives && G.lives <= 0);
+  if (m.kind === 'duel') {
+    $('after').innerHTML = `${verdict}<div class="dwait" id="dwait"><span class="dot"></span><span id="dwaitT">Venter på ${esc(duelOppName())} …</span></div>${cardHTML(q.n)}`;
+    anim($('after').querySelector('.card'), [{opacity:0, transform:'perspective(800px) rotateX(-40deg)'},{opacity:1, transform:'none'}], {duration:520, easing:'cubic-bezier(.2,1.2,.35,1)'});
+    duelAnswered(ok, pts);
+    return;
+  }
   const auto = m.id === 'lyn';
   $('after').innerHTML = `${verdict}${cardHTML(q.n)}${auto ? '' : `<div class="acts" style="margin-top:12px"><button class="pri" id="nextBtn">${last ? 'Se resultatet' : 'Neste låt'}</button></div>`}`;
   const card = $('after').querySelector('.card');
@@ -1079,6 +1158,7 @@ function exGrade(dec){
 /* ---------- end of a round ---------- */
 async function endGame(quit){
   if (!G || G.over) return;
+  if (G.M.kind === 'duel') { if (quit) { duelQuit(); } return; }
   G.over = true; cancelAnimationFrame(qTimerRaf); cancelAnimationFrame(lynRaf); lynRaf = null; stopSong();
   if (quit && G.total === 0) { goHub(); return; }
   const m = G.M, secs = Math.round((Date.now() - G.started) / 1000);
@@ -1183,7 +1263,9 @@ async function fbInit(){
         if (!FB.name) { FB.name = (u.displayName || '').split(' ')[0].slice(0, 20); }
         flushPending();
       }
+      FB.authKnown = true;
       paintMe(); if (openEl === $('meSheet')) renderMe();
+      if (view === 'duel' && !D) duelLobby();
     });
   } catch(e) { FB.err = e; console.warn('Firebase', e); }
 }
@@ -1245,6 +1327,7 @@ async function saveName(v){
     for (const m of MODES) { const ref = fs.doc(db, 'boards', m.id, 'scores', uid); const s = await fs.getDoc(ref);
       if (s.exists()) { const d = s.data(); await fs.setDoc(ref, { name: v, score: d.score, correct: d.correct, total: d.total, at: fs.serverTimestamp() }); } }
     $('nameErr').textContent = ''; paintMe(); renderMe(); pop($('meBtn'));
+    if (view === 'duel' && !D) duelLobby();
     flushPending();
   } catch(e) { $('nameErr').textContent = 'Fikk ikke lagret navnet. Prøv igjen.'; }
 }
@@ -1289,10 +1372,11 @@ async function flushPending(){
   for (const [mode, res] of Object.entries(pend)) { const r = await pushScore(mode, res); if (!r) left[mode] = res; }
   store.set('pending', left);
 }
-let lbMode = 'prove';
+let lbMode = 'samlet';
+const LBTABS = [{ id:'samlet', name:'Samlet', c:'#ffffff' }, { id:'duell', name:'1 mot 1', c:'#ff8fc8' }, ...MODES];
 async function lbOpen(mode){
   if (mode) lbMode = mode;
-  $('lbTabs').innerHTML = MODES.map(m => `<button data-m="${m.id}" aria-pressed="${m.id === lbMode}"><i style="background:${m.c}"></i>${m.name}</button>`).join('');
+  $('lbTabs').innerHTML = LBTABS.map(m => `<button data-m="${m.id}" aria-pressed="${m.id === lbMode}"><i style="background:${m.c}"></i>${m.name}</button>`).join('');
   $('lbTabs').querySelectorAll('button').forEach(b => b.onclick = () => lbOpen(b.dataset.m));
   if (openEl !== $('lbSheet')) openSheet($('lbSheet'));
   const tab = $('lbTabs').querySelector('[aria-pressed=true]'); if (tab) tab.scrollIntoView({ inline: 'center', block: 'nearest' });
@@ -1301,16 +1385,283 @@ async function lbOpen(mode){
   list.innerHTML = '<div class="lb-empty">Henter topplista …</div>';
   try {
     const { fs, db } = FB.api;
+    if (lbMode === 'samlet') { await lbTotal(list); return; }
     const snap = await fs.getDocs(fs.query(fs.collection(db, 'boards', lbMode, 'scores'), fs.orderBy('score', 'desc'), fs.limit(50)));
     const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    const me = FB.user && FB.user.uid, m = MODE[lbMode];
+    const me = FB.user && FB.user.uid, m = lbMode === 'duell' ? { kind:'duel', name:'1 mot 1' } : MODE[lbMode];
     list.innerHTML = rows.length ? rows.map((r, i) => `<div class="lb-row ${i < 3 ? 'g' + (i + 1) : ''} ${r.id === me ? 'me' : ''}">
-      <span class="lb-rank">${i + 1}</span><span class="lb-name">${esc(r.name)}<small>${m.kind === 'exam' ? (r.score / 100).toFixed(1).replace('.', ',') + ' av 40 poeng' : m.kind === 'timeline' ? r.correct + ' kort plassert' : r.correct + ' av ' + r.total + ' riktige'}</small></span>
-      <span class="lb-pts">${r.score}<small>poeng</small></span></div>`).join('')
+      <span class="lb-rank">${i + 1}</span><span class="lb-name">${esc(r.name)}<small>${m.kind === 'duel' ? r.correct + ' seire av ' + r.total + ' dueller' : m.kind === 'exam' ? (r.score / 100).toFixed(1).replace('.', ',') + ' av 40 poeng' : m.kind === 'timeline' ? r.correct + ' kort plassert' : r.correct + ' av ' + r.total + ' riktige'}</small></span>
+      <span class="lb-pts">${m.kind === 'duel' ? r.correct : r.score}<small>${m.kind === 'duel' ? 'seire' : 'poeng'}</small></span></div>`).join('')
       : `<div class="lb-empty">Ingen har spilt ${esc(m.name)} ennå. Bli den første på lista!</div>`;
+    lbAnimate(list);
+  } catch(e) { list.innerHTML = '<div class="lb-empty">Fikk ikke hentet topplista. Sjekk nettet og prøv igjen.</div>'; }
+}
+function lbAnimate(list){
+  list.querySelectorAll('.lb-row').forEach((el, i) => anim(el, [{opacity:0, transform:'translateX(-18px)'},{opacity:1, transform:'none'}], {duration:360, delay:Math.min(i, 12) * 45, easing:'cubic-bezier(.2,.9,.25,1)', fill:'backwards'}));
+  const mine = list.querySelector('.lb-row.me'); if (mine) setTimeout(() => mine.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }), 400);
+}
+// Samlet: summen av beste resultat i hvert av de åtte spillene
+async function lbTotal(list){
+  const { fs, db } = FB.api;
+  const snaps = await Promise.all(MODES.map(m => fs.getDocs(fs.query(fs.collection(db, 'boards', m.id, 'scores'), fs.orderBy('score', 'desc'), fs.limit(300)))));
+  const tot = {};
+  snaps.forEach((snap, mi) => snap.docs.forEach(d => { const r = d.data(); const t = tot[d.id] || (tot[d.id] = { id: d.id, name: r.name, score: 0, modes: new Set() }); t.score += r.score; t.modes.add(MODES[mi].id); }));
+  const rows = Object.values(tot).sort((a, b) => b.score - a.score).slice(0, 100);
+  const me = FB.user && FB.user.uid;
+  list.innerHTML = `<p class="lb-empty" style="padding:0 2px 4px">Rekordene dine i alle de åtte spillene lagt sammen. Jo flere spill du spiller, jo høyere kommer du.</p>` + (rows.length ? rows.map((r, i) => `<div class="lb-row ${i < 3 ? 'g' + (i + 1) : ''} ${r.id === me ? 'me' : ''}">
+      <span class="lb-rank">${i + 1}</span><span class="lb-name">${esc(r.name)}<small>${r.modes.size} av 8 spill</small><span class="lb-sum">${MODES.map(m => `<i class="${r.modes.has(m.id) ? 'on' : ''}" title="${m.name}"></i>`).join('')}</span></span>
+      <span class="lb-pts">${r.score}<small>poeng</small></span></div>`).join('') : '<div class="lb-empty">Ingen har kommet på topplista ennå. Bli den første!</div>');
+  lbAnimate(list);
+}
+async function lbOld(){ try {
     list.querySelectorAll('.lb-row').forEach((el, i) => anim(el, [{opacity:0, transform:'translateX(-18px)'},{opacity:1, transform:'none'}], {duration:360, delay:Math.min(i, 12) * 45, easing:'cubic-bezier(.2,.9,.25,1)', fill:'backwards'}));
     const mine = list.querySelector('.lb-row.me'); if (mine) setTimeout(() => mine.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }), 400);
   } catch(e) { list.innerHTML = '<div class="lb-empty">Fikk ikke hentet topplista. Sjekk nettet og prøv igjen.</div>'; }
+}
+
+/* ================= 1 mot 1 ================= */
+const DUEL = { id:'duell', name:'1 mot 1', kind:'duel', c:'#f4b400', n:10, time:15, clip:20, types:['dec', 'artist', 'title', 'traits'] };
+let D = null;   // { code, ref, unsub, room, quick }
+const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const myUid = () => FB.user && FB.user.uid;
+function duelOppUid(){ const r = D && D.room; if (!r) return null; return r.host === myUid() ? r.guest : r.host; }
+function duelOppName(){ const r = D && D.room, o = duelOppUid(); return (r && o && r.names && r.names[o]) || 'motstanderen'; }
+function duelMe(){ return (D && D.room && D.room.p && D.room.p[myUid()]) || { score: 0, r: 0 }; }
+function duelOpp(){ const o = duelOppUid(); return (o && D.room.p && D.room.p[o]) || { score: 0, r: 0 }; }
+function makeQs(){
+  return shuffle(NUMS.slice()).slice(0, DUEL.n).map(n => {
+    const type = DUEL.types[Math.floor(Math.random() * DUEL.types.length)];
+    const q = { n, type };
+    if (type === 'artist' || type === 'title') q.opts = optionsFor(n, type === 'artist' ? 'a' : 't');
+    if (type === 'traits') q.opts = traitOptions(n);
+    return q;
+  });
+}
+$('duelBtn').onclick = () => openDuel();
+function openDuel(){ stopSong(); duelLeave(); duelLobby(); show('duel'); }
+function duelLobby(msg){
+  const b = $('duelBody');
+  if (!FB.user || !FB.name) {
+    b.innerHTML = `<h1>1 <em>mot</em> 1</h1><p>Spill mot en venn eller en tilfeldig spiller. Dere får de samme ti låtene og de samme spørsmålene, og ser poengene til hverandre live.</p>
+      <div class="dbox"><b>${FB.user ? 'Velg et spillernavn først' : 'Logg inn for å spille duell'}</b><p style="font-size:15px">${FB.user ? 'Navnet vises for motstanderen din og på topplista.' : 'Da vet motstanderen hvem du er, og seirene dine kommer på topplista.'}</p>
+      <button class="bigbtn" id="dLogin">${FB.user ? 'Velg navn' : 'Logg inn'}</button></div>
+      <button class="bigbtn ghost" id="dBack" style="align-self:flex-start">Tilbake</button>`;
+    $('dLogin').onclick = () => { renderMe(); openSheet($('meSheet')); };
+    $('dBack').onclick = goHub;
+    stagger(b); return;
+  }
+  b.innerHTML = `<h1>1 <em>mot</em> 1</h1><p>Ti låter, samme spørsmål for begge. Riktig svar gir 100 poeng, og jo raskere du svarer, jo flere bonuspoeng.</p>
+    <div class="dbox"><b>Tilfeldig motstander</b><button class="bigbtn" id="dQuick"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Finn en motstander</button></div>
+    <div class="dbox"><b>Spill mot en venn</b><button class="bigbtn ghost" id="dCreate" style="background:var(--mid);box-shadow:0 5px 0 var(--deeper)">Lag et rom og få en kode</button>
+      <form class="codef" id="dJoinF" autocomplete="off"><input id="dCode" maxlength="5" placeholder="KODE" autocapitalize="characters" spellcheck="false"><button>Bli med</button></form></div>
+    <div class="err2" id="dErr">${msg ? esc(msg) : ''}</div>
+    <button class="bigbtn ghost" id="dBack" style="align-self:flex-start">Tilbake</button>`;
+  $('dQuick').onclick = quickMatch;
+  $('dCreate').onclick = () => createRoom(false);
+  $('dJoinF').onsubmit = e => { e.preventDefault(); const c = $('dCode').value.trim().toUpperCase(); if (c.length !== 5) { shake($('dCode')); return; } joinRoom(c); };
+  $('dBack').onclick = goHub;
+  stagger(b);
+}
+function stagger(b){ [...b.children].forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(18px)'},{opacity:1, transform:'none'}], {duration:420, delay:i * 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'})); }
+function duelErr(t){ const e = $('dErr'); if (e) { e.textContent = t; shake(e); } }
+async function createRoom(open){
+  const { fs, db } = FB.api, uid = myUid();
+  let code = '', tries = 0;
+  try {
+    while (tries++ < 5) {
+      code = Array.from({ length: 5 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join('');
+      const ref = fs.doc(db, 'battles', code);
+      const ex = await fs.getDoc(ref); if (ex.exists()) continue;
+      await fs.setDoc(ref, { code, host: uid, guest: null, open, state: 'waiting', names: { [uid]: FB.name }, qs: makeQs(), created: fs.serverTimestamp(), p: { [uid]: { score: 0, r: 0 } } });
+      listen(ref, code, open); return;
+    }
+  } catch(e) { console.warn(e); duelErr('Fikk ikke laget et rom. Sjekk nettet og prøv igjen.'); }
+}
+async function joinRoom(code, quiet){
+  const { fs, db } = FB.api, uid = myUid(), ref = fs.doc(db, 'battles', code);
+  try {
+    await fs.runTransaction(db, async tx => {
+      const s = await tx.get(ref);
+      if (!s.exists()) throw new Error('Fant ikke noe rom med koden ' + code + '.');
+      const r = s.data();
+      if (r.host === uid) return;
+      if (r.guest && r.guest !== uid) throw new Error('Det rommet er fullt.');
+      if (r.state !== 'waiting' && r.guest !== uid) throw new Error('Den duellen er allerede ferdig.');
+      tx.update(ref, { guest: uid, open: false, state: 'ready', ['names.' + uid]: FB.name, ['p.' + uid]: { score: 0, r: 0 } });
+    });
+    listen(ref, code, false); return true;
+  } catch(e) { if (!quiet) duelErr(e.message && !e.code ? e.message : 'Fikk ikke blitt med. Prøv igjen.'); return false; }
+}
+async function quickMatch(){
+  const { fs, db } = FB.api, uid = myUid();
+  $('dQuick').disabled = true; $('dQuick').lastChild.textContent = 'Leter …';
+  try {
+    const snap = await fs.getDocs(fs.query(fs.collection(db, 'battles'), fs.where('open', '==', true), fs.where('state', '==', 'waiting'), fs.limit(15)));
+    const now = Date.now();
+    const cands = snap.docs.map(d => d.data()).filter(r => r.host !== uid && r.created && now - r.created.toMillis() < 3 * 60 * 1000);
+    for (const r of shuffle(cands)) { if (await joinRoom(r.code, true)) return; }
+    await createRoom(true);
+  } catch(e) { console.warn(e); duelErr('Fikk ikke kontakt. Sjekk nettet og prøv igjen.'); }
+}
+function listen(ref, code, quick){
+  duelLeave();
+  D = { code, ref, room: null, quick, started: false, finished: false, recorded: false };
+  D.unsub = FB.api.fs.onSnapshot(ref, snap => {
+    if (!D || D.ref !== ref) return;
+    const r = snap.data(); if (!r) return;
+    const before = D.room; D.room = r;
+    if (!D.started) {
+      if (r.state === 'waiting') renderWaiting();
+      else if (r.state === 'ready' && (!before || before.state !== 'ready' || !$('vsGo'))) renderVs();
+      else if (r.state === 'left') duelLobby(duelOppName() + ' forlot rommet.');
+    } else onDuelUpdate();
+  }, e => { console.warn(e); });
+}
+function duelLeave(){
+  if (!D) return;
+  if (D.unsub) D.unsub();
+  const r = D.room, uid = myUid();
+  try {
+    if (r && r.state === 'waiting' && r.host === uid) FB.api.fs.updateDoc(D.ref, { state: 'left', open: false });
+    else if (r && !D.finished && D.started) FB.api.fs.updateDoc(D.ref, { ['p.' + uid + '.left']: true });
+  } catch(e) {}
+  D = null;
+}
+function renderWaiting(){
+  const b = $('duelBody');
+  if ($('waitBox')) return;
+  b.innerHTML = `<div id="waitBox" class="duel"><h1>${D.quick ? 'Leter etter <em>motstander</em>' : 'Venter på <em>vennen</em> din'}</h1>
+    <div class="waitrec"><i></i><i></i></div>
+    ${D.quick ? '<p>Så snart noen andre trykker «Finn en motstander», møtes dere her. Du kan også sende koden til en venn.</p>' : '<p>Be vennen din åpne Tidslåt Arkade, trykke «1 mot 1» og skrive inn koden.</p>'}
+    <div class="code" id="codeBig">${[...D.code].map(c => `<span>${c}</span>`).join('')}</div>
+    <div class="acts"><button id="dShare" class="pri">Del lenke</button><button id="dCancel">Avbryt</button></div></div>`;
+  b.querySelectorAll('#codeBig span').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(-30px) rotateX(90deg)'},{opacity:1, transform:'none'}], {duration:520, delay:200 + i * 90, easing:'cubic-bezier(.2,1.4,.35,1)', fill:'backwards'}));
+  stagger($('waitBox'));
+  const link = location.origin + location.pathname + '#duell=' + D.code;
+  $('dShare').onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Tidslåt Arkade: 1 mot 1', text: 'Bli med på duell! Kode: ' + D.code, url: link }); else { await navigator.clipboard.writeText(link); $('dShare').textContent = 'Lenke kopiert'; } } catch(e) {} };
+  $('dCancel').onclick = () => { duelLeave(); duelLobby(); };
+}
+function renderVs(){
+  const r = D.room, me = myUid(), op = duelOppUid();
+  const b = $('duelBody');
+  b.innerHTML = `<h1 style="text-align:center">Klar for <em>duell</em></h1>
+    <div class="vsscreen"><div class="plate me" id="pMe"><span class="av">${esc((FB.name || '?')[0].toUpperCase())}</span><b>${esc(FB.name)}</b><small>Deg</small></div>
+      <div class="vsword" id="vsW">VS</div>
+      <div class="plate op" id="pOp"><span class="av">${esc((r.names[op] || '?')[0].toUpperCase())}</span><b>${esc(r.names[op] || 'Motstander')}</b><small>Motstander</small></div></div>
+    <p style="text-align:center">Ti låter. Samme spørsmål. Begge svarer før neste låt starter.</p>
+    <button class="bigbtn" id="vsGo" style="align-self:center"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Start duellen</button>`;
+  anim($('pMe'), [{transform:'translateX(-120%) rotate(-12deg)', opacity:0},{transform:'translateX(6%) rotate(2deg)', opacity:1, offset:.7},{transform:'none', opacity:1}], {duration:700, easing:'cubic-bezier(.2,1,.3,1)'});
+  anim($('pOp'), [{transform:'translateX(120%) rotate(12deg)', opacity:0},{transform:'translateX(-6%) rotate(-2deg)', opacity:1, offset:.7},{transform:'none', opacity:1}], {duration:700, easing:'cubic-bezier(.2,1,.3,1)'});
+  anim($('vsW'), [{transform:'scale(4) rotate(-20deg)', opacity:0},{transform:'scale(1) rotate(-6deg)', opacity:1}], {duration:500, delay:560, easing:'cubic-bezier(.5,0,.4,1.6)', fill:'backwards'});
+  anim($('vsGo'), [{opacity:0, transform:'translateY(20px)'},{opacity:1, transform:'none'}], {duration:400, delay:900, fill:'backwards'});
+  setTimeout(() => { notesFrom($('vsW'), 16); }, reduce ? 0 : 900);
+  $('vsGo').onclick = startDuel;
+}
+function startDuel(){
+  D.started = true;
+  G = { M: DUEL, score: 0, correct: 0, total: 0, streak: 0, bestStreak: 0, combo: 1, lives: 0, qi: 0, marks: [], log: [], level: 0, timeLeft: 0, started: Date.now(), over: false };
+  $('gScore').textContent = '0'; $('gScore').dataset.v = 0;
+  nextQ();   // first song inside the tap
+  show('game');
+}
+function duelBar(){
+  const me = duelMe(), op = duelOpp(), tot = Math.max(1, (me.score || 0) + (op.score || 0));
+  const w = (me.score || op.score) ? Math.round(100 * (me.score || 0) / tot) : 50;
+  return `<div class="vsbar" id="vsbar"><span class="who"><span>${esc(FB.name)}</span><b>${me.score || 0}</b></span><span class="mid"><i style="width:${w}%"></i></span><span class="who op"><b>${op.score || 0}</b><span>${esc(duelOppName())}</span></span></div>`;
+}
+async function duelAnswered(ok, pts){
+  const uid = myUid(), r = G.qi;
+  G.log.push({ n: G.q.n, ok, pts, type: G.q.type });
+  try { await FB.api.fs.updateDoc(D.ref, { ['p.' + uid + '.score']: G.score, ['p.' + uid + '.r']: r, ['p.' + uid + '.res.' + (r - 1)]: { ok, pts } }); } catch(e) { console.warn(e); }
+  G.waitSince = Date.now();
+  clearTimeout(G.advT);
+  G.advT = setTimeout(() => duelAdvance(true), 30000);   // ikke vent for evig
+  onDuelUpdate();
+}
+function onDuelUpdate(){
+  if (!G || G.M.kind !== 'duel' || !D || !D.room) return;
+  const old = $('vsbar');
+  if (old) { const fresh = document.createElement('div'); fresh.innerHTML = duelBar(); old.replaceWith(fresh.firstChild);
+    const oppScore = duelOpp().score || 0; if (G.lastOpp !== undefined && oppScore !== G.lastOpp) pop($('vsbar').querySelector('.op b')); G.lastOpp = oppScore; }
+  const op = duelOpp();
+  if (op.left && !D.finished) { $('dwaitT') && ($('dwaitT').textContent = duelOppName() + ' ga seg. Du vinner!'); clearTimeout(G.advT); setTimeout(() => duelFinish(true), 1200); return; }
+  if (!G.q || !G.q.done) return;
+  const res = op.res && op.res[G.qi - 1];
+  const w = $('dwait');
+  if (res && w && !w.dataset.shown) {
+    w.dataset.shown = '1'; w.classList.add(res.ok ? 'ok' : 'no');
+    $('dwaitT').textContent = `${duelOppName()} ${res.ok ? 'svarte riktig, +' + res.pts : 'svarte feil'}`;
+    pop(w);
+  }
+  if ((op.r || 0) >= G.qi) duelAdvance(false);
+}
+function duelAdvance(timeout){
+  if (!G || G.over || G.advancing === G.qi) return;
+  G.advancing = G.qi; clearTimeout(G.advT);
+  if (timeout && $('dwaitT')) $('dwaitT').textContent = duelOppName() + ' bruker lang tid. Vi går videre.';
+  setTimeout(() => { if (G && G.M.kind === 'duel' && !G.over) nextQ(); }, timeout ? 1200 : 1800);
+}
+async function duelFinish(walkover){
+  if (!G || G.over) return;
+  const uid = myUid();
+  stopSong();
+  try { await FB.api.fs.updateDoc(D.ref, { ['p.' + uid + '.done']: true, ['p.' + uid + '.score']: G.score }); } catch(e) {}
+  // vent på motstanderen (maks 40 s)
+  const t0 = Date.now();
+  const doneBoth = () => { const op = duelOpp(); return walkover || op.done || op.left || Date.now() - t0 > 40000; };
+  if (!doneBoth()) {
+    $('qbox').innerHTML = `<h2>Ferdig!</h2><div class="dwait"><span class="dot"></span><span>Venter på at ${esc(duelOppName())} blir ferdig …</span></div>`;
+    await new Promise(res => { const iv = setInterval(() => { if (doneBoth()) { clearInterval(iv); res(); } }, 400); });
+  }
+  G.over = true; D.finished = true;
+  const me = G.score, op = duelOpp(), opS = op.score || 0;
+  const win = walkover || op.left || me > opS, draw = !walkover && !op.left && me === opS;
+  renderDuelResult(win, draw, me, opS, op);
+  await show('result');
+  countTo($('rBig'), me, 1100);
+  if (win) setTimeout(() => confetti(140), reduce ? 0 : 500);
+  document.querySelectorAll('#res .rl2').forEach((el, i) => anim(el, [{opacity:0, transform:'translateX(-16px)'},{opacity:1, transform:'none'}], {duration:320, delay:400 + i * 40, fill:'backwards'}));
+  recordDuel(win, draw);
+}
+function renderDuelResult(win, draw, me, opS, op){
+  const rows = D.room.qs.map((q, i) => { const s = S(q.n), mr = G.log[i], orr = op.res && op.res[i];
+    return `<div class="rl2"><span><b>${esc(s.t)}</b><span>${esc(s.a)}, ${s.y}</span></span><i class="me ${mr ? (mr.ok ? 'ok' : 'no') : ''}">${mr ? (mr.ok ? '✓' : '✗') : '–'}</i><i class="op ${orr ? (orr.ok ? 'ok' : 'no') : ''}">${orr ? (orr.ok ? '✓' : '✗') : '–'}</i></div>`; }).join('');
+  $('res').innerHTML = `
+    <div class="resc ${win ? '' : 'light'}" style="--c:${win ? '#f4b400' : draw ? '#2e6be0' : '#dc3389'}"><span class="rec"></span>
+      <h2>${win ? 'Du vant!' : draw ? 'Uavgjort!' : 'Du tapte'}</h2>
+      <div class="big"><span id="rBig" data-v="0">0</span><small>mot ${opS}</small></div>
+      <div class="stats"><span>${esc(FB.name)} mot ${esc(duelOppName())}</span><span>${G.correct} av ${DUEL.n} riktige</span></div>
+      ${win ? '<span class="stamp" id="stamp">Seier!</span>' : ''}
+    </div>
+    <div class="acts"><button class="pri" id="again">Ny duell</button><button id="toHub">Andre spill</button></div>
+    <div class="acts"><button id="dLb">Topplista for dueller</button></div>
+    <div class="rlist"><h3>Låtene i duellen <span style="font-weight:600;font-size:13px;opacity:.8">(deg, motstander)</span></h3>${rows}</div>`;
+  $('again').onclick = openDuel; $('toHub').onclick = goHub; $('dLb').onclick = () => lbOpen('duell');
+}
+async function recordDuel(win){
+  if (!D || D.recorded) return; D.recorded = true;
+  const { fs, db } = FB.api, uid = myUid(), ref = fs.doc(db, 'boards', 'duell', 'scores', uid);
+  try {
+    const s = await fs.getDoc(ref); const o = s.exists() ? s.data() : { score: 0, correct: 0, total: 0 };
+    const wins = o.correct + (win ? 1 : 0), played = Math.min(500, o.total + 1);
+    await fs.setDoc(ref, { name: FB.name, score: wins * 100 + Math.min(99, played), correct: Math.min(wins, played), total: played, at: fs.serverTimestamp() });
+  } catch(e) { console.warn(e); }
+  if (D && D.unsub) { D.unsub(); }
+  const r = D; D = null;
+  try { if (r) FB.api.fs.updateDoc(r.ref, { state: 'done' }); } catch(e) {}
+}
+function duelQuit(){
+  if (!D) { goHub(); return; }
+  G.over = true; stopSong();
+  try { FB.api.fs.updateDoc(D.ref, { ['p.' + myUid() + '.left']: true }); } catch(e) {}
+  D.finished = true; if (D.unsub) D.unsub(); D = null;
+  goHub();
+}
+function duelFromHash(){
+  const m = location.hash.match(/duell=([A-Z0-9]{5})/i); if (!m) return;
+  const code = m[1].toUpperCase(); history.replaceState(null, '', location.pathname);
+  const go = () => { openDuel(); if (FB.user && FB.name) joinRoom(code); else setTimeout(() => duelErr('Logg inn først, så skriv inn koden ' + code + '.'), 100); };
+  if (FB.ready) go(); else { const iv = setInterval(() => { if (FB.ready && FB.authKnown) { clearInterval(iv); go(); } }, 200); }
 }
 
 /* ================= keyboard ================= */
@@ -1331,7 +1682,7 @@ function skipWait(ms){ return new Promise(r => { if (skipped) return r(); const 
 async function splash(){
   const sp = $('splash'), w = $('stw'), k = $('stk'), bands = [...sp.querySelectorAll('.sbands i')];
   w.innerHTML = [...'Tidslåt'].map(ch => `<span>${ch}</span>`).join('');
-  sp.hidden = false;
+  sp.hidden = false; sp.classList.remove('cover');
   const onSkip = () => { skipped = true; };
   addEventListener('pointerdown', onSkip, { once: true }); addEventListener('keydown', onSkip, { once: true });
   bands.forEach((b, i) => b.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}], {duration:440, delay:i * 45, easing:'cubic-bezier(.6,0,.2,1)', fill:'both'}));
@@ -1339,20 +1690,43 @@ async function splash(){
   w.querySelectorAll('span').forEach((l, i) => l.animate([{opacity:0, transform:'translateY(80px) rotate(-16deg) scale(.4)'},{opacity:1, transform:'translateY(-14px) rotate(5deg) scale(1.1)', offset:.6},{opacity:1, transform:'none'}], {duration:620, delay:i * 60, easing:'cubic-bezier(.2,.9,.25,1)', fill:'both'}));
   k.animate([{opacity:0, transform:'rotate(-4deg) scale(3)'},{opacity:1, transform:'rotate(-4deg) scale(1)'}], {duration:420, delay:620, easing:'cubic-bezier(.5,0,.4,1.6)', fill:'both'});
   await skipWait(1350);
-  bands.forEach((b, i) => { b.getAnimations().forEach(x => x.cancel()); b.style.transformOrigin = 'top'; b.animate([{transform:'scaleY(1)'},{transform:'scaleY(0)'}], {duration:520, delay:(bands.length - 1 - i) * 40, easing:'cubic-bezier(.6,0,.2,1)', fill:'forwards'}); });
-  const t = sp.querySelector('.stitle');
-  t.animate([{transform:'none', opacity:1},{transform:'translateY(-30vh) scale(.3)', opacity:0}], {duration:620, delay:120, easing:'cubic-bezier(.6,0,.2,1)', fill:'forwards'});
-  await skipWait(760);
-  sp.hidden = true;
+  // the page appears behind the curtain, and the title flies up into the logo
+  document.body.classList.remove('booting');
+  const head = $('head'); head.classList.remove('pre'); head.style.opacity = '0';
+  bands.forEach((b, i) => { b.getAnimations().forEach(x => x.cancel()); b.style.transformOrigin = 'top'; b.animate([{transform:'scaleY(1)'},{transform:'scaleY(0)'}], {duration:560, delay:(bands.length - 1 - i) * 40, easing:'cubic-bezier(.6,0,.2,1)', fill:'forwards'}); });
+  const mark = $('home').getBoundingClientRect(), a = w.getBoundingClientRect();
+  const kk = mark.height / a.height * 1.05, dx = (mark.left + a.width * kk / 2) - (a.left + a.width / 2), dy = (mark.top + mark.height / 2) - (a.top + a.height / 2);
+  w.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${kk})`}], {duration:700, delay:80, easing:'cubic-bezier(.6,0,.2,1)', fill:'forwards'});
+  k.animate([{opacity:1, transform:'rotate(-4deg)'},{opacity:0, transform:`translate(${dx + a.width * kk}px,${dy - 60}px) rotate(-4deg) scale(.3)`}], {duration:600, delay:80, easing:'cubic-bezier(.6,0,.2,1)', fill:'forwards'});
+  hubEntrance(0);
+  await skipWait(780);
+  head.style.opacity = ''; anim(head, [{opacity:0},{opacity:1}], {duration:200});
+  sp.hidden = true; w.getAnimations().forEach(x => x.cancel()); k.getAnimations().forEach(x => x.cancel());
   removeEventListener('pointerdown', onSkip); removeEventListener('keydown', onSkip);
 }
+function hubEntrance(delay = 0){
+  if (reduce) return;
+  setTimeout(() => {
+    renderHub(true);
+    $('heroH').querySelectorAll('span').forEach((s, i) => anim(s, [{opacity:0, transform:'translateY(40px) rotate(-6deg)'},{opacity:1, transform:'none'}], {duration:600, delay:i * 90, easing:'cubic-bezier(.2,1.3,.35,1)', fill:'backwards'}));
+    anim(document.querySelector('.hero p'), [{opacity:0, transform:'translateY(14px)'},{opacity:1, transform:'none'}], {duration:500, delay:250, fill:'backwards'});
+    anim($('mastery'), [{opacity:0, transform:'translateY(14px) scale(.97)'},{opacity:1, transform:'none'}], {duration:500, delay:330, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
+    anim(document.querySelector('.study'), [{opacity:0},{opacity:1}], {duration:500, delay:900, fill:'backwards'});
+  }, delay);
+}
 async function boot(){
-  renderHub(); paintMe();
+  renderHub(false); paintMe();
   fbInit();
   let first = true; try { first = !sessionStorage.getItem('arkade.splash'); sessionStorage.setItem('arkade.splash', '1'); } catch(e) {}
-  if (!reduce && first) { await Promise.race([document.fonts.ready, wait(900)]); renderHub(); const p = splash(); $('head').classList.remove('pre'); anim($('head'), [{opacity:0},{opacity:1}], {duration:400, delay:1800, fill:'backwards'}); await p; }
-  $('head').classList.remove('pre');
-  if (!reduce) $('heroH').querySelectorAll('span').forEach((s, i) => anim(s, [{opacity:0, transform:'translateY(40px) rotate(-6deg)'},{opacity:1, transform:'none'}], {duration:600, delay:i * 90, easing:'cubic-bezier(.2,1.3,.35,1)', fill:'backwards'}));
+  if (!reduce && first && !location.hash.includes('duell=')) {
+    await Promise.race([document.fonts.ready, wait(700)]);
+    await splash();
+  } else {
+    document.body.classList.remove('booting'); $('splash').hidden = true;
+    $('head').classList.remove('pre');
+    hubEntrance(0);
+  }
+  duelFromHash();
 }
 boot();
 </script>
