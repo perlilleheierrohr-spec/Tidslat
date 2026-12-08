@@ -344,10 +344,10 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .namef input{flex:1;min-width:0;height:52px;border-radius:14px;border:2px solid transparent;background:#fff;color:var(--ink);padding:0 14px;font-size:17px;font-weight:600}
 .namef input:focus{outline:none;border-color:var(--mustard)}
 .namef button{height:52px;padding:0 18px;border-radius:14px;background:var(--mustard);color:var(--ink);font-weight:800;font-size:16px}
-.me{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.me .av{width:54px;height:54px;border-radius:50%;background:var(--mustard);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:24px;flex:none}
-.me b{display:block;font-size:19px}
-.me span{font-size:13.5px;opacity:.75}
+.mecard{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.mecard .av{width:54px;height:54px;border-radius:50%;background:var(--mustard);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:24px;flex:none}
+.mecard b{display:block;font-size:19px}
+.mecard span{font-size:13.5px;opacity:.75}
 .bests{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
 .bests div{background:var(--mid);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600}
 .bests b{display:block;font-size:20px;font-weight:800;font-stretch:80%;color:var(--mustard)}
@@ -851,7 +851,7 @@ function startMonitor(){
     }
     if (st === 2 && realSeen) { setPstat('load', 'Pause. Trykk på platen for å fortsette.'); return; }
     const waited = performance.now() - loadAt;
-    if (!realSeen && waited > 2200) setPstat('ad', 'Reklame eller lasting. Tiden står stille så lenge.');
+    if (!realSeen && waited > 3500) setPstat('ad', 'Reklame eller lasting. Tiden står stille så lenge.');
     else if (realSeen && still > 4 && st !== 2) setPstat('ad', 'Reklame eller lasting …');
   }, 300);
 }
@@ -1373,7 +1373,7 @@ function renderMe(){
     $('inApple').onclick = () => signIn('apple'); $('inGoogle').onclick = () => signIn('google');
   } else {
     const bests = store.get('best', {});
-    body.innerHTML = `<div class="me"><span class="av">${esc((FB.name || '?')[0].toUpperCase())}</span><span><b>${esc(FB.name || 'Uten navn')}</b><span>Logget inn${FB.user.email ? ' som ' + esc(FB.user.email) : ''}</span></span></div>
+    body.innerHTML = `<div class="mecard"><span class="av">${esc((FB.name || '?')[0].toUpperCase())}</span><span><b>${esc(FB.name || 'Uten navn')}</b><span>Logget inn${FB.user.email ? ' som ' + esc(FB.user.email) : ''}</span></span></div>
       <label class="lbl" for="nameIn" style="font-weight:700;display:block;margin-bottom:8px">Spillernavn på topplista</label>
       <form class="namef" id="nameF"><input id="nameIn" maxlength="20" value="${esc(FB.name || '')}" placeholder="Navnet ditt"><button>Lagre</button></form><div class="err" id="nameErr"></div>
       <div class="bests">${MODES.map(m => `<div>${m.name}<b>${bests[m.id] ? bests[m.id].score : '–'}</b></div>`).join('')}</div>
