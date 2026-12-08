@@ -1707,28 +1707,29 @@ async function splash(){
   k.animate([{opacity:0, transform:'rotate(-4deg) scale(3)'},{opacity:1, transform:'rotate(-4deg) scale(1)'}], {duration:420, delay:620, easing:'cubic-bezier(.5,0,.4,1.6)', fill:'both'});
   await skipWait(1350);
   // the page appears behind the curtain, and the title flies up into the logo
+  hubEntrance(0);
   document.body.classList.remove('booting');
   const head = $('head'); head.classList.remove('pre'); head.style.opacity = '0';
-  bands.forEach((b, i) => { b.getAnimations().forEach(x => x.cancel()); b.style.transformOrigin = 'top'; b.animate([{transform:'scaleY(1)'},{transform:'scaleY(0)'}], {duration:560, delay:(bands.length - 1 - i) * 40, easing:'cubic-bezier(.6,0,.2,1)', fill:'forwards'}); });
+  bands.forEach((b, i) => { const old = b.getAnimations(); b.style.transformOrigin = 'top'; b.animate([{transform:'scaleY(1)'},{transform:'scaleY(0)'}], {duration:560, delay:(bands.length - 1 - i) * 40, easing:'cubic-bezier(.6,0,.2,1)', fill:'both'}); old.forEach(x => x.cancel()); });
   const mark = $('home').getBoundingClientRect(), a = w.getBoundingClientRect();
   const kk = mark.height / a.height * 1.05, dx = (mark.left + a.width * kk / 2) - (a.left + a.width / 2), dy = (mark.top + mark.height / 2) - (a.top + a.height / 2);
   w.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${kk})`}], {duration:700, delay:80, easing:'cubic-bezier(.6,0,.2,1)', fill:'forwards'});
   k.animate([{opacity:1, transform:'rotate(-4deg)'},{opacity:0, transform:`translate(${dx + a.width * kk}px,${dy - 60}px) rotate(-4deg) scale(.3)`}], {duration:600, delay:80, easing:'cubic-bezier(.6,0,.2,1)', fill:'forwards'});
-  hubEntrance(0);
   await skipWait(780);
-  head.style.opacity = ''; anim(head, [{opacity:0},{opacity:1}], {duration:200});
+  head.style.opacity = '';
   sp.hidden = true; w.getAnimations().forEach(x => x.cancel()); k.getAnimations().forEach(x => x.cancel());
   removeEventListener('pointerdown', onSkip); removeEventListener('keydown', onSkip);
 }
 function hubEntrance(delay = 0){
   if (reduce) return;
-  setTimeout(() => {
+  const run = () => {
     renderHub(true);
     $('heroH').querySelectorAll('span').forEach((s, i) => anim(s, [{opacity:0, transform:'translateY(40px) rotate(-6deg)'},{opacity:1, transform:'none'}], {duration:600, delay:i * 90, easing:'cubic-bezier(.2,1.3,.35,1)', fill:'backwards'}));
     anim(document.querySelector('.hero p'), [{opacity:0, transform:'translateY(14px)'},{opacity:1, transform:'none'}], {duration:500, delay:250, fill:'backwards'});
     anim($('mastery'), [{opacity:0, transform:'translateY(14px) scale(.97)'},{opacity:1, transform:'none'}], {duration:500, delay:330, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
     anim(document.querySelector('.study'), [{opacity:0},{opacity:1}], {duration:500, delay:900, fill:'backwards'});
-  }, delay);
+  };
+  delay ? setTimeout(run, delay) : run();
 }
 async function boot(){
   renderHub(false); paintMe();
