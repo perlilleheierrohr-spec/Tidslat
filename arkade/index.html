@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="no" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2339d6">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -209,6 +210,7 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .typer input.right{background:#dff5e6;border-color:var(--green)}
 .typer input.wrong{background:#fde3e3;border-color:var(--red)}
 .typer button{height:54px;padding:0 18px;border-radius:14px;background:var(--mustard);color:var(--ink);font-weight:800;font-size:16px}
+.timetog{align-self:flex-end;margin-top:-6px;height:30px;padding:0 12px;border-radius:99px;background:var(--deep);font-weight:800;font-size:13px}
 .linkbtn{align-self:flex-start;font-size:14px;font-weight:700;text-decoration:underline;opacity:.85;padding:4px 0}
 .acts{display:flex;gap:10px}
 .acts button{flex:1;height:54px;border-radius:99px;font-weight:800;font-size:17px;background:var(--deep);transition:transform .12s}
@@ -429,6 +431,36 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .vsb .recs i:last-child{right:0;--c:#dc3389;animation-direction:reverse}
 .vsb .recs b{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-8deg);z-index:2;font-weight:800;font-stretch:75%;font-size:30px;background:#fff;color:var(--ink);padding:2px 10px 0;border-radius:8px}
 
+/* flerspiller */
+.modes3{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:640px){.modes3{grid-template-columns:repeat(3,1fr)}}
+.mcard{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;padding:16px;border-radius:18px;background:var(--c);color:var(--ink,#14166b);box-shadow:0 6px 0 rgba(0,0,0,.22);transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.mcard:hover{transform:translateY(-3px) rotate(-.6deg)} .mcard:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.mcard .mi{grid-row:span 2;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.28);display:grid;place-items:center}
+.mcard .mi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mcard b{font-weight:800;font-stretch:80%;font-size:24px;line-height:1}
+.mcard span:last-child{font-size:13.5px;font-weight:600;line-height:1.3;margin-top:3px;opacity:.9}
+.mcard[disabled]{opacity:.7}
+.plist,.ffa{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prow{display:flex;align-items:center;gap:10px;background:var(--deep);border-radius:14px;padding:8px 10px;font-weight:700;font-size:15px;min-width:0}
+.prow span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow em{font-style:normal;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.18);padding:2px 7px;border-radius:99px;margin-left:4px}
+.prow.empty{opacity:.45}
+.prow.mine{box-shadow:inset 0 0 0 3px var(--mustard)}
+.prow .av,.minis .av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:16px;background:#fff;color:var(--ink)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tcol{display:flex;flex-direction:column;gap:7px;padding:10px;border-radius:18px;background:var(--deep);box-shadow:inset 0 5px 0 var(--tc)}
+.tcol>b{color:var(--tc);font-weight:800;font-stretch:80%;font-size:21px;padding:4px 2px 2px}
+.tcol .prow{background:var(--mid);padding:6px 8px;font-size:14px}
+.jointeam{height:40px;border-radius:12px;background:var(--tc);color:var(--ti);font-weight:800;font-size:13.5px}
+.minis{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:4px 0}
+.minis .av{width:30px;height:30px;font-size:13px;background:rgba(255,255,255,.9) !important;color:var(--ink) !important}
+.rankbar{gap:6px;overflow-x:auto;scrollbar-width:none}
+.rankbar::-webkit-scrollbar{display:none}
+.rk{flex:none;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;background:var(--mid);font-weight:700;font-size:13px}
+.rk i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--deep);font-style:normal;font-weight:800;font-size:12px}
+.rk b{color:var(--mustard);font-stretch:80%;font-size:16px}
+.rk.mine{background:var(--mustard);color:var(--ink)} .rk.mine b{color:var(--ink)}
 /* duel */
 .duel{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .duel h1{margin:0;font-weight:800;font-stretch:75%;font-size:clamp(46px,13vw,80px);line-height:.85;letter-spacing:-.02em}
@@ -502,7 +534,7 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
         <span class="mbars" id="mbars"></span>
       </button>
     </div>
-    <button class="vsb" id="duelBtn"><span><span class="h">1 <em>mot</em> 1</span><span class="p">Duell mot en venn eller en tilfeldig spiller. Samme låter, samme spørsmål, live poeng.</span><span class="live"><i></i>LIVE</span></span><span class="recs"><i></i><i></i><b>VS</b></span></button>
+    <button class="vsb" id="duelBtn"><span><span class="h">Spill <em>sammen</em></span><span class="p">1 mot 1, alle mot alle eller lag mot lag. Opptil 8 spillere med samme låter og live poeng.</span><span class="live"><i></i>LIVE</span></span><span class="recs"><i></i><i></i><b>VS</b></span></button>
     <div class="wall" id="wall"></div>
     <div class="study">
       <button class="bigbtn" id="bookBtn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Låtboka: alle 34 låter</button>
@@ -572,6 +604,7 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 </section>
 <section class="sheet" id="meSheet" aria-hidden="true" aria-label="Profil">
   <div id="meBody"></div>
+  <div class="row"><span><b>Tidsbegrensning</b><small>Slå av hvis du vil tenke i ro, eller hvis reklame spiser av tiden. Du får litt færre fartspoeng.</small></span><label class="sw"><input type="checkbox" id="optTime"><span></span></label></div>
   <div class="row"><span><b>Start låtene et tilfeldig sted</b><small>Vanskeligere: du hører ikke alltid introen.</small></span><label class="sw"><input type="checkbox" id="optRandom"><span></span></label></div>
   <button class="done-btn" data-close>Lukk</button>
 </section>
@@ -586,9 +619,9 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 
 <script>
 'use strict';
-const CARDS = {"1": "Y-9Y4CCIWnM", "2": "ZgdufzXvjqw", "3": "nrigbqKUWtk", "4": "gj0Rz-uP4Mk", "5": "_DGATUBGzYo", "6": "9iayJ8u4Qew", "7": "WGoDaYjdfSg", "8": "MMFj8uDubsE", "9": "VtXl8xAPAtA", "10": "QkF3oxziUI4", "11": "fJ9rUzIMcZQ", "12": "aBKEt3MhNMM", "13": "xFrGuyw1V8s", "14": "yqrAPOZxgzU", "15": "9jK-NcRmVcw", "16": "djV11Xbc914", "17": "Zi_XLOBDo_Y", "18": "PCrnwywJrKg", "19": "182f6dTagkU", "20": "rog8ou-ZepE", "21": "hTWKbfoikeg", "22": "4fndeDfaWCg", "23": "gJLIiF15wjQ", "24": "bx1Bh8ZvH84", "25": "CduA0TULnow", "26": "Co0tTeuUVhU", "27": "IcrbM1l_BoI", "28": "nfWlot6h_JM", "29": "A_MjCqQoLLA", "30": "siO6dkqidc4", "31": "EzU0ofo3jOs", "32": "_ydMlTassYc", "33": "SR6iYWJxHqs", "34": "BkFBGDz2rrk"};
-const ALT = {"1": ["TReqmJ7iX2M", "aKCt8ssC7cs", "kSCpu-Jp4OU"], "2": ["-Hlbn3O7Rpo", "hzYBEJgKjv0", "VsAlSuEG26A"], "3": ["AeZRYhLDLeU", "s_NLlOiD1Wo", "zVIX6rN79oQ"], "4": ["PpsUOOfb-vE", "Dk-jukA7PsM", "cl6qrdZoGHY"], "5": ["v1HDt1tknTc", "KjSy6hNwFno", "Lr59zm006GY"], "6": ["JzqGZjFnYnA", "U0yIf9Tkgu4", "F_97DmMUl-k"], "7": ["E8E11gM5Huo", "ZVqG0g0lqYU", "fGeTDLv6ti0"], "8": ["GjmG0tsvff0", "kMLm6ti4e10", "FJoItwNXcoc"], "9": ["xwwABrNLvFs", "R7dQjOCLQI8", "QlgNMZnLsIQ"], "10": ["X791IzOwt3Q", "SosGmJm-GJ0", "RvMxA5C-3x0"], "11": ["xG16sdjLtc0", "GR1G2rl8GGY", "V8QqZ0Qb3U8"], "12": ["ldMBytWjpJ0", "t365MuktYQs", "h9tPn70Hq8Y"], "13": ["P5AqvKYYQEE", "n1eSiygZR4Q", "A8JyEvvlBB8"], "14": ["TlrvTKhdX9k", "g-38GX2YQig", "n4aitHz68Y8"], "15": ["4hj8M8XZpis", "bTkWoiG4Nyw", "aLbTcEr6E9A"], "16": ["MIgK3zOk0zg", "JLyTfOZp8oM", "NaQ083rNUwc"], "17": ["Kr4EQDVETuA", "p1ct1plRUtw", "OZGtRvYF-A4"], "18": ["zz_yJrQ5u5o", "IaHQYTm14Kc", "79fzeNUqQbQ"], "19": ["GiRE7LhiXaM", "s3wNuru4U0I", "pp2mlxsxOes"], "20": ["8819CVkxKPk", "GOQtzxPnoY0", "AqYFGwKqhVw"], "21": ["_rjTqFyWnug", "q8sGURLcGK4", "lVkUZh7Jj-0"], "22": ["-aKJE1lanQk", "z6Wq59qrdB0", "T_cnnhd_ZlA"], "23": ["tTZDHlnTgR0", "1fDFCmhD8_Y", "WEQveK3_o6s"], "24": ["FVdjZYfDuLE", "q_c6hQD7aAw", "PoJh4JNedns"], "25": ["OO0aTOIU_3w", "3cmpHJkRzbU", "BUHdrfis5K0"], "26": ["p42ZPTgmrnY", "xk9EuEwMKcM", "xheuZhFEuDA"], "27": ["fE96CxPls5A", "a3Klv0p2f74", "BBP_GrLCY38"], "28": ["H59xVMF4zxE", "w9E7tRTkf5E", "9M-h3AthyMU"], "29": ["mQER0A0ej0M", "uNv_Bu_L6C8", "RhfHed14cNc"], "30": ["aev1nt-5_9M", "hb0jH0ce1NQ", "UbmQ5uX0QX4"], "31": ["LQ488QrqGE4", "MW3EyVNNCI4", "lm-8NaFdpO8"], "32": ["183mZ-wj7eA", "vk6014HuxcE", "GSPTsZiYboA"], "33": ["yq1Xp52ueRk", "LAW5JibpkTY", "5cBhVc83vTE"], "34": ["c5eu02fLI60"]};
-const SONGS = JSON.parse(decodeURIComponent(escape(atob('eyIxIjogeyJ0IjogIkpvaG5ueSBCLiBHb29kZSIsICJhIjogIkNodWNrIEJlcnJ5IiwgInkiOiAiMTk1OCIsICJkIjogIjUwIiwgImciOiAiUm9jayduJ3JvbGwiLCAiayI6IFsiUmFza3QgdGVtcG8gb2cgc3Rlcmsgcnl0bWUiLCAiS2plbnQgZ2l0YXJpbnRybywgcmlmZiBvZyBnaXRhcnNvbG8iLCAiQmx1ZXNww6V2aXJrZXQsIGVuZXJnaXNrIHZva2FsIl19LCAiMiI6IHsidCI6ICJSb2NrIEFyb3VuZCB0aGUgQ2xvY2siLCAiYSI6ICJCaWxsIEhhbGV5ICYgSGlzIENvbWV0cyIsICJ5IjogIjE5NTQiLCAiZCI6ICI1MCIsICJnIjogIlJvY2snbidyb2xsIiwgImsiOiBbIlR5ZGVsaWcgc2xhZyBww6UgMiBvZyA0IOKAkyBsZXR0IMOlIGRhbnNlIHRpbCIsICJTb2xvZXIgcMOlIGVsZ2l0YXIgb2cgc2Frc29mb24iLCAiQmx1ZXMgKyBjb3VudHJ5IOKAkyBlbiBhdiBkZSBmw7hyc3RlIHN0b3JlIHJvY2snbidyb2xsLWhpdGVuZSJdfSwgIjMiOiB7InQiOiAiRm9sc29tIFByaXNvbiBCbHVlcyIsICJhIjogIkpvaG5ueSBDYXNoIiwgInkiOiAiMTk1NSIsICJkIjogIjUwIiwgImciOiAiQ291bnRyeSIsICJrIjogWyJIaXN0b3JpZWZvcnRlbGxlbmRlIHRla3N0IG9tIGVuIGZhbmdlIiwgIsKrQm9vbS1jaGlja2EtYm9vbcK7LWtvbXAiLCAiRW5rZWwsIGRyaXZlbmRlIHJ5dG1lIl19LCAiNCI6IHsidCI6ICJKYWlsaG91c2UgUm9jayIsICJhIjogIkVsdmlzIFByZXNsZXkiLCAieSI6ICIxOTU3IiwgImQiOiAiNTAiLCAiZyI6ICJSb2NrJ24ncm9sbCIsICJrIjogWyJTdGVyayByeXRtZTogZWxnaXRhciwgcGlhbm8sIGJhc3Mgb2cgdHJvbW1lciIsICJCbHVlc3DDpXZpcmtuaW5nIG9nIGVuZXJnaXNrIHNhbmciLCAiRWx2aXM6IGh2aXQgYXJ0aXN0IGluc3BpcmVydCBhdiBzdmFydCBSJkIiXX0sICI1IjogeyJ0IjogIkkgV2FudCB0byBIb2xkIFlvdXIgSGFuZCIsICJhIjogIlRoZSBCZWF0bGVzIiwgInkiOiAiMTk2MyIsICJkIjogIjYwIiwgImciOiAiTWVyc2V5YmVhdCIsICJrIjogWyJUb3N0ZW10IHZva2FsIChMZW5ub24gb2cgTWNDYXJ0bmV5KSIsICJWZWtzbGVyIG1lbGxvbSB1bmlzb24gb2cgdGVycy1oYXJtb25pZXIiLCAiRmFsc2V0dCBww6UgwqtJIGNhbid0IGhpZGXCuyDigJMgQmVhdGxlbWFuaWEiXX0sICI2IjogeyJ0IjogIlJlc3BlY3QiLCAiYSI6ICJBcmV0aGEgRnJhbmtsaW4iLCAieSI6ICIxOTY3IiwgImQiOiAiNjAiLCAiZyI6ICJTb3VsIiwgImsiOiBbIkNhbGwgYW5kIHJlc3BvbnNlIG1lZCBrb3JldCAowqtTb2NrIGl0IHRvIG1lIcK7KSIsICJLcmFmdGlnLCBmw7hsZWxzZXNsYWRldCB2b2thbCDigJMgcsO4dHRlciBpIGdvc3BlbCIsICJCdWRza2FwOiByZXNwZWt0LCBsaWtldmVyZCwgYm9yZ2VycmV0dGlnaGV0ZXIiXX0sICI3IjogeyJ0IjogIlB1cnBsZSBIYXplIiwgImEiOiAiSmltaSBIZW5kcml4IiwgInkiOiAiMTk2NyIsICJkIjogIjYwIiwgImciOiAiUHN5a2VkZWxpc2sgcm9jayIsICJrIjogWyJGb3J2cmVuZ3QgZWxnaXRhciAoZGlzdG9ydGlvbikiLCAiS2plbnQgZ2l0YXJyaWZmIHNvbSBnamVudGFzIiwgIkltcHJvdmlzZXJ0IHNvbG8sIGRyw7htbWVha3RpZyBzdGVtbmluZyJdfSwgIjgiOiB7InQiOiAiQmxvd2luJyBpbiB0aGUgV2luZCIsICJhIjogIkJvYiBEeWxhbiIsICJ5IjogIjE5NjMiLCAiZCI6ICI2MCIsICJnIjogIkZvbGsiLCAiayI6IFsiQWt1c3Rpc2sgZ2l0YXIsIGVua2xlIGFra29yZGVyLCByb2xpZyB0ZW1wbyIsICJSZXRvcmlza2Ugc3DDuHJzbcOlbCBvbSBmcmVkIG9nIGZyaWhldCIsICJTeW5nZXIgbsOmciBzbmFra2VsZWllIOKAkyBwcm90ZXN0dmlzZSJdfSwgIjkiOiB7InQiOiAiU2d0LiBQZXBwZXIncyBMb25lbHkgSGVhcnRzIENsdWIgQmFuZCIsICJhIjogIlRoZSBCZWF0bGVzIiwgInkiOiAiMTk2NyIsICJkIjogIjYwIiwgImciOiAiUHN5a2VkZWxpc2sgcm9jayIsICJrIjogWyJLb25zZXJ0c3RlbW5pbmc6IHB1Ymxpa3VtLCBzdGVtbWluZywga29uZmVyYW5zaWVyIiwgIkJsw6VzZXJlIChob3JuKSDigJMgbXVzaWMgaGFsbC1rbGFuZyIsICJLb25zZXB0YWxidW0gb2cgbnlza2FwZW5kZSBzdHVkaW9hcmJlaWQiXX0sICIxMCI6IHsidCI6ICJTdGFpcndheSB0byBIZWF2ZW4iLCAiYSI6ICJMZWQgWmVwcGVsaW4iLCAieSI6ICIxOTcxIiwgImQiOiAiNzAiLCAiZyI6ICJQcm9ncm9jayIsICJrIjogWyJMYW5nIGzDpXQgKGNhLiA4IG1pbikgc29tIGJ5Z2dlciBzZWcgb3BwIiwgIlN0YXJ0ZXIgcm9saWc6IGFrdXN0aXNrIGdpdGFyIG9nIGJsb2trZmzDuHl0ZXIiLCAiRW5kZXIgaSBoYXJkcm9jayBtZWQgc3RvciBnaXRhcnNvbG8iXX0sICIxMSI6IHsidCI6ICJCb2hlbWlhbiBSaGFwc29keSIsICJhIjogIlF1ZWVuIiwgInkiOiAiMTk3NSIsICJkIjogIjcwIiwgImciOiAiUHJvZ3JvY2svaGFyZHJvY2siLCAiayI6IFsiSW5nZW4gcmVmcmVuZyDigJMgZmxlcmUgZGVsZXI6IGJhbGxhZGUsIG9wZXJhLCByb2NrIiwgIkZsZXJzdGVtdCBrb3IgaSBtYW5nZSBsYWcgaSBzdHVkaW8iLCAiQ2EuIDYgbWludXR0ZXIgbGFuZyBvZyB0ZWF0cmFsc2siXX0sICIxMiI6IHsidCI6ICJTdGFybWFuIiwgImEiOiAiRGF2aWQgQm93aWUiLCAieSI6ICIxOTcyIiwgImQiOiAiNzAiLCAiZyI6ICJHbGFtcm9jayIsICJrIjogWyJCb3dpZSBzb20gcm9tdmVzZW5ldCBaaWdneSBTdGFyZHVzdCIsICJBa3VzdGlzayBnaXRhciwgc3RyeWtlcmUsIGFsbHNhbmdyZWZyZW5nIiwgIkdsYW06IGtvc3R5bWVyLCBzbWlua2Ugb2cgc2hvdyJdfSwgIjEzIjogeyJ0IjogIkRhbmNpbmcgUXVlZW4iLCAiYSI6ICJBQkJBIiwgInkiOiAiMTk3NiIsICJkIjogIjcwIiwgImciOiAiRGlzY28iLCAiayI6IFsiRGFuc2JhciDCq2ZpcmUtcMOlLWd1bHZldMK7LXRha3QiLCAiUGlhbm8tZ2xpc3NhbmRvLCBzdHJ5a2VyZSwgZnlsZGlnIGx5ZCIsICJTdmVuc2sgZ3J1cHBlLCBmbGVyc3RlbXQga3Zpbm5ldm9rYWwiXX0sICIxNCI6IHsidCI6ICJHb2QgU2F2ZSB0aGUgUXVlZW4iLCAiYSI6ICJTZXggUGlzdG9scyIsICJ5IjogIjE5NzciLCAiZCI6ICI3MCIsICJnIjogIlB1bmsiLCAiayI6IFsiUsOlLCBlbmtlbCBnaXRhciBtZWQgZsOlIGFra29yZGVyIiwgIlNpbnQsIHByb3Zvc2VyZW5kZSB0ZWtzdCBtb3QgZHJvbm5pbmdlbiIsICJHasO4ci1kZXQtc2Vsdjogb3BwcsO4ciBtb3QgcHJvZyBvZyBnbGFtIl19LCAiMTUiOiB7InQiOiAiVGhlIEZpbmFsIENvdW50ZG93biIsICJhIjogIkV1cm9wZSIsICJ5IjogIjE5ODYiLCAiZCI6ICI4MCIsICJnIjogIkhhcmRyb2NrIiwgImsiOiBbIkJlcsO4bXQgc3ludGgtcmlmZiBpIGludHJvZW4iLCAiRWxnaXRhciArIHN5bnRoIG9nIGjDuHkgdm9rYWwiLCAiU3ZlbnNrIGJhbmQg4oCTIHN0b3IgYXJlbmFyb2NrIl19LCAiMTYiOiB7InQiOiAiVGFrZSBPbiBNZSIsICJhIjogImEtaGEiLCAieSI6ICIxOTg1IiwgImQiOiAiODAiLCAiZyI6ICJQb3AiLCAiayI6IFsiU3ludGgtcmlmZiBvZyB0cm9tbWVtYXNraW4iLCAiTW9ydGVuIEhhcmtldHMgaMO4eWUgZmFsc2V0dC10b25lIiwgIk5vcnNrIGJhbmQg4oCTIGtqZW50IHRlZ25lc2VyaWUtbXVzaWtrdmlkZW8iXX0sICIxNyI6IHsidCI6ICJCaWxsaWUgSmVhbiIsICJhIjogIk1pY2hhZWwgSmFja3NvbiIsICJ5IjogIjE5ODMiLCAiZCI6ICI4MCIsICJnIjogIlBvcCIsICJrIjogWyJLamVudCBiYXNzbGluamUgb2cgc3RyYW10IHRyb21tZWdyb292ZSIsICJGdW5rL2Rpc2NvLXDDpXZpcmtldCAocHJvZHVzZW50IFF1aW5jeSBKb25lcykiLCAiTVRWLXZpZGVvIG9nIG1vb253YWxrIl19LCAiMTgiOiB7InQiOiAiTGlrZSBhIFByYXllciIsICJhIjogIk1hZG9ubmEiLCAieSI6ICIxOTg5IiwgImQiOiAiODAiLCAiZyI6ICJQb3AiLCAiayI6IFsiR29zcGVsa29yIG9nIG9yZ2VsIGJsYW5kZXQgbWVkIHBvcCIsICJQcm92b3NlcmVuZGUgbXVzaWtrdmlkZW8iLCAiTWFkb25uYSDigJMgODAtdGFsbGV0cyBwb3Bkcm9ubmluZyJdfSwgIjE5IjogeyJ0IjogIldlIEFyZSB0aGUgV29ybGQiLCAiYSI6ICJVU0EgZm9yIEFmcmljYSIsICJ5IjogIjE5ODUiLCAiZCI6ICI4MCIsICJnIjogIlBvcCIsICJrIjogWyJWZWxkZWRpZ2hldHNsw6V0IG1vdCBzdWx0IGkgQWZyaWthIiwgIk1hbmdlIHN1cGVyc3RqZXJuZXIgc3luZ2VyIGh2ZXIgc2luIGxpbmplIiwgIlNrcmV2ZXQgYXYgTWljaGFlbCBKYWNrc29uIG9nIExpb25lbCBSaWNoaWUiXX0sICIyMCI6IHsidCI6ICJJY2UgSWNlIEJhYnkiLCAiYSI6ICJWYW5pbGxhIEljZSIsICJ5IjogIjE5ODkiLCAiZCI6ICI4MCIsICJnIjogIlJhcC9oaXBob3AiLCAiayI6IFsiU2FtcGxlciBiYXNzbGluamEgZnJhIMKrVW5kZXIgUHJlc3N1cmXCuyIsICJSYXAgb3ZlciB0cm9tbWVtYXNraW4tYmVhdCIsICJTbG8gZ2plbm5vbSAxOTkwIOKAkyBmw7hyc3RlIHJhcC1sw6V0IHDDpSB0b3BwIGkgVVNBIl19LCAiMjEiOiB7InQiOiAiU21lbGxzIExpa2UgVGVlbiBTcGlyaXQiLCAiYSI6ICJOaXJ2YW5hIiwgInkiOiAiMTk5MSIsICJkIjogIjkwIiwgImciOiAiR3J1bmdlIiwgImsiOiBbIlN0aWxsZSB2ZXJzIOKAkyBla3NwbG9zaXZ0LCBicsOla2V0ZSByZWZyZW5nIiwgIkZvcnZyZW5ndCBnaXRhciBvZyByw6Ugdm9rYWwgKEt1cnQgQ29iYWluKSIsICJGcmEgU2VhdHRsZSDigJMgdW5nZG9tc29wcHLDuHIiXX0sICIyMiI6IHsidCI6ICJJIFdhbnQgSXQgVGhhdCBXYXkiLCAiYSI6ICJCYWNrc3RyZWV0IEJveXMiLCAieSI6ICIxOTk5IiwgImQiOiAiOTAiLCAiZyI6ICJCb3liYW5kIiwgImsiOiBbIkZlbSBndXR0ZXIgc29tIHZla3NsZXIgcMOlIHZva2FsZW4iLCAiR2xhdHRlIGhhcm1vbmllciwgYmFsbGFkZS1wcmVnIiwgIlN2ZW5zayBwcm9kdXNlbnQgKE1heCBNYXJ0aW4pIl19LCAiMjMiOiB7InQiOiAiV2FubmFiZSIsICJhIjogIlNwaWNlIEdpcmxzIiwgInkiOiAiMTk5NiIsICJkIjogIjkwIiwgImciOiAiR2lybHBvd2VyIiwgImsiOiBbIkZlbmdlbmRlIHZlcnMgbWVkIGLDpWRlIHJhcCBvZyBzYW5nIiwgIkJ1ZHNrYXAgb20gdmVubnNrYXAgb2cgwqtnaXJsIHBvd2VywrsiLCAiRmVtIGplbnRlciBtZWQgaHZlciBzaW4gwqtTcGljZcK7LXJvbGxlIl19LCAiMjQiOiB7InQiOiAiV29uZGVyd2FsbCIsICJhIjogIk9hc2lzIiwgInkiOiAiMTk5NSIsICJkIjogIjkwIiwgImciOiAiQnJpdHBvcCIsICJrIjogWyJBa3VzdGlzayBnaXRhciBtZWQgZmFzdCBzdHJ1bW1lLW3DuG5zdGVyIiwgIkJyaXRpc2sgdm9rYWwsIGluc3BpcmVydCBhdiBCZWF0bGVzIiwgIkJyaXRwb3A6IGJyaXRpc2sgOTAtdGFsbHNyb2NrIl19LCAiMjUiOiB7InQiOiAiT29wcyEuLi4gSSBEaWQgSXQgQWdhaW4iLCAiYSI6ICJCcml0bmV5IFNwZWFycyIsICJ5IjogIjIwMDAiLCAiZCI6ICIwMCIsICJnIjogIlBvcCIsICJrIjogWyJUZW7DpXJpbmdzcG9wIG1lZCBzdmVuc2sgcHJvZHVzZW50IChNYXggTWFydGluKSIsICJUeWRlbGlnLCBnbGF0dCBzeW50aC1wb3AtcHJvZHVrc2pvbiIsICJTdG9yIG11c2lra3ZpZGVvIGkgcsO4ZCBkcmVzcyJdfSwgIjI2IjogeyJ0IjogIkhlYXJ0bGVzcyIsICJhIjogIkthbnllIFdlc3QiLCAieSI6ICIyMDA4IiwgImQiOiAiMDAiLCAiZyI6ICJSYXAvaGlwaG9wIiwgImsiOiBbIkF1dG8tVHVuZSBww6Ugdm9rYWxlbiIsICJUdW5nIDgwOC10cm9tbWVtYXNraW4sIGVsZWt0cm9uaXNrIGx5ZCIsICJNZWxhbmtvbHNrIHRla3N0IG9tIGV0IGJydWRkIl19LCAiMjciOiB7InQiOiAiV2FrZSBNZSBVcCIsICJhIjogIkF2aWNpaSIsICJ5IjogIjIwMTMiLCAiZCI6ICIxMCIsICJnIjogIkVETSIsICJrIjogWyJBa3VzdGlzayBnaXRhciBvZyBmb2xrIG3DuHRlciBFRE0iLCAiU3ludGgtwqtkcm9wwrsgaSByZWZyZW5nZXQiLCAiU3ZlbnNrIERKIOKAkyBBbG9lIEJsYWNjIHN5bmdlciJdfSwgIjI4IjogeyJ0IjogIlNoYWtlIEl0IE9mZiIsICJhIjogIlRheWxvciBTd2lmdCIsICJ5IjogIjIwMTQiLCAiZCI6ICIxMCIsICJnIjogIkNvdW50cnlwb3AiLCAiayI6IFsiVGF5bG9yIGfDpXIgZnJhIGNvdW50cnkgdGlsIHJlbiBwb3AiLCAiQmzDpXNlcmUsIHNha3NvZm9uIG9nIGtsYXBwIOKAkyBmZW5nZW5kZSByZWZyZW5nIiwgIlRla3N0IG9tIMOlIGlnbm9yZXJlIGtyaXRpa2VyZSJdfSwgIjI5IjogeyJ0IjogIkhleSBKdWRlIiwgImEiOiAiVGhlIEJlYXRsZXMiLCAieSI6ICIxOTY4IiwgImQiOiAiNjAiLCAiZyI6ICJQb3Byb2NrIiwgImsiOiBbIlN0YXJ0ZXIgbWVkIHBpYW5vIG9nIHZva2FsLCBieWdnZXIgc2VnIG9wcCIsICJPdmVyIDcgbWluIOKAkyBsYW5ndCDCq25hIG5hIG5hwrstYWxsc2FuZ3BhcnRpIiwgIk9ya2VzdGVyIGtvbW1lciBpbm4gbW90IHNsdXR0ZW4iXX0sICIzMCI6IHsidCI6ICJUaGVyZSBJcyBhIExpZ2h0IFRoYXQgTmV2ZXIgR29lcyBPdXQiLCAiYSI6ICJUaGUgU21pdGhzIiwgInkiOiAiMTk4NiIsICJkIjogIjgwIiwgImciOiAiUm9jay9pbmRpZXJvY2siLCAiayI6IFsiS2xpbXByZW5kZSDCq2phbmdsZcK7LWdpdGFyIG9nIHN0cnlrZXJlIiwgIk1lbGFua29sc2ssIHBvZXRpc2sgdGVrc3QgKE1vcnJpc3NleSkiLCAiQnJpdGlzayBpbmRpZXJvY2sgZnJhIE1hbmNoZXN0ZXIiXX0sICIzMSI6IHsidCI6ICJIb21lY29taW5nIiwgImEiOiAiS2FueWUgV2VzdCBmdC4gQ2hyaXMgTWFydGluIiwgInkiOiAiMjAwNyIsICJkIjogIjAwIiwgImciOiAiSGlwaG9wL3BvcC1yYXAiLCAiayI6IFsiUGlhbm9yaWZmIGdqZW5ub20gaGVsZSBsw6V0YSIsICJDaHJpcyBNYXJ0aW4gKENvbGRwbGF5KSBzeW5nZXIgcmVmcmVuZ2V0IiwgIkVuIGtqw6ZybGlnaGV0c2Vya2zDpnJpbmcgdGlsIENoaWNhZ28iXX0sICIzMiI6IHsidCI6ICJFbXBpcmUgU3RhdGUgb2YgTWluZCIsICJhIjogIkpheS1aIGZ0LiBBbGljaWEgS2V5cyIsICJ5IjogIjIwMDkiLCAiZCI6ICIwMCIsICJnIjogIkhpcGhvcC9wb3AtcmFwIiwgImsiOiBbIlBpYW5vYmFzZXJ0IGJlYXQiLCAiQWxpY2lhIEtleXMnIGtyYWZ0aWdlIHJlZnJlbmcgb20gTmV3IFlvcmsiLCAiUmFwLXZlcnMgKyBzdW5nZXQgcmVmcmVuZyA9IHBvcC1yYXAiXX0sICIzMyI6IHsidCI6ICJHcmVuYWRlIiwgImEiOiAiQnJ1bm8gTWFycyIsICJ5IjogIjIwMTAiLCAiZCI6ICIxMCIsICJnIjogIlBvcCIsICJrIjogWyJEcmFtYXRpc2sgcG9wYmFsbGFkZSIsICJLcmFmdGlnIHZva2FsIG1lZCBow7h5ZSB0b25lciIsICJUZWtzdCBvbSB1YmVzdmFydCBrasOmcmxpZ2hldCJdfSwgIjM0IjogeyJ0IjogIlNvIEdvb2QiLCAiYSI6ICJidW5paSIsICJ5IjogIjIwMjUiLCAiZCI6ICIyMCIsICJnIjogIlBvcC9pbmRpZXJvY2siLCAiayI6IFsiU2VsdnByb2R1c2VydCBpbmRpZS1hcnRpc3QgZnJhIExvcyBBbmdlbGVzIiwgIlDDpXZpcmtldCBhdiBtaWR3ZXN0IGVtbywgamF6eiBvZyBtYXRoIHJvY2siLCAiR2l0YXJiYXNlcnQg4oCTIGZyYSBhbGJ1bWV0IMKrYmFzdGFyZMK7ICgyMDI1KSJdfX0='))));   // { nr: {t, a, y, d, g, k:[...] } }
+const CARDS = {"1": "kSCpu-Jp4OU", "2": "-Hlbn3O7Rpo", "3": "nrigbqKUWtk", "4": "PpsUOOfb-vE", "5": "v1HDt1tknTc", "6": "9iayJ8u4Qew", "7": "WGoDaYjdfSg", "8": "MMFj8uDubsE", "9": "VtXl8xAPAtA", "10": "QkF3oxziUI4", "11": "fJ9rUzIMcZQ", "12": "aBKEt3MhNMM", "13": "xFrGuyw1V8s", "14": "yqrAPOZxgzU", "15": "9jK-NcRmVcw", "16": "djV11Xbc914", "17": "Zi_XLOBDo_Y", "18": "PCrnwywJrKg", "19": "182f6dTagkU", "20": "rog8ou-ZepE", "21": "hTWKbfoikeg", "22": "4fndeDfaWCg", "23": "gJLIiF15wjQ", "24": "bx1Bh8ZvH84", "25": "CduA0TULnow", "26": "Co0tTeuUVhU", "27": "IcrbM1l_BoI", "28": "nfWlot6h_JM", "29": "A_MjCqQoLLA", "30": "siO6dkqidc4", "31": "EzU0ofo3jOs", "32": "_ydMlTassYc", "33": "SR6iYWJxHqs", "34": "BkFBGDz2rrk"};
+const ALT = {"1": ["aKCt8ssC7cs", "TReqmJ7iX2M"], "2": ["hzYBEJgKjv0", "ZgdufzXvjqw"], "3": ["AeZRYhLDLeU", "s_NLlOiD1Wo", "zVIX6rN79oQ"], "4": ["Dk-jukA7PsM", "cl6qrdZoGHY"], "5": ["KjSy6hNwFno", "_DGATUBGzYo"], "6": ["JzqGZjFnYnA", "U0yIf9Tkgu4", "F_97DmMUl-k"], "7": ["E8E11gM5Huo", "ZVqG0g0lqYU", "fGeTDLv6ti0"], "8": ["GjmG0tsvff0", "kMLm6ti4e10"], "9": ["xwwABrNLvFs", "R7dQjOCLQI8", "QlgNMZnLsIQ"], "10": ["X791IzOwt3Q", "SosGmJm-GJ0", "RvMxA5C-3x0"], "11": ["xG16sdjLtc0", "GR1G2rl8GGY", "V8QqZ0Qb3U8"], "12": ["ldMBytWjpJ0", "t365MuktYQs", "h9tPn70Hq8Y"], "13": ["P5AqvKYYQEE", "n1eSiygZR4Q", "A8JyEvvlBB8"], "14": ["TlrvTKhdX9k", "n4aitHz68Y8"], "15": ["4hj8M8XZpis", "bTkWoiG4Nyw", "aLbTcEr6E9A"], "16": ["MIgK3zOk0zg", "JLyTfOZp8oM", "NaQ083rNUwc"], "17": ["Kr4EQDVETuA", "p1ct1plRUtw", "OZGtRvYF-A4"], "18": ["zz_yJrQ5u5o", "IaHQYTm14Kc", "79fzeNUqQbQ"], "19": ["GiRE7LhiXaM", "s3wNuru4U0I", "pp2mlxsxOes"], "20": ["8819CVkxKPk", "GOQtzxPnoY0", "AqYFGwKqhVw"], "21": ["_rjTqFyWnug", "q8sGURLcGK4", "lVkUZh7Jj-0"], "22": ["-aKJE1lanQk", "z6Wq59qrdB0", "T_cnnhd_ZlA"], "23": ["tTZDHlnTgR0", "1fDFCmhD8_Y", "WEQveK3_o6s"], "24": ["FVdjZYfDuLE", "q_c6hQD7aAw", "PoJh4JNedns"], "25": ["OO0aTOIU_3w", "3cmpHJkRzbU", "BUHdrfis5K0"], "26": ["p42ZPTgmrnY", "xk9EuEwMKcM", "xheuZhFEuDA"], "27": ["fE96CxPls5A", "BBP_GrLCY38"], "28": ["H59xVMF4zxE", "w9E7tRTkf5E", "9M-h3AthyMU"], "29": ["mQER0A0ej0M", "uNv_Bu_L6C8", "RhfHed14cNc"], "30": ["aev1nt-5_9M", "hb0jH0ce1NQ"], "31": ["LQ488QrqGE4", "MW3EyVNNCI4", "lm-8NaFdpO8"], "32": ["183mZ-wj7eA", "vk6014HuxcE", "GSPTsZiYboA"], "33": ["yq1Xp52ueRk", "LAW5JibpkTY", "5cBhVc83vTE"], "34": ["c5eu02fLI60"]};
+const SONGS = JSON.parse(decodeURIComponent(escape(atob('eyIxIjogeyJ0IjogIkpvaG5ueSBCLiBHb29kZSIsICJhIjogIkNodWNrIEJlcnJ5IiwgInkiOiAiMTk1OCIsICJkIjogIjUwIiwgImciOiAiUm9jayduJ3JvbGwiLCAiayI6IFsiUmFza3QgdGVtcG8gb2cgc3Rlcmsgcnl0bWUiLCAiS2plbnQgZ2l0YXJpbnRybywgcmlmZiBvZyBnaXRhcnNvbG8iLCAiQmx1ZXNww6V2aXJrZXQsIGVuZXJnaXNrIHZva2FsIl19LCAiMiI6IHsidCI6ICJSb2NrIEFyb3VuZCB0aGUgQ2xvY2siLCAiYSI6ICJCaWxsIEhhbGV5ICYgSGlzIENvbWV0cyIsICJ5IjogIjE5NTQiLCAiZCI6ICI1MCIsICJnIjogIlJvY2snbidyb2xsIiwgImsiOiBbIlR5ZGVsaWcgc2xhZyBww6UgMiBvZyA0IOKAkyBsZXR0IMOlIGRhbnNlIHRpbCIsICJTb2xvZXIgcMOlIGVsZ2l0YXIgb2cgc2Frc29mb24iLCAiQmx1ZXMgKyBjb3VudHJ5IOKAkyBlbiBhdiBkZSBmw7hyc3RlIHN0b3JlIHJvY2snbidyb2xsLWhpdGVuZSJdfSwgIjMiOiB7InQiOiAiRm9sc29tIFByaXNvbiBCbHVlcyIsICJhIjogIkpvaG5ueSBDYXNoIiwgInkiOiAiMTk1NSIsICJkIjogIjUwIiwgImciOiAiQ291bnRyeSIsICJrIjogWyJIaXN0b3JpZWZvcnRlbGxlbmRlIHRla3N0IG9tIGVuIGZhbmdlIiwgIsKrQm9vbS1jaGlja2EtYm9vbcK7LWtvbXAiLCAiRW5rZWwsIGRyaXZlbmRlIHJ5dG1lIl19LCAiNCI6IHsidCI6ICJKYWlsaG91c2UgUm9jayIsICJhIjogIkVsdmlzIFByZXNsZXkiLCAieSI6ICIxOTU3IiwgImQiOiAiNTAiLCAiZyI6ICJSb2NrJ24ncm9sbCIsICJrIjogWyJTdGVyayByeXRtZTogZWxnaXRhciwgcGlhbm8sIGJhc3Mgb2cgdHJvbW1lciIsICJCbHVlc3DDpXZpcmtuaW5nIG9nIGVuZXJnaXNrIHNhbmciLCAiRWx2aXM6IGh2aXQgYXJ0aXN0IGluc3BpcmVydCBhdiBzdmFydCBSJkIiXX0sICI1IjogeyJ0IjogIkkgV2FudCB0byBIb2xkIFlvdXIgSGFuZCIsICJhIjogIlRoZSBCZWF0bGVzIiwgInkiOiAiMTk2MyIsICJkIjogIjYwIiwgImciOiAiTWVyc2V5YmVhdCIsICJrIjogWyJUb3N0ZW10IHZva2FsIChMZW5ub24gb2cgTWNDYXJ0bmV5KSIsICJWZWtzbGVyIG1lbGxvbSB1bmlzb24gb2cgdGVycy1oYXJtb25pZXIiLCAiRmFsc2V0dCBww6UgwqtJIGNhbid0IGhpZGXCuyDigJMgQmVhdGxlbWFuaWEiXX0sICI2IjogeyJ0IjogIlJlc3BlY3QiLCAiYSI6ICJBcmV0aGEgRnJhbmtsaW4iLCAieSI6ICIxOTY3IiwgImQiOiAiNjAiLCAiZyI6ICJTb3VsIiwgImsiOiBbIkNhbGwgYW5kIHJlc3BvbnNlIG1lZCBrb3JldCAowqtTb2NrIGl0IHRvIG1lIcK7KSIsICJLcmFmdGlnLCBmw7hsZWxzZXNsYWRldCB2b2thbCDigJMgcsO4dHRlciBpIGdvc3BlbCIsICJCdWRza2FwOiByZXNwZWt0LCBsaWtldmVyZCwgYm9yZ2VycmV0dGlnaGV0ZXIiXX0sICI3IjogeyJ0IjogIlB1cnBsZSBIYXplIiwgImEiOiAiSmltaSBIZW5kcml4IiwgInkiOiAiMTk2NyIsICJkIjogIjYwIiwgImciOiAiUHN5a2VkZWxpc2sgcm9jayIsICJrIjogWyJGb3J2cmVuZ3QgZWxnaXRhciAoZGlzdG9ydGlvbikiLCAiS2plbnQgZ2l0YXJyaWZmIHNvbSBnamVudGFzIiwgIkltcHJvdmlzZXJ0IHNvbG8sIGRyw7htbWVha3RpZyBzdGVtbmluZyJdfSwgIjgiOiB7InQiOiAiQmxvd2luJyBpbiB0aGUgV2luZCIsICJhIjogIkJvYiBEeWxhbiIsICJ5IjogIjE5NjMiLCAiZCI6ICI2MCIsICJnIjogIkZvbGsiLCAiayI6IFsiQWt1c3Rpc2sgZ2l0YXIgb2cgbXVubnNwaWxsLCByb2xpZyB0ZW1wbyIsICJSZXRvcmlza2Ugc3DDuHJzbcOlbCBvbSBmcmVkIG9nIGZyaWhldCIsICJTeW5nZXIgbsOmciBzbmFra2VsZWllIOKAkyBwcm90ZXN0dmlzZSJdfSwgIjkiOiB7InQiOiAiU2d0LiBQZXBwZXIncyBMb25lbHkgSGVhcnRzIENsdWIgQmFuZCIsICJhIjogIlRoZSBCZWF0bGVzIiwgInkiOiAiMTk2NyIsICJkIjogIjYwIiwgImciOiAiUHN5a2VkZWxpc2sgcm9jayIsICJrIjogWyJLb25zZXJ0c3RlbW5pbmc6IHB1Ymxpa3VtLCBzdGVtbWluZywga29uZmVyYW5zaWVyIiwgIkJsw6VzZXJlIChob3JuKSDigJMgbXVzaWMgaGFsbC1rbGFuZyIsICJLb25zZXB0YWxidW0gb2cgbnlza2FwZW5kZSBzdHVkaW9hcmJlaWQiXX0sICIxMCI6IHsidCI6ICJTdGFpcndheSB0byBIZWF2ZW4iLCAiYSI6ICJMZWQgWmVwcGVsaW4iLCAieSI6ICIxOTcxIiwgImQiOiAiNzAiLCAiZyI6ICJQcm9ncm9jayIsICJrIjogWyJMYW5nIGzDpXQgKGNhLiA4IG1pbikgc29tIGJ5Z2dlciBzZWcgb3BwIiwgIlN0YXJ0ZXIgcm9saWc6IGFrdXN0aXNrIGdpdGFyIG9nIGJsb2trZmzDuHl0ZXIiLCAiRW5kZXIgaSBoYXJkcm9jayBtZWQgc3RvciBnaXRhcnNvbG8iXX0sICIxMSI6IHsidCI6ICJCb2hlbWlhbiBSaGFwc29keSIsICJhIjogIlF1ZWVuIiwgInkiOiAiMTk3NSIsICJkIjogIjcwIiwgImciOiAiUHJvZ3JvY2svaGFyZHJvY2siLCAiayI6IFsiSW5nZW4gcmVmcmVuZyDigJMgZmxlcmUgZGVsZXI6IGJhbGxhZGUsIG9wZXJhLCByb2NrIiwgIkZsZXJzdGVtdCBrb3IgaSBtYW5nZSBsYWcgaSBzdHVkaW8iLCAiQ2EuIDYgbWludXR0ZXIgbGFuZyBvZyB0ZWF0cmFsc2siXX0sICIxMiI6IHsidCI6ICJTdGFybWFuIiwgImEiOiAiRGF2aWQgQm93aWUiLCAieSI6ICIxOTcyIiwgImQiOiAiNzAiLCAiZyI6ICJHbGFtcm9jayIsICJrIjogWyJGcmEgYWxidW1ldCBvbSByb21maWd1cmVuIFppZ2d5IFN0YXJkdXN0IiwgIkFrdXN0aXNrIGdpdGFyLCBzdHJ5a2VyZSwgYWxsc2FuZ3JlZnJlbmciLCAiR2xhbToga29zdHltZXIsIHNtaW5rZSBvZyBzaG93Il19LCAiMTMiOiB7InQiOiAiRGFuY2luZyBRdWVlbiIsICJhIjogIkFCQkEiLCAieSI6ICIxOTc2IiwgImQiOiAiNzAiLCAiZyI6ICJEaXNjbyIsICJrIjogWyJEYW5zYmFyIMKrZmlyZS1ww6UtZ3VsdmV0wrstdGFrdCIsICJQaWFuby1nbGlzc2FuZG8sIHN0cnlrZXJlLCBmeWxkaWcgbHlkIiwgIlN2ZW5zayBncnVwcGUsIGZsZXJzdGVtdCBrdmlubmV2b2thbCJdfSwgIjE0IjogeyJ0IjogIkdvZCBTYXZlIHRoZSBRdWVlbiIsICJhIjogIlNleCBQaXN0b2xzIiwgInkiOiAiMTk3NyIsICJkIjogIjcwIiwgImciOiAiUHVuayIsICJrIjogWyJSw6UsIGVua2VsIGdpdGFyIG1lZCBmw6UgYWtrb3JkZXIiLCAiU2ludCwgcHJvdm9zZXJlbmRlIHRla3N0IG1vdCBkcm9ubmluZ2VuIiwgIkdqw7hyLWRldC1zZWx2OiBvcHByw7hyIG1vdCBwcm9nIG9nIGdsYW0iXX0sICIxNSI6IHsidCI6ICJUaGUgRmluYWwgQ291bnRkb3duIiwgImEiOiAiRXVyb3BlIiwgInkiOiAiMTk4NiIsICJkIjogIjgwIiwgImciOiAiSGFyZHJvY2siLCAiayI6IFsiQmVyw7htdCBzeW50aC1yaWZmIGkgaW50cm9lbiIsICJFbGdpdGFyICsgc3ludGggb2cgaMO4eSB2b2thbCIsICJTdmVuc2sgYmFuZCDigJMgc3RvciBhcmVuYXJvY2siXX0sICIxNiI6IHsidCI6ICJUYWtlIE9uIE1lIiwgImEiOiAiYS1oYSIsICJ5IjogIjE5ODUiLCAiZCI6ICI4MCIsICJnIjogIlBvcCIsICJrIjogWyJTeW50aC1yaWZmIG9nIHRyb21tZW1hc2tpbiIsICJNb3J0ZW4gSGFya2V0cyBow7h5ZSBmYWxzZXR0LXRvbmUiLCAiTm9yc2sgYmFuZCDigJMga2plbnQgdGVnbmVzZXJpZS1tdXNpa2t2aWRlbyJdfSwgIjE3IjogeyJ0IjogIkJpbGxpZSBKZWFuIiwgImEiOiAiTWljaGFlbCBKYWNrc29uIiwgInkiOiAiMTk4MyIsICJkIjogIjgwIiwgImciOiAiUG9wIiwgImsiOiBbIktqZW50IGJhc3NsaW5qZSBvZyBzdHJhbXQgdHJvbW1lZ3Jvb3ZlIiwgIkZ1bmsvZGlzY28tcMOldmlya2V0IChwcm9kdXNlbnQgUXVpbmN5IEpvbmVzKSIsICJNVFYtdmlkZW8gb2cgbW9vbndhbGsiXX0sICIxOCI6IHsidCI6ICJMaWtlIGEgUHJheWVyIiwgImEiOiAiTWFkb25uYSIsICJ5IjogIjE5ODkiLCAiZCI6ICI4MCIsICJnIjogIlBvcCIsICJrIjogWyJHb3NwZWxrb3Igb2cgb3JnZWwgYmxhbmRldCBtZWQgcG9wIiwgIlByb3Zvc2VyZW5kZSBtdXNpa2t2aWRlbyIsICJNYWRvbm5hIOKAkyA4MC10YWxsZXRzIHBvcGRyb25uaW5nIl19LCAiMTkiOiB7InQiOiAiV2UgQXJlIHRoZSBXb3JsZCIsICJhIjogIlVTQSBmb3IgQWZyaWNhIiwgInkiOiAiMTk4NSIsICJkIjogIjgwIiwgImciOiAiUG9wIiwgImsiOiBbIlZlbGRlZGlnaGV0c2zDpXQgbW90IHN1bHQgaSBBZnJpa2EiLCAiTWFuZ2Ugc3VwZXJzdGplcm5lciBzeW5nZXIgaHZlciBzaW4gbGluamUiLCAiU2tyZXZldCBhdiBNaWNoYWVsIEphY2tzb24gb2cgTGlvbmVsIFJpY2hpZSJdfSwgIjIwIjogeyJ0IjogIkljZSBJY2UgQmFieSIsICJhIjogIlZhbmlsbGEgSWNlIiwgInkiOiAiMTk4OSIsICJkIjogIjgwIiwgImciOiAiUmFwL2hpcGhvcCIsICJrIjogWyJTYW1wbGVyIGJhc3NsaW5qYSBmcmEgwqtVbmRlciBQcmVzc3VyZcK7IiwgIlJhcCBvdmVyIHRyb21tZW1hc2tpbi1iZWF0IiwgIlNsbyBnamVubm9tIDE5OTAg4oCTIGbDuHJzdGUgcmFwLWzDpXQgcMOlIHRvcHAgaSBVU0EiXX0sICIyMSI6IHsidCI6ICJTbWVsbHMgTGlrZSBUZWVuIFNwaXJpdCIsICJhIjogIk5pcnZhbmEiLCAieSI6ICIxOTkxIiwgImQiOiAiOTAiLCAiZyI6ICJHcnVuZ2UiLCAiayI6IFsiU3RpbGxlIHZlcnMg4oCTIGVrc3Bsb3NpdnQsIGJyw6VrZXRlIHJlZnJlbmciLCAiRm9ydnJlbmd0IGdpdGFyIG9nIHLDpSB2b2thbCAoS3VydCBDb2JhaW4pIiwgIkdydW5nZSBmcmEgU2VhdHRsZS1vbXLDpWRldCDigJMgdW5nZG9tc29wcHLDuHIiXX0sICIyMiI6IHsidCI6ICJJIFdhbnQgSXQgVGhhdCBXYXkiLCAiYSI6ICJCYWNrc3RyZWV0IEJveXMiLCAieSI6ICIxOTk5IiwgImQiOiAiOTAiLCAiZyI6ICJCb3liYW5kIiwgImsiOiBbIkZlbSBndXR0ZXIgc29tIHZla3NsZXIgcMOlIHZva2FsZW4iLCAiR2xhdHRlIGhhcm1vbmllciwgYmFsbGFkZS1wcmVnIiwgIlN2ZW5zayBwcm9kdXNlbnQgKE1heCBNYXJ0aW4pIl19LCAiMjMiOiB7InQiOiAiV2FubmFiZSIsICJhIjogIlNwaWNlIEdpcmxzIiwgInkiOiAiMTk5NiIsICJkIjogIjkwIiwgImciOiAiR2lybHBvd2VyIiwgImsiOiBbIkZlbmdlbmRlIHZlcnMgbWVkIGLDpWRlIHJhcCBvZyBzYW5nIiwgIkJ1ZHNrYXAgb20gdmVubnNrYXAgb2cgwqtnaXJsIHBvd2VywrsiLCAiRmVtIGplbnRlciBtZWQgaHZlciBzaW4gwqtTcGljZcK7LXJvbGxlIl19LCAiMjQiOiB7InQiOiAiV29uZGVyd2FsbCIsICJhIjogIk9hc2lzIiwgInkiOiAiMTk5NSIsICJkIjogIjkwIiwgImciOiAiQnJpdHBvcCIsICJrIjogWyJBa3VzdGlzayBnaXRhciBtZWQgZmFzdCBzdHJ1bW1lLW3DuG5zdGVyIiwgIkJyaXRpc2sgdm9rYWwsIGluc3BpcmVydCBhdiBCZWF0bGVzIiwgIkJyaXRwb3A6IGJyaXRpc2sgOTAtdGFsbHNyb2NrIl19LCAiMjUiOiB7InQiOiAiT29wcyEuLi4gSSBEaWQgSXQgQWdhaW4iLCAiYSI6ICJCcml0bmV5IFNwZWFycyIsICJ5IjogIjIwMDAiLCAiZCI6ICIwMCIsICJnIjogIlBvcCIsICJrIjogWyJUZW7DpXJpbmdzcG9wIG1lZCBzdmVuc2sgcHJvZHVzZW50IChNYXggTWFydGluKSIsICJUeWRlbGlnLCBnbGF0dCBzeW50aC1wb3AtcHJvZHVrc2pvbiIsICJTdG9yIG11c2lra3ZpZGVvIGkgcsO4ZCBkcmVzcyJdfSwgIjI2IjogeyJ0IjogIkhlYXJ0bGVzcyIsICJhIjogIkthbnllIFdlc3QiLCAieSI6ICIyMDA4IiwgImQiOiAiMDAiLCAiZyI6ICJSYXAvaGlwaG9wIiwgImsiOiBbIkF1dG8tVHVuZSBww6Ugdm9rYWxlbiIsICJUdW5nIDgwOC10cm9tbWVtYXNraW4sIGVsZWt0cm9uaXNrIGx5ZCIsICJNZWxhbmtvbHNrIHRla3N0IG9tIGV0IGJydWRkIl19LCAiMjciOiB7InQiOiAiV2FrZSBNZSBVcCIsICJhIjogIkF2aWNpaSIsICJ5IjogIjIwMTMiLCAiZCI6ICIxMCIsICJnIjogIkVETSIsICJrIjogWyJBa3VzdGlzayBnaXRhciBvZyBmb2xrIG3DuHRlciBFRE0iLCAiU3ludGgtwqtkcm9wwrsgaSByZWZyZW5nZXQiLCAiU3ZlbnNrIERKIOKAkyBBbG9lIEJsYWNjIHN5bmdlciJdfSwgIjI4IjogeyJ0IjogIlNoYWtlIEl0IE9mZiIsICJhIjogIlRheWxvciBTd2lmdCIsICJ5IjogIjIwMTQiLCAiZCI6ICIxMCIsICJnIjogIkNvdW50cnlwb3AiLCAiayI6IFsiVGF5bG9yIGfDpXIgZnJhIGNvdW50cnkgdGlsIHJlbiBwb3AiLCAiQmzDpXNlcmUsIHNha3NvZm9uIG9nIGtsYXBwIOKAkyBmZW5nZW5kZSByZWZyZW5nIiwgIlRla3N0IG9tIMOlIGlnbm9yZXJlIGtyaXRpa2VyZSJdfSwgIjI5IjogeyJ0IjogIkhleSBKdWRlIiwgImEiOiAiVGhlIEJlYXRsZXMiLCAieSI6ICIxOTY4IiwgImQiOiAiNjAiLCAiZyI6ICJQb3Byb2NrIiwgImsiOiBbIlN0YXJ0ZXIgbWVkIHBpYW5vIG9nIHZva2FsLCBieWdnZXIgc2VnIG9wcCIsICJPdmVyIDcgbWluIOKAkyBsYW5ndCDCq25hIG5hIG5hwrstYWxsc2FuZ3BhcnRpIiwgIk9ya2VzdGVyIGtvbW1lciBpbm4gbW90IHNsdXR0ZW4iXX0sICIzMCI6IHsidCI6ICJUaGVyZSBJcyBhIExpZ2h0IFRoYXQgTmV2ZXIgR29lcyBPdXQiLCAiYSI6ICJUaGUgU21pdGhzIiwgInkiOiAiMTk4NiIsICJkIjogIjgwIiwgImciOiAiUm9jay9pbmRpZXJvY2siLCAiayI6IFsiS2xpbXByZW5kZSDCq2phbmdsZcK7LWdpdGFyIG9nIHN0cnlrZXJlIiwgIk1lbGFua29sc2ssIHBvZXRpc2sgdGVrc3QgKE1vcnJpc3NleSkiLCAiQnJpdGlzayBpbmRpZXJvY2sgZnJhIE1hbmNoZXN0ZXIiXX0sICIzMSI6IHsidCI6ICJIb21lY29taW5nIiwgImEiOiAiS2FueWUgV2VzdCBmdC4gQ2hyaXMgTWFydGluIiwgInkiOiAiMjAwNyIsICJkIjogIjAwIiwgImciOiAiSGlwaG9wL3BvcC1yYXAiLCAiayI6IFsiUGlhbm9yaWZmIGdqZW5ub20gaGVsZSBsw6V0YSIsICJDaHJpcyBNYXJ0aW4gKENvbGRwbGF5KSBzeW5nZXIgcmVmcmVuZ2V0IiwgIkVuIGtqw6ZybGlnaGV0c2Vya2zDpnJpbmcgdGlsIENoaWNhZ28iXX0sICIzMiI6IHsidCI6ICJFbXBpcmUgU3RhdGUgb2YgTWluZCIsICJhIjogIkpheS1aIGZ0LiBBbGljaWEgS2V5cyIsICJ5IjogIjIwMDkiLCAiZCI6ICIwMCIsICJnIjogIkhpcGhvcC9wb3AtcmFwIiwgImsiOiBbIlBpYW5vYmFzZXJ0IGJlYXQiLCAiQWxpY2lhIEtleXMnIGtyYWZ0aWdlIHJlZnJlbmcgb20gTmV3IFlvcmsiLCAiUmFwLXZlcnMgKyBzdW5nZXQgcmVmcmVuZyA9IHBvcC1yYXAiXX0sICIzMyI6IHsidCI6ICJHcmVuYWRlIiwgImEiOiAiQnJ1bm8gTWFycyIsICJ5IjogIjIwMTAiLCAiZCI6ICIxMCIsICJnIjogIlBvcCIsICJrIjogWyJEcmFtYXRpc2sgcG9wYmFsbGFkZSIsICJLcmFmdGlnIHZva2FsIG1lZCBow7h5ZSB0b25lciIsICJUZWtzdCBvbSB1YmVzdmFydCBrasOmcmxpZ2hldCJdfSwgIjM0IjogeyJ0IjogIlNvIEdvb2QiLCAiYSI6ICJidW5paSIsICJ5IjogIjIwMjUiLCAiZCI6ICIyMCIsICJnIjogIlBvcC9pbmRpZXJvY2siLCAiayI6IFsiTnkgdW5kZXJncnVubnNhcnRpc3Qgc29tIGRlYnV0ZXJ0ZSBpIDIwMjQiLCAiR2l0YXJiYXNlcnQgYWx0ZXJuYXRpdi9pbmRpZXJvY2siLCAiRnJhIGFsYnVtZXQgwqtiYXN0YXJkwrsgKGp1bGkgMjAyNSkiXX19'))));   // { nr: {t, a, y, d, g, k:[...] } }
 const DECTXT = JSON.parse(decodeURIComponent(escape(atob('eyI1MCI6IHsibiI6ICI1MC10YWxsZXQiLCAic3BhbiI6ICIxOTUw4oCTMTk1OSIsICJrIjogWyJSb2NrJ24ncm9sbCB2b2tzZXIgZnJhbSIsICJTdmFydCBtdXNpa2sgKGJsdWVzLCBSJkIsIGdvc3BlbCkgKyBodml0IG11c2lrayAoY291bnRyeSkiLCAiRWxnaXRhciwgcGlhbm8sIGJhc3MsIHRyb21tZXIsIHNheCIsICJTdGVyayByeXRtZSDigJMgc2xhZyBww6UgMiBvZyA0IiwgIlVuZ2RvbSBmw6VyIHBlbmdlciBvZyBmcml0aWQgZXR0ZXIga3JpZ2VuIiwgIkJ5ZXIgc29tIHNtZWx0ZWRpZ2xlciAoR3JlYXQgTWlncmF0aW9uKSIsICJFbHZpcywgQ2h1Y2sgQmVycnksIEpvaG5ueSBDYXNoIl19LCAiNjAiOiB7Im4iOiAiNjAtdGFsbGV0IiwgInNwYW4iOiAiMTk2MOKAkzE5NjkiLCAiayI6IFsiQnJpdGlzaCBJbnZhc2lvbiBvZyBCZWF0bGVtYW5pYSIsICJCYW5kIHNrcml2ZXIgZWduZSBsw6V0ZXIiLCAiU3R1ZGlvZXQgc29tIGluc3RydW1lbnQg4oCTIGtvbnNlcHRhbGJ1bSIsICJTb3VsL01vdG93biBvZyBib3JnZXJyZXR0aWdoZXRlciIsICJIaXBwaWUsIHBzeWtlZGVsaWEsIHByb3Rlc3R2aXNlciIsICJGdXp6IG9nIGZvcnZyZW5ndCBnaXRhciIsICJGbGVyc3RlbXQgc2FuZywgY2FsbCBhbmQgcmVzcG9uc2UiXX0sICI3MCI6IHsibiI6ICI3MC10YWxsZXQiLCAic3BhbiI6ICIxOTcw4oCTMTk3OSIsICJrIjogWyJMYW5nZSBsw6V0ZXI6IHByb2dyb2NrIG9nIGhhcmRyb2NrIiwgIkdsYW1yb2NrOiBrb3N0eW1lciBvZyBzaG93IChCb3dpZSkiLCAiRGlzY286IGRhbnMgb2cgwqtmaXJlLXDDpS1ndWx2ZXTCuyIsICJQdW5rOiByw6V0dCwgZW5rZWx0IG9nIHNpbnQgb3BwcsO4ciIsICJTdG9yZSBrb25zZXJ0ZXIgaSBhcmVuYWVyIiwgIkxlZCBaZXBwZWxpbiwgUXVlZW4sIEFCQkEsIFNleCBQaXN0b2xzIl19LCAiODAiOiB7Im4iOiAiODAtdGFsbGV0IiwgInNwYW4iOiAiMTk4MOKAkzE5ODkiLCAiayI6IFsiU3ludGhlc2l6ZXIgb2cgdHJvbW1lbWFza2luIiwgIk1UViDigJMgbXVzaWtrdmlkZW9lbiBibGlyIHZpa3RpZyIsICJTdXBlcnN0amVybmVyOiBNaWNoYWVsIEphY2tzb24sIE1hZG9ubmEiLCAiVmVsZGVkaWdoZXQ6IFdlIEFyZSB0aGUgV29ybGQiLCAiSGlwaG9wIG9nIHJhcCB2b2tzZXIgZnJhbSIsICJIYXJkcm9jay9hcmVuYXJvY2sg4oCTIG9nIGEtaGEgZnJhIE5vcmdlIl19LCAiOTAiOiB7Im4iOiAiOTAtdGFsbGV0IiwgInNwYW4iOiAiMTk5MOKAkzE5OTkiLCAiayI6IFsiR3J1bmdlIGZyYSBTZWF0dGxlIChOaXJ2YW5hKSIsICJCcml0cG9wIChPYXNpcywgQmx1cikiLCAiQm95YmFuZCBvZyBnaXJsYmFuZCIsICJIaXBob3Agb2cgUiZCIGJsaXIgbWFpbnN0cmVhbSIsICJDRC1lbiBlciBkZXQgc3RvcmUgZm9ybWF0ZXQiXX0sICIwMCI6IHsibiI6ICIyMDAwLXRhbGxldCIsICJzcGFuIjogIjIwMDDigJMyMDA5IiwgImsiOiBbIkludGVybmV0dCwgTVAzIG9nIGlQb2QiLCAiVGVuw6VyaW5nc3BvcCAoQnJpdG5leSBTcGVhcnMpIiwgIkhpcGhvcCBkb21pbmVyZXIgbGlzdGVuZSIsICJBdXRvLVR1bmUgb2cgZWxla3Ryb25pc2sgbHlkIiwgIk1hbmdlIMKrZmVhdHVyaW5nwrstc2FtYXJiZWlkIl19LCAiMTAiOiB7Im4iOiAiMjAxMC10YWxsZXQiLCAic3BhbiI6ICIyMDEw4oCTMjAxOSIsICJrIjogWyJTdHLDuG1taW5nOiBTcG90aWZ5IG9nIFlvdVR1YmUiLCAiRURNIOKAkyBESi1lciBibGlyIHN0amVybmVyIChBdmljaWkpIiwgIlNqYW5nZXJibGFuZGluZyAoY291bnRyeXBvcCwgZm9sayArIEVETSkiLCAiU29zaWFsZSBtZWRpZXIgYnlnZ2VyIGFydGlzdGVyIl19LCAiMjAiOiB7Im4iOiAiMjAyMC10YWxsZXQiLCAic3BhbiI6ICIyMDIw4oCTIiwgImsiOiBbIlRpa1RvayBvZyBrb3J0ZSBrbGlwcCBnasO4ciBsw6V0ZXIgdmlyYWxlIiwgIkFydGlzdGVyIHNsaXBwZXIgbXVzaWtrIHNlbHYgdmlhIHN0csO4bW1pbmciLCAiQmVkcm9vbS0vbG8tZmktcHJvZHVrc2pvbiBoamVtbWUiLCAiU2phbmdyZSBibGFuZGVzIGZyaXR0Il19fQ=='))));    // { '50': {n, span, k:[...] } }
 const FB_CONFIG = {"apiKey":"AIzaSyAJS_m8evfWsBvMOC4RFrhm5hpEoU-EGUo","authDomain":"tidslat-arkade.firebaseapp.com","projectId":"tidslat-arkade","storageBucket":"tidslat-arkade.firebasestorage.app","messagingSenderId":"171275903633","appId":"1:171275903633:web:094788e1f9aadd16b5d530"};
 const NUMS = Object.keys(SONGS).map(Number);
@@ -813,7 +846,7 @@ let onPlayCb = null, randomStart = false, watchT = null, syncT = null, monT = nu
 const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
 function makePlayer(){
   ready = false;
-  player = new YT.Player('yt', { width: 1, height: 1,
+  player = new YT.Player('yt', { width: 1, height: 1, host: 'https://www.youtube-nocookie.com',
     playerVars: { playsinline: 1, controls: 0, disablekb: 1, rel: 0, fs: 0, iv_load_policy: 3, origin: location.origin },
     events: { onReady: () => { ready = true; player.unMute(); player.setVolume(100); if (pend) { const p = pend; pend = null; loadNow(p); } },
               onStateChange: onState, onError: onYtError } });
@@ -993,6 +1026,7 @@ function startQTimer(){
   cancelAnimationFrame(qTimerRaf);
   const bar = $('tbar'); const T = G.q.time * 1000; const t0 = G.q.t0;
   if (G.M.timer) startLyn();
+  if (noTime() && !G.M.timer) { if (bar) bar.parentNode.hidden = true; return; }
   const step = () => {
     if (!G || G.q.done) return;
     const left = Math.max(0, 1 - (performance.now() - t0) / T);
@@ -1040,7 +1074,7 @@ function renderQ(){
   else if (q.type === 'artist' || q.type === 'title') { q.opts = q.preset || optionsFor(n, q.type === 'artist' ? 'a' : 't'); body = `<div class="opts" id="opts">${q.opts.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join('')}</div>`; }
   else if (q.type === 'traits') { q.opts = q.preset || traitOptions(n); body = `<div class="opts one" id="opts">${q.opts.map((k, i) => `<button data-i="${i}"><ul>${S(k).k.map(x => `<li>${esc(x)}</li>`).join('')}</ul></button>`).join('')}</div>`; }
   else if (q.type === 'titleType') body = `<form class="typer" id="typer" autocomplete="off"><input id="tin" placeholder="Skriv tittelen" enterkeyhint="done" autocapitalize="off" spellcheck="false"><button>Svar</button></form><button class="linkbtn" id="dunno">Vet ikke</button>`;
-  box.innerHTML = `<h2>${QTEXT[q.type]}</h2><p class="sub">${G.M.kind === 'duel' ? 'Samme spørsmål som motstanderen. Fort og riktig vinner.' : G.M.id === 'lyn' ? 'Svar på rad gir mer poeng.' : 'Hør på låta. Trykk på platen for å pause eller høre igjen.'}</p><div class="tbar"><i id="tbar"></i></div>${body}<div id="after"></div>`;
+  box.innerHTML = `<h2>${QTEXT[q.type]}</h2><p class="sub">${G.M.kind === 'duel' ? 'Samme spørsmål for alle. Fort og riktig vinner.' : G.M.id === 'lyn' ? 'Svar på rad gir mer poeng.' : 'Hør på låta. Trykk på platen for å pause eller høre igjen.'}</p><div class="tbar" ${noTime() && !G.M.timer ? 'hidden' : ''}><i id="tbar"></i></div>${G.M.timer ? '' : `<button class="timetog" id="timeTog">${noTime() ? 'Tid: av' : 'Tid: på'}</button>`}${body}<div id="after"></div>`;
   box.querySelectorAll('#opts button').forEach((b, i) => {
     anim(b, [{opacity:0, transform:'translateY(14px) scale(.94)'},{opacity:1, transform:'none'}], {duration:360, delay:60 + i * 45, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
     b.onclick = () => choose(b);
@@ -1079,7 +1113,7 @@ function answer(ok, el, why, half){
   G.total++;
   if (ok) {
     G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak); G.correct++;
-    pts = 100 + Math.round(50 * Math.max(0, 1 - t / q.time)) + Math.min(50, (G.streak - 1) * 10);
+    pts = 100 + (noTime() && !m.timer ? 25 : Math.round(50 * Math.max(0, 1 - t / q.time))) + Math.min(50, (G.streak - 1) * 10);
     if (q.type === 'titleType') pts += 50;
     if (m.id === 'lyn') { G.combo = Math.min(4, 1 + Math.floor((G.streak - 1) / 3)); pts *= G.combo; }
     if (m.id === 'overlev') pts += G.level * 25;
@@ -1347,6 +1381,17 @@ $('scrim').onclick = closeSheet;
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeSheet);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 $('optRandom').checked = store.get('random', false);
+const noTime = () => store.get('noTime', false);
+$('optTime').checked = !noTime();
+$('optTime').onchange = e => store.set('noTime', !e.target.checked);
+document.addEventListener('click', e => {
+  const b = e.target.closest('#timeTog'); if (!b) return;
+  store.set('noTime', !noTime()); $('optTime').checked = !noTime();
+  b.textContent = noTime() ? 'Tid: av' : 'Tid: på'; pop(b);
+  const tb = $('tbar'); if (!tb) return;
+  if (noTime()) { cancelAnimationFrame(qTimerRaf); tb.parentNode.hidden = true; }
+  else if (G && G.q && !G.q.done) { tb.parentNode.hidden = false; if (G.q.t0) { G.q.t0 = performance.now(); startQTimer(); } }
+});
 $('optRandom').onchange = e => store.set('random', e.target.checked);
 
 /* ================= Firebase: innlogging og toppliste ================= */
@@ -1388,14 +1433,17 @@ function renderMe(){
       <div class="auth"><button class="apple" id="inApple">${APPLE_SVG}Fortsett med Apple</button><button class="google" id="inGoogle">${GOOGLE_SVG}Fortsett med Google</button></div><div class="err" id="authErr">${FB.err ? 'Innloggingen kunne ikke lastes. Sjekk nettet.' : ''}</div>`;
     $('inApple').onclick = () => signIn('apple'); $('inGoogle').onclick = () => signIn('google');
   } else {
-    const bests = store.get('best', {});
-    body.innerHTML = `<div class="mecard"><span class="av">${esc((FB.name || '?')[0].toUpperCase())}</span><span><b>${esc(FB.name || 'Uten navn')}</b><span>Logget inn${FB.user.email ? ' som ' + esc(FB.user.email) : ''}</span></span></div>
+    const bests = store.get('best', {}), guest = FB.user.isAnonymous;
+    body.innerHTML = `<div class="mecard"><span class="av">${esc((FB.name || '?')[0].toUpperCase())}</span><span><b>${esc(FB.name || 'Uten navn')}</b><span>${guest ? 'Spiller som gjest' : 'Logget inn' + (FB.user.email ? ' som ' + esc(FB.user.email) : '')}</span></span></div>
+      ${guest ? `<p style="font-size:14.5px">Logg inn for å ta vare på resultatene dine også på andre enheter. Det du har spilt som gjest blir med.</p>
+      <div class="auth"><button class="apple" id="inApple">${APPLE_SVG}Fortsett med Apple</button><button class="google" id="inGoogle">${GOOGLE_SVG}Fortsett med Google</button></div><div class="err" id="authErr"></div>` : ''}
       <label class="lbl" for="nameIn" style="font-weight:700;display:block;margin-bottom:8px">Spillernavn på topplista</label>
       <form class="namef" id="nameF"><input id="nameIn" maxlength="20" value="${esc(FB.name || '')}" placeholder="Navnet ditt"><button>Lagre</button></form><div class="err" id="nameErr"></div>
       <div class="bests">${MODES.map(m => `<div>${m.name}<b>${bests[m.id] ? bests[m.id].score : '–'}</b></div>`).join('')}</div>
       <button class="out" id="signOut">Logg ut</button>`;
     $('nameF').onsubmit = async e => { e.preventDefault(); await saveName($('nameIn').value); };
     $('signOut').onclick = async () => { await FB.api.auth.signOut(FB.api.au); FB.name = ''; store.set('name', ''); renderMe(); };
+    if (guest) { $('inApple').onclick = () => signIn('apple'); $('inGoogle').onclick = () => signIn('google'); $('signOut').textContent = 'Slutt å spille som gjest'; }
   }
 }
 $('meBtn').onclick = () => { renderMe(); openSheet($('meSheet')); };
@@ -1414,7 +1462,12 @@ async function signIn(kind){
   const provider = kind === 'apple' ? new auth.OAuthProvider('apple.com') : new auth.GoogleAuthProvider();
   if (kind === 'apple') { provider.addScope('name'); provider.setCustomParameters({ locale: 'nb_NO' }); }
   try {
-    const r = await auth.signInWithPopup(au, provider);
+    let r;
+    if (FB.user && FB.user.isAnonymous) {
+      // gjest -> ekte konto: behold resultatene ved å koble kontoen
+      try { r = await auth.linkWithPopup(FB.user, provider); }
+      catch(e) { if ((e.code || '').includes('credential-already-in-use') || (e.code || '').includes('email-already-in-use')) r = await auth.signInWithPopup(au, provider); else throw e; }
+    } else r = await auth.signInWithPopup(au, provider);
     if (r && r.user) { closeSheet(); setTimeout(() => { renderMe(); openSheet($('meSheet')); if (!store.get('name', '')) { $('nameErr').textContent = 'Velg et navn som vises på topplista.'; $('nameIn').focus(); } }, 300); }
   } catch(e) {
     if ((e.code || '').includes('popup-blocked')) { try { await auth.signInWithRedirect(au, provider); } catch(err) { showAuthErr(err); } }
@@ -1478,10 +1531,11 @@ async function flushPending(){
   store.set('pending', left);
 }
 let lbMode = 'samlet';
-const LBTABS = [{ id:'samlet', name:'Samlet', c:'#ffffff' }, { id:'duell', name:'1 mot 1', c:'#ff8fc8' }, ...MODES];
+const LBTABS = [{ id:'samlet', name:'Samlet', c:'#ffffff' }, { id:'duell', name:'1 mot 1', c:'#ff8fc8' }, { id:'gruppe', name:'Grupper', c:'#2e6be0' }, ...MODES];
 const LBINFO = {
   samlet: 'Rekordene dine i alle de åtte spillene lagt sammen. Jo flere spill du spiller, jo høyere kommer du.',
   duell: 'Flest seire i 1 mot 1. Ved likt antall seire vinner den som har spilt flest dueller.',
+  gruppe: 'Flest seire i alle mot alle og lag mot lag. Du vinner når du blir nr. 1 eller laget ditt vinner.',
   prove: 'Beste resultat på Lytteprøven. 4 poeng per låt, 40 til sammen.',
   tidslinje: 'Flest riktig plasserte låter i Tidslinje, med bonus for mange på rad.'
 };
@@ -1509,10 +1563,10 @@ async function lbOpen(mode){
 async function lbModeRows(mode){
   const { fs, db } = FB.api;
   const snap = await fs.getDocs(fs.query(fs.collection(db, 'boards', mode, 'scores'), fs.orderBy('score', 'desc'), fs.limit(100)));
-  const m = mode === 'duell' ? { kind:'duel' } : MODE[mode];
+  const m = (mode === 'duell' || mode === 'gruppe') ? { kind:'duel' } : MODE[mode];
   return snap.docs.map(d => { const r = d.data();
     return { id: d.id, name: r.name, big: m.kind === 'duel' ? r.correct : r.score, unit: m.kind === 'duel' ? 'seire' : 'poeng',
-      sub: m.kind === 'duel' ? `${r.correct} seire av ${r.total} dueller` : m.kind === 'exam' ? (r.score / 100).toFixed(1).replace('.', ',') + ' av 40 poeng' : m.kind === 'timeline' ? r.correct + ' låter plassert' : r.correct + ' av ' + r.total + ' riktige' }; });
+      sub: m.kind === 'duel' ? `${r.correct} seire av ${r.total} ${mode === 'duell' ? 'dueller' : 'spill'}` : m.kind === 'exam' ? (r.score / 100).toFixed(1).replace('.', ',') + ' av 40 poeng' : m.kind === 'timeline' ? r.correct + ' låter plassert' : r.correct + ' av ' + r.total + ' riktige' }; });
 }
 async function lbTotalRows(){
   const { fs, db } = FB.api;
@@ -1550,15 +1604,25 @@ function lbRender(rows){
   else if (FB.user) { bar.innerHTML = `<div class="lb-row me"><span class="lb-rank">–</span><span class="lb-name">${esc(FB.name || 'Deg')}<small>Spill en runde for å komme på lista</small></span><span class="lb-pts"></span></div>`; bar.hidden = false; }
 }
 
-/* ================= 1 mot 1 ================= */
-const DUEL = { id:'duell', name:'1 mot 1', kind:'duel', c:'#f4b400', n:10, time:15, clip:20, types:['dec', 'artist', 'title', 'traits'] };
-let D = null;   // { code, ref, unsub, room, quick }
+/* ================= Flerspiller: 1 mot 1, alle mot alle, lag mot lag ================= */
+const DUEL = { id:'duell', name:'Flerspiller', kind:'duel', c:'#f4b400', n:10, time:15, clip:20, types:['dec', 'artist', 'title', 'traits'] };
+const TEAMS = { A: { name:'Lag Gul', c:'#f4b400', ink:'#14166b' }, B: { name:'Lag Rosa', c:'#dc3389', ink:'#fff' } };
+const MAXP = 8;
+let D = null;   // { code, ref, unsub, room, quick, started, finished, recorded }
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const myUid = () => FB.user && FB.user.uid;
-function duelOppUid(){ const r = D && D.room; if (!r) return null; return r.host === myUid() ? r.guest : r.host; }
-function duelOppName(){ const r = D && D.room, o = duelOppUid(); return (r && o && r.names && r.names[o]) || 'motstanderen'; }
-function duelMe(){ return (D && D.room && D.room.p && D.room.p[myUid()]) || { score: 0, r: 0 }; }
-function duelOpp(){ const o = duelOppUid(); return (o && D.room.p && D.room.p[o]) || { score: 0, r: 0 }; }
+const R = () => (D && D.room) || null;
+const pl = () => { const r = R(); return r ? (r.players || []) : []; };
+const others = () => pl().filter(u => u !== myUid());
+const nameOf = u => (R() && R().names && R().names[u]) || 'Spiller';
+const pOf = u => (R() && R().p && R().p[u]) || { score: 0, r: 0 };
+const isTeam = () => R() && R().mode === 'team';
+const teamOf = u => (R() && R().teams && R().teams[u]) || 'A';
+const activeOthers = () => others().filter(u => !pOf(u).left);
+// used by the shared quiz engine
+function duelOppName(){ const o = activeOthers(); return o.length === 1 ? nameOf(o[0]) : 'de andre'; }
+function modeLabel(r){ return !r ? '' : r.mode === 'team' ? 'Lag mot lag' : (r.max === 2 ? '1 mot 1' : 'Alle mot alle'); }
+
 function makeQs(){
   return shuffle(NUMS.slice()).slice(0, DUEL.n).map(n => {
     const type = DUEL.types[Math.floor(Math.random() * DUEL.types.length)];
@@ -1570,43 +1634,68 @@ function makeQs(){
 }
 $('duelBtn').onclick = () => openDuel();
 function openDuel(){ stopSong(); duelLeave(); duelLobby(); show('duel'); }
+function stagger(b){ [...b.children].forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(18px)'},{opacity:1, transform:'none'}], {duration:420, delay:i * 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'})); }
+function duelErr(t){ const e = $('dErr'); if (e) { e.textContent = t; shake(e); } }
+
 function duelLobby(msg){
   const b = $('duelBody');
   if (!FB.user || !FB.name) {
-    b.innerHTML = `<h1>1 <em>mot</em> 1</h1><p>Spill mot en venn eller en tilfeldig spiller. Dere får de samme ti låtene og de samme spørsmålene, og ser poengene til hverandre live.</p>
-      <div class="dbox"><b>${FB.user ? 'Velg et spillernavn først' : 'Logg inn for å spille duell'}</b><p style="font-size:15px">${FB.user ? 'Navnet vises for motstanderen din og på topplista.' : 'Da vet motstanderen hvem du er, og seirene dine kommer på topplista.'}</p>
-      <button class="bigbtn" id="dLogin">${FB.user ? 'Velg navn' : 'Logg inn'}</button></div>
+    b.innerHTML = `<h1>Spill <em>sammen</em></h1><p>1 mot 1, alle mot alle eller lag mot lag. Alle får de samme låtene og spørsmålene og ser poengene live. Du trenger ikke logge inn.</p>
+      <div class="dbox"><b>Hva skal de andre kalle deg?</b>
+        <form class="codef" id="gForm" autocomplete="off"><input id="gName" maxlength="20" placeholder="Navnet ditt" value="${esc(FB.name || store.get('guestName', ''))}" style="letter-spacing:0;text-transform:none;font-size:18px"><button>Spill</button></form>
+        ${FB.user ? '' : '<button class="linkbtn" id="dLogin">Eller logg inn med Apple eller Google</button>'}</div>
+      <div class="err2" id="dErr">${!FB.ready && FB.err ? 'Fikk ikke kontakt. Sjekk nettet.' : ''}</div>
       <button class="bigbtn ghost" id="dBack" style="align-self:flex-start">Tilbake</button>`;
-    $('dLogin').onclick = () => { renderMe(); openSheet($('meSheet')); };
-    $('dBack').onclick = goHub;
-    stagger(b); return;
+    $('gForm').onsubmit = async e => { e.preventDefault(); await playAsGuest($('gName').value); };
+    if ($('dLogin')) $('dLogin').onclick = () => { renderMe(); openSheet($('meSheet')); };
+    $('dBack').onclick = goHub; stagger(b);
+    if (matchMedia('(pointer:fine)').matches) setTimeout(() => $('gName') && $('gName').focus(), 300);
+    return;
   }
-  b.innerHTML = `<h1>1 <em>mot</em> 1</h1><p>Ti låter, samme spørsmål for begge. Riktig svar gir 100 poeng, og jo raskere du svarer, jo flere bonuspoeng.</p>
-    <div class="dbox"><b>Tilfeldig motstander</b><button class="bigbtn" id="dQuick"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Finn en motstander</button></div>
-    <div class="dbox"><b>Spill mot en venn</b><button class="bigbtn ghost" id="dCreate" style="background:var(--mid);box-shadow:0 5px 0 var(--deeper)">Lag et rom og få en kode</button>
+  b.innerHTML = `<h1>Spill <em>sammen</em></h1><p>Ti låter, samme spørsmål for alle. Riktig svar gir 100 poeng, og jo raskere du svarer, jo flere bonuspoeng.</p>
+    <div class="modes3">
+      <button class="mcard" id="dQuick" style="--c:#f4b400"><span class="mi">${ICONS.mic}</span><b>1 mot 1</b><span>Mot en tilfeldig spiller. Vi finner noen til deg.</span></button>
+      <button class="mcard" id="dFfa" style="--c:#dc3389;--ink:#fff"><span class="mi">${ICONS.bolt}</span><b>Alle mot alle</b><span>Opptil ${MAXP} spillere. Lag et rom og del koden.</span></button>
+      <button class="mcard" id="dTeam" style="--c:#2e6be0;--ink:#fff"><span class="mi">${ICONS.heart}</span><b>Lag mot lag</b><span>Gul mot rosa. Poengene på laget legges sammen.</span></button>
+    </div>
+    <div class="dbox"><b>Har du fått en kode?</b>
       <form class="codef" id="dJoinF" autocomplete="off"><input id="dCode" maxlength="5" placeholder="KODE" autocapitalize="characters" spellcheck="false"><button>Bli med</button></form></div>
     <div class="err2" id="dErr">${msg ? esc(msg) : ''}</div>
     <button class="bigbtn ghost" id="dBack" style="align-self:flex-start">Tilbake</button>`;
   $('dQuick').onclick = quickMatch;
-  $('dCreate').onclick = () => createRoom(false);
+  $('dFfa').onclick = () => createRoom({ mode: 'ffa', max: MAXP, open: false });
+  $('dTeam').onclick = () => createRoom({ mode: 'team', max: MAXP, open: false });
   $('dJoinF').onsubmit = e => { e.preventDefault(); const c = $('dCode').value.trim().toUpperCase(); if (c.length !== 5) { shake($('dCode')); return; } joinRoom(c); };
   $('dBack').onclick = goHub;
   stagger(b);
+  b.querySelectorAll('.mcard').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(30px) rotate(3deg) scale(.92)'},{opacity:1, transform:'none'}], {duration:560, delay:150 + i * 90, easing:'cubic-bezier(.2,1.3,.35,1)', fill:'backwards'}));
 }
-function stagger(b){ [...b.children].forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(18px)'},{opacity:1, transform:'none'}], {duration:420, delay:i * 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'})); }
-function duelErr(t){ const e = $('dErr'); if (e) { e.textContent = t; shake(e); } }
-async function createRoom(open){
-  const { fs, db } = FB.api, uid = myUid();
-  let code = '', tries = 0;
+async function playAsGuest(v){
+  v = String(v).trim().replace(/\s+/g, ' ').slice(0, 20);
+  if (v.length < 2) { duelErr('Skriv et navn med minst to tegn.'); shake($('gName')); return; }
+  if (!FB.ready) { duelErr('Fikk ikke kontakt. Sjekk nettet og prøv igjen.'); return; }
+  const btn = $('gForm').querySelector('button'); btn.disabled = true; btn.textContent = '…';
   try {
-    while (tries++ < 5) {
-      code = Array.from({ length: 5 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join('');
+    const { auth, au, fs, db } = FB.api;
+    if (!FB.user) { const r = await auth.signInAnonymously(au); FB.user = r.user; }
+    await fs.setDoc(fs.doc(db, 'profiles', FB.user.uid), { name: v, at: fs.serverTimestamp() });
+    FB.name = v; store.set('name', v); store.set('guestName', v); paintMe();
+    duelLobby();
+  } catch(e) { console.warn(e); btn.disabled = false; btn.textContent = 'Spill'; duelErr((e.code || '').includes('operation-not-allowed') ? 'Gjestespill er ikke slått på ennå.' : 'Fikk ikke startet. Sjekk nettet og prøv igjen.'); }
+}
+async function createRoom({ mode, max, open }){
+  const { fs, db } = FB.api, uid = myUid();
+  try {
+    for (let tries = 0; tries < 5; tries++) {
+      const code = Array.from({ length: 5 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join('');
       const ref = fs.doc(db, 'battles', code);
-      const ex = await fs.getDoc(ref); if (ex.exists()) continue;
-      await fs.setDoc(ref, { code, host: uid, guest: null, open, state: 'waiting', names: { [uid]: FB.name }, qs: makeQs(), created: fs.serverTimestamp(), p: { [uid]: { score: 0, r: 0 } } });
-      listen(ref, code, open); return;
+      if ((await fs.getDoc(ref)).exists()) continue;
+      await fs.setDoc(ref, { code, host: uid, players: [uid], max, mode, open, state: 'waiting', names: { [uid]: FB.name }, teams: { [uid]: 'A' },
+        qs: makeQs(), created: fs.serverTimestamp(), p: { [uid]: { score: 0, r: 0 } } });
+      listen(ref, code, open); return true;
     }
   } catch(e) { console.warn(e); duelErr('Fikk ikke laget et rom. Sjekk nettet og prøv igjen.'); }
+  return false;
 }
 async function joinRoom(code, quiet){
   const { fs, db } = FB.api, uid = myUid(), ref = fs.doc(db, 'battles', code);
@@ -1614,25 +1703,29 @@ async function joinRoom(code, quiet){
     await fs.runTransaction(db, async tx => {
       const s = await tx.get(ref);
       if (!s.exists()) throw new Error('Fant ikke noe rom med koden ' + code + '.');
-      const r = s.data();
-      if (r.host === uid) return;
-      if (r.guest && r.guest !== uid) throw new Error('Det rommet er fullt.');
-      if (r.state !== 'waiting' && r.guest !== uid) throw new Error('Den duellen er allerede ferdig.');
-      tx.update(ref, { guest: uid, open: false, state: 'ready', ['names.' + uid]: FB.name, ['p.' + uid]: { score: 0, r: 0 } });
+      const r = s.data(), players = r.players || [];
+      if (players.includes(uid)) return;
+      if (r.state !== 'waiting') throw new Error('Det spillet har allerede startet.');
+      if (players.length >= (r.max || 2)) throw new Error('Rommet er fullt.');
+      const a = players.filter(u => (r.teams || {})[u] === 'A').length, bb = players.length - a;
+      const upd = { players: [...players, uid], ['names.' + uid]: FB.name, ['teams.' + uid]: a <= bb ? 'A' : 'B', ['p.' + uid]: { score: 0, r: 0 } };
+      if (players.length + 1 >= (r.max || 2)) upd.open = false;
+      if (r.max === 2) upd.state = 'playing';          // 1 mot 1 starter med en gang
+      tx.update(ref, upd);
     });
     listen(ref, code, false); return true;
   } catch(e) { if (!quiet) duelErr(e.message && !e.code ? e.message : 'Fikk ikke blitt med. Prøv igjen.'); return false; }
 }
 async function quickMatch(){
-  const { fs, db } = FB.api, uid = myUid();
-  $('dQuick').disabled = true; $('dQuick').lastChild.textContent = 'Leter …';
+  const { fs, db } = FB.api, uid = myUid(), btn = $('dQuick');
+  btn.disabled = true; btn.querySelector('b').textContent = 'Leter …';
   try {
     const snap = await fs.getDocs(fs.query(fs.collection(db, 'battles'), fs.where('open', '==', true), fs.where('state', '==', 'waiting'), fs.limit(15)));
     const now = Date.now();
-    const cands = snap.docs.map(d => d.data()).filter(r => r.host !== uid && r.created && now - r.created.toMillis() < 3 * 60 * 1000);
+    const cands = snap.docs.map(d => d.data()).filter(r => r.max === 2 && r.host !== uid && r.created && now - r.created.toMillis() < 3 * 60 * 1000);
     for (const r of shuffle(cands)) { if (await joinRoom(r.code, true)) return; }
-    await createRoom(true);
-  } catch(e) { console.warn(e); duelErr('Fikk ikke kontakt. Sjekk nettet og prøv igjen.'); }
+    await createRoom({ mode: 'ffa', max: 2, open: true });
+  } catch(e) { console.warn(e); duelErr('Fikk ikke kontakt. Sjekk nettet og prøv igjen.'); btn.disabled = false; btn.querySelector('b').textContent = '1 mot 1'; }
 }
 function listen(ref, code, quick){
   duelLeave();
@@ -1640,71 +1733,125 @@ function listen(ref, code, quick){
   D.unsub = FB.api.fs.onSnapshot(ref, snap => {
     if (!D || D.ref !== ref) return;
     const r = snap.data(); if (!r) return;
-    const before = D.room; D.room = r;
+    D.room = r;
     if (!D.started) {
-      if (r.state === 'waiting') renderWaiting();
-      else if (r.state === 'ready' && (!before || before.state !== 'ready' || !$('vsGo'))) renderVs();
-      else if (r.state === 'left') duelLobby(duelOppName() + ' forlot rommet.');
+      if (r.state === 'waiting') renderRoom();
+      else if (r.state === 'playing') renderReady();
+      else if (r.state === 'left') duelLobby('Verten avsluttet rommet.');
     } else onDuelUpdate();
-  }, e => { console.warn(e); });
+  }, e => console.warn(e));
 }
 function duelLeave(){
   if (!D) return;
   if (D.unsub) D.unsub();
-  const r = D.room, uid = myUid();
+  const r = D.room, uid = myUid(), fs = FB.api && FB.api.fs;
   try {
-    if (r && r.state === 'waiting' && r.host === uid) FB.api.fs.updateDoc(D.ref, { state: 'left', open: false });
-    else if (r && !D.finished && D.started) FB.api.fs.updateDoc(D.ref, { ['p.' + uid + '.left']: true });
+    if (r && r.state === 'waiting') {
+      if (r.host === uid) fs.updateDoc(D.ref, { state: 'left', open: false });
+      else fs.updateDoc(D.ref, { players: (r.players || []).filter(u => u !== uid), open: r.max === 2 ? r.open : false });
+    } else if (r && !D.finished && D.started) fs.updateDoc(D.ref, { ['p.' + uid + '.left']: true });
   } catch(e) {}
   D = null;
 }
-function renderWaiting(){
-  const b = $('duelBody');
-  if ($('waitBox')) return;
-  b.innerHTML = `<div id="waitBox" class="duel"><h1>${D.quick ? 'Leter etter <em>motstander</em>' : 'Venter på <em>vennen</em> din'}</h1>
-    <div class="waitrec"><i></i><i></i></div>
-    ${D.quick ? '<p>Så snart noen andre trykker «Finn en motstander», møtes dere her. Du kan også sende koden til en venn.</p>' : '<p>Be vennen din åpne Tidslåt Arkade, trykke «1 mot 1» og skrive inn koden.</p>'}
-    <div class="code" id="codeBig">${[...D.code].map(c => `<span>${c}</span>`).join('')}</div>
-    <div class="acts"><button id="dShare" class="pri">Del lenke</button><button id="dCancel">Avbryt</button></div></div>`;
-  b.querySelectorAll('#codeBig span').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(-30px) rotateX(90deg)'},{opacity:1, transform:'none'}], {duration:520, delay:200 + i * 90, easing:'cubic-bezier(.2,1.4,.35,1)', fill:'backwards'}));
-  stagger($('waitBox'));
+
+/* ---------- lobby / venterom ---------- */
+function avatar(u, big){ const t = isTeam() ? TEAMS[teamOf(u)] : null;
+  return `<span class="av ${big ? 'big' : ''}" style="${t ? `background:${t.c};color:${t.ink}` : ''}">${esc((nameOf(u) || '?')[0].toUpperCase())}</span>`; }
+function renderRoom(){
+  const r = R(), uid = myUid(), host = r.host === uid, b = $('duelBody');
+  const first = !$('roomBox');
   const link = location.origin + location.pathname + '#duell=' + D.code;
-  $('dShare').onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Tidslåt Arkade: 1 mot 1', text: 'Bli med på duell! Kode: ' + D.code, url: link }); else { await navigator.clipboard.writeText(link); $('dShare').textContent = 'Lenke kopiert'; } } catch(e) {} };
+  const list = isTeam()
+    ? `<div class="teams">${['A', 'B'].map(t => `<div class="tcol" style="--tc:${TEAMS[t].c};--ti:${TEAMS[t].ink}"><b>${TEAMS[t].name}</b>
+        ${pl().filter(u => teamOf(u) === t).map(u => `<div class="prow" data-u="${u}">${avatar(u)}<span>${esc(nameOf(u))}${u === r.host ? ' <em>vert</em>' : ''}${u === uid ? ' <em>deg</em>' : ''}</span></div>`).join('') || '<div class="prow empty">Ingen ennå</div>'}
+        ${teamOf(uid) !== t ? `<button class="jointeam" data-t="${t}">Bytt til ${TEAMS[t].name}</button>` : ''}</div>`).join('')}</div>`
+    : `<div class="plist">${pl().map(u => `<div class="prow" data-u="${u}">${avatar(u)}<span>${esc(nameOf(u))}${u === r.host ? ' <em>vert</em>' : ''}${u === uid ? ' <em>deg</em>' : ''}</span></div>`).join('')}
+        ${Array.from({ length: Math.max(0, Math.min(3, (r.max || 2) - pl().length)) }, () => '<div class="prow empty"><span class="av">?</span><span>Ledig plass</span></div>').join('')}</div>`;
+  const quick = r.max === 2 && r.open;
+  b.innerHTML = `<div id="roomBox" class="duel">
+    <h1>${quick ? 'Leter etter <em>motstander</em>' : esc(modeLabel(r))}</h1>
+    ${quick ? '<div class="waitrec"><i></i><i></i></div><p>Så snart noen andre trykker «1 mot 1», møtes dere her. Du kan også sende koden til en venn.</p>' : `<p>${pl().length} av ${r.max} spillere. Del koden eller lenken, så kan de andre bli med.</p>`}
+    <div class="code" id="codeBig">${[...D.code].map(c => `<span>${c}</span>`).join('')}</div>
+    ${quick ? '' : list}
+    <div class="acts"><button id="dShare">Del lenke</button>${host && !quick ? `<button class="pri" id="dStart" ${pl().length < 2 ? 'disabled style="opacity:.5"' : ''}>Start spillet</button>` : ''}</div>
+    ${host && isTeam() && !quick ? '<button class="linkbtn" id="dShuffle" style="align-self:center">Fordel lagene tilfeldig</button>' : ''}
+    ${!host && !quick ? `<p style="text-align:center;font-size:14px;opacity:.8">Venter på at ${esc(nameOf(r.host))} starter spillet …</p>` : ''}
+    <div class="err2" id="dErr"></div>
+    <button class="bigbtn ghost" id="dCancel" style="align-self:flex-start">${host ? 'Avbryt' : 'Forlat rommet'}</button></div>`;
+  if (first) { b.querySelectorAll('#codeBig span').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(-30px) rotateX(90deg)'},{opacity:1, transform:'none'}], {duration:520, delay:200 + i * 90, easing:'cubic-bezier(.2,1.4,.35,1)', fill:'backwards'})); stagger($('roomBox')); }
+  // new players pop in
+  const seen = D.seenPlayers || new Set();
+  b.querySelectorAll('.prow[data-u]').forEach(el => { if (!seen.has(el.dataset.u) && !first) { anim(el, [{opacity:0, transform:'scale(.6) translateY(10px)'},{opacity:1, transform:'none'}], {duration:480, easing:'cubic-bezier(.3,1.6,.5,1)'}); notesFrom(el, 6); } });
+  D.seenPlayers = new Set(pl());
+  $('dShare').onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Tidslåt Arkade', text: 'Bli med og spill! Kode: ' + D.code, url: link }); else { await navigator.clipboard.writeText(link); $('dShare').textContent = 'Lenke kopiert'; } } catch(e) {} };
   $('dCancel').onclick = () => { duelLeave(); duelLobby(); };
+  if ($('dStart')) $('dStart').onclick = () => {
+    if (pl().length < 2) { duelErr('Det må være minst to spillere.'); return; }
+    if (isTeam() && (pl().filter(u => teamOf(u) === 'A').length === 0 || pl().filter(u => teamOf(u) === 'B').length === 0)) { duelErr('Begge lagene må ha minst én spiller.'); return; }
+    FB.api.fs.updateDoc(D.ref, { state: 'playing', open: false });
+  };
+  if ($('dShuffle')) $('dShuffle').onclick = () => { const ps = shuffle(pl().slice()); const upd = {}; ps.forEach((u, i) => upd['teams.' + u] = i % 2 ? 'B' : 'A'); FB.api.fs.updateDoc(D.ref, upd); };
+  b.querySelectorAll('.jointeam').forEach(x => x.onclick = () => FB.api.fs.updateDoc(D.ref, { ['teams.' + myUid()]: x.dataset.t }));
 }
-function renderVs(){
-  const r = D.room, me = myUid(), op = duelOppUid();
-  const b = $('duelBody');
-  b.innerHTML = `<h1 style="text-align:center">Klar for <em>duell</em></h1>
-    <div class="vsscreen"><div class="plate me" id="pMe"><span class="av">${esc((FB.name || '?')[0].toUpperCase())}</span><b>${esc(FB.name)}</b><small>Deg</small></div>
+function renderReady(){
+  if ($('vsGo')) return;
+  const r = R(), uid = myUid(), b = $('duelBody');
+  let head;
+  if (pl().length === 2 && !isTeam()) {
+    const op = others()[0];
+    head = `<div class="vsscreen"><div class="plate me" id="pMe"><span class="av">${esc((FB.name || '?')[0].toUpperCase())}</span><b>${esc(FB.name)}</b><small>Deg</small></div>
       <div class="vsword" id="vsW">VS</div>
-      <div class="plate op" id="pOp"><span class="av">${esc((r.names[op] || '?')[0].toUpperCase())}</span><b>${esc(r.names[op] || 'Motstander')}</b><small>Motstander</small></div></div>
-    <p style="text-align:center">Ti låter. Samme spørsmål. Begge svarer før neste låt starter.</p>
-    <button class="bigbtn" id="vsGo" style="align-self:center"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Start duellen</button>`;
-  anim($('pMe'), [{transform:'translateX(-120%) rotate(-12deg)', opacity:0},{transform:'translateX(6%) rotate(2deg)', opacity:1, offset:.7},{transform:'none', opacity:1}], {duration:700, easing:'cubic-bezier(.2,1,.3,1)'});
-  anim($('pOp'), [{transform:'translateX(120%) rotate(12deg)', opacity:0},{transform:'translateX(-6%) rotate(-2deg)', opacity:1, offset:.7},{transform:'none', opacity:1}], {duration:700, easing:'cubic-bezier(.2,1,.3,1)'});
-  anim($('vsW'), [{transform:'scale(4) rotate(-20deg)', opacity:0},{transform:'scale(1) rotate(-6deg)', opacity:1}], {duration:500, delay:560, easing:'cubic-bezier(.5,0,.4,1.6)', fill:'backwards'});
+      <div class="plate op" id="pOp"><span class="av">${esc((nameOf(op) || '?')[0].toUpperCase())}</span><b>${esc(nameOf(op))}</b><small>Motstander</small></div></div>`;
+  } else if (isTeam()) {
+    head = `<div class="vsscreen">${['A', 'B'].map((t, i) => `${i ? '<div class="vsword" id="vsW">VS</div>' : ''}<div class="plate" id="${i ? 'pOp' : 'pMe'}" style="background:${TEAMS[t].c};color:${TEAMS[t].ink}"><b>${TEAMS[t].name}</b>
+      <span class="minis">${pl().filter(u => teamOf(u) === t).map(u => avatar(u)).join('')}</span><small>${pl().filter(u => teamOf(u) === t).length} spillere${teamOf(uid) === t ? ', ditt lag' : ''}</small></div>`).join('')}</div>`;
+  } else {
+    head = `<div class="ffa" id="pMe">${pl().map(u => `<div class="prow ${u === uid ? 'mine' : ''}">${avatar(u)}<span>${esc(nameOf(u))}</span></div>`).join('')}</div>`;
+  }
+  b.innerHTML = `<h1 style="text-align:center">${pl().length === 2 && !isTeam() ? 'Klar for <em>duell</em>' : esc(modeLabel(r))}</h1>${head}
+    <p style="text-align:center">Ti låter. Samme spørsmål. Alle svarer før neste låt starter.</p>
+    <button class="bigbtn" id="vsGo" style="align-self:center"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Start</button>`;
+  if ($('pOp')) {
+    anim($('pMe'), [{transform:'translateX(-120%) rotate(-12deg)', opacity:0},{transform:'translateX(6%) rotate(2deg)', opacity:1, offset:.7},{transform:'none', opacity:1}], {duration:700, easing:'cubic-bezier(.2,1,.3,1)'});
+    anim($('pOp'), [{transform:'translateX(120%) rotate(12deg)', opacity:0},{transform:'translateX(-6%) rotate(-2deg)', opacity:1, offset:.7},{transform:'none', opacity:1}], {duration:700, easing:'cubic-bezier(.2,1,.3,1)'});
+    anim($('vsW'), [{transform:'scale(4) rotate(-20deg)', opacity:0},{transform:'scale(1) rotate(-6deg)', opacity:1}], {duration:500, delay:560, easing:'cubic-bezier(.5,0,.4,1.6)', fill:'backwards'});
+    setTimeout(() => notesFrom($('vsW'), 16), reduce ? 0 : 900);
+  } else b.querySelectorAll('.ffa .prow').forEach((el, i) => anim(el, [{opacity:0, transform:'scale(.5) rotate(-8deg)'},{opacity:1, transform:'none'}], {duration:480, delay:i * 80, easing:'cubic-bezier(.3,1.6,.5,1)', fill:'backwards'}));
   anim($('vsGo'), [{opacity:0, transform:'translateY(20px)'},{opacity:1, transform:'none'}], {duration:400, delay:900, fill:'backwards'});
-  setTimeout(() => { notesFrom($('vsW'), 16); }, reduce ? 0 : 900);
   $('vsGo').onclick = startDuel;
 }
 function startDuel(){
   D.started = true;
-  G = { M: DUEL, score: 0, correct: 0, total: 0, streak: 0, bestStreak: 0, combo: 1, lives: 0, qi: 0, marks: [], log: [], level: 0, timeLeft: 0, started: Date.now(), over: false };
+  G = { M: { ...DUEL, name: modeLabel(R()) }, score: 0, correct: 0, total: 0, streak: 0, bestStreak: 0, combo: 1, lives: 0, qi: 0, marks: [], log: [], level: 0, timeLeft: 0, started: Date.now(), over: false };
   $('gScore').textContent = '0'; $('gScore').dataset.v = 0;
   nextQ();   // first song inside the tap
   show('game');
 }
+
+/* ---------- live stilling ---------- */
+function standings(){
+  const ps = pl().map(u => ({ u, s: u === myUid() && G ? G.score : (pOf(u).score || 0) })).sort((a, b) => b.s - a.s);
+  return ps;
+}
+function teamScores(){ const t = { A: 0, B: 0 }; pl().forEach(u => t[teamOf(u)] += (u === myUid() && G ? G.score : (pOf(u).score || 0))); return t; }
 function duelBar(){
-  const me = duelMe(), op = duelOpp(), tot = Math.max(1, (me.score || 0) + (op.score || 0));
-  const w = (me.score || op.score) ? Math.round(100 * (me.score || 0) / tot) : 50;
-  return `<div class="vsbar" id="vsbar"><span class="who"><span>${esc(FB.name)}</span><b>${me.score || 0}</b></span><span class="mid"><i style="width:${w}%"></i></span><span class="who op"><b>${op.score || 0}</b><span>${esc(duelOppName())}</span></span></div>`;
+  if (!R()) return '';
+  if (isTeam()) {
+    const t = teamScores(), tot = Math.max(1, t.A + t.B), w = (t.A || t.B) ? Math.round(100 * t.A / tot) : 50;
+    return `<div class="vsbar" id="vsbar"><span class="who" style="color:${TEAMS.A.c}"><span>Gul</span><b style="color:${TEAMS.A.c}">${t.A}</b></span><span class="mid"><i style="width:${w}%"></i></span><span class="who op"><b>${t.B}</b><span>Rosa</span></span></div>`;
+  }
+  if (pl().length === 2) {
+    const op = others()[0], me = G ? G.score : 0, os = pOf(op).score || 0, tot = Math.max(1, me + os);
+    const w = (me || os) ? Math.round(100 * me / tot) : 50;
+    return `<div class="vsbar" id="vsbar"><span class="who"><span>${esc(FB.name)}</span><b>${me}</b></span><span class="mid"><i style="width:${w}%"></i></span><span class="who op"><b>${os}</b><span>${esc(nameOf(op))}</span></span></div>`;
+  }
+  const st = standings(), mine = st.findIndex(x => x.u === myUid());
+  return `<div class="vsbar rankbar" id="vsbar">${st.slice(0, 4).map((x, i) => `<span class="rk ${x.u === myUid() ? 'mine' : ''}"><i>${i + 1}</i>${esc(nameOf(x.u).slice(0, 10))}<b>${x.s}</b></span>`).join('')}${mine > 3 ? `<span class="rk mine"><i>${mine + 1}</i>Deg<b>${G.score}</b></span>` : ''}</div>`;
 }
 async function duelAnswered(ok, pts){
   const uid = myUid(), r = G.qi;
   G.log.push({ n: G.q.n, ok, pts, type: G.q.type });
   try { await FB.api.fs.updateDoc(D.ref, { ['p.' + uid + '.score']: G.score, ['p.' + uid + '.r']: r, ['p.' + uid + '.res.' + (r - 1)]: { ok, pts } }); } catch(e) { console.warn(e); }
-  G.waitSince = Date.now();
   clearTimeout(G.advT);
   G.advT = setTimeout(() => duelAdvance(true), 30000);   // ikke vent for evig
   onDuelUpdate();
@@ -1712,24 +1859,28 @@ async function duelAnswered(ok, pts){
 function onDuelUpdate(){
   if (!G || G.M.kind !== 'duel' || !D || !D.room) return;
   const old = $('vsbar');
-  if (old) { const fresh = document.createElement('div'); fresh.innerHTML = duelBar(); old.replaceWith(fresh.firstChild);
-    const oppScore = duelOpp().score || 0; if (G.lastOpp !== undefined && oppScore !== G.lastOpp) pop($('vsbar').querySelector('.op b')); G.lastOpp = oppScore; }
-  const op = duelOpp();
-  if (op.left && !D.finished) { $('dwaitT') && ($('dwaitT').textContent = duelOppName() + ' ga seg. Du vinner!'); clearTimeout(G.advT); setTimeout(() => duelFinish(true), 1200); return; }
+  if (old) { const fresh = document.createElement('div'); fresh.innerHTML = duelBar(); old.replaceWith(fresh.firstChild); }
+  const act = activeOthers();
+  if (!act.length && others().length && !D.finished) { if ($('dwaitT')) $('dwaitT').textContent = 'De andre ga seg. Du vinner!'; clearTimeout(G.advT); setTimeout(() => duelFinish(true), 1200); return; }
   if (!G.q || !G.q.done) return;
-  const res = op.res && op.res[G.qi - 1];
+  const done = act.filter(u => (pOf(u).r || 0) >= G.qi);
   const w = $('dwait');
-  if (res && w && !w.dataset.shown) {
-    w.dataset.shown = '1'; w.classList.add(res.ok ? 'ok' : 'no');
-    $('dwaitT').textContent = `${duelOppName()} ${res.ok ? 'svarte riktig, +' + res.pts : 'svarte feil'}`;
-    pop(w);
+  if (w) {
+    if (act.length === 1) {
+      const res = pOf(act[0]).res && pOf(act[0]).res[G.qi - 1];
+      if (res && !w.dataset.shown) { w.dataset.shown = '1'; w.classList.add(res.ok ? 'ok' : 'no'); $('dwaitT').textContent = `${nameOf(act[0])} ${res.ok ? 'svarte riktig, +' + res.pts : 'svarte feil'}`; pop(w); }
+    } else {
+      const right = done.filter(u => { const x = pOf(u).res && pOf(u).res[G.qi - 1]; return x && x.ok; }).length;
+      const txt = done.length < act.length ? `${done.length} av ${act.length} har svart …` : `Alle har svart. ${right} av ${act.length} svarte riktig.`;
+      if ($('dwaitT').textContent !== txt) { $('dwaitT').textContent = txt; if (done.length === act.length) { w.classList.add('ok'); pop(w); } }
+    }
   }
-  if ((op.r || 0) >= G.qi) duelAdvance(false);
+  if (done.length >= act.length) duelAdvance(false);
 }
 function duelAdvance(timeout){
   if (!G || G.over || G.advancing === G.qi) return;
   G.advancing = G.qi; clearTimeout(G.advT);
-  if (timeout && $('dwaitT')) $('dwaitT').textContent = duelOppName() + ' bruker lang tid. Vi går videre.';
+  if (timeout && $('dwaitT')) $('dwaitT').textContent = 'Noen bruker lang tid. Vi går videre.';
   setTimeout(() => { if (G && G.M.kind === 'duel' && !G.over) nextQ(); }, timeout ? 1200 : 1800);
 }
 async function duelFinish(walkover){
@@ -1737,49 +1888,65 @@ async function duelFinish(walkover){
   const uid = myUid();
   stopSong();
   try { await FB.api.fs.updateDoc(D.ref, { ['p.' + uid + '.done']: true, ['p.' + uid + '.score']: G.score }); } catch(e) {}
-  // vent på motstanderen (maks 40 s)
   const t0 = Date.now();
-  const doneBoth = () => { const op = duelOpp(); return walkover || op.done || op.left || Date.now() - t0 > 40000; };
-  if (!doneBoth()) {
-    $('qbox').innerHTML = `<h2>Ferdig!</h2><div class="dwait"><span class="dot"></span><span>Venter på at ${esc(duelOppName())} blir ferdig …</span></div>`;
-    await new Promise(res => { const iv = setInterval(() => { if (doneBoth()) { clearInterval(iv); res(); } }, 400); });
+  const allDone = () => walkover || activeOthers().every(u => pOf(u).done) || Date.now() - t0 > 40000;
+  if (!allDone()) {
+    $('qbox').innerHTML = `<h2>Ferdig!</h2><div class="dwait"><span class="dot"></span><span id="finT">Venter på at ${esc(duelOppName())} blir ferdig …</span></div>`;
+    await new Promise(res => { const iv = setInterval(() => { if (allDone()) { clearInterval(iv); res(); } }, 400); });
   }
   G.over = true; D.finished = true;
-  const me = G.score, op = duelOpp(), opS = op.score || 0;
-  const win = walkover || op.left || me > opS, draw = !walkover && !op.left && me === opS;
-  renderDuelResult(win, draw, me, opS, op);
+  const out = partyOutcome(walkover);
+  renderPartyResult(out);
   await show('result');
-  countTo($('rBig'), me, 1100);
-  if (win) setTimeout(() => confetti(140), reduce ? 0 : 500);
-  document.querySelectorAll('#res .rl2').forEach((el, i) => anim(el, [{opacity:0, transform:'translateX(-16px)'},{opacity:1, transform:'none'}], {duration:320, delay:400 + i * 40, fill:'backwards'}));
-  recordDuel(win, draw);
+  countTo($('rBig'), G.score, 1100);
+  if (out.win) setTimeout(() => confetti(140), reduce ? 0 : 500);
+  document.querySelectorAll('#res .rl2, #res .lb-row').forEach((el, i) => anim(el, [{opacity:0, transform:'translateX(-16px)'},{opacity:1, transform:'none'}], {duration:320, delay:400 + i * 40, fill:'backwards'}));
+  recordParty(out);
 }
-function renderDuelResult(win, draw, me, opS, op){
-  const rows = D.room.qs.map((q, i) => { const s = S(q.n), mr = G.log[i], orr = op.res && op.res[i];
-    return `<div class="rl2"><span><b>${esc(s.t)}</b><span>${esc(s.a)}, ${s.y}</span></span><i class="me ${mr ? (mr.ok ? 'ok' : 'no') : ''}">${mr ? (mr.ok ? '✓' : '✗') : '–'}</i><i class="op ${orr ? (orr.ok ? 'ok' : 'no') : ''}">${orr ? (orr.ok ? '✓' : '✗') : '–'}</i></div>`; }).join('');
+function partyOutcome(walkover){
+  const uid = myUid(), st = standings();
+  if (walkover) return { win: true, draw: false, place: 1, of: pl().length, st };
+  if (isTeam()) {
+    const t = teamScores(), mine = teamOf(uid), other = mine === 'A' ? 'B' : 'A';
+    return { win: t[mine] > t[other], draw: t[mine] === t[other], team: mine, t, st };
+  }
+  const place = st.findIndex(x => x.u === uid) + 1, top = st[0].s, tied = st.filter(x => x.s === top).length;
+  return { win: place === 1 && tied === 1, draw: st[place - 1].s === top && tied > 1, place, of: st.length, st };
+}
+function renderPartyResult(o){
+  const r = R(), uid = myUid();
+  const title = o.win ? (isTeam() ? `${TEAMS[o.team].name} vant!` : 'Du vant!') : o.draw ? 'Uavgjort!' : isTeam() ? 'Laget ditt tapte' : pl().length === 2 ? 'Du tapte' : `Du ble nr. ${o.place}`;
+  const col = o.win ? (isTeam() ? TEAMS[o.team].c : '#f4b400') : o.draw ? '#2e6be0' : '#dc3389';
+  const light = !(o.win && (!isTeam() || o.team === 'A'));
+  const sub = isTeam() ? `Gul ${o.t.A} mot Rosa ${o.t.B}` : pl().length === 2 ? `mot ${o.st.find(x => x.u !== uid).s}` : `av ${o.of} spillere`;
+  const table = o.st.map((x, i) => `<div class="lb-row ${x.u === uid ? 'me' : ''}" ${isTeam() ? `style="box-shadow:inset 6px 0 0 ${TEAMS[teamOf(x.u)].c}"` : ''}><span class="lb-rank">${i + 1}</span><span class="lb-name">${esc(nameOf(x.u))}<small>${isTeam() ? TEAMS[teamOf(x.u)].name : (pOf(x.u).left ? 'ga seg' : '')}</small></span><span class="lb-pts">${x.s}<small>poeng</small></span></div>`).join('');
+  const rows = r.qs.map((q, i) => { const s = S(q.n), mr = G.log[i], right = pl().filter(u => { const x = u === uid ? mr : pOf(u).res && pOf(u).res[i]; return x && x.ok; }).length;
+    return `<div class="rl2"><span><b>${esc(s.t)}</b><span>${esc(s.a)}, ${s.y}</span></span><i class="me ${mr ? (mr.ok ? 'ok' : 'no') : ''}">${mr ? (mr.ok ? '✓' : '✗') : '–'}</i><span style="font-weight:800;font-size:13px;min-width:3.2em;text-align:right">${right}/${pl().length}</span></div>`; }).join('');
   $('res').innerHTML = `
-    <div class="resc ${win ? '' : 'light'}" style="--c:${win ? '#f4b400' : draw ? '#2e6be0' : '#dc3389'}"><span class="rec"></span>
-      <h2>${win ? 'Du vant!' : draw ? 'Uavgjort!' : 'Du tapte'}</h2>
-      <div class="big"><span id="rBig" data-v="0">0</span><small>mot ${opS}</small></div>
-      <div class="stats"><span>${esc(FB.name)} mot ${esc(duelOppName())}</span><span>${G.correct} av ${DUEL.n} riktige</span></div>
-      ${win ? '<span class="stamp" id="stamp">Seier!</span>' : ''}
+    <div class="resc ${light ? 'light' : ''}" style="--c:${col}"><span class="rec"></span>
+      <h2>${title}</h2>
+      <div class="big"><span id="rBig" data-v="0">0</span><small>${esc(sub)}</small></div>
+      <div class="stats"><span>${esc(modeLabel(r))}</span><span>${G.correct} av ${DUEL.n} riktige</span></div>
+      ${o.win ? '<span class="stamp" id="stamp">Seier!</span>' : ''}
     </div>
-    <div class="acts"><button class="pri" id="again">Ny duell</button><button id="toHub">Andre spill</button></div>
-    <div class="acts"><button id="dLb">Topplista for dueller</button></div>
-    <div class="rlist"><h3>Låtene i duellen <span style="font-weight:600;font-size:13px;opacity:.8">(deg, motstander)</span></h3>${rows}</div>`;
-  $('again').onclick = openDuel; $('toHub').onclick = goHub; $('dLb').onclick = () => lbOpen('duell');
+    <div class="acts"><button class="pri" id="again">Spill igjen</button><button id="toHub">Andre spill</button></div>
+    <div class="rlist"><h3>Stillingen</h3><div class="lbrows">${table}</div></div>
+    <div class="acts"><button id="dLb">Topplista</button></div>
+    <div class="rlist"><h3>Låtene <span style="font-weight:600;font-size:13px;opacity:.8">(ditt svar, hvor mange som svarte riktig)</span></h3>${rows}</div>`;
+  $('again').onclick = openDuel; $('toHub').onclick = goHub; $('dLb').onclick = () => lbOpen(pl().length === 2 && !isTeam() ? 'duell' : 'gruppe');
 }
-async function recordDuel(win){
+async function recordParty(o){
   if (!D || D.recorded) return; D.recorded = true;
-  const { fs, db } = FB.api, uid = myUid(), ref = fs.doc(db, 'boards', 'duell', 'scores', uid);
+  const board = pl().length === 2 && !isTeam() ? 'duell' : 'gruppe';
+  const { fs, db } = FB.api, uid = myUid(), ref = fs.doc(db, 'boards', board, 'scores', uid);
   try {
-    const s = await fs.getDoc(ref); const o = s.exists() ? s.data() : { score: 0, correct: 0, total: 0 };
-    const wins = o.correct + (win ? 1 : 0), played = Math.min(500, o.total + 1);
+    const s = await fs.getDoc(ref); const old = s.exists() ? s.data() : { score: 0, correct: 0, total: 0 };
+    const wins = old.correct + (o.win ? 1 : 0), played = Math.min(500, old.total + 1);
     await fs.setDoc(ref, { name: FB.name, score: wins * 100 + Math.min(99, played), correct: Math.min(wins, played), total: played, at: fs.serverTimestamp() });
   } catch(e) { console.warn(e); }
-  if (D && D.unsub) { D.unsub(); }
-  const r = D; D = null;
-  try { if (r) FB.api.fs.updateDoc(r.ref, { state: 'done' }); } catch(e) {}
+  if (D && D.unsub) D.unsub();
+  const rr = D; D = null;
+  try { if (rr && rr.room && rr.room.host === uid) FB.api.fs.updateDoc(rr.ref, { state: 'done' }); } catch(e) {}
 }
 function duelQuit(){
   if (!D) { goHub(); return; }
@@ -1790,9 +1957,9 @@ function duelQuit(){
 }
 function duelFromHash(){
   const m = location.hash.match(/duell=([A-Z0-9]{5})/i); if (!m) return;
-  const code = m[1].toUpperCase(); history.replaceState(null, '', location.pathname);
+  const code = m[1].toUpperCase(); history.replaceState(null, '', location.pathname + location.search);
   const go = () => { openDuel(); if (FB.user && FB.name) joinRoom(code); else setTimeout(() => duelErr('Logg inn først, så skriv inn koden ' + code + '.'), 100); };
-  if (FB.ready) go(); else { const iv = setInterval(() => { if (FB.ready && FB.authKnown) { clearInterval(iv); go(); } }, 200); }
+  if (FB.ready && FB.authKnown) go(); else { const iv = setInterval(() => { if (FB.ready && FB.authKnown) { clearInterval(iv); go(); } }, 200); }
 }
 
 /* ================= keyboard ================= */
