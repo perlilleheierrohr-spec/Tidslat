@@ -643,8 +643,6 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .tt-p{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;transition:background .3s,box-shadow .3s}
 .tt-p.o{justify-content:flex-end}
 .tt-p.on{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
-.tt-p .mk{width:30px;height:30px;flex:none}
-.tt-p span{font-size:14px;font-weight:700;opacity:.9}
 .tt-p b{font-size:28px;font-weight:800;font-stretch:80%;min-width:.7em;text-align:center}
 .tt-r{white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:700;opacity:.9}
 .tt-dots{display:flex;gap:4px}
@@ -653,8 +651,8 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .tt-paper{position:relative;padding:14px;border-radius:24px;background-color:#2f9e55;
   background-image:linear-gradient(rgba(255,255,255,.2) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.2) 1.5px,transparent 1.5px),linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),radial-gradient(circle at 30% 20%,rgba(255,255,255,.18),transparent 60%);
   background-size:56px 56px,56px 56px,14px 14px,14px 14px,100% 100%;box-shadow:0 22px 44px rgba(8,12,70,.45),inset 0 0 0 1px rgba(255,255,255,.25)}
-.tt-board{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr)}
-.tt-c{position:relative;z-index:2;display:grid;place-items:center;padding:9%;border-radius:16px;transition:background .2s}
+.tt-board{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.tt-c{position:relative;z-index:2;display:grid;place-items:center;padding:9%;min-width:0;min-height:0;border-radius:16px;transition:background .2s}
 .tt-board.mine .tt-c:empty:hover{background:rgba(255,255,255,.12)}
 .tt-board.mine .tt-c:empty:hover::after{content:"";position:absolute;inset:26%;opacity:.35;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M24 24 76 76M76 24 24 76' stroke='white' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E")}
 .tt-board.mine[data-turn="O"] .tt-c:empty:hover::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='27' fill='none' stroke='white' stroke-width='14'/%3E%3C/svg%3E")}
@@ -674,6 +672,26 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .tt-grid .gfg path{stroke:#f6f6f2;stroke-dasharray:1 1}
 .tt-win{z-index:3}
 .tt-win path{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;stroke-dasharray:1 1;filter:drop-shadow(0 3px 0 rgba(0,40,10,.3))}
+
+@media (hover:none){.tt-board.mine .tt-c:empty:hover{background:none}.tt-board.mine .tt-c:empty:hover::after{display:none}}
+.tt-c.dim .mk{opacity:.35;transition:opacity .4s}
+.tt-status.go{background:#2339d6;box-shadow:inset 0 0 0 2px #f4b400}
+.tt-tip{margin:0;text-align:center;font-size:13.5px;line-height:1.4;opacity:.8;min-height:2.8em}
+.tt-ic{display:block;width:30px;height:30px;flex:none}
+.tt-nm{font-size:14px;font-weight:700;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tt-p{min-width:0}
+.gxq-o.tr button{align-items:flex-start}
+.gxq-o ul{margin:0;padding-left:16px;font-size:14px;font-weight:600;line-height:1.35}
+.gxq-r small{display:block;margin-top:4px;font-size:13px;opacity:.8}
+.gxq-r em{display:block;margin-top:6px;font-style:normal;font-size:12px;opacity:.55}
+.gxq{cursor:default}
+
+@media (max-width:699px){
+  .gxq{position:fixed;inset:0;z-index:80;border-radius:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(10,14,60,.1),rgba(10,14,60,.6))}
+  .gxq-c{max-height:calc(100svh - 40px);overflow:auto}
+}
+@media (max-width:479px){ .tt-nm{display:none} .tt-top{padding:8px} .tt-p{gap:6px;padding:6px 8px} }
+.tt-lvl{font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:#a8283a}
 .tt-status{min-height:44px;display:block;text-align:center;padding:10px 14px;border-radius:14px;background:var(--deep);font-size:15px}
 .tt-status.good,.cx-status.good{background:#2fa35a}
 .tt-status.bad,.cx-status.bad{background:#a8283a}
@@ -1363,7 +1381,7 @@ function answer(ok, el, why, half){
 // Each game is wrapped in a rules screen first. During play a song runs and a question about it decides
 // something in the game: a whole block again, the right to place your cross, or the right to make a chess move.
 const PIECE = {"wp": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "wb": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==", "wn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==", "wr": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "wq": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=", "wk": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==", "bp": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==", "bb": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+", "bn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==", "br": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=", "bq": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+", "bk": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4="};
-const ARCQ = { dec: 'Hvilket tiår?', artist: 'Hvem er artisten?', title: 'Hva heter låta?' };
+const ARCQ = { dec: 'Hvilket tiår?', artist: 'Hvem er artisten?', title: 'Hva heter låta?', traits: 'Hvilke kjennetegn passer?' };
 function arcOptions(n, type, k){
   const s = S(n);
   if (type === 'dec') {
@@ -1394,7 +1412,7 @@ const RULES = {
       'Riktig svar: brikken din blir satt i ruta. Feil svar: du mister trekket, og den andre spiller.',
       'Det spilles fem runder. Annenhver runde er det den andre som begynner.'
     ],
-    points: 'Mot maskinen: 100 poeng per riktig svar, 300 for vunnet runde, 100 for uavgjort og 500 ekstra hvis du vinner flest runder.'
+    points: 'Mot maskinen: 100 poeng per riktig svar, 300 for vunnet runde, 100 for uavgjort og 500 ekstra hvis du vinner flest runder. På vanskelig blir rundepoengene doblet.'
   },
   chess: {
     lead: 'Vanlig sjakk, men med låtspørsmål på er hvert trekk et spørsmål om en låt.',
@@ -1431,14 +1449,14 @@ function gxStart(){
   const m = G.M;
   $('gbody').hidden = true; const box = $('gx'); box.hidden = false; box.className = 'gx gx-' + m.game; box.innerHTML = '';
   const modes = m.game === 'chess' ? [['cpu', 'Mot maskinen', 'Teller på topplista'], ['local', 'To spillere her', 'Bytt på samme skjerm'], ['on2', 'Online 1 mot 1', 'Hver på sin skjerm'], ['on4', 'Online 2 mot 2', 'To lag, fire skjermer']]
-    : m.game === 'ttt' ? [['cpu', 'Mot maskinen', 'Teller på topplista'], ['local', 'To spillere her', 'Bytt på samme skjerm']] : null;
+    : m.game === 'ttt' ? [['cpu', 'Mot maskinen: lett', 'Maskinen bommer av og til'], ['cpuh', 'Mot maskinen: vanskelig', 'Spiller perfekt, dobbel bonus'], ['local', 'To spillere her', 'Bytt på samme skjerm']] : null;
   box.innerHTML = `<div class="gi"><div class="gi-art">${GTHUMB[m.game]}</div><div class="gi-body"><h2>${m.name}</h2>${rulesHTML(m.game)}
     ${modes ? `<h3>Velg hvordan du vil spille</h3><div class="gi-modes">${modes.map(([k, a, b]) => `<button data-k="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}</div>
       ${m.game === 'chess' ? '<label class="gi-quiz"><input type="checkbox" id="giQuiz" checked><span>Låtspørsmål før hvert trekk (mot andre)</span></label>' : ''}`
       : '<button class="gi-start" id="giStart">Start</button>'}</div></div>`;
   anim(box.firstChild, [{opacity:0, transform:'translateY(20px)'},{opacity:1, transform:'none'}], {duration:420, easing:'cubic-bezier(.2,1.2,.35,1)'});
   const go = k => {
-    box.innerHTML = ''; G.mp = k !== 'cpu';
+    box.innerHTML = ''; G.mp = k !== 'cpu' && k !== 'cpuh';
     if (m.game === 'stack') X = stackGame(box);
     else if (m.game === 'ttt') X = tttGame(box, k);
     else if (k === 'on2' || k === 'on4') X = chessOnline(box, k === 'on4' ? 4 : 2, $('giQuiz') ? $('giQuiz').checked : true);
@@ -1471,11 +1489,11 @@ function gxBar(title){ return `<div class="gxbar"><b>${title}</b><button class="
 // A question card slides up over the game. Resolves { ok, type }.
 function gxAsk(host, n, intro){
   return new Promise(res => {
-    const type = ['dec', 'artist', 'title'][Math.floor(Math.random() * 3)];
-    const opts = arcOptions(n, type, 3);
+    const type = ['dec', 'artist', 'title', 'traits'][Math.floor(Math.random() * 4)];
+    const opts = type === 'traits' ? traitOptions(n).map(k => ({ ok: k === n, label: '', html: `<ul>${S(k).k.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` })) : arcOptions(n, type, 3);
     const el = document.createElement('div'); el.className = 'gxq';
     el.innerHTML = `<div class="gxq-c"><div class="gxq-top"><span class="gxq-eq"><i></i><i></i><i></i><i></i></span><span>${intro || 'Hør på låta'}</span><button class="gxq-re" aria-label="Spill låta fra start"><svg viewBox="0 0 256 256"><path d="M228 128a100 100 0 0 1-98.7 100H128a99.4 99.4 0 0 1-68.6-27.3 12 12 0 0 1 16.5-17.4A76 76 0 1 0 74.3 74.3L68 80h20a12 12 0 0 1 0 24H40a12 12 0 0 1-12-12V44a12 12 0 0 1 24 0v18.9l5.9-5.9A100 100 0 0 1 228 128z"/></svg></button></div>
-      <h3>${ARCQ[type]}</h3><div class="gxq-o">${opts.map((o, i) => `<button data-i="${i}"><kbd>${i + 1}</kbd>${esc(o.label)}</button>`).join('')}</div><p class="gxq-r" hidden></p></div>`;
+      <h3>${ARCQ[type]}</h3><div class="gxq-o${type === 'traits' ? ' tr' : ''}">${opts.map((o, i) => `<button data-i="${i}"><kbd>${i + 1}</kbd>${o.html || esc(o.label)}</button>`).join('')}</div><p class="gxq-r" hidden></p></div>`;
     host.appendChild(el);
     anim(el, [{opacity:0},{opacity:1}], {duration:200});
     anim(el.firstChild, [{transform:'translateY(60px) scale(.96)', opacity:0},{transform:'none', opacity:1}], {duration:420, easing:'cubic-bezier(.2,1.25,.35,1)'});
@@ -1487,9 +1505,12 @@ function gxAsk(host, n, intro){
       const ok = opts[i].ok, s = S(n);
       btns.forEach((b, j) => { b.disabled = true; if (opts[j].ok) b.classList.add('ok'); else if (j === i) b.classList.add('no'); });
       const r = el.querySelector('.gxq-r'); r.hidden = false; r.className = 'gxq-r ' + (ok ? 'ok' : 'no');
-      r.innerHTML = `<b>${ok ? 'Riktig!' : 'Feil.'}</b> ${esc(s.t)}, ${esc(s.a)} (${s.y})`;
+      r.innerHTML = `<b>${ok ? 'Riktig!' : 'Feil.'}</b> ${esc(s.t)}, ${esc(s.a)} (${s.y}, ${DNAME[s.d]})<small>Kjennetegn: ${s.k.map(esc).join(', ')}</small>`;
       if (!ok) { shake(el.firstChild); } else { notesFrom(btns[i], 8); anim(btns[i], [{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], {duration:300}); }
-      setTimeout(() => { anim(el, [{opacity:1},{opacity:0}], {duration:220}); setTimeout(() => { el.remove(); res({ ok, type }); }, 200); }, ok ? 1100 : 1900);
+      let gone = false;
+      const finish = () => { if (gone) return; gone = true; anim(el, [{opacity:1},{opacity:0}], {duration:200}); setTimeout(() => { el.remove(); res({ ok, type }); }, 190); };
+      setTimeout(finish, ok ? 1500 : 3400);
+      setTimeout(() => { el.onclick = finish; r.insertAdjacentHTML('beforeend', '<em>Trykk for å gå videre</em>'); }, 350);
     };
     btns.forEach((b, i) => b.onclick = () => pick(i));
     const kd = e => { const k = parseInt(e.key, 10); if (k >= 1 && k <= btns.length) { e.preventDefault(); e.stopPropagation(); pick(k - 1); } };
@@ -1618,96 +1639,119 @@ function stackGame(box){
 
 /* ===================== Bondesjakk ===================== */
 function tttGame(box, mode){
-  const ROUNDS = 5, local = mode === 'local';
-  const T = { b: Array(9).fill(''), round: 1, sc: [0, 0], busy: false, dead: false, turn: 'X' };
+  const ROUNDS = 5, local = mode === 'local', hard = mode === 'cpuh';
+  const T = { b: Array(9).fill(''), round: 1, sc: [0, 0], busy: true, dead: false, turn: 'X', timers: [] };
   const names = local ? ['Spiller 1', 'Spiller 2'] : ['Du', 'Maskinen'];
-  const xMark = (sz = 100) => `<svg viewBox="0 0 100 100" class="mk mx"><g class="sh"><path d="M24 24 76 76M76 24 24 76"/></g><g class="fg"><path pathLength="1" d="M24 24 76 76"/><path pathLength="1" d="M76 24 24 76"/></g></svg>`;
+  const later = (fn, ms) => { const t = setTimeout(() => { if (!T.dead) fn(); }, ms); T.timers.push(t); return t; };
+  const sleep = ms => new Promise(r => later(r, ms));
+  const xMark = () => `<svg viewBox="0 0 100 100" class="mk mx"><g class="sh"><path d="M24 24 76 76M76 24 24 76"/></g><g class="fg"><path pathLength="1" d="M24 24 76 76"/><path pathLength="1" d="M76 24 24 76"/></g></svg>`;
   const oMark = () => `<svg viewBox="0 0 100 100" class="mk mo"><g class="sh"><circle cx="50" cy="50" r="27"/></g><g class="fg"><circle pathLength="1" cx="50" cy="50" r="27" transform="rotate(-90 50 50)"/></g></svg>`;
   box.innerHTML = `${gxBar('Bondesjakk')}<div class="tt">
-    <div class="tt-top"><div class="tt-p" id="ttP0">${xMark()}<span>${names[0]}</span><b id="ttS0">0</b></div>
-      <div class="tt-r"><span id="ttRound">Runde 1 av ${ROUNDS}</span><div class="tt-dots">${'<i></i>'.repeat(ROUNDS)}</div></div>
-      <div class="tt-p o" id="ttP1"><b id="ttS1">0</b><span>${names[1]}</span>${oMark()}</div></div>
+    <div class="tt-top"><div class="tt-p" id="ttP0"><span class="tt-ic">${xMark()}</span><span class="tt-nm">${names[0]}</span><b id="ttS0">0</b></div>
+      <div class="tt-r"><span id="ttRound">Runde 1 av ${ROUNDS}</span>${hard ? '<small class="tt-lvl">Vanskelig</small>' : ''}<div class="tt-dots" id="ttDots">${'<i></i>'.repeat(ROUNDS)}</div></div>
+      <div class="tt-p o" id="ttP1"><b id="ttS1">0</b><span class="tt-nm">${names[1]}</span><span class="tt-ic">${oMark()}</span></div></div>
     <div class="tt-paper"><div class="tt-board" id="ttB">${T.b.map((_, i) => `<button class="tt-c" data-i="${i}" aria-label="Rute ${i + 1}"></button>`).join('')}
       <svg class="tt-grid" viewBox="0 0 300 300"><g class="gsh"><path d="M100 14V286M200 14V286M14 100H286M14 200H286"/></g><g class="gfg"><path pathLength="1" d="M100 14V286"/><path pathLength="1" d="M200 14V286"/><path pathLength="1" d="M14 100H286"/><path pathLength="1" d="M14 200H286"/></g></svg>
       <svg class="tt-win" viewBox="0 0 300 300"><path id="ttWin" pathLength="1" d=""/></svg></div></div>
-    <div class="tt-status" id="ttSt"></div></div>`;
+    <div class="tt-status" id="ttSt"></div>
+    <p class="tt-tip" id="ttTip"></p></div>`;
   box.querySelector('.gxhelp').onclick = gxHelp;
   const wrap = box.querySelector('.tt-paper'), board = $('ttB'), cells = [...board.querySelectorAll('.tt-c')];
-  board.querySelectorAll('.gfg path').forEach((p, i) => anim(p, [{strokeDashoffset:1},{strokeDashoffset:0}], {duration:420, delay:i * 120, easing:'cubic-bezier(.5,0,.3,1)', fill:'backwards'}));
+  // draw a stroke without the round-cap dot that shows before the line starts
+  const draw = (el, delay = 0, dur = 300) => anim(el, [{strokeDashoffset:1, opacity:0},{strokeDashoffset:.97, opacity:1, offset:.04},{strokeDashoffset:0, opacity:1}], {duration:dur, delay, easing:'cubic-bezier(.5,0,.3,1)', fill:'backwards'});
+  board.querySelectorAll('.gfg path').forEach((p, i) => draw(p, i * 110, 420));
   const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   const win = (b, p) => LINES.find(l => l.every(i => b[i] === p));
   const status = (html, cls = '') => { const s = $('ttSt'); s.className = 'tt-status ' + cls; s.innerHTML = html; };
-  const whoIdx = p => p === 'X' ? 0 : 1;
+  const idx = p => p === 'X' ? 0 : 1;
+  const TIPS = ['Midten er den sterkeste ruta. Den er med i fire mulige rekker.', 'Hjørnene er nest best. De er med i tre rekker hver.', 'Se alltid etter om motstanderen har to på rad før du velger.',
+    'Lag en gaffel: to rekker med to på rad samtidig. Da kan den andre bare stoppe én.', 'Svarer du feil, mister du trekket. Vit hvilken rute du vil ha før du svarer.'];
+  const tip = () => { $('ttTip').textContent = 'Tips: ' + TIPS[(T.round - 1) % TIPS.length]; };
   function setTurn(p){
     T.turn = p; $('ttP0').classList.toggle('on', p === 'X'); $('ttP1').classList.toggle('on', p === 'O');
-    board.classList.toggle('mine', local || p === 'X'); board.dataset.turn = p;
-    if (local) status(`<b>${names[whoIdx(p)]}</b> sin tur (${p === 'X' ? 'kryss' : 'ring'}). Velg en rute.`);
-    else if (p === 'X') status('<b>Din tur.</b> Velg en rute.'); else status('Maskinen tenker <span class="dots"><i></i><i></i><i></i></span>', 'think');
+    const mine = local || p === 'X'; board.classList.toggle('mine', mine); board.dataset.turn = p;
+    if (local) status(`<b>${names[idx(p)]}</b> sin tur med ${p === 'X' ? 'kryss' : 'ring'}. Velg en rute.`, 'go');
+    else if (mine) status('<b>Din tur.</b> Velg en rute.', 'go'); else status('Maskinen tenker <span class="dots"><i></i><i></i><i></i></span>', 'think');
+    T.busy = !mine;
   }
   function put(i, p){
     T.b[i] = p; cells[i].innerHTML = p === 'X' ? xMark() : oMark();
-    cells[i].querySelectorAll('.fg path, .fg circle').forEach((el, k) => anim(el, [{strokeDashoffset:1},{strokeDashoffset:0}], {duration:300, delay:k * 170, easing:'cubic-bezier(.5,0,.3,1)', fill:'backwards'}));
-    anim(cells[i].querySelector('.sh'), [{opacity:0},{opacity:1}], {duration:300, delay:200, fill:'backwards'});
+    cells[i].querySelectorAll('.fg path, .fg circle').forEach((el, k) => draw(el, k * 160));
+    anim(cells[i].querySelector('.sh'), [{opacity:0},{opacity:1}], {duration:260, delay:180, fill:'backwards'});
   }
-  function cpuMove(){
+  // minimax for the hard computer; the easy one wins and blocks, but sometimes misses
+  function score(b, p, depth){
+    const o = p === 'O' ? 'X' : 'O';
+    if (win(b, 'O')) return 10 - depth; if (win(b, 'X')) return depth - 10; if (b.every(v => v)) return 0;
+    const vals = b.map((v, i) => v ? null : i).filter(i => i != null).map(i => { b[i] = p; const v = score(b, o, depth + 1); b[i] = ''; return v; });
+    return p === 'O' ? Math.max(...vals) : Math.min(...vals);
+  }
+  function cpuPick(){
     const free = T.b.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+    if (hard) { let best = -99, pick = []; for (const i of free) { const b = T.b.slice(); b[i] = 'O'; const v = score(b, 'X', 1); if (v > best) { best = v; pick = [i]; } else if (v === best) pick.push(i); } return pick[Math.floor(Math.random() * pick.length)]; }
     const tryFor = p => free.find(i => { const b = T.b.slice(); b[i] = p; return win(b, p); });
-    let i = tryFor('O'); if (i == null && Math.random() < .85) i = tryFor('X');
-    if (i == null && Math.random() < .7) i = [4, 0, 2, 6, 8].find(k => !T.b[k]);
-    if (i == null) i = free[Math.floor(Math.random() * free.length)];
-    put(i, 'O');
+    let i = tryFor('O'); if (i == null && Math.random() < .8) i = tryFor('X');
+    if (i == null && Math.random() < .6) i = [4, 0, 2, 6, 8].find(k => !T.b[k]);
+    return i ?? free[Math.floor(Math.random() * free.length)];
   }
   function drawWin(l){
     const c = i => [50 + (i % 3) * 100, 50 + Math.floor(i / 3) * 100], [a, b] = [c(l[0]), c(l[2])];
     const dx = (b[0] - a[0]) * .14, dy = (b[1] - a[1]) * .14;
-    const p = $('ttWin'); p.setAttribute('d', `M${a[0] - dx} ${a[1] - dy}L${b[0] + dx} ${b[1] + dy}`);
-    anim(p, [{strokeDashoffset:1},{strokeDashoffset:0}], {duration:450, easing:'cubic-bezier(.5,0,.3,1)', fill:'both'});
+    const p = $('ttWin'); p.getAnimations().forEach(x => x.cancel()); p.style.opacity = 1;
+    p.setAttribute('d', `M${a[0] - dx} ${a[1] - dy}L${b[0] + dx} ${b[1] + dy}`);
+    anim(p, [{strokeDashoffset:1, opacity:0},{strokeDashoffset:.97, opacity:1, offset:.04},{strokeDashoffset:0, opacity:1}], {duration:450, easing:'cubic-bezier(.5,0,.3,1)', fill:'both'});
   }
+  // returns true when the round is over
   function check(){
     const w = win(T.b, 'X') || win(T.b, 'O');
     if (!w && !T.b.every(v => v)) return false;
-    T.busy = true; board.classList.remove('mine');
+    T.busy = true; board.classList.remove('mine'); $('ttP0').classList.remove('on'); $('ttP1').classList.remove('on');
     const who = w ? T.b[w[0]] : null;
-    if (w) { drawWin(w); w.forEach(i => cells[i].classList.add('won')); }
-    $('ttRound').nextElementSibling.children[T.round - 1].className = who ? (who === 'X' ? 'x' : 'o') : 'd';
-    if (who) { T.sc[whoIdx(who)]++; const el = $('ttS' + whoIdx(who)); el.textContent = T.sc[whoIdx(who)]; anim(el, [{transform:'scale(1.6)'},{transform:'scale(1)'}], {duration:400, easing:'cubic-bezier(.3,1.6,.5,1)'}); }
-    if (who === 'X' && !local) { gxAdd(300); status('<b>Du vant runden!</b> +300', 'good'); confetti(60); }
-    else if (who === 'O' && !local) status('<b>Maskinen vant runden.</b>', 'bad');
-    else if (who) { status(`<b>${names[whoIdx(who)]} vant runden!</b>`, 'good'); confetti(50); }
-    else { gxAdd(100); status(`<b>Uavgjort.</b>${local ? '' : ' +100'}`); }
-    setTimeout(() => {
-      if (T.dead) return;
-      if (T.round >= ROUNDS) {
-        stopSong();
-        const txt = T.sc[0] === T.sc[1] ? 'Uavgjort' : (local ? names[T.sc[0] > T.sc[1] ? 0 : 1] + ' vant' : T.sc[0] > T.sc[1] ? 'Du vant' : 'Maskinen vant');
-        status(`<b>Ferdig! ${txt}, ${T.sc[0]} mot ${T.sc[1]}.</b>`, 'good');
-        if (!local && T.sc[0] > T.sc[1]) { gxAdd(500); confetti(120); }
-        return gxEnd(2200);
-      }
-      T.round++; T.b.fill(''); cells.forEach(c => { c.innerHTML = ''; c.classList.remove('won'); }); $('ttWin').setAttribute('d', '');
-      $('ttRound').textContent = `Runde ${T.round} av ${ROUNDS}`;
-      T.busy = false; const first = T.round % 2 ? 'X' : 'O'; setTurn(first);
-      if (first === 'O' && !local) { T.busy = true; setTimeout(() => { if (!T.dead) { cpuMove(); T.busy = false; if (!check()) setTurn('X'); } }, 800); }
-    }, 2100);
+    if (w) { drawWin(w); w.forEach(i => cells[i].classList.add('won')); cells.forEach((c, i) => { if (!w.includes(i)) c.classList.add('dim'); }); }
+    $('ttDots').children[T.round - 1].className = who ? who.toLowerCase() : 'd';
+    if (who) { const k = idx(who); T.sc[k]++; const el = $('ttS' + k); el.textContent = T.sc[k]; anim(el, [{transform:'scale(1.7)'},{transform:'scale(1)'}], {duration:420, easing:'cubic-bezier(.3,1.6,.5,1)'}); }
+    if (local) { if (who) { status(`<b>${names[idx(who)]} vant runden!</b>`, 'good'); confetti(50); } else status('<b>Uavgjort.</b>'); }
+    else if (who === 'X') { gxAdd(hard ? 600 : 300); status(`<b>Du vant runden!</b> +${hard ? 600 : 300}`, 'good'); confetti(60); }
+    else if (who === 'O') status('<b>Maskinen vant runden.</b>', 'bad');
+    else { gxAdd(hard ? 200 : 100); status(`<b>Uavgjort.</b> +${hard ? 200 : 100}`); }
+    later(nextRound, 2300);
     return true;
   }
+  async function nextRound(){
+    if (T.round >= ROUNDS) {
+      stopSong();
+      const [a, b] = T.sc, txt = a === b ? 'Uavgjort' : local ? names[a > b ? 0 : 1] + ' vant' : a > b ? 'Du vant' : 'Maskinen vant';
+      status(`<b>Ferdig! ${txt}, ${a} mot ${b}.</b>`, a > b || local ? 'good' : a < b ? 'bad' : '');
+      if (!local && a > b) { gxAdd(hard ? 1000 : 500); confetti(120); }
+      return gxEnd(2400);
+    }
+    // clear the board smoothly before the next round
+    const marks = board.querySelectorAll('.mk'); marks.forEach(m => anim(m, [{opacity:1, transform:'scale(1)'},{opacity:0, transform:'scale(.6)'}], {duration:240, easing:'ease-in', fill:'forwards'}));
+    anim($('ttWin'), [{opacity:1},{opacity:0}], {duration:240, fill:'forwards'});
+    await sleep(260);
+    T.round++; T.b.fill(''); cells.forEach(c => { c.innerHTML = ''; c.classList.remove('won', 'dim', 'pick'); }); $('ttWin').setAttribute('d', '');
+    $('ttRound').textContent = `Runde ${T.round} av ${ROUNDS}`; pop($('ttRound')); tip();
+    const first = T.round % 2 ? 'X' : 'O'; setTurn(first);
+    if (first === 'O' && !local) { await sleep(800); cpuTurn(); }
+  }
+  function cpuTurn(){ put(cpuPick(), 'O'); if (!check()) later(() => setTurn('X'), 350); }
   cells.forEach((c, i) => c.onclick = async () => {
-    if (T.busy || T.b[i] || T.dead || (!local && T.turn !== 'X')) return;
+    if (T.busy || T.b[i] || T.dead) return;
     const p = T.turn; T.busy = true; c.classList.add('pick'); board.classList.remove('mine');
+    status(`Svar på spørsmålet for å sette ${p === 'X' ? 'krysset' : 'ringen'} <span class="dots"><i></i><i></i><i></i></span>`, 'think');
     const n = gxSong();
-    const r = await gxAsk(wrap, n, local ? `${names[whoIdx(p)]}: svar riktig for å sette ${p === 'X' ? 'krysset' : 'ringen'}` : 'Svar riktig for å sette krysset');
+    const r = await gxAsk(wrap, n, local ? `${names[idx(p)]}: svar riktig for å sette ${p === 'X' ? 'krysset' : 'ringen'}` : 'Svar riktig for å sette krysset');
     if (T.dead) return;
     c.classList.remove('pick');
     gxScore(r.ok, n, r.type, 100);
-    if (r.ok) put(i, p); else status(`<b>Feil svar.</b> ${local ? names[whoIdx(p)] : 'Du'} mistet trekket.`, 'bad');
-    if (r.ok && check()) return;
-    await wait(r.ok ? 500 : 1100); if (T.dead) return;
-    if (local) { T.busy = false; setTurn(p === 'X' ? 'O' : 'X'); return; }
-    setTurn('O'); await wait(800); if (T.dead) return;
-    cpuMove(); if (!check()) { T.busy = false; setTurn('X'); }
+    if (r.ok) { put(i, p); if (check()) return; }
+    else status(`<b>Feil svar.</b> ${local ? names[idx(p)] : 'Du'} mistet trekket.`, 'bad');
+    await sleep(r.ok ? 450 : 1200);
+    if (local) return setTurn(p === 'X' ? 'O' : 'X');
+    setTurn('O'); await sleep(750); cpuTurn();
   });
-  setTurn('X');
-  return { stop(){ T.dead = true; } };
+  tip(); later(() => setTurn('X'), 500); status('Gjør klar brettet …');
+  return { stop(){ T.dead = true; T.timers.forEach(clearTimeout); } };
 }
 
 /* ===================== Låtsjakk ===================== */
