@@ -538,7 +538,8 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .hall h2{margin:0;font-weight:800;font-stretch:75%;font-size:clamp(34px,9vw,58px);line-height:.9;letter-spacing:-.02em}
 .hall>p{margin:8px 0 16px;font-size:16px;opacity:.88;max-width:34em;line-height:1.4}
 .games{display:grid;grid-template-columns:1fr;gap:16px}
-@media (min-width:640px){.games{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:640px){.games{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.games{grid-template-columns:repeat(4,1fr)}}
 .gcard{position:relative;display:flex;flex-direction:column;text-align:left;border-radius:20px;overflow:hidden;background:#fff;color:#14166b;box-shadow:0 6px 0 rgba(0,0,0,.2),0 18px 34px rgba(8,12,70,.35);transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
 .gcard:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(0,0,0,.2),0 26px 40px rgba(8,12,70,.4)}
 .gcard:active{transform:scale(.98)}
@@ -692,6 +693,29 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 }
 @media (max-width:479px){ .tt-nm{display:none} .tt-top{padding:8px} .tt-p{gap:6px;padding:6px 8px} }
 .tt-lvl{font-size:11px;font-weight:800;padding:1px 7px;border-radius:99px;background:#a8283a}
+.wd{width:min(100%,520px);display:flex;flex-direction:column;align-items:center;gap:10px}
+.wd-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:16px;background:var(--deep);font-weight:700;font-size:14px}
+.wd-re{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:#f4b400;color:#14166b;font-weight:800;font-size:13px}
+.wd-re svg{width:14px;height:14px;fill:#14166b}
+.wd-hint{text-align:center;font-size:15px;line-height:1.4}
+.wd-hint b{color:#f4b400}
+.wd-board{--len:5;display:grid;gap:6px;width:min(100%,calc(var(--len) * 62px),calc((100svh - 460px) * var(--len) / 6 + 30px));min-width:min(100%,calc(var(--len) * 40px))}
+.wd-row{display:grid;grid-template-columns:repeat(var(--len),1fr);gap:6px}
+.wd-row span{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);font-weight:800;font-size:clamp(20px,6vw,30px);text-transform:uppercase;transition:background .15s,box-shadow .15s;backface-visibility:hidden}
+.wd-row span.in{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.wd-row span.ok{background:#2fa35a;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.wd-row span.near{background:#f4b400;color:#14166b;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.wd-row span.no{background:#3a4180;box-shadow:none;color:rgba(255,255,255,.75)}
+.wd-msg{min-height:44px;width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:10px 14px;border-radius:14px;background:var(--deep);font-size:14.5px}
+.wd-msg.good{background:#2fa35a}.wd-msg.bad{background:#a8283a}
+.wd-msg span{font-size:14px}.wd-msg small{font-size:12.5px;opacity:.85;line-height:1.35}
+.wd-msg button{margin-top:8px;padding:10px 18px;border-radius:12px;background:#fff;color:#14166b;font-weight:800;font-size:15px}
+.wd-kb{width:100%;display:flex;flex-direction:column;gap:6px;user-select:none}
+.wd-kb div{display:flex;gap:4px;justify-content:center}
+.wd-kb button{flex:1;max-width:42px;height:clamp(42px,6svh,54px);border-radius:8px;background:rgba(255,255,255,.2);font-weight:800;font-size:15px;transition:background .3s}
+.wd-kb button.wide{flex:1.6;max-width:68px;font-size:13px}
+.wd-kb button:active{transform:scale(.94)}
+.wd-kb button.ok{background:#2fa35a}.wd-kb button.near{background:#f4b400;color:#14166b}.wd-kb button.no{background:#232a6e;color:rgba(255,255,255,.45)}
 .tt-status{min-height:44px;display:block;text-align:center;padding:10px 14px;border-radius:14px;background:var(--deep);font-size:15px}
 .tt-status.good,.cx-status.good{background:#2fa35a}
 .tt-status.bad,.cx-status.bad{background:#a8283a}
@@ -935,6 +959,7 @@ const MODES = [
   { id:'lyn', name:'Lynrunde', sub:'60 sekunder. Alt blandet. Svar på rad gir dobbel poeng.', c:'#8545c7', icon:'bolt', kind:'quiz', types:['dec', 'artist', 'title', 'traits'], timer:60, time:12, clip:15, light:true },
   { id:'stabel', name:'Stabelen', sub:'Bygg tårnet så høyt du kan. Riktig svar om låta gjør blokka hel igjen.', tags:['Alene'], c:'#a98bd8', kind:'arcade', game:'stack', arc:true },
   { id:'bondesjakk', name:'Bondesjakk', sub:'Tre på rad. Du får bare sette krysset ditt hvis du svarer riktig om låta.', tags:['Mot maskinen','2 spillere'], c:'#34a85a', kind:'arcade', game:'ttt', arc:true },
+  { id:'ordet', name:'Låtordet', sub:'Wordle med låtene: gjett ordet fra tittelen eller artisten mens låta spilles.', tags:['Alene','Ordspill'], c:'#2fa35a', kind:'arcade', game:'word', arc:true },
   { id:'sjakk', name:'Låtsjakk', sub:'Ekte sjakk der hvert trekk koster et riktig svar om en låt.', tags:['Mot maskinen','2 spillere','Online 1 mot 1','2 mot 2'], c:'#769656', kind:'arcade', game:'chess', arc:true },
   { id:'overlev', name:'Overlevelse', sub:'Tre liv. Det blir vanskeligere jo lenger du kommer.', c:'#38a854', icon:'heart', kind:'quiz', types:['dec', 'artist', 'title', 'traits'], lives:3, time:20, clip:25, light:true }
 ];
@@ -1414,6 +1439,17 @@ const RULES = {
     ],
     points: 'Mot maskinen: 100 poeng per riktig svar, 300 for vunnet runde, 100 for uavgjort og 500 ekstra hvis du vinner flest runder. På vanskelig blir rundepoengene doblet.'
   },
+  word: {
+    lead: 'Som Wordle, men ordet er gjemt i låta som spilles.',
+    steps: [
+      'En låt spilles. Over brettet står det om ordet er fra tittelen eller artistnavnet, og hvor mange bokstaver det har.',
+      'Skriv et ord og trykk Gjett. Du har seks forsøk.',
+      'Grønn: riktig bokstav på riktig plass. Gul: bokstaven er med, men et annet sted. Mørk: bokstaven er ikke med.',
+      'Etter hvert ord får du se låta, artisten, året og kjennetegnene, og et bonusspørsmål om samme låt.',
+      'Det er fem låter per spill. Trykk Hør igjen for å høre låta fra start.'
+    ],
+    points: '100 poeng for riktig ord, pluss 60 for hvert forsøk du har igjen, og 50 eller mer for riktig bonussvar.'
+  },
   chess: {
     lead: 'Vanlig sjakk, men med låtspørsmål på er hvert trekk et spørsmål om en låt.',
     steps: [
@@ -1458,6 +1494,7 @@ function gxStart(){
   const go = k => {
     box.innerHTML = ''; G.mp = k !== 'cpu' && k !== 'cpuh';
     if (m.game === 'stack') X = stackGame(box);
+    else if (m.game === 'word') X = wordGame(box);
     else if (m.game === 'ttt') X = tttGame(box, k);
     else if (k === 'on2' || k === 'on4') X = chessOnline(box, k === 'on4' ? 4 : 2, $('giQuiz') ? $('giQuiz').checked : true);
     else X = chessGame(box, k, k === 'cpu' ? true : ($('giQuiz') ? $('giQuiz').checked : true));
@@ -1752,6 +1789,98 @@ function tttGame(box, mode){
   });
   tip(); later(() => setTurn('X'), 500); status('Gjør klar brettet …');
   return { stop(){ T.dead = true; T.timers.forEach(clearTimeout); } };
+}
+
+/* ===================== Låtordet: Wordle med låtene ===================== */
+const WORDS = { 1:['BERRY','a'], 2:['CLOCK','t'], 3:['CASH','a'], 4:['ELVIS','a'], 5:['BEATLES','a'], 6:['RESPECT','t'], 7:['HENDRIX','a'], 8:['DYLAN','a'], 9:['PEPPER','t'],
+  10:['HEAVEN','t'], 11:['QUEEN','a'], 12:['STARMAN','t'], 13:['ABBA','a'], 14:['PISTOLS','a'], 15:['EUROPE','a'], 16:['AHA','a'], 17:['JACKSON','a'], 18:['MADONNA','a'],
+  19:['WORLD','t'], 20:['VANILLA','a'], 21:['NIRVANA','a'], 22:['BOYS','a'], 23:['WANNABE','t'], 24:['OASIS','a'], 25:['BRITNEY','a'], 26:['KANYE','a'], 27:['AVICII','a'],
+  28:['SWIFT','a'], 29:['JUDE','t'], 30:['SMITHS','a'], 31:['MARTIN','a'], 32:['EMPIRE','t'], 33:['GRENADE','t'], 34:['BUNII','a'] };
+function wordGame(box){
+  const ROUNDS = 5, TRIES = 6;
+  const W = { round: 0, n: null, ans: '', row: 0, cur: '', done: false, dead: false, busy: false, keys: {}, timers: [] };
+  const later = (fn, ms) => { const t = setTimeout(() => { if (!W.dead) fn(); }, ms); W.timers.push(t); };
+  const KB = ['QWERTYUIOPÅ', 'ASDFGHJKLØÆ', '⏎ZXCVBNM⌫'];
+  box.innerHTML = `${gxBar('Låtordet')}<div class="wd">
+    <div class="wd-top"><span id="wdRound">Låt 1 av ${ROUNDS}</span><div class="tt-dots" id="wdDots">${'<i></i>'.repeat(ROUNDS)}</div><button class="wd-re" id="wdRe" aria-label="Spill låta fra start"><svg viewBox="0 0 256 256"><path d="M228 128a100 100 0 0 1-98.7 100H128a99.4 99.4 0 0 1-68.6-27.3 12 12 0 0 1 16.5-17.4A76 76 0 1 0 74.3 74.3L68 80h20a12 12 0 0 1 0 24H40a12 12 0 0 1-12-12V44a12 12 0 0 1 24 0v18.9l5.9-5.9A100 100 0 0 1 228 128z"/></svg>Hør igjen</button></div>
+    <div class="wd-hint" id="wdHint"></div>
+    <div class="wd-board" id="wdB"></div>
+    <div class="wd-msg" id="wdMsg"></div>
+    <div class="wd-kb" id="wdKb">${KB.map(r => `<div>${[...r].map(k => `<button data-k="${k}" class="${k === '⏎' || k === '⌫' ? 'wide' : ''}">${k === '⏎' ? 'Gjett' : k}</button>`).join('')}</div>`).join('')}</div></div>`;
+  box.querySelector('.gxhelp').onclick = gxHelp;
+  $('wdRe').onclick = () => restartClip();
+  const board = $('wdB'), msg = (t, cls = '') => { const m = $('wdMsg'); m.className = 'wd-msg ' + cls; m.innerHTML = t; };
+  const tiles = r => [...board.children[r].children];
+  function start(){
+    W.round++; if (W.round > ROUNDS) return finish();
+    if (!G.deck || !G.deck.length) G.deck = smartDeck(34);
+    W.n = G.deck.shift(); G.qi++; W.ans = WORDS[W.n][0]; W.row = 0; W.cur = ''; W.done = false; W.keys = {};
+    const len = W.ans.length, from = WORDS[W.n][1] === 'a' ? 'artistnavnet' : 'tittelen';
+    $('wdRound').textContent = `Låt ${W.round} av ${ROUNDS}`;
+    $('wdHint').innerHTML = `Hør på låta. Ordet er fra <b>${from}</b> og har <b>${len} bokstaver</b>.`;
+    board.style.setProperty('--len', len);
+    board.innerHTML = Array.from({ length: TRIES }, () => `<div class="wd-row">${'<span></span>'.repeat(len)}</div>`).join('');
+    board.querySelectorAll('span').forEach((s, i) => anim(s, [{transform:'scale(.6)', opacity:0},{transform:'none', opacity:1}], {duration:260, delay:(i % len) * 30 + Math.floor(i / len) * 40, easing:'cubic-bezier(.3,1.5,.5,1)', fill:'backwards'}));
+    $('wdKb').querySelectorAll('button').forEach(b => b.className = b.dataset.k === '⏎' || b.dataset.k === '⌫' ? 'wide' : '');
+    msg('Skriv et ord og trykk Gjett.');
+    playSong(W.n, { clip: 29, random: false });
+    W.busy = false;
+  }
+  function paint(){ tiles(W.row).forEach((t, i) => { const ch = W.cur[i] || ''; if (t.textContent !== ch) { t.textContent = ch; t.classList.toggle('in', !!ch); if (ch) anim(t, [{transform:'scale(1.12)'},{transform:'none'}], {duration:120}); } }); }
+  function score(guess){
+    const a = [...W.ans], g = [...guess], res = Array(a.length).fill('no'), left = {};
+    a.forEach((c, i) => { if (g[i] === c) res[i] = 'ok'; else left[c] = (left[c] || 0) + 1; });
+    g.forEach((c, i) => { if (res[i] !== 'ok' && left[c]) { res[i] = 'near'; left[c]--; } });
+    return res;
+  }
+  async function submit(){
+    const len = W.ans.length;
+    if (W.cur.length < len) { msg(`Ordet har ${len} bokstaver.`, 'bad'); shake(board.children[W.row]); return; }
+    W.busy = true;
+    const res = score(W.cur), ts = tiles(W.row), rank = { no: 0, near: 1, ok: 2 };
+    ts.forEach((t, i) => {
+      anim(t, [{transform:'rotateX(0)'},{transform:'rotateX(90deg)', offset:.5},{transform:'rotateX(0)'}], {duration:440, delay:i * 180, easing:'ease-in-out'});
+      later(() => { t.classList.add(res[i]); const k = W.cur[i], b = $('wdKb').querySelector(`[data-k="${k}"]`); if (b && (W.keys[k] == null || rank[res[i]] > W.keys[k])) { W.keys[k] = rank[res[i]]; b.className = res[i]; } }, i * 180 + 220);
+    });
+    await new Promise(r => later(r, len * 180 + 300));
+    const won = res.every(x => x === 'ok');
+    if (won || W.row === TRIES - 1) return endWord(won);
+    W.row++; W.cur = ''; W.busy = false; msg(`${TRIES - W.row} forsøk igjen.`);
+  }
+  async function endWord(won){
+    W.done = true; W.busy = true;
+    const s = S(W.n), tries = W.row + 1, pts = won ? 100 + (TRIES - tries) * 60 : 0;
+    $('wdDots').children[W.round - 1].className = won ? 'x' : 'o';
+    if (won) { tiles(W.row).forEach((t, i) => anim(t, [{transform:'none'},{transform:'translateY(-14px)'},{transform:'none'}], {duration:400, delay:i * 70, easing:'ease-out'})); notesFrom(board, 10); }
+    else { flashRed(); }
+    gxScore(won, W.n, WORDS[W.n][1] === 'a' ? 'artist' : 'title', pts);
+    msg(`<b>${won ? (tries === 1 ? 'Første forsøk!' : 'Riktig!') + ` +${pts}` : 'Ordet var ' + W.ans + '.'}</b><span>${esc(s.t)}, ${esc(s.a)} (${s.y}, ${DNAME[s.d]})</span><small>Kjennetegn: ${s.k.map(esc).join(', ')}</small><button id="wdNext">Bonusspørsmål</button>`, won ? 'good' : 'bad');
+    $('wdNext').onclick = async () => {
+      $('wdNext').remove();
+      const r = await gxAsk(box.querySelector('.wd'), W.n, 'Bonus om samme låt');
+      if (W.dead) return;
+      gxScore(r.ok, W.n, r.type, 50);
+      start();
+    };
+  }
+  function finish(){
+    stopSong(); W.busy = true;
+    const won = [...$('wdDots').children].filter(d => d.className === 'x').length;
+    msg(`<b>Ferdig! Du fant ${won} av ${ROUNDS} ord.</b>`, won >= 3 ? 'good' : '');
+    if (won === ROUNDS) confetti(140);
+    gxEnd(2200);
+  }
+  function key(k){
+    if (W.busy || W.done || W.dead) return;
+    if (k === '⏎' || k === 'ENTER') return submit();
+    if (k === '⌫' || k === 'BACKSPACE') { W.cur = W.cur.slice(0, -1); return paint(); }
+    if (/^[A-ZÆØÅ]$/.test(k) && W.cur.length < W.ans.length) { W.cur += k; paint(); }
+  }
+  $('wdKb').onclick = e => { const b = e.target.closest('button'); if (b) { b.blur(); key(b.dataset.k); } };
+  const kd = e => { if (view !== 'game' || document.querySelector('.gxq,.gi-pop') || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toUpperCase(); if (k === 'ENTER' || k === 'BACKSPACE' || /^[A-ZÆØÅ]$/.test(k)) { e.preventDefault(); key(k); } };
+  addEventListener('keydown', kd);
+  later(start, 300);
+  return { stop(){ W.dead = true; W.timers.forEach(clearTimeout); removeEventListener('keydown', kd); } };
 }
 
 /* ===================== Låtsjakk ===================== */
@@ -2134,6 +2263,10 @@ function chessFromHash(){
 }
 
 const GTHUMB = {
+  word: (() => { const rows = [['HEART','nnnnn'.split('')],['QUEEN','oknnok'.split('')],['QUEEN','ooooo'.split('')]], col = { o:'#2fa35a', n:'#3a4180', k:'#f4b400' };
+    const st = [['n','n','k','n','n'],['o','n','n','k','o'],['o','o','o','o','o']], words = ['HEART','QUOTE','QUEEN'];
+    return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="tbW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2339d6"/><stop offset="1" stop-color="#16228f"/></linearGradient></defs><rect width="320" height="200" fill="url(#tbW)"/>
+      ${words.map((w, r) => [...w].map((ch, c) => `<rect x="${62 + c * 40}" y="${30 + r * 48}" width="36" height="40" rx="7" fill="${col[st[r][c]]}"/><text x="${80 + c * 40}" y="${57 + r * 48}" text-anchor="middle" font-size="20" font-weight="800" fill="${st[r][c] === 'k' ? '#14166b' : '#fff'}" font-family="system-ui">${ch}</text>`).join('')).join('')}</svg>`; })(),
   stack: (() => { const out = []; for (let i = 0; i < 10; i++) { const y = 230 - i * 17, w = 96 - Math.max(0, i - 5) * 10, h = (250 + i * 9) % 360, cx = 160 + (i > 6 ? (i - 6) * 5 : 0);
       out.push(`<path d="M${cx} ${y} l${w * .866} -${w * .5} v17 l-${w * .866} ${w * .5} z" fill="hsl(${h} 50% 60%)"/><path d="M${cx} ${y} l-${w * .866} -${w * .5} v17 l${w * .866} ${w * .5} z" fill="hsl(${h} 46% 51%)"/><path d="M${cx} ${y} l${w * .866} -${w * .5} l-${w * .866} -${w * .5} l-${w * .866} ${w * .5} z" fill="hsl(${h} 62% 76%)"/>`); }
     return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="tbS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6f2"/><stop offset="1" stop-color="#c9a6ef"/></linearGradient><radialGradient id="tbS2" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="320" height="200" fill="url(#tbS)"/><rect width="320" height="200" fill="url(#tbS2)"/>${out.join('')}</svg>`; })(),
