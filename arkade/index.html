@@ -868,6 +868,83 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .co-wait{font-weight:700;opacity:.75}
 .co-leave{background:transparent !important;color:#14166b !important;text-decoration:underline;padding:6px !important;font-weight:600 !important}
 .co-me{font-size:15px}
+/* ---------- Låtfotball ---------- */
+html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
+.fb{position:fixed;inset:0;z-index:55;background:#070b26;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;font-family:inherit}
+.fb-c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fb-sb{position:absolute;left:calc(12px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));display:flex;align-items:stretch;height:34px;border-radius:9px;overflow:hidden;background:rgba(9,12,44,.86);box-shadow:0 6px 18px rgba(0,0,0,.35);font-weight:800;font-size:15px;letter-spacing:.02em}
+.fb-clk{display:grid;place-items:center;padding:0 10px;background:#f4b400;color:#14166b;font-variant-numeric:tabular-nums;min-width:62px}
+.fb-tm{display:flex;align-items:center;gap:7px;padding:0 10px}
+.fb-tm i{width:5px;height:20px;border-radius:2px}
+.fb-res{display:grid;place-items:center;padding:0 12px;background:#fff;color:#14166b;font-size:17px;font-variant-numeric:tabular-nums;min-width:58px}
+.fb-tr{position:absolute;right:calc(12px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px}
+.fb-ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(9,12,44,.72);color:#fff;font-weight:800;font-size:17px;position:relative}
+.fb-ico svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fb-x.sure{background:#d6333a}
+.fb-x.sure::after{content:'Trykk igjen for å avslutte';position:absolute;right:0;top:46px;white-space:nowrap;padding:6px 10px;border-radius:8px;background:#d6333a;font-size:13px}
+.fb-radar{position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);border-radius:6px;background:rgba(22,96,48,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.fb-pl{position:absolute;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 0;border-radius:7px;background:rgba(9,12,44,.8);font-size:14px;font-weight:800;white-space:nowrap}
+.fb-pl:empty{display:none}
+.fb-pl b{display:grid;place-items:center;height:100%;min-width:30px;padding:0 6px;border-radius:7px 0 0 7px;background:#ffd23f;color:#14166b}
+.fb-pl i{font-style:normal;font-size:12px;font-weight:700;color:#ffd23f}
+.fb-msg{position:absolute;left:50%;top:22%;transform:translate(-50%,-10px) scale(.94);display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 22px;border-radius:14px;background:rgba(9,12,44,.88);text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:86%}
+.fb-msg.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.fb-msg b{font-size:30px;font-weight:800;font-stretch:85%;line-height:1.05}
+.fb-msg span{font-size:14px;opacity:.88}
+.fb-msg.good{background:rgba(26,128,64,.93)}.fb-msg.bad{background:rgba(168,40,58,.93)}
+.fb-joy{position:absolute;left:calc(96px + env(safe-area-inset-left));top:calc(100% - 104px - env(safe-area-inset-bottom));width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28);opacity:.55;pointer-events:none;transition:opacity .15s}
+.fb-joy.on{opacity:1}
+.fb-joy i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.fb-btns{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:196px;height:178px}
+.fb-b{position:absolute;display:grid;place-items:center;border-radius:50%;font-weight:800;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.28),inset 0 0 0 3px rgba(255,255,255,.35);transition:transform .08s,background .2s}
+.fb-b span{font-size:13px;line-height:1}
+.fb-b kbd{display:none}
+.fb-b.dn{transform:translateY(3px) scale(.95);box-shadow:0 2px 0 rgba(0,0,0,.28),inset 0 0 0 3px rgba(255,255,255,.5)}
+.fb-sh{right:0;bottom:22px;width:84px;height:84px;background:#dc3389}.fb-sh span{font-size:15px}
+.fb-pa{right:96px;bottom:0;width:66px;height:66px;background:#f4b400;color:#14166b}
+.fb-sp{right:34px;bottom:118px;width:58px;height:58px;background:#2339d6}
+.fb-sh.def{background:#a8283a}.fb-pa.def{background:#5fd0c4;color:#0c3a35}
+.fb-keys{display:none}
+.fb.fine .fb-joy{display:none}
+.fb.fine .fb-btns{width:auto;height:auto;display:flex;gap:8px}
+.fb.fine .fb-b{position:static;width:auto;height:auto;border-radius:12px;padding:9px 14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.fb.fine .fb-b kbd{display:block;font:700 11px/1 inherit;opacity:.8}
+.fb.fine .fb-keys{display:block;position:absolute;left:14px;bottom:10px;margin:0;font-size:13px;font-weight:700;opacity:.75}
+.fb-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:800;font-size:18px;background:#070b26}
+.fb-spin{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#f4b400;animation:fbspin .8s linear infinite}
+@keyframes fbspin{to{transform:rotate(360deg)}}
+.fb-end{position:absolute;inset:0;z-index:25;display:grid;place-items:center;padding:16px;background:rgba(6,9,36,.55);backdrop-filter:blur(3px)}
+.fb-end-c{width:min(100%,380px);padding:20px 18px 16px;border-radius:22px;background:#fff;color:#14166b;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.fb-end-c h2{margin:0;font-size:34px;font-weight:800;font-stretch:85%}
+.fb-end-s{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0 6px;font-weight:800}
+.fb-end-s b{font-size:40px;font-variant-numeric:tabular-nums}
+.fb-end-c p{margin:4px 0 0;font-size:14px;opacity:.75}
+.fb-end-a{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.fb-end-a button{padding:11px 18px;border-radius:12px;background:#eef0fb;color:#14166b;font-weight:800;font-size:15px}
+.fb-end-a button.go{background:#dc3389;color:#fff}
+.fb-wait{width:100%;font-size:14px;opacity:.7}
+.fb .gxq{z-index:30;padding:10px calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+.fb .gxq-c{max-height:calc(100% - 8px);overflow:auto}
+@media (orientation:landscape) and (max-height:560px){
+  .fb .gxq-c{max-width:860px;padding:10px 12px}
+  .fb .gxq h3{font-size:19px;margin:2px 0 8px}
+  .fb .gxq-o{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  .fb .gxq-o button{padding:10px;font-size:14.5px}
+  .fb .gxq-o.tr button{padding:8px 10px;font-size:12.5px;line-height:1.25;align-items:flex-start}
+  .fb .gxq-o.tr ul{margin:0;padding-left:14px}
+  .fb .gxq-r{font-size:13px}
+  .fb-msg b{font-size:24px}
+  .fb-pl{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (max-width:900px){ .fb.fine .fb-radar{top:calc(56px + env(safe-area-inset-top));bottom:auto;left:auto;right:12px;transform:none} .fb.fine .fb-pl{bottom:64px} }
+@media (max-width:560px){
+  .fb-sb{height:30px;font-size:13px}.fb-clk{min-width:52px;padding:0 7px}.fb-tm{padding:0 7px}.fb-res{min-width:48px;font-size:15px}
+  .fb-ico{width:34px;height:34px}
+  .fb-pl{bottom:auto;top:calc(52px + env(safe-area-inset-top))}
+  .fb-radar{left:auto;right:calc(12px + env(safe-area-inset-right));top:calc(52px + env(safe-area-inset-top));bottom:auto;transform:none}
+}
+.co-note.ok{color:#1f8a4c;font-weight:700}
+.gxq-tm{height:5px;border-radius:3px;background:#eef0fb;overflow:hidden;margin:8px 0 0}.gxq-tm i{display:block;height:100%;background:#f4b400;transform-origin:left;animation:gxtm linear forwards}@keyframes gxtm{from{transform:scaleX(1)}to{transform:scaleX(0);background:#d6333a}}
 </style>
 </head>
 <body class="booting">
@@ -897,7 +974,7 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
       <button class="bigbtn" id="bookBtn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Låtboka: alle 34 låter</button>
       <button class="bigbtn ghost" id="lbBtn2"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg>Toppliste</button>
     </div>
-    <p class="foot">Låtene er 30-sekunders smakebiter fra Apple Music, uten reklame. Har du de trykte kortene, bruk <a href="../">Tidslåt</a> i stedet.<br>3D-modeller: Kenney og Tomás Laulhé (CC0). Sjakkbrikker: Colin M.L. Burnett (CC BY-SA 3.0).</p>
+    <p class="foot">Låtene er 30-sekunders smakebiter fra Apple Music, uten reklame. Har du de trykte kortene, bruk <a href="../">Tidslåt</a> i stedet.<br>3D-modeller: Kenney, Quaternius og Tomás Laulhé (CC0), fotball av jeremy (CC BY 3.0). Sjakkbrikker: Colin M.L. Burnett (CC BY-SA 3.0).</p>
   </section>
 
   <!-- ================= GAME ================= -->
@@ -1032,6 +1109,7 @@ const MODES = [
   { id:'tittel', name:'Låttittel', sub:'Skriv hva låta heter. 10 låter.', c:'#2e6be0', icon:'pen', kind:'quiz', types:['titleType'], n:10, time:30, clip:30, light:true },
   { id:'kjenne', name:'Kjennetegn', sub:'Hvilke kjennetegn hører du? 10 låter.', c:'#129e9e', icon:'list', kind:'quiz', types:['traits'], n:10, time:25, clip:30, light:true },
   { id:'lyn', name:'Lynrunde', sub:'60 sekunder. Alt blandet. Svar på rad gir dobbel poeng.', c:'#8545c7', icon:'bolt', kind:'quiz', types:['dec', 'artist', 'title', 'traits'], timer:60, time:12, clip:15, light:true },
+  { id:'fotball', name:'Låtfotball', sub:'3D-fotball fem mot fem. Hvert skudd og hver redning avgjøres av et låtspørsmål.', tags:['3D','Sport','Online 1 mot 1'], c:'#1f8a4c', kind:'arcade', game:'football', arc:true },
   { id:'lop', name:'Låtløpet', sub:'3D-løpespill: sveip mellom filene og kjør gjennom porten med riktig svar.', tags:['3D','Action'], c:'#dc3389', kind:'arcade', game:'runner', arc:true },
   { id:'straffe', name:'Straffesparket', sub:'3D-straffekonkurranse: sikt på riktig svar og treff i det grønne.', tags:['3D','Sport'], c:'#2fa35a', kind:'arcade', game:'penalty', arc:true },
   { id:'stabel', name:'Stabelen', sub:'Bygg tårnet så høyt du kan. Riktig svar om låta gjør blokka hel igjen.', tags:['Alene'], c:'#a98bd8', kind:'arcade', game:'stack', arc:true },
@@ -1529,6 +1607,17 @@ const RULES = {
     ],
     points: '100 poeng for riktig ord, pluss 60 for hvert forsøk du har igjen, og 50 eller mer for riktig bonussvar.'
   },
+  football: {
+    lead: 'Fotball i 3D, fem mot fem, der hvert skudd avgjøres av et låtspørsmål.',
+    steps: [
+      'Du styrer spilleren med ringen under seg. Bruk styrespaken nede til venstre, eller WASD og piltastene. Hold Sprint for å løpe fortere.',
+      'Pasning sender ballen til lagkameraten du peker mot. Uten ballen bytter samme knapp til spilleren nærmest ballen, og Skudd blir til Takle.',
+      'Skyter du, starter en låt og et spørsmål. Riktig svar gir et godt skudd som ofte går inn. Feil svar går som regel utenfor eller rett på keeperen.',
+      'Når motstanderen skyter, svarer du for å redde. Riktig svar betyr nesten alltid redning.',
+      'Kampen varer 90 minutter i spilletid, omtrent fire minutter. Online får dere begge spørsmålet ved hvert skudd, og den som svarer riktig og raskest vinner duellen.'
+    ],
+    points: '100 poeng for riktig svar, 300 for hvert mål du scorer, 600 for seier og 200 for uavgjort.'
+  },
   runner: {
     lead: 'Et 3D-løpespill der du kjører gjennom porten med riktig svar.',
     steps: [
@@ -1588,7 +1677,7 @@ const RULES = {
     points: 'Mot maskinen: 100 poeng per riktig svar, poeng for brikker du slår, og 1500 for sjakk matt.'
   }
 };
-const SHORT = {"runner": ["Sveip til sidene for å bytte fil og opp for å hoppe.", "Kjør gjennom porten med riktig svar om låta.", "Unngå lastebiler og sperringer. Du har tre liv."], "penalty": ["Hør låta og trykk på riktig svar over målet.", "Skyt når pila er i det grønne.", "Ti spark. Riktig svar og godt skudd gir mål."], "stack": ["Trykk for å slippe blokka over tårnet.", "Det som stikker utenfor, blir kuttet bort.", "Hvert sjette lag gjør et riktig svar blokka hel igjen."], "ttt": ["Tre på rad vinner runden.", "Velg en rute og svar på låta for å sette brikken.", "Feil svar, og du mister trekket. Fem runder."], "word": ["Gjett ordet fra tittelen eller artisten.", "Grønn er riktig plass, gul er feil plass, mørk er ikke med.", "Seks forsøk per låt og fem låter."], "memory": ["Snu to kort og finn parene.", "Låtkortene spiller låta når du snur dem.", "Først tittel og artist, så tittel og kjennetegn."], "bingo": ["Hør låta og trykk på den hvis den står på brettet.", "Står den ikke der, trykker du «Låta er ikke på brettet».", "Fire på rad gir bingo."], "chess": ["Vanlig sjakk mot maskinen eller en venn.", "Svar riktig om låta før hvert trekk, ellers mister du trekket.", "Sett kongen sjakk matt for å vinne."]};
+const SHORT = {"football": ["Styr med spaken og hold Sprint for å løpe fort.", "Skyter du, kommer et låtspørsmål. Riktig svar gir et godt skudd.", "Skyter motstanderen, svarer du for å redde."], "runner": ["Sveip til sidene for å bytte fil og opp for å hoppe.", "Kjør gjennom porten med riktig svar om låta.", "Unngå lastebiler og sperringer. Du har tre liv."], "penalty": ["Hør låta og trykk på riktig svar over målet.", "Skyt når pila er i det grønne.", "Ti spark. Riktig svar og godt skudd gir mål."], "stack": ["Trykk for å slippe blokka over tårnet.", "Det som stikker utenfor, blir kuttet bort.", "Hvert sjette lag gjør et riktig svar blokka hel igjen."], "ttt": ["Tre på rad vinner runden.", "Velg en rute og svar på låta for å sette brikken.", "Feil svar, og du mister trekket. Fem runder."], "word": ["Gjett ordet fra tittelen eller artisten.", "Grønn er riktig plass, gul er feil plass, mørk er ikke med.", "Seks forsøk per låt og fem låter."], "memory": ["Snu to kort og finn parene.", "Låtkortene spiller låta når du snur dem.", "Først tittel og artist, så tittel og kjennetegn."], "bingo": ["Hør låta og trykk på den hvis den står på brettet.", "Står den ikke der, trykker du «Låta er ikke på brettet».", "Fire på rad gir bingo."], "chess": ["Vanlig sjakk mot maskinen eller en venn.", "Svar riktig om låta før hvert trekk, ellers mister du trekket.", "Sett kongen sjakk matt for å vinne."]};
 const GCOVER = g => `covers/${g}.webp?v=1`;
 function rulesHTML(game){
   const R = RULES[game];
@@ -1610,6 +1699,7 @@ function gxStart(){
   const m = G.M;
   $('gbody').hidden = true; const box = $('gx'); box.hidden = false; box.className = 'gx gx-' + m.game; box.innerHTML = '';
   const modes = m.game === 'chess' ? [['cpu', 'Mot maskinen', 'Teller på topplista'], ['local', 'To spillere her', 'Bytt på samme skjerm'], ['on2', 'Online 1 mot 1', 'Hver på sin skjerm'], ['on4', 'Online 2 mot 2', 'To lag, fire skjermer']]
+    : m.game === 'football' ? [['cpu', 'Mot maskinen', 'Teller på topplista'], ['on2', 'Online 1 mot 1', 'Hver på sin skjerm']]
     : m.game === 'ttt' ? [['cpu', 'Mot maskinen: lett', 'Maskinen bommer av og til'], ['cpuh', 'Mot maskinen: vanskelig', 'Spiller perfekt, dobbel bonus'], ['local', 'To spillere her', 'Bytt på samme skjerm']] : null;
   box.innerHTML = `<div class="gi"><img class="gi-art" src="${GCOVER(m.game)}" alt=""><div class="gi-body"><h2>${m.name}</h2><p class="gi-lead">${RULES[m.game].lead}</p>
     <ul class="gi-short">${SHORT[m.game].map(s => `<li>${s}</li>`).join('')}</ul>
@@ -1627,12 +1717,14 @@ function gxStart(){
     else if (m.game === 'memory') X = memoryGame(box);
     else if (m.game === 'bingo') X = bingoGame(box);
     else if (m.game === 'ttt') X = tttGame(box, k);
+    else if (m.game === 'football') X = k === 'cpu' ? footballGame({ role: 'solo', gesture: true }) : footballOnline(box);
     else if (k === 'on2' || k === 'on4') X = chessOnline(box, k === 'on4' ? 4 : 2, $('giQuiz') ? $('giQuiz').checked : true);
     else X = chessGame(box, k, k === 'cpu' ? true : ($('giQuiz') ? $('giQuiz').checked : true));
   };
   if (modes) box.querySelectorAll('.gi-modes button').forEach(b => b.onclick = () => { const q = $('giQuiz'); const qv = q ? q.checked : true; go(b.dataset.k); if (q) store.set('chessQuiz', qv); });
   else $('giStart').onclick = () => go('cpu');
   const q = $('giQuiz'); if (q) q.checked = store.get('chessQuiz', true);
+  if (G.pendingBall) { const c = G.pendingBall; G.pendingBall = null; G.mp = true; box.innerHTML = ''; X = footballOnline(box, c); }
   if (G.pendingChess) { const c = G.pendingChess; G.pendingChess = null; G.mp = true; box.innerHTML = ''; X = chessOnline(box, 2, true, c); }
 }
 function gxStop(){ if (X) { try { X.stop(); } catch(e) {} X = null; } const b = $('gx'); b.hidden = true; b.innerHTML = ''; $('gbody').hidden = false; }
@@ -1655,13 +1747,17 @@ function gxScore(ok, n, type, pts){
 function gxAdd(pts){ if (G.mp) return; G.score += pts; countTo($('gScore'), G.score, 500); }
 function gxBar(title){ return `<div class="gxbar"><b>${title}</b><button class="gxhelp" aria-label="Regler">?</button></div>`; }
 // A question card slides up over the game. Resolves { ok, type }.
-function gxAsk(host, n, intro){
+function gxMakeQ(n){
+  const type = ['dec', 'artist', 'title', 'traits'][Math.floor(Math.random() * 4)];
+  const opts = type === 'traits' ? traitOptions(n).map(k => ({ ok: k === n, label: '', html: `<ul>${S(k).k.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` })) : arcOptions(n, type, 3).map(o => ({ ok: o.ok, label: o.label }));
+  return { type, opts };
+}
+function gxAsk(host, n, intro, preset){
   return new Promise(res => {
-    const type = ['dec', 'artist', 'title', 'traits'][Math.floor(Math.random() * 4)];
-    const opts = type === 'traits' ? traitOptions(n).map(k => ({ ok: k === n, label: '', html: `<ul>${S(k).k.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` })) : arcOptions(n, type, 3);
+    const { type, opts } = preset && preset.opts ? preset : gxMakeQ(n), t0 = performance.now(), limit = preset && preset.limit;
     const el = document.createElement('div'); el.className = 'gxq';
     el.innerHTML = `<div class="gxq-c"><div class="gxq-top"><span class="gxq-eq"><i></i><i></i><i></i><i></i></span><span>${intro || 'Hør på låta'}</span><button class="gxq-re" aria-label="Spill låta fra start"><svg viewBox="0 0 256 256"><path d="M228 128a100 100 0 0 1-98.7 100H128a99.4 99.4 0 0 1-68.6-27.3 12 12 0 0 1 16.5-17.4A76 76 0 1 0 74.3 74.3L68 80h20a12 12 0 0 1 0 24H40a12 12 0 0 1-12-12V44a12 12 0 0 1 24 0v18.9l5.9-5.9A100 100 0 0 1 228 128z"/></svg></button></div>
-      <h3>${ARCQ[type]}</h3><div class="gxq-o${type === 'traits' ? ' tr' : ''}">${opts.map((o, i) => `<button data-i="${i}"><kbd>${i + 1}</kbd>${o.html || esc(o.label)}</button>`).join('')}</div><p class="gxq-r" hidden></p></div>`;
+      ${limit ? `<div class="gxq-tm"><i style="animation-duration:${limit}s"></i></div>` : ''}<h3>${ARCQ[type]}</h3><div class="gxq-o${type === 'traits' ? ' tr' : ''}">${opts.map((o, i) => `<button data-i="${i}"><kbd>${i + 1}</kbd>${o.html || esc(o.label)}</button>`).join('')}</div><p class="gxq-r" hidden></p></div>`;
     host.appendChild(el);
     anim(el, [{opacity:0},{opacity:1}], {duration:200});
     anim(el.firstChild, [{transform:'translateY(60px) scale(.96)', opacity:0},{transform:'none', opacity:1}], {duration:420, easing:'cubic-bezier(.2,1.25,.35,1)'});
@@ -1669,18 +1765,21 @@ function gxAsk(host, n, intro){
     el.querySelector('.gxq-re').onclick = () => restartClip();
     const btns = [...el.querySelectorAll('.gxq-o button')];
     const pick = i => {
-      if (el.dataset.done) return; el.dataset.done = '1'; removeEventListener('keydown', kd, true);
-      const ok = opts[i].ok, s = S(n);
+      if (el.dataset.done) return; el.dataset.done = '1'; removeEventListener('keydown', kd, true); clearTimeout(el._lim);
+      const ok = i >= 0 && opts[i].ok, s = S(n), ms = performance.now() - t0;
+      if (preset && preset.onPick) preset.onPick(ok, ms);
+      const tm = el.querySelector('.gxq-tm'); if (tm) tm.remove();
       btns.forEach((b, j) => { b.disabled = true; if (opts[j].ok) b.classList.add('ok'); else if (j === i) b.classList.add('no'); });
       const r = el.querySelector('.gxq-r'); r.hidden = false; r.className = 'gxq-r ' + (ok ? 'ok' : 'no');
-      r.innerHTML = `<b>${ok ? 'Riktig!' : 'Feil.'}</b> ${esc(s.t)}, ${esc(s.a)} (${s.y}, ${DNAME[s.d]})<small>Kjennetegn: ${s.k.map(esc).join(', ')}</small>`;
+      r.innerHTML = `<b>${ok ? 'Riktig!' : i < 0 ? 'Tiden er ute.' : 'Feil.'}</b> ${esc(s.t)}, ${esc(s.a)} (${s.y}, ${DNAME[s.d]})<small>Kjennetegn: ${s.k.map(esc).join(', ')}</small>`;
       if (!ok) { shake(el.firstChild); } else { notesFrom(btns[i], 8); anim(btns[i], [{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}], {duration:300}); }
       let gone = false;
-      const finish = () => { if (gone) return; gone = true; anim(el, [{opacity:1},{opacity:0}], {duration:200}); setTimeout(() => { el.remove(); res({ ok, type }); }, 190); };
+      const finish = () => { if (gone) return; gone = true; anim(el, [{opacity:1},{opacity:0}], {duration:200}); setTimeout(() => { el.remove(); res({ ok, type, ms }); }, 190); };
       setTimeout(finish, ok ? 1500 : 3400);
       setTimeout(() => { el.onclick = finish; r.insertAdjacentHTML('beforeend', '<em>Trykk for å gå videre</em>'); }, 350);
     };
     btns.forEach((b, i) => b.onclick = () => pick(i));
+    if (limit) el._lim = setTimeout(() => pick(-1), limit * 1000);
     const kd = e => { const k = parseInt(e.key, 10); if (k >= 1 && k <= btns.length) { e.preventDefault(); e.stopPropagation(); pick(k - 1); } };
     addEventListener('keydown', kd, true);
   });
@@ -2473,6 +2572,851 @@ function penaltyGame(box){
     P.cleanup = () => { removeEventListener('keydown', kd); removeEventListener('resize', onR); ren.dispose(); };
   })();
   return { P, stop(){ P.dead = true; cancelAnimationFrame(P.raf); P.timers.forEach(clearTimeout); if (P.cleanup) P.cleanup(); } };
+}
+
+/* ===================== Låtfotball: 3D-fotball fem mot fem ===================== */
+// Players: "Casual Character" by Quaternius (CC0). Ball: "Soccer Ball" by jeremy (CC BY 3.0). Both found on poly.pizza.
+const FBL = { L: 34, W: 22, GW: 6.4, GH: 2.3, GD: 1.8 };
+const FB_TEAMS = [
+  { code: 'TFC', name: 'Tidslåt FC', shirt: '#f4b400', shorts: '#14166b', gk: '#2fa35a', ring: '#ffd23f' },
+  { code: 'VBK', name: 'Vinyl BK', shirt: '#dc3389', shorts: '#f1f1f6', gk: '#36c2d6', ring: '#ff8fc8' }
+];
+const FB_NAMES = [['Lie', 'Berg', 'Haugen', 'Dahl', 'Moen'], ['Strand', 'Bakke', 'Solberg', 'Eide', 'Lunde']];
+const FB_NUM = [1, 4, 7, 11, 9];
+const FB_FORM = [[-31.4, 0], [-19, 0], [-9, -11], [-9, 11], [-3, 0]];   // keeper, back, two wings, striker (team attacking +x)
+const FB_ANIMS = ['Idle', 'Run', 'Walk', 'Kick_Right', 'Kick_Left', 'Roll', 'Wave', 'HitRecieve', 'Run_Back'];
+const FB_ONCE = { Kick_Right: 1, Kick_Left: 1, Roll: 1, HitRecieve: 1 };
+const fbClamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const fbTime = c => `${String(Math.floor(c / 60)).padStart(2, '0')}:${String(Math.floor(c % 60)).padStart(2, '0')}`;
+
+// The stadium: striped pitch with lines, goals with nets, LED boards, stands with a crowd and floodlights.
+function fbStadium(T, scene, mobile){
+  const { L, W, GW, GH, GD } = FBL, PW = 92, PH = 66, S = mobile ? 16 : 22;
+  const c = document.createElement('canvas'); c.width = PW * S; c.height = PH * S; const g = c.getContext('2d');
+  const X = x => (x + PW / 2) * S, Z = z => (z + PH / 2) * S;
+  g.fillStyle = '#2b8a3b'; g.fillRect(0, 0, c.width, c.height);
+  const bands = 14, bw = 2 * L * S / bands;
+  for (let i = -4; i < bands + 4; i++) { g.fillStyle = (i + 100) % 2 ? '#2d923f' : '#37a44b'; g.fillRect(X(-L) + i * bw, 0, bw + 1, c.height); }
+  for (let i = 0; i < 30000; i++) { g.fillStyle = Math.random() < .5 ? `rgba(0,40,0,${Math.random() * .07})` : `rgba(210,255,190,${Math.random() * .05})`; g.fillRect(Math.random() * c.width, Math.random() * c.height, 1 + Math.random() * 3, 1 + Math.random() * 3); }
+  g.strokeStyle = 'rgba(255,255,255,.93)'; g.fillStyle = 'rgba(255,255,255,.93)'; g.lineWidth = .15 * S;
+  const ln = (a, b, cc, d) => { g.beginPath(); g.moveTo(a, b); g.lineTo(cc, d); g.stroke(); };
+  const rect = (x1, z1, x2, z2) => g.strokeRect(Math.min(X(x1), X(x2)), Math.min(Z(z1), Z(z2)), Math.abs(x2 - x1) * S, Math.abs(z2 - z1) * S);
+  const dot = (x, z, r) => { g.beginPath(); g.arc(X(x), Z(z), r * S, 0, 7); g.fill(); };
+  rect(-L, -W, L, W); ln(X(0), Z(-W), X(0), Z(W));
+  g.beginPath(); g.arc(X(0), Z(0), 6 * S, 0, 7); g.stroke(); dot(0, 0, .25);
+  for (const s of [-1, 1]) {
+    const gx = s * L; rect(gx, -14, gx - s * 12, 14); rect(gx, -6.5, gx - s * 4.5, 6.5); dot(gx - s * 8.5, 0, .22);
+    const a = Math.acos(3.5 / 6); g.beginPath();
+    if (s > 0) g.arc(X(gx - s * 8.5), Z(0), 6 * S, Math.PI - a, Math.PI + a); else g.arc(X(gx - s * 8.5), Z(0), 6 * S, -a, a); g.stroke();
+    for (const t of [-1, 1]) { g.beginPath(); g.arc(X(gx), Z(t * W), 1 * S, 0, 7); g.stroke(); }
+  }
+  // the goal line between the posts a bit brighter
+  const tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8;
+  const pitch = new T.Mesh(new T.PlaneGeometry(PW, PH), new T.MeshStandardMaterial({ map: tex, roughness: .95 }));
+  pitch.rotation.x = -Math.PI / 2; pitch.receiveShadow = true; scene.add(pitch);
+  const apron = new T.Mesh(new T.PlaneGeometry(260, 220), new T.MeshStandardMaterial({ color: 0x24703a, roughness: 1 })); apron.rotation.x = -Math.PI / 2; apron.position.y = -.03; scene.add(apron);
+
+  // crowd texture: tiers of seats with fans in both team colours
+  const cc = document.createElement('canvas'); cc.width = 1024; cc.height = 1024; const cg = cc.getContext('2d');
+  cg.fillStyle = '#10163f'; cg.fillRect(0, 0, 1024, 1024);
+  const fan = ['#f4b400', '#f4b400', '#dc3389', '#dc3389', '#ffffff', '#5fd0c4', '#2339d6', '#ff8fc8', '#e9b38a', '#a06a42', '#1b1b22'];
+  for (let row = 0; row < 60; row++) {
+    const y = 4 + row * 17; cg.fillStyle = row % 2 ? '#141c4e' : '#18205a'; cg.fillRect(0, y + 10, 1024, 6);
+    for (let x = 6; x < 1020; x += 11 + Math.random() * 3) { if (Math.random() < .1) continue;
+      const skin = ['#e9b38a', '#c68b5c', '#8a5a3a', '#f1c9a5'][Math.floor(Math.random() * 4)], up = Math.random() < .12 ? -4 : 0;
+      cg.globalAlpha = .7 + Math.random() * .3; cg.fillStyle = fan[Math.floor(Math.random() * fan.length)]; cg.fillRect(x - 4.5, y + 8 + up, 9, 9);
+      cg.fillStyle = skin; cg.beginPath(); cg.arc(x, y + 5 + up, 3.4, 0, 7); cg.fill();
+      if (up) { cg.fillRect(x - 6, y - 2 + up, 2, 8); cg.fillRect(x + 4, y - 2 + up, 2, 8); } cg.globalAlpha = 1; }
+  }
+  const crowd = new T.CanvasTexture(cc); crowd.colorSpace = T.SRGBColorSpace; crowd.wrapS = T.RepeatWrapping; crowd.anisotropy = 8;
+  const quad = (pts, mat, rep) => {
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pts.flat(), 3));
+    geo.setAttribute('uv', new T.Float32BufferAttribute([0, 0, rep, 0, rep, 1, 0, 1], 2)); geo.setIndex([0, 1, 2, 0, 2, 3]); geo.computeVertexNormals();
+    const m = new T.Mesh(geo, mat); scene.add(m); return m;
+  };
+  const crowdMat = rep => { const t = crowd.clone(); t.repeat.set(rep, 1); t.needsUpdate = true; return new T.MeshBasicMaterial({ map: t, side: T.DoubleSide }); };
+  const SL = L + 9, SW = W + 5.5;
+  // long sides (the far one is what the broadcast camera sees)
+  for (const s of [-1, 1]) {
+    quad([[-SL - 16, 1.1, s * SW], [SL + 16, 1.1, s * SW], [SL + 24, 22, s * (SW + 17)], [-SL - 24, 22, s * (SW + 17)]], crowdMat(2.2), 1);
+    const roof = new T.Mesh(new T.BoxGeometry(2 * SL + 48, 1.2, 14), new T.MeshStandardMaterial({ color: 0x0b0f2e, roughness: .8 })); roof.position.set(0, 27, s * (SW + 15)); scene.add(roof);
+    const strip = new T.Mesh(new T.BoxGeometry(2 * SL + 48, .35, .35), new T.MeshBasicMaterial({ color: 0xfff1c8 })); strip.position.set(0, 26.3, s * (SW + 8.2)); scene.add(strip);
+    const wall = new T.Mesh(new T.PlaneGeometry(2 * SL + 12, 1.2), new T.MeshStandardMaterial({ color: 0x14166b, roughness: .9 })); wall.position.set(0, .6, s * (SW - .05)); wall.rotation.y = s > 0 ? Math.PI : 0; scene.add(wall);
+  }
+  for (const s of [-1, 1]) {
+    quad([[s * SL, 1.1, SW + 4], [s * SL, 1.1, -SW - 4], [s * (SL + 17), 20, -SW - 10], [s * (SL + 17), 20, SW + 10]], crowdMat(1.4), 1);
+  }
+  // floodlight towers with glare
+  const glc = document.createElement('canvas'); glc.width = glc.height = 128; { const gg = glc.getContext('2d'), gr = gg.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(255,255,240,1)'); gr.addColorStop(.18, 'rgba(255,248,215,.8)'); gr.addColorStop(.5, 'rgba(255,235,180,.16)'); gr.addColorStop(1, 'rgba(255,235,180,0)'); gg.fillStyle = gr; gg.fillRect(0, 0, 128, 128); }
+  const glare = new T.CanvasTexture(glc);
+  const towerM = new T.MeshStandardMaterial({ color: 0x2a2f55, roughness: .6, metalness: .3 });
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const x = sx * (SL + 12), z = sz * (SW + 16);
+    const mast = new T.Mesh(new T.CylinderGeometry(.5, .8, 34, 8), towerM); mast.position.set(x, 17, z); scene.add(mast);
+    const panel = new T.Mesh(new T.BoxGeometry(7, 4, .6), new T.MeshBasicMaterial({ color: 0xfff6dc })); panel.position.set(x, 35, z); panel.lookAt(0, 0, 0); scene.add(panel);
+    const sp = new T.Sprite(new T.SpriteMaterial({ map: glare, blending: T.AdditiveBlending, depthWrite: false, transparent: true })); sp.scale.set(30, 30, 1); sp.position.set(x * .98, 35, z * .98); scene.add(sp);
+  }
+  // LED boards around the pitch, with a scrolling texture
+  const lc = document.createElement('canvas'); lc.width = 2048; lc.height = 64; const lg = lc.getContext('2d');
+  const ads = [['TIDSLÅT ARKADE', '#14166b', '#f4b400'], ['LÅTFOTBALL', '#dc3389', '#ffffff'], ['HØR · GJETT · SCOR', '#0f6a3a', '#ffffff'], ['30 SEKUNDER MUSIKK', '#f4b400', '#14166b']];
+  let lx = 0; lg.font = '800 40px Bricolage, system-ui, sans-serif'; lg.textBaseline = 'middle';
+  while (lx < 2048) for (const [txt, bg, ink] of ads) { const w = lg.measureText(txt).width + 70; lg.fillStyle = bg; lg.fillRect(lx, 0, w, 64); lg.fillStyle = ink; lg.fillText(txt, lx + 35, 34); lx += w; if (lx >= 2048) break; }
+  const led = new T.CanvasTexture(lc); led.colorSpace = T.SRGBColorSpace; led.wrapS = T.RepeatWrapping; led.anisotropy = 4;
+  const ledMat = rep => { const t = led.clone(); t.repeat.set(rep, 1); t.needsUpdate = true; return new T.MeshBasicMaterial({ map: t }); };
+  const boards = [];
+  for (const s of [-1, 1]) {
+    const b = new T.Mesh(new T.BoxGeometry(2 * L + 6, .9, .12), ledMat(3)); b.position.set(0, .45, s * (W + 2.6)); scene.add(b); boards.push(b);
+    for (const t of [-1, 1]) { const e = new T.Mesh(new T.BoxGeometry(.12, .9, W - 4), ledMat(1)); e.position.set(s * (L + 3.6), .45, t * (W / 2 + 3)); scene.add(e); boards.push(e); }
+  }
+  // goals
+  const postM = new T.MeshStandardMaterial({ color: 0xffffff, roughness: .35 });
+  const nc = document.createElement('canvas'); nc.width = nc.height = 128; { const ng = nc.getContext('2d'); ng.strokeStyle = 'rgba(255,255,255,.7)'; ng.lineWidth = 2;
+    for (let i = 0; i <= 128; i += 16) { ng.beginPath(); ng.moveTo(i, 0); ng.lineTo(i, 128); ng.stroke(); ng.beginPath(); ng.moveTo(0, i); ng.lineTo(128, i); ng.stroke(); } }
+  const nTex = new T.CanvasTexture(nc); nTex.wrapS = nTex.wrapT = T.RepeatWrapping;
+  const netM = (rx, ry) => { const t = nTex.clone(); t.repeat.set(rx, ry); t.needsUpdate = true; return new T.MeshBasicMaterial({ map: t, transparent: true, side: T.DoubleSide, depthWrite: false }); };
+  for (const s of [-1, 1]) {
+    const goal = new T.Group(); goal.position.x = s * L; scene.add(goal);
+    for (const z of [-GW / 2, GW / 2]) { const p = new T.Mesh(new T.CylinderGeometry(.07, .07, GH, 12), postM); p.position.set(0, GH / 2, z); p.castShadow = true; goal.add(p);
+      const bk = new T.Mesh(new T.CylinderGeometry(.03, .03, GH, 6), postM); bk.position.set(s * GD, GH / 2, z); goal.add(bk); }
+    const bar = new T.Mesh(new T.CylinderGeometry(.07, .07, GW + .14, 12), postM); bar.rotation.x = Math.PI / 2; bar.position.set(0, GH, 0); bar.castShadow = true; goal.add(bar);
+    const back = new T.Mesh(new T.PlaneGeometry(GW, GH), netM(8, 3)); back.rotation.y = Math.PI / 2; back.position.set(s * GD, GH / 2, 0); goal.add(back);
+    const roofN = new T.Mesh(new T.PlaneGeometry(GD, GW), netM(2, 8)); roofN.rotation.x = Math.PI / 2; roofN.position.set(s * GD / 2, GH, 0); goal.add(roofN);
+    for (const z of [-GW / 2, GW / 2]) { const sd = new T.Mesh(new T.PlaneGeometry(GD, GH), netM(2, 3)); sd.position.set(s * GD / 2, GH / 2, z); goal.add(sd); }
+    // corner flags
+    for (const z of [-W, W]) { const pole = new T.Mesh(new T.CylinderGeometry(.03, .03, 1.5, 6), postM); pole.position.set(s * L, .75, z); scene.add(pole);
+      const flag = new T.Mesh(new T.PlaneGeometry(.45, .3), new T.MeshBasicMaterial({ color: 0xf4b400, side: T.DoubleSide })); flag.position.set(s * L + .22, 1.35, z); scene.add(flag); }
+  }
+  return { boards };
+}
+
+function footballGame(opt){
+  const ROLE = opt.role || 'solo', ONLINE = ROLE !== 'solo', SIM = ROLE !== 'guest', ME = ROLE === 'guest' ? 1 : 0, net = opt.net;
+  const { L, W, GW, GH, GD } = FBL;
+  const mobile = matchMedia('(pointer:coarse)').matches;
+  const F = { dead: false, raf: 0, timers: [], phase: 'load', clock: 0, sc: [0, 0], half2: false, aiCool: 5, ctrl: ONLINE ? [4, 4] : [4, -1], acts: [[], []], remote: { x: 0, z: 0, sp: false }, qid: 0, ans: null, kickTeam: 0, ended: false, snaps: [], lastRx: performance.now(), goals: [0, 0] };
+  const later = (fn, ms) => { const t = setTimeout(() => { if (!F.dead) fn(); }, ms); F.timers.push(t); return t; };
+  const codes = opt.codes || [FB_TEAMS[0].code, FB_TEAMS[1].code];
+  const ov = document.createElement('div'); ov.className = 'fb' + (mobile ? ' touch' : ' fine');
+  ov.innerHTML = `<canvas class="fb-c"></canvas>
+    <div class="fb-sb"><span class="fb-clk" id="fbClk">00:00</span><span class="fb-tm"><i style="background:${FB_TEAMS[0].shirt}"></i>${esc(codes[0])}</span><b class="fb-res" id="fbSc">0 – 0</b><span class="fb-tm">${esc(codes[1])}<i style="background:${FB_TEAMS[1].shirt}"></i></span></div>
+    <div class="fb-tr">${document.fullscreenEnabled && mobile ? '<button class="fb-ico" id="fbFs" aria-label="Fullskjerm"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>' : ''}<button class="fb-ico" id="fbHelp" aria-label="Regler">?</button><button class="fb-ico fb-x" id="fbX" aria-label="Avslutt"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <canvas class="fb-radar" id="fbRad"></canvas>
+    <div class="fb-pl" id="fbPl"></div>
+    <div class="fb-msg" id="fbMsg"></div>
+    <div class="fb-joy" id="fbJoy"><i></i></div>
+    <div class="fb-btns"><button class="fb-b fb-pa" id="fbPass"><span>Pasning</span><kbd>J</kbd></button><button class="fb-b fb-sh" id="fbShoot"><span>Skudd</span><kbd>Mellomrom</kbd></button><button class="fb-b fb-sp" id="fbSprint"><span>Sprint</span><kbd>Shift</kbd></button></div>
+    <p class="fb-keys">WASD eller piler: løp · Q: bytt spiller</p>
+    <div class="fb-load" id="fbLoad"><span class="fb-spin"></span>Laster stadion …</div>`;
+  document.body.appendChild(ov); document.documentElement.classList.add('fb-on');
+  const $f = id => ov.querySelector('#' + id);
+  if (mobile && opt.gesture && document.fullscreenEnabled) { try { document.documentElement.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); } catch(e) {} }
+  if ($f('fbFs')) $f('fbFs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else document.documentElement.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); };
+  $f('fbHelp').onclick = gxHelp;
+  let armX = 0;
+  $f('fbX').onclick = () => {
+    if (Date.now() - armX > 2600) { armX = Date.now(); $f('fbX').classList.add('sure'); setTimeout(() => $f('fbX') && $f('fbX').classList.remove('sure'), 2600); return; }
+    if (ONLINE) leave(); else endGame(true);
+  };
+
+  /* ---------- input ---------- */
+  const IN = { k: {}, jx: 0, jy: 0, sp: false, ksp: false };
+  const joy = $f('fbJoy'), knob = joy.firstElementChild; let jid = null, jo = null;
+  ov.addEventListener('pointerdown', e => {
+    if (jid !== null || e.target.closest('button, .gxq, .fb-end, .gi-pop')) return;
+    if (e.clientX > innerWidth * .56) return;
+    jid = e.pointerId; jo = { x: e.clientX, y: e.clientY }; joy.style.left = jo.x + 'px'; joy.style.top = jo.y + 'px'; joy.classList.add('on'); knob.style.transform = '';
+  });
+  ov.addEventListener('pointermove', e => { if (e.pointerId !== jid) return; let dx = e.clientX - jo.x, dy = e.clientY - jo.y; const d = Math.hypot(dx, dy), R = 54; if (d > R) { dx *= R / d; dy *= R / d; } IN.jx = dx / R; IN.jy = -dy / R; knob.style.transform = `translate(${dx}px, ${dy}px)`; });
+  const jEnd = e => { if (e.pointerId !== jid) return; jid = null; IN.jx = IN.jy = 0; joy.classList.remove('on'); joy.style.left = joy.style.top = ''; knob.style.transform = ''; };
+  ov.addEventListener('pointerup', jEnd); ov.addEventListener('pointercancel', jEnd);
+  const hold = (id, down, up) => { const b = $f(id); b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); b.classList.add('dn'); down(); });
+    const u = () => { b.classList.remove('dn'); if (up) up(); }; b.addEventListener('pointerup', u); b.addEventListener('pointercancel', u); b.addEventListener('pointerleave', u); };
+  hold('fbShoot', () => act('shoot')); hold('fbPass', () => act('pass')); hold('fbSprint', () => { IN.sp = true; }, () => { IN.sp = false; });
+  const MOVEK = ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'];
+  const kd = e => {
+    if (F.dead || document.querySelector('.gi-pop') || ov.querySelector('.gxq')) return;
+    const k = e.key.toLowerCase(); if (MOVEK.includes(k) || k === ' ') e.preventDefault();
+    if (k === 'shift') IN.ksp = true;
+    IN.k[k] = true; if (e.repeat) return;
+    if (k === ' ' || k === 'k') act('shoot'); else if (k === 'j' || k === 'e' || k === 'l') act('pass'); else if (k === 'q') act('switch');
+  };
+  const ku = e => { const k = e.key.toLowerCase(); IN.k[k] = false; if (k === 'shift') IN.ksp = false; };
+  const blur = () => { IN.k = {}; IN.ksp = false; IN.sp = false; };
+  addEventListener('keydown', kd); addEventListener('keyup', ku); addEventListener('blur', blur);
+  function stick(){
+    const K = IN.k; let x = (K.d || K.arrowright ? 1 : 0) - (K.a || K.arrowleft ? 1 : 0), y = (K.w || K.arrowup ? 1 : 0) - (K.s || K.arrowdown ? 1 : 0);
+    if (x || y) { const d = Math.hypot(x, y); return { x: x / d, y: y / d }; }
+    return { x: IN.jx, y: IN.jy };
+  }
+  const camF = { x: 0, z: -1 };
+  function stickWorld(){ const s = stick(); if (!s.x && !s.y) return { x: 0, z: 0 }; const rx = -camF.z, rz = camF.x; return { x: rx * s.x + camF.x * s.y, z: rz * s.x + camF.z * s.y }; }
+  function act(a){ if (F.phase !== 'play' && F.phase !== 'restart') return; if (SIM) F.acts[ME].push(a); else if (net) net.send({ k: 'a', a }); }
+
+  /* ---------- world state ---------- */
+  const P = [], team = t => P.slice(t * 5, t * 5 + 5), keeper = t => P[t * 5];
+  const ball = { x: 0, y: .22, z: 0, vx: 0, vy: 0, vz: 0, owner: null, last: null, lockP: null, lockT: 0, shot: null, passTo: null };
+  const human = t => t === 0 || ONLINE;
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+  let T, scene, cam, ren, ballM, rings = [], arrow, sun, stad;
+
+  (async () => {
+    let PM, BM;
+    try { T = await three(); [PM, BM] = await Promise.all([g3Model(T, 'footballer.glb'), g3Model(T, 'ball.glb')]); }
+    catch(e) { console.warn(e); $f('fbLoad').textContent = 'Fikk ikke lastet 3D. Last siden på nytt.'; return; }
+    if (F.dead) return;
+    const cv = ov.querySelector('canvas.fb-c');
+    ren = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
+    ren.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.35 : 2)); ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFShadowMap;
+    ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.08;
+    scene = new T.Scene(); scene.background = new T.Color(0x070b26); scene.fog = new T.Fog(0x070b26, 90, 190);
+    cam = new T.PerspectiveCamera(34, 1, .5, 400);
+    scene.add(new T.HemisphereLight(0xdfe8ff, 0x1d3a22, 1.15));
+    sun = new T.DirectionalLight(0xfff4e2, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
+    Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 140 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
+    scene.add(sun, sun.target);
+    const fill = new T.DirectionalLight(0xbfd0ff, .6); fill.position.set(30, 30, -40); scene.add(fill);
+    stad = fbStadium(T, scene, mobile);
+    // ball
+    ballM = new T.Group(); const bm = BM.scene.clone(); const bb = new T.Box3().setFromObject(bm), bs = bb.getSize(new T.Vector3()), bc = bb.getCenter(new T.Vector3());
+    bm.position.sub(bc); const bwrap = new T.Group(); bwrap.add(bm); bwrap.scale.setScalar(.44 / bs.x); ballM.add(bwrap); bm.traverse(n => { if (n.isMesh) { n.castShadow = true; n.material = n.material.clone(); n.material.roughness = .45; } });
+    scene.add(ballM);
+    // team materials (one set per team and role)
+    const matSet = (shirt, shorts) => { const m = {}; PM.scene.traverse(n => { if (n.isMesh) for (const mt of [].concat(n.material)) if (!m[mt.name]) {
+      const c = mt.clone(); c.roughness = .75; c.metalness = 0;
+      if (mt.name === 'LightBrown') c.color.set(shirt); else if (mt.name === 'LightBlue') c.color.set(shorts); else if (mt.name === 'Red_Dark') c.color.set('#15151b'); else if (mt.name === 'White') c.color.set('#f4f4f4');
+      m[mt.name] = c; } }); return m; };
+    const mats = FB_TEAMS.map(t => ({ out: matSet(t.shirt, t.shorts), gk: matSet(t.gk, '#1b1d2a') }));
+    for (let t = 0; t < 2; t++) for (let i = 0; i < 5; i++) {
+      const o = T.SkeletonUtils.clone(PM.scene), ms = i === 0 ? mats[t].gk : mats[t].out;
+      o.traverse(n => { if (n.isMesh) { n.material = ms[n.material.name] || n.material; n.castShadow = true; n.frustumCulled = false; } });
+      const gr = new T.Group(); gr.add(o); scene.add(gr);
+      const mixer = new T.AnimationMixer(o), A = {};
+      for (const nm of FB_ANIMS) { const clip = T.AnimationClip.findByName(PM.animations, nm); if (clip) A[nm] = mixer.clipAction(clip); }
+      for (const nm in FB_ONCE) if (A[nm]) { A[nm].setLoop(T.LoopOnce); A[nm].clampWhenFinished = true; }
+      A.Idle.play(); mixer.update(Math.random());
+      const side = t === 0 ? 1 : -1;
+      P.push({ t, i, gk: i === 0, side, g: gr, o, mixer, A, cur: 'Idle', lock: 0, x: 0, z: 0, vx: 0, vz: 0, face: side * Math.PI / 2, cool: 0, stun: 0, hold: 0, dive: null, tilt: 0, lift: 0,
+        think: Math.random(), name: FB_NAMES[t][i], num: FB_NUM[i], bx: FB_FORM[i][0] * side, bz: FB_FORM[i][1] * side });
+    }
+    // markers: ring under the controlled player of each human team, arrow over mine
+    for (let t = 0; t < 2; t++) {
+      const r = new T.Mesh(new T.RingGeometry(.55, .78, 40), new T.MeshBasicMaterial({ color: FB_TEAMS[t].ring, transparent: true, opacity: t === ME ? .95 : .55, depthWrite: false }));
+      r.rotation.x = -Math.PI / 2; r.position.y = .03; r.visible = false; scene.add(r); rings.push(r);
+    }
+    arrow = new T.Mesh(new T.ConeGeometry(.28, .5, 3), new T.MeshBasicMaterial({ color: FB_TEAMS[ME].ring })); arrow.rotation.x = Math.PI; scene.add(arrow);
+    addEventListener('resize', onR); onR();
+    $f('fbLoad').remove();
+    if (SIM) kickoff(0, true);
+    else { F.phase = 'play'; }
+    if (mobile && innerHeight > innerWidth) msg('<b>Tips</b><span>Snu mobilen for å se mer av banen.</span>', '', 2600);
+    F.raf = requestAnimationFrame(loop);
+  })();
+  function onR(){ if (!ren) return; const w = innerWidth, h = innerHeight; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    const rc = $f('fbRad'); if (rc) { const dpr = Math.min(2, devicePixelRatio || 1), rw = w < 560 ? 120 : 150; rc.width = rw * dpr; rc.height = rw * .647 * dpr; rc.style.width = rw + 'px'; rc.style.height = rw * .647 + 'px'; } }
+
+  /* ---------- helpers ---------- */
+  function play(p, nm, fade = .2){ if (p.cur === nm || !p.A[nm]) return; const a = p.A[nm], b = p.A[p.cur]; a.reset(); a.setEffectiveTimeScale(1); a.setEffectiveWeight(1); a.play(); if (b) a.crossFadeFrom(b, fade, false); p.cur = nm; }
+  function once(p, nm, dur){ play(p, nm, .08); p.lock = dur; }
+  function loco(p){
+    if (p.lock > 0 || p.dive) return;
+    const s = Math.hypot(p.vx, p.vz);
+    if (s < .45) play(p, 'Idle');
+    else if (s < 3.3) { play(p, 'Walk'); p.A.Walk.timeScale = fbClamp(s / 1.7, .6, 1.8); }
+    else { play(p, 'Run'); p.A.Run.timeScale = fbClamp(s / 6.2, .75, 1.45); }
+  }
+  function msg(html, cls = '', ms = 1600){ const m = $f('fbMsg'); if (!m) return; m.className = 'fb-msg show ' + cls; m.innerHTML = html; clearTimeout(m._t); m._t = setTimeout(() => { m.className = 'fb-msg ' + cls; }, ms); }
+  // t: the team the news is good for; each screen colours the message from its own side
+  function say(html, cls, ms, t){ msg(html, t == null ? cls : t === ME ? 'good' : 'bad', ms); if (ONLINE && SIM) net.send({ k: 'm', h: html, c: cls, t, ms }); }
+  function nearest(t, x, z, excl, withGk){ let best = null, bd = 1e9; for (const p of team(t)) { if (p === excl || (p.gk && !withGk)) continue; const d = Math.hypot(p.x - x, p.z - z); if (d < bd) { bd = d; best = p; } } return best; }
+  function setCtrl(t, i){ if (!human(t)) return; F.ctrl[t] = i; }
+  const ctrlP = t => F.ctrl[t] >= 0 ? P[t * 5 + F.ctrl[t]] : null;
+  const openness = q => { let m = 99; for (const o of team(1 - q.t)) m = Math.min(m, Math.hypot(o.x - q.x, o.z - q.z)); return m; };
+
+  /* ---------- set pieces ---------- */
+  function formation(t, kick){
+    for (const p of team(t)) { p.x = p.bx * (p.gk ? 1 : .9); p.z = p.bz; p.vx = p.vz = 0; p.face = p.side * Math.PI / 2; p.dive = null; p.tilt = p.lift = 0; p.stun = 0; p.lock = 0; p.hold = 0; play(p, 'Idle', .05);
+      if (!p.gk) p.x = p.side > 0 ? Math.min(p.x, -1.2) : Math.max(p.x, 1.2); }
+    if (kick) { const s = P[t * 5 + 4]; s.x = -s.side * .45; s.z = 0; }
+  }
+  function kickoff(t, first){
+    formation(0, t === 0); formation(1, t === 1);
+    const s = P[t * 5 + 4]; Object.assign(ball, { x: s.x + s.side * .6, y: .22, z: 0, vx: 0, vy: 0, vz: 0, owner: s, last: s, shot: null, passTo: null, lockT: 0, inNet: false });
+    setCtrl(t, 4); if (human(1 - t)) setCtrl(1 - t, 4);
+    F.phase = 'kickoff'; F.kickTeam = t;
+    say(first ? `<b>Avspark</b><span>${esc(codes[0])} mot ${esc(codes[1])}</span>` : '<b>Avspark</b>', '', 1300);
+    later(() => { if (F.phase === 'kickoff') F.phase = 'play'; }, 1400);
+  }
+  function restart(kind, t, x, z){
+    F.phase = 'restart'; ball.shot = null; ball.passTo = null; ball.vx = ball.vy = ball.vz = 0;
+    let p;
+    if (kind === 'goalkick') { p = keeper(t); p.x = t === 0 ? -L + 1.2 : L - 1.2; p.z = 0; p.hold = 1.3; }
+    else { p = nearest(t, x, z); p.x = x - Math.sign(x) * (kind === 'corner' ? .6 : 0); p.z = z - Math.sign(z) * .6; setCtrl(t, p.i); }
+    p.vx = p.vz = 0; Object.assign(ball, { x: p.x, z: p.z, y: .22, owner: p, last: p });
+    p.face = Math.atan2(-p.x * .3 + (kind === 'corner' ? -Math.sign(x) * 3 : 0), -Math.sign(p.z || 1) * (kind === 'throw' ? 1 : .3));
+    if (kind === 'goalkick') p.face = p.side * Math.PI / 2;
+    say(`<b>${{ throw: 'Innkast', corner: 'Hjørnespark', goalkick: 'Utspark' }[kind]}</b>`, '', 1000);
+    later(() => { if (F.phase === 'restart') F.phase = 'play'; }, 900);
+  }
+
+  /* ---------- actions ---------- */
+  function kick(p, vx, vy, vz, anim = 'Kick_Right'){
+    once(p, anim, .5);
+    Object.assign(ball, { owner: null, vx, vy, vz, last: p, lockP: p, lockT: .32, y: Math.max(ball.y, .22) });
+    if (p.gk) p.hold = 0;
+  }
+  function passTo(p, r){
+    const tx = r.x + r.vx * .45, tz = r.z + r.vz * .45, dx = tx - ball.x, dz = tz - ball.z, d = Math.hypot(dx, dz) || 1;
+    const sp = fbClamp(d * 1.05 + 7, 10, 22), lob = d > 24 || (p.gk && d > 14);
+    kick(p, dx / d * (lob ? sp * .82 : sp), lob ? Math.min(9, d * .32) : .4, dz / d * (lob ? sp * .82 : sp));
+    ball.passTo = r; p.face = Math.atan2(dx, dz);
+    if (human(p.t)) setCtrl(p.t, r.i);
+  }
+  function passPick(p, dir){
+    const fx = dir ? dir.x : Math.sin(p.face), fz = dir ? dir.z : Math.cos(p.face);
+    let best = null, bs = -1e9;
+    for (const q of team(p.t)) { if (q === p || q.gk) continue;
+      const dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz); if (d < 2.5) continue;
+      const al = (dx * fx + dz * fz) / d, sc = al * 3.2 - d / 22 + Math.min(openness(q), 7) * .12;
+      if (al > -.1 && sc > bs) { bs = sc; best = q; } }
+    return best || nearest(p.t, p.x + fx * 10, p.z + fz * 10, p);
+  }
+  function aiPassPick(p){
+    let best = null, bs = -1e9;
+    for (const q of team(p.t)) { if (q === p || q.gk) continue; const d = dist(p, q), op = openness(q); if (d < 4 || d > 30 || op < 2.6) continue;
+      const sc = (q.x - p.x) * p.side * .09 + Math.min(op, 8) * .3 - d / 25 + Math.random() * .4; if (sc > bs) { bs = sc; best = q; } }
+    return best;
+  }
+  function tackle(p){
+    if (p.cool > 0 || p.stun > 0 || p.gk) return;
+    p.cool = human(p.t) && ctrlP(p.t) === p ? .7 : 1.25;
+    once(p, 'Kick_Left', .45);
+    const o = ball.owner, fx = Math.sin(p.face), fz = Math.cos(p.face);
+    if (o && o.t !== p.t && !(o.gk && o.hold > 0) && dist(p, o) < 2.2) {
+      const dx = o.x - p.x, dz = o.z - p.z, d = Math.hypot(dx, dz) || 1; p.vx += dx / d * 4; p.vz += dz / d * 4;
+      const humanT = human(p.t) && ctrlP(p.t) === p, humanV = human(o.t) && ctrlP(o.t) === o;
+      const chance = humanT ? (humanV ? .5 : .62) : (humanV ? .3 : .4);
+      if (Math.random() < chance) {
+        o.stun = .75; once(o, 'HitRecieve', .75); o.vx *= .2; o.vz *= .2;
+        if (Math.random() < .55) take(p);
+        else { const a = Math.atan2(dx, dz) + (Math.random() - .5) * 2; Object.assign(ball, { owner: null, vx: Math.sin(a) * 6, vz: Math.cos(a) * 6, vy: 1.5, last: p, lockP: o, lockT: .6 }); }
+      } else { p.stun = .45; }
+    } else { p.vx += fx * 4; p.vz += fz * 4; }
+  }
+  function take(p){
+    ball.owner = p; ball.vx = ball.vy = ball.vz = 0; ball.shot = null; ball.passTo = null; ball.last = p;
+    if (p.gk) { p.hold = 1.2; } else if (human(p.t)) setCtrl(p.t, p.i);
+    const o = 1 - p.t;
+    if (human(o)) { const n = nearest(o, ball.x, ball.z), c = ctrlP(o); if (n && c && dist(c, ball) > dist(n, ball) + 5) setCtrl(o, n.i); }
+  }
+  function humanAct(t, a){
+    const p = ctrlP(t); if (!p) return;
+    if (a === 'switch' || (a === 'pass' && ball.owner !== p)) {
+      if (ball.owner === p) return;
+      let best = null, bd = 1e9; for (const q of team(t)) { if (q.gk || q === p) continue; const d = dist(q, ball); if (d < bd) { bd = d; best = q; } }
+      if (best) setCtrl(t, best.i); return;
+    }
+    if (a === 'pass') { const inp = t === ME ? stickWorld() : F.remote; const r = passPick(p, (inp.x || inp.z) ? inp : null); if (r) passTo(p, r); return; }
+    if (a === 'shoot') {
+      if (ball.owner !== p) return tackle(p);
+      const gx = p.side * L, d = Math.hypot(gx - p.x, p.z);
+      if (d > 33) { const fx = Math.sin(p.face), fz = Math.cos(p.face); return kick(p, (fx * .6 + p.side * .8) * 19, 7, fz * 10); }
+      startShot(p);
+    }
+  }
+
+  /* ---------- shots and the song question ---------- */
+  function shotQuality(p){ const gx = p.side * L, d = Math.hypot(gx - p.x, p.z), ang = Math.abs(p.z) / Math.max(1, Math.abs(gx - p.x));
+    return fbClamp(.9 - Math.max(0, d - 8) * .016 - Math.max(0, ang - .7) * .2, .45, .88); }
+  function startShot(p){
+    F.phase = 'quiz'; F.shooter = p; ball.passTo = null;
+    for (const q of P) { q.vx = q.vz = 0; if (q.lock <= 0) play(q, 'Idle'); }
+    p.face = Math.atan2(p.side * L - p.x, -p.z * .9);
+    if (!ONLINE) return soloQuiz(p);
+    hostQuiz(p);
+  }
+  async function soloQuiz(p){
+    const mine = p.t === 0, n = gxSong();
+    const r = await gxAsk(ov, n, mine ? `${p.name} skal skyte. Svar riktig for et godt skudd!` : `${p.name} skyter mot deg. Svar riktig for å redde!`);
+    if (F.dead) return;
+    gxScore(r.ok, n, r.type, 100);
+    const pg = mine ? (r.ok ? shotQuality(p) : .1) : (r.ok ? .1 : .72);
+    fire(p, Math.random() < pg ? 'goal' : Math.random() < .55 ? 'save' : 'wide');
+  }
+  function nextN(){ if (!G.deck || !G.deck.length) G.deck = smartDeck(34); G.qi++; return G.deck.shift(); }
+  function hostQuiz(p){
+    const n = nextN(), q = gxMakeQ(n), id = ++F.qid, m = { k: 'q', id, n, q, att: p.t, nm: p.name };
+    F.ans = { id, a: [null, null] }; net.send(m); onQuestion(m);
+    clearTimeout(F.qT); F.qT = later(() => resolveQ(id), 24000);
+  }
+  function onQuestion(m){
+    playSong(m.n, { clip: 29, random: false });
+    const mine = m.att === ME;
+    gxAsk(ov, m.n, mine ? `${m.nm} skal skyte. Svar riktig og raskt!` : `${m.nm} skyter. Svar riktig og raskt for å redde!`, { ...m.q, limit: 20,
+      onPick: (ok, ms) => { if (SIM) gotAns(ME, ok, ms, m.id); else net.send({ k: 'ans', id: m.id, ok, ms }); } })
+      .then(r => { if (!F.dead) gxScore(r.ok, m.n, r.type, 100); });
+  }
+  function gotAns(t, ok, ms, id){ if (!F.ans || F.ans.id !== id) return; F.ans.a[t] = { ok, ms }; if (F.ans.a[0] && F.ans.a[1]) resolveQ(id); }
+  function resolveQ(id){
+    if (!F.ans || F.ans.id !== id) return; clearTimeout(F.qT);
+    const p = F.shooter, A = F.ans.a, a = A[p.t] || { ok: false, ms: 1e9 }, d = A[1 - p.t] || { ok: false, ms: 1e9 }; F.ans = null;
+    let pg, why;
+    if (a.ok && !d.ok) { pg = .9; why = 'Bare skytteren svarte riktig.'; }
+    else if (a.ok && d.ok) { const faster = a.ms <= d.ms; pg = faster ? .62 : .2; why = `Begge svarte riktig. ${faster ? 'Skytteren' : 'Keeperen'} var raskest.`; }
+    else if (!a.ok && d.ok) { pg = .05; why = 'Bare keeperen svarte riktig.'; }
+    else { pg = .3; why = 'Ingen svarte riktig.'; }
+    const out = Math.random() < pg ? 'goal' : Math.random() < .55 ? 'save' : 'wide';
+    F.why = why; later(() => fire(p, out), 1700);
+  }
+  function fire(p, out){
+    if (F.dead || F.ended) return;
+    const s = p.side, gx = s * L, kp = keeper(1 - p.t);
+    ball.owner = p; ball.x = p.x + Math.sin(p.face) * .6; ball.z = p.z + Math.cos(p.face) * .6; ball.y = .22;
+    let tz, ty;
+    if (out === 'goal') { const ks = kp.z > .3 ? 1 : kp.z < -.3 ? -1 : (Math.random() < .5 ? 1 : -1); tz = -ks * (GW / 2 - .45 - Math.random() * .7); ty = .3 + Math.random() * 1.6; }
+    else if (out === 'save') { tz = fbClamp(kp.z + (Math.random() - .5) * 3, -GW / 2 + .6, GW / 2 - .6); ty = .35 + Math.random() * 1.3; }
+    else if (Math.random() < .6) { tz = (Math.random() < .5 ? -1 : 1) * (GW / 2 + .7 + Math.random() * 1.8); ty = .4 + Math.random() * 1.2; }
+    else { tz = (Math.random() - .5) * GW; ty = GH + .5 + Math.random() * .9; }
+    const tx = gx + s * .4, dx = tx - ball.x, dz = tz - ball.z, d = Math.hypot(dx, dz), Tf = fbClamp(d / 25, .32, 1.15);
+    kick(p, dx / Tf, (ty - ball.y + 4.9 * Tf * Tf) / Tf, dz / Tf);
+    ball.lockT = 9; ball.shot = { team: p.t, out, t: 0, T: Tf };
+    // the keeper dives: towards the ball on a save, a beat late or the wrong way on a goal
+    const dz2 = out === 'save' ? tz : out === 'goal' ? (Math.random() < .5 ? -tz * .6 : kp.z + (tz - kp.z) * .45) : kp.z + (tz - kp.z) * .3;
+    kp.dive = { z0: kp.z, z1: fbClamp(dz2, -GW / 2 - .2, GW / 2 + .2), y: ty, t: 0, T: Tf * (out === 'save' ? .8 : 1.05), lat: 0 };
+    kp.hold = 0; play(kp, 'Wave', .1);
+    F.phase = 'play';
+    if (!ONLINE) { F.aiCool = 7; }
+  }
+
+  /* ---------- AI ---------- */
+  function aiCarry(p){
+    const s = p.side, gx = s * L, dGoal = Math.hypot(gx - p.x, p.z);
+    if (F.aiCool <= 0 && ((dGoal < 18 && Math.abs(p.z) < 12) || dGoal < 9)) { startShot(p); return { x: 0, z: 0 }; }
+    let opp = null, od = 99; for (const q of team(1 - p.t)) { if (q.gk) continue; const d = dist(p, q); if (d < od) { od = d; opp = q; } }
+    if (p.think <= 0) { p.think = .4 + Math.random() * .3;
+      if (od < 2.8 && Math.random() < .5) { const r = aiPassPick(p); if (r) { passTo(p, r); return { x: 0, z: 0 }; } }
+      if (dGoal > 30 && Math.random() < .12) { const r = aiPassPick(p); if (r && (r.x - p.x) * s > 4) { passTo(p, r); return { x: 0, z: 0 }; } }
+    }
+    let dx = gx - s * 3 - p.x, dz = -p.z * .5; const d = Math.hypot(dx, dz) || 1; dx /= d; dz /= d;
+    if (opp && od < 5.5) { const ax = opp.x - p.x, az = opp.z - p.z; if ((ax * dx + az * dz) / od > .2) {
+      let px = -dz, pz = dx; if (px * ax + pz * az > 0) { px = -px; pz = -pz; } if (Math.abs(p.z + pz * 3) > W - 2) { px = -px; pz = -pz; }
+      dx += px * 1.3; dz += pz * 1.3; const n = Math.hypot(dx, dz); dx /= n; dz /= n; } }
+    return { x: dx * 5.5, z: dz * 5.5 };
+  }
+  function seek(p, x, z, v){ const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz); if (d < .25) return { x: 0, z: 0 }; const sp = Math.min(v, d * 2.2); return { x: dx / d * sp, z: dz / d * sp }; }
+  function aiMove(p){
+    const s = p.side, b = ball, own = b.owner;
+    if (p.gk) {
+      if (own === p) return { x: 0, z: 0 };
+      const gx = -s * L, dB = Math.hypot(b.x - gx, b.z);
+      if (!own && !b.shot && dB < 11 && Math.abs(b.z) < 13 && nearest(p.t, b.x, b.z, null, true) === p) return seek(p, b.x, b.z, 6.4);
+      const out = fbClamp((24 - dB) / 8, 0, 2.2);
+      return seek(p, gx + s * (.5 + out), fbClamp(b.z * (.12 + out * .08), -2.6, 2.6), 5);
+    }
+    if (own === p) return aiCarry(p);
+    const atk = own ? own.t : -1;
+    // the pass receiver runs onto the ball
+    if (b.passTo === p && !own) { const lx = b.x + b.vx * .35, lz = b.z + b.vz * .35; return seek(p, lx, lz, 6.8); }
+    // a loose ball: the nearest player of each team goes for it
+    if (!own && !b.shot && nearest(p.t, b.x + b.vx * .3, b.z + b.vz * .3, ctrlP(p.t)) === p) return seek(p, b.x + b.vx * .3, b.z + b.vz * .3, 6.6);
+    // defending: press the carrier
+    if (atk === 1 - p.t && own && !own.gk) {
+      const press = nearest(p.t, own.x, own.z, ctrlP(p.t));
+      if (press === p) {
+        const hard = !human(p.t);
+        if (dist(p, own) < 1.5 && p.cool <= 0 && Math.random() < (hard ? .05 : .025)) tackle(p);
+        const gs = -s * L, gd = Math.hypot(gs - own.x, own.z) || 1, tx = own.x + (gs - own.x) / gd * .8, tz = own.z - own.z / gd * .8;
+        return seek(p, tx, tz, hard ? 6.2 : 5.2);
+      }
+    }
+    // shape: formation shifted with the ball, pushed up in attack
+    const push = atk === p.t ? s * 7 : atk >= 0 ? -s * 3 : 0;
+    let tx = p.bx + b.x * .55 + push, tz = p.bz * .9 + b.z * .3;
+    if (atk === p.t && p.i === 4) { tx = Math.max(tx * s, (s * L - s * 9) * s) * s; tx = s > 0 ? Math.min(tx, L - 7) : Math.max(tx, -L + 7); tz = b.z * .4 + (Math.sin(F.clock * .01 + p.i) * 4); }
+    if (atk === p.t && (p.i === 2 || p.i === 3)) tz = Math.sign(p.bz) * (W - 5);
+    tx = fbClamp(tx, -L + 3, L - 3); tz = fbClamp(tz, -W + 2, W - 2);
+    return seek(p, tx, tz, atk >= 0 && atk !== p.t ? 5.6 : 5);
+  }
+
+  /* ---------- simulation step (solo and host) ---------- */
+  function tick(dt){
+    const ph = F.phase;
+    for (const p of P) { if (p.lock > 0) p.lock -= dt; p.cool = Math.max(0, p.cool - dt); p.stun = Math.max(0, p.stun - dt); p.think -= dt; }
+    if (ph === 'quiz' || ph === 'load' || ph === 'end') { for (const p of P) loco(p); return; }
+    if (ph === 'play' || ph === 'restart') {
+      F.clock += dt * 25; if (F.aiCool > 0) F.aiCool -= dt;
+      if (!F.half2 && F.clock >= 45 * 60) { F.half2 = true; F.clock = 45 * 60; F.phase = 'half'; say('<b>Pause</b><span>Andre omgang starter straks.</span>', '', 2400); later(() => kickoff(1), 2600); }
+      else if (F.clock >= 90 * 60) { F.clock = 90 * 60; return finish(); }
+    }
+    // actions from the humans
+    if (ph === 'play' || ph === 'restart') for (let t = 0; t < 2; t++) { const q = F.acts[t]; while (q.length) { if (F.phase === 'restart') F.phase = 'play'; humanAct(t, q.shift()); } }
+    else { F.acts[0].length = 0; F.acts[1].length = 0; }
+    const live = F.phase === 'play';
+    for (const p of P) {
+      let want = { x: 0, z: 0 };
+      const c = ctrlP(p.t) === p;
+      if (F.phase === 'goal' || F.phase === 'half') want = p === F.scorer ? { x: 0, z: 0 } : seek(p, p.bx * .7, p.bz, 2.6);
+      else if (F.phase === 'kickoff' || (F.phase === 'restart' && ball.owner === p)) want = { x: 0, z: 0 };
+      else if (p.dive) want = { x: 0, z: 0 };
+      else if (p.gk && ball.owner === p) {
+        p.hold -= dt; p.face = p.side * Math.PI / 2;
+        if (p.hold <= 0 && live) { const r = aiPassPick(p) || nearest(p.t, p.x, p.z, p); if (r) passTo(p, r); }
+      }
+      else if (c && human(p.t)) {
+        const inp = p.t === ME ? stickWorld() : F.remote, spr = p.t === ME ? (IN.sp || IN.ksp) : F.remote.sp, has = ball.owner === p;
+        const v = spr ? (has ? 7.5 : 8.2) : (has ? 5.7 : 6.1), m = Math.min(1, Math.hypot(inp.x, inp.z));
+        want = { x: inp.x * v, z: inp.z * v }; if (m > 1) { want.x /= m; want.z /= m; }
+        if (!has && ball.owner && ball.owner.t !== p.t && dist(p, ball.owner) < 1.05 && m < .1) { /* stand your ground */ }
+      }
+      else if (F.phase === 'play' || F.phase === 'restart') want = aiMove(p);
+      if (p.stun > 0) want = { x: 0, z: 0 };
+      const acc = p.stun > 0 ? 6 : 24, dvx = want.x - p.vx, dvz = want.z - p.vz, dv = Math.hypot(dvx, dvz), m = Math.min(dv, acc * dt);
+      if (dv > 0) { p.vx += dvx / dv * m; p.vz += dvz / dv * m; }
+      p.x = fbClamp(p.x + p.vx * dt, -L - 3, L + 3); p.z = fbClamp(p.z + p.vz * dt, -W - 1.5, W + 1.5);
+      const sp = Math.hypot(p.vx, p.vz);
+      if (sp > .35 && !(p.gk && ball.owner === p)) { const tf = Math.atan2(p.vx, p.vz); let df = tf - p.face; df = Math.atan2(Math.sin(df), Math.cos(df)); p.face += df * Math.min(1, dt * 11); }
+      // keeper dive
+      if (p.dive) { const D = p.dive; D.t += dt; const k = Math.min(1, D.t / D.T);
+        p.z = D.z0 + (D.z1 - D.z0) * (1 - (1 - k) * (1 - k)); const dir = Math.sign(D.z1 - D.z0) || 1;
+        const lat = Math.sign(-dir * Math.sin(p.face)) || 1; p.tilt = -lat * 1.2 * Math.sin(Math.min(1, k * 1.3) * Math.PI / 2) * (Math.abs(D.z1 - D.z0) > .5 ? 1 : .25);
+        p.lift = Math.sin(Math.min(1, k) * Math.PI) * Math.min(.7, D.y * .3);
+        if (D.t > D.T + .9) { p.dive = null; p.tilt = 0; p.lift = 0; play(p, 'Idle'); } }
+      loco(p);
+    }
+    // players don't overlap
+    for (let a = 0; a < P.length; a++) for (let b2 = a + 1; b2 < P.length; b2++) { const p = P[a], q = P[b2], dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz);
+      if (d > 0 && d < .85) { const push = (.85 - d) / 2, ux = dx / d, uz = dz / d; p.x -= ux * push; p.z -= uz * push; q.x += ux * push; q.z += uz * push; } }
+    // ball
+    ball.lockT -= dt;
+    if (ball.owner) {
+      const o = ball.owner, fx = Math.sin(o.face), fz = Math.cos(o.face), sp = Math.hypot(o.vx, o.vz);
+      if (o.gk && o.hold > 0) { ball.x = o.x + fx * .4; ball.z = o.z + fz * .4; ball.y = .95; }
+      else { const off = .58 + sp * .05, k = Math.min(1, dt * 16); ball.x += (o.x + fx * off - ball.x) * k; ball.z += (o.z + fz * off - ball.z) * k; ball.y = .22; }
+      ball.vx = o.vx; ball.vz = o.vz; ball.vy = 0;
+    } else {
+      ball.vy -= 9.8 * dt; ball.x += ball.vx * dt; ball.y += ball.vy * dt; ball.z += ball.vz * dt;
+      if (ball.y < .22) { ball.y = .22; ball.vy = ball.vy < -1.6 ? -ball.vy * .5 : 0; }
+      if (ball.y < .24) { const s = Math.hypot(ball.vx, ball.vz); if (s > 0) { const ns = Math.max(0, s - (1.4 + s * .42) * dt); ball.vx *= ns / s; ball.vz *= ns / s; } }
+      // the net and the posts' back frame
+      if (ball.inNet && Math.abs(ball.x) > L) {
+        const sx = Math.sign(ball.x);
+        if (Math.abs(ball.x) > L + GD - .25) { ball.x = sx * (L + GD - .25); ball.vx *= -.12; ball.vz *= .4; ball.vy *= .4; }
+        if (Math.abs(ball.x) > L + .25 && Math.abs(ball.z) > GW / 2 - .25) { ball.z = Math.sign(ball.z) * (GW / 2 - .25); ball.vz *= -.2; }
+        if (Math.abs(ball.x) > L + .25 && ball.y > GH - .25) { ball.y = GH - .25; ball.vy = Math.min(0, ball.vy); }
+      }
+      if (ball.shot) { ball.shot.t += dt; if (ball.shot.t > ball.shot.T + 2.2) ball.shot = null; }
+    }
+    if (F.phase !== 'play') return;
+    // pick up a loose ball
+    if (!ball.owner) {
+      let best = null, bd = 9;
+      for (const p of P) {
+        if (p.stun > 0 || (ball.lockT > 0 && ball.lockP === p)) continue;
+        if (ball.shot && !(p.gk && ball.shot.out === 'save' && p.t !== ball.shot.team)) continue;
+        const hx = p.x, hz = p.z, reach = p.gk ? (ball.shot ? 1.7 : 1.2) : .9, d = Math.hypot(hx - ball.x, hz - ball.z);
+        const inBox = Math.abs(p.x + p.side * L) < 13 && Math.abs(p.z) < 15, top = p.gk && inBox ? 2.8 : 1.15;
+        if (d < reach && ball.y < top && d < bd) { bd = d; best = p; }
+      }
+      if (best) { take(best); if (best.gk && best.dive) say(`<b>Redning!</b><span>${esc(best.name)} tar skuddet${F.why ? '. ' + esc(F.why) : ''}</span>`, '', 2200, best.t), F.why = ''; }
+    }
+    // a save always ends with the keeper holding the ball
+    if (ball.shot && ball.shot.out === 'save' && Math.abs(ball.x) > L - .3) { const kp = keeper(1 - ball.shot.team); take(kp); say(`<b>Redning!</b><span>${esc(kp.name)} tar skuddet${F.why ? '. ' + esc(F.why) : ''}</span>`, '', 2200, kp.t); F.why = ''; }
+    // goal, or out of play
+    if (Math.abs(ball.x) > L + .12) {
+      const sx = Math.sign(ball.x);
+      if (Math.abs(ball.z) < GW / 2 && ball.y < GH) return goal(sx > 0 ? 0 : 1);
+      if (Math.abs(ball.x) > L + .3) {
+        const atk = sx > 0 ? 0 : 1, def = 1 - atk, lastT = ball.last ? ball.last.t : atk;
+        if (ball.shot) say(`<b>Utenfor!</b><span>${F.why ? esc(F.why) : 'Skuddet gikk utenfor.'}</span>`, '', 1800), F.why = '';
+        ball.shot = null;
+        if (lastT === atk) return restart('goalkick', def);
+        return restart('corner', atk, sx * (L - .3), Math.sign(ball.z || 1) * (W - .3));
+      }
+    }
+    if (Math.abs(ball.z) > W + .25) { const lastT = ball.last ? ball.last.t : 0; return restart('throw', 1 - lastT, fbClamp(ball.x, -L + 1, L - 1), Math.sign(ball.z) * (W - .2)); }
+  }
+  function goal(t){
+    F.phase = 'goal'; F.sc[t]++; ball.shot = null; ball.inNet = true;
+    const sc = ball.last && ball.last.t === t ? ball.last : P[t * 5 + 4]; F.scorer = sc; sc.vx = sc.vz = 0; play(sc, 'Wave', .15); sc.lock = 3.2;
+    const mine = t === ME;
+    say(`<b>MÅL!</b><span>${esc(sc.name)} (${esc(codes[t])})${F.why ? '. ' + esc(F.why) : ''}</span>`, '', 2800, t); F.why = '';
+    if (!ONLINE) { if (t === 0) { gxAdd(300); confetti(70); } else flashRed(); }
+    else { if (mine) confetti(70); net.send({ k: 'goal', t }); }
+    later(() => { F.scorer = null; if (F.clock < 90 * 60) kickoff(1 - t); }, 3300);
+  }
+  function finish(){
+    if (F.ended) return; F.ended = true; F.phase = 'end';
+    const [a, b] = F.sc; stopSong();
+    say(`<b>Slutt! ${a} – ${b}</b>`, '', 3000);
+    if (!ONLINE) { const res = a > b ? 'win' : a === b ? 'draw' : 'loss'; if (res === 'win') { gxAdd(600); confetti(140); } else if (res === 'draw') gxAdd(200); later(() => endScreen(res), 1600); }
+    else { net.send({ k: 'end', sc: F.sc }); later(() => endScreen(), 1600); }
+  }
+  function endScreen(){
+    if (F.dead) return; const [a, b] = F.sc, my = F.sc[ME], th = F.sc[1 - ME];
+    const head = my > th ? 'Seier!' : my === th ? 'Uavgjort' : 'Tap';
+    const el = document.createElement('div'); el.className = 'fb-end';
+    const songs = G.total ? `<p>${G.correct} av ${G.total} låtspørsmål riktig.</p>` : '';
+    el.innerHTML = `<div class="fb-end-c"><h2>${head}</h2><div class="fb-end-s"><span>${esc(codes[0])}</span><b>${a} – ${b}</b><span>${esc(codes[1])}</span></div>${songs}
+      <div class="fb-end-a">${ONLINE ? (SIM ? '<button class="go" id="fbAgain">Ny kamp</button>' : '<span class="fb-wait">Verten kan starte en ny kamp.</span>') + '<button id="fbLeave">Forlat</button>' : '<button class="go" id="fbDone">Se resultatet</button>'}</div></div>`;
+    ov.appendChild(el); anim(el.firstChild, [{ transform: 'translateY(30px) scale(.95)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.2,.35,1)' });
+    if (!ONLINE) $f('fbDone').onclick = () => gxEnd(0); else { $f('fbLeave').onclick = leave; if ($f('fbAgain')) $f('fbAgain').onclick = () => { net.send({ k: 'again' }); again(); }; }
+    if (!ONLINE) later(() => gxEnd(0), 9000);
+  }
+  function again(){ const e = ov.querySelector('.fb-end'); if (e) e.remove(); F.sc = [0, 0]; F.clock = 0; F.half2 = false; F.ended = false; F.why = ''; G.correct = G.total = 0; if (SIM) kickoff(0, true); else F.phase = 'play'; }
+
+  /* ---------- network ---------- */
+  let lastSend = 0, lastIn = 0;
+  function snapshot(){
+    const p = []; for (const q of P) p.push(+q.x.toFixed(2), +q.z.toFixed(2), +q.face.toFixed(2), FB_ANIMS.indexOf(q.cur), Math.round((q.A[q.cur] ? q.A[q.cur].timeScale : 1) * 10), +q.tilt.toFixed(2), +q.lift.toFixed(2));
+    return { k: 's', c: +F.clock.toFixed(1), ph: F.phase, sc: F.sc, b: [+ball.x.toFixed(2), +ball.y.toFixed(2), +ball.z.toFixed(2)], o: ball.owner ? ball.owner.t * 5 + ball.owner.i : -1, ct: F.ctrl, p };
+  }
+  function onNet(m){
+    F.lastRx = performance.now(); F.rx = true;
+    if (m.k === 's' && !SIM) { m.at = performance.now(); F.snaps.push(m); if (F.snaps.length > 30) F.snaps.shift(); }
+    else if (m.k === 'i' && SIM) F.remote = { x: m.x || 0, z: m.z || 0, sp: !!m.sp };
+    else if (m.k === 'a' && SIM) { if (F.phase === 'play' || F.phase === 'restart') F.acts[1].push(m.a); }
+    else if (m.k === 'q' && !SIM) onQuestion(m);
+    else if (m.k === 'ans' && SIM) gotAns(1, m.ok, m.ms, m.id);
+    else if (m.k === 'm' && !SIM) msg(m.h, m.t == null ? m.c : m.t === ME ? 'good' : 'bad', m.ms);
+    else if (m.k === 'goal' && !SIM) { if (m.t === ME) confetti(70); }
+    else if (m.k === 'end' && !SIM) { F.sc = m.sc; F.ended = true; stopSong(); later(endScreen, 1600); }
+    else if (m.k === 'again' && !SIM) again();
+    else if (m.k === 'bye') { msg('<b>Motstanderen forlot kampen.</b>', 'bad', 4000); F.ended = true; later(leave, 3200); }
+  }
+  function netSend(now){
+    if (SIM) { if (now - lastSend > (net.mode === 'relay' ? 400 : 50)) { lastSend = now; net.send(snapshot(), false); } }
+    else if (now - lastIn > (net.mode === 'relay' ? 380 : 33)) { lastIn = now; const w = stickWorld(); net.send({ k: 'i', x: +w.x.toFixed(2), z: +w.z.toFixed(2), sp: IN.sp || IN.ksp }, false); }
+    if (!F.ended && F.rx && now - F.lastRx > 12000) { F.ended = true; msg('<b>Mistet kontakten</b><span>Motstanderen svarer ikke.</span>', 'bad', 4000); later(leave, 3500); }
+  }
+  // the guest draws the host's world a little in the past, so it can blend between two snapshots
+  function guestApply(now){
+    const S2 = F.snaps; if (!S2.length) return;
+    const delay = net.mode === 'relay' ? 750 : 110, rt = now - delay;
+    let a = S2[0], b = S2[0];
+    for (let i = S2.length - 1; i >= 0; i--) if (S2[i].at <= rt) { a = S2[i]; b = S2[i + 1] || S2[i]; break; }
+    const k = b === a ? 0 : fbClamp((rt - a.at) / (b.at - a.at), 0, 1), L2 = (x, y) => x + (y - x) * k;
+    const prevB = { x: ball.x, z: ball.z };
+    P.forEach((p, i) => { const o = i * 7, pa = a.p, pb = b.p;
+      const nx = L2(pa[o], pb[o]), nz = L2(pa[o + 1], pb[o + 1]);
+      p.vx = (nx - p.x) * 60; p.vz = (nz - p.z) * 60; p.x = nx; p.z = nz;
+      let df = pb[o + 2] - pa[o + 2]; df = Math.atan2(Math.sin(df), Math.cos(df)); p.face = pa[o + 2] + df * k;
+      const an = FB_ANIMS[pb[o + 3]] || 'Idle'; if (an !== p.cur) play(p, an, FB_ONCE[an] ? .08 : .2); if (p.A[an]) p.A[an].timeScale = (pb[o + 4] || 10) / 10;
+      p.tilt = L2(pa[o + 5], pb[o + 5]); p.lift = L2(pa[o + 6], pb[o + 6]); });
+    ball.x = L2(a.b[0], b.b[0]); ball.y = L2(a.b[1], b.b[1]); ball.z = L2(a.b[2], b.b[2]); ball.vx = (ball.x - prevB.x) * 60; ball.vz = (ball.z - prevB.z) * 60;
+    ball.owner = b.o >= 0 ? P[b.o] : null; F.clock = b.c; F.sc = b.sc; F.ctrl = b.ct; F.phase = b.ph === 'quiz' ? 'quiz' : b.ph;
+  }
+  function leave(){ if (F.left) return; F.left = true; try { net && net.send({ k: 'bye' }); } catch(e) {} if (opt.onLeave) opt.onLeave(); }
+
+  /* ---------- drawing ---------- */
+  const camPos = { x: 0, y: 22, z: 40 }, camLook = { x: 0, y: 0, z: 0 };
+  let camInit = false;
+  function camUpdate(dt){
+    const narrow = cam.aspect < .95, sideZ = ME === 0 ? 1 : -1, dir = ME === 0 ? 1 : -1;
+    let px, py, pz, lx, ly, lz, fov;
+    if (F.phase === 'goal' && F.scorer) { const s = F.scorer; px = s.x - dir * 6; py = 5; pz = s.z + sideZ * 9; lx = s.x; ly = 1.2; lz = s.z; fov = 40; }
+    else if (!narrow) { const cx = fbClamp(ball.x, -L + 10, L - 10); px = cx; py = 15.5; pz = sideZ * 27 + ball.z * .3; lx = cx; ly = 0; lz = ball.z * .7 + sideZ * 1; fov = cam.aspect > 1.9 ? 30 : cam.aspect > 1.5 ? 33 : 38; }
+    else { const cx = fbClamp(ball.x, -L + 2, L - 2); px = cx - dir * 15; py = 23; pz = ball.z * .6; lx = cx + dir * 6; ly = 0; lz = ball.z * .7; fov = 62; }
+    const k = camInit ? Math.min(1, dt * (F.phase === 'goal' ? 1.6 : 3.2)) : 1; camInit = true;
+    camPos.x += (px - camPos.x) * k; camPos.y += (py - camPos.y) * k; camPos.z += (pz - camPos.z) * k;
+    camLook.x += (lx - camLook.x) * k; camLook.y += (ly - camLook.y) * k; camLook.z += (lz - camLook.z) * k;
+    if (Math.abs(cam.fov - fov) > .05) { cam.fov += (fov - cam.fov) * k; cam.updateProjectionMatrix(); }
+    cam.position.set(camPos.x, camPos.y, camPos.z); cam.lookAt(camLook.x, camLook.y, camLook.z);
+    const fx = camLook.x - camPos.x, fz = camLook.z - camPos.z, fd = Math.hypot(fx, fz) || 1; camF.x = fx / fd; camF.z = fz / fd;
+    sun.position.set(camLook.x - 18, 42, camLook.z + 20); sun.target.position.set(camLook.x, 0, camLook.z);
+  }
+  const axis = { x: 0, y: 0, z: 0 };
+  function draw(dt){
+    for (const p of P) { p.g.position.set(p.x, 0, p.z); p.g.rotation.y = p.face; p.o.rotation.z = p.tilt; p.o.position.y = p.lift; p.mixer.update(dt); }
+    ballM.position.set(ball.x, ball.y, ball.z);
+    const bsp = Math.hypot(ball.vx, ball.vz); if (bsp > .05) { const ax = new T.Vector3(ball.vz / bsp, 0, -ball.vx / bsp); ballM.rotateOnWorldAxis(ax, bsp * dt / .22); }
+    for (let t = 0; t < 2; t++) { const r = rings[t], c = ctrlP(t); r.visible = !!c && human(t) && F.phase !== 'goal'; if (c) { r.position.x = c.x; r.position.z = c.z; r.rotation.z += dt * 1.5; } }
+    const me = ctrlP(ME); arrow.visible = !!me && F.phase !== 'goal' && F.phase !== 'end'; if (me) { arrow.position.set(me.x, 2.35 + Math.sin(performance.now() / 220) * .07, me.z); arrow.rotation.y += dt * 2; }
+    for (const b of stad.boards) b.material.map.offset.x = (b.material.map.offset.x + dt * .035) % 1;
+  }
+  let hudKey = '';
+  function hud(){
+    $f('fbClk').textContent = fbTime(F.clock);
+    const sc = `${F.sc[0]} – ${F.sc[1]}`; if ($f('fbSc').textContent !== sc) { $f('fbSc').textContent = sc; anim($f('fbSc'), [{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'cubic-bezier(.2,1.4,.4,1)' }); }
+    const me = ctrlP(ME), has = me && ball.owner === me, key = (me ? me.t * 5 + me.i : -1) + ':' + has;
+    if (key !== hudKey) { hudKey = key;
+      $f('fbPl').innerHTML = me ? `<b style="background:${FB_TEAMS[ME].ring}">${me.num}</b><span>${esc(me.name)}</span>${has ? '<i>Har ballen</i>' : ''}` : '';
+      $f('fbShoot').firstElementChild.textContent = has ? 'Skudd' : 'Takle'; $f('fbPass').firstElementChild.textContent = has ? 'Pasning' : 'Bytt';
+      $f('fbShoot').classList.toggle('def', !has); $f('fbPass').classList.toggle('def', !has); }
+    // radar
+    const rc = $f('fbRad'), g = rc.getContext('2d'), w = rc.width, h = rc.height, sx = ME === 0 ? 1 : -1;
+    const X = x => (sx * x + L + 2) / (2 * L + 4) * w, Z = z => (sx * z + W + 1.5) / (2 * W + 3) * h;
+    g.clearRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = Math.max(1, w / 150);
+    g.strokeRect(X(-L * sx), Z(-W * sx), X(L * sx) - X(-L * sx), Z(W * sx) - Z(-W * sx)); g.beginPath(); g.moveTo(X(0), Z(-W)); g.lineTo(X(0), Z(W)); g.stroke();
+    for (const p of P) { g.fillStyle = p.gk ? FB_TEAMS[p.t].gk : FB_TEAMS[p.t].shirt; g.beginPath(); g.arc(X(p.x), Z(p.z), w / 42, 0, 7); g.fill();
+      if (ctrlP(ME) === p) { g.strokeStyle = '#fff'; g.lineWidth = w / 110; g.stroke(); } }
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(X(ball.x), Z(ball.z), w / 60, 0, 7); g.fill();
+  }
+  let last = 0, accT = 0;
+  function loop(now){
+    if (F.dead) return;
+    const dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now;
+    if (SIM) { accT += dt; const h = 1 / 60; let n = 0; while (accT >= h && n < 4) { tick(h); accT -= h; n++; } if (n === 4) accT = 0; }
+    else guestApply(now);
+    if (ONLINE && net) netSend(now);
+    camUpdate(dt); draw(dt); hud(); ren.render(scene, cam);
+    F.raf = requestAnimationFrame(loop);
+  }
+  F.P = P; F.ball = ball; F.dbg = () => ({ T, scene, cam, ren, ballM, draw, tick, IN });
+  if (ONLINE) net.on = onNet;
+  return {
+    F, leave,
+    stop(){ F.dead = true; cancelAnimationFrame(F.raf); F.timers.forEach(clearTimeout); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', blur); removeEventListener('resize', onR);
+      if (ren) ren.dispose(); ov.remove(); document.documentElement.classList.remove('fb-on'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+  };
+}
+
+/* ----- online: WebRTC between the two phones, with the room document in Firestore for the handshake ----- */
+function fbNet(ref, isHost){
+  const N = { open: false, mode: 'rtc', pc: null, rel: null, unrel: null, out: [], seq: 0, inSeq: 0, latest: null, closed: false, on: null, onState: null };
+  const fs = FB.api.fs, me = isHost ? 'h' : 'g', them = isHost ? 'g' : 'h';
+  const recv = m => { if (N.on) N.on(m); };
+  const setOpen = mode => { if (N.open) return; N.open = true; N.mode = mode; clearTimeout(N.rt); if (N.onState) N.onState(); };
+  const waitIce = pc => pc.iceGatheringState === 'complete' ? Promise.resolve() : new Promise(r => { const t = setTimeout(r, 2500); pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); r(); } }); });
+  const ready = () => N.rel && N.unrel && N.rel.readyState === 'open' && N.unrel.readyState === 'open';
+  const wire = ch => { ch.onmessage = e => { try { recv(JSON.parse(e.data)); } catch(err) {} }; ch.onopen = () => { if (ready()) setOpen('rtc'); }; };
+  const mkPc = () => { const pc = new RTCPeerConnection({ iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302', 'stun:stun2.l.google.com:19302'] }] }); N.pc = pc;
+    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' && !N.open) useRelay(); }; return pc; };
+  function useRelay(){
+    if (N.open || N.closed) return; N.mode = 'relay'; setOpen('relay');
+    fs.updateDoc(ref, { relayOn: true }).catch(() => {});
+    N.iv = setInterval(flush, 420);
+  }
+  function flush(){
+    const now = Date.now(); N.out = N.out.filter(e => now - e.t < 8000);
+    if (!N.out.length && !N.latest) return;
+    fs.updateDoc(ref, { ['relay.' + me]: { ev: N.out.map(e => ({ i: e.i, m: e.m })), u: N.latest, ts: now } }).catch(() => {});
+    N.latest = null;
+  }
+  function relayIn(x){ for (const e of x.ev || []) if (e.i > N.inSeq) { N.inSeq = e.i; recv(e.m); } if (x.u && x.ts !== N.lastU) { N.lastU = x.ts; recv(x.u); } }
+  N.start = async () => {
+    if (N.pc || window.FB_RELAY) return window.FB_RELAY && useRelay();
+    const pc = mkPc(); N.rel = pc.createDataChannel('r', { ordered: true }); N.unrel = pc.createDataChannel('u', { ordered: false, maxRetransmits: 0 }); wire(N.rel); wire(N.unrel);
+    await pc.setLocalDescription(await pc.createOffer()); await waitIce(pc); if (N.closed) return;
+    await fs.updateDoc(ref, { 'rtc.offer': pc.localDescription.sdp, 'rtc.answer': null });
+    N.rt = setTimeout(useRelay, 15000);
+  };
+  N.onDoc = async r => {
+    const rtc = r.rtc || {};
+    if (r.relay && r.relay[them]) relayIn(r.relay[them]);
+    if (r.relayOn && !N.open) useRelay();
+    if (!isHost && rtc.offer && N.offer !== rtc.offer && !N.open && !window.FB_RELAY) {
+      N.offer = rtc.offer; if (N.pc) try { N.pc.close(); } catch(e) {}
+      const pc = mkPc(); pc.ondatachannel = e => { if (e.channel.label === 'r') N.rel = e.channel; else N.unrel = e.channel; wire(e.channel); if (ready()) setOpen('rtc'); };
+      await pc.setRemoteDescription({ type: 'offer', sdp: rtc.offer }); await pc.setLocalDescription(await pc.createAnswer()); await waitIce(pc); if (N.closed) return;
+      await fs.updateDoc(ref, { 'rtc.answer': pc.localDescription.sdp });
+      clearTimeout(N.rt); N.rt = setTimeout(useRelay, 15000);
+    }
+    if (isHost && rtc.answer && N.pc && N.answer !== rtc.answer) { N.answer = rtc.answer; try { await N.pc.setRemoteDescription({ type: 'answer', sdp: rtc.answer }); } catch(e) { console.warn(e); } }
+  };
+  N.send = (m, reliable = true) => {
+    if (N.closed) return;
+    if (N.mode === 'rtc') { const ch = reliable ? N.rel : N.unrel; if (ch && ch.readyState === 'open') try { ch.send(JSON.stringify(m)); } catch(e) {} return; }
+    if (reliable) { N.out.push({ i: ++N.seq, m, t: Date.now() }); if (m.k !== 's') flush(); } else N.latest = m;
+  };
+  N.close = () => { N.closed = true; clearInterval(N.iv); clearTimeout(N.rt); try { N.pc && N.pc.close(); } catch(e) {} };
+  return N;
+}
+
+function footballOnline(box, joinCode){
+  const O = { dead: false, unsub: null, ref: null, room: null, net: null, game: null, code: null };
+  const uid = () => myUid();
+  const bar = () => `${gxBar('Låtfotball online')}`;
+  function lobby(err){
+    if (!FB.ready) { box.innerHTML = `${bar()}<div class="co"><p class="co-err">Fikk ikke kontakt med serveren. Sjekk nettet og prøv igjen.</p></div>`; box.querySelector('.gxhelp').onclick = gxHelp; return; }
+    const needName = !FB.user || !FB.name;
+    box.innerHTML = `${bar()}<div class="co"><h2>1 mot 1</h2><p>Spill fotball mot en venn på hver deres skjerm. Hvert skudd blir et låtspørsmål til dere begge, og den som svarer riktig og raskest, vinner duellen.</p>
+      ${needName ? `<form class="co-name" id="coName"><label>Hva skal motstanderen kalle deg?</label><div><input id="coNm" maxlength="20" placeholder="Navnet ditt" autocomplete="nickname" value="${esc(store.get('guestName', ''))}"><button>OK</button></div><small>Du trenger ikke logge inn.</small></form>` : `<p class="co-me">Du spiller som <b>${esc(FB.name)}</b>.</p>`}
+      <div class="co-acts" ${needName ? 'hidden' : ''} id="coActs"><button class="co-new" id="coNew">Lag ny kamp</button>
+        <form class="co-join" id="coJoin"><input id="coCode" maxlength="5" placeholder="KODE" autocomplete="off" value="${esc(joinCode || '')}"><button>Bli med</button></form></div>
+      <p class="co-err" id="coErr">${err || ''}</p></div>`;
+    box.querySelector('.gxhelp').onclick = gxHelp;
+    if (needName) $('coName').onsubmit = async e => { e.preventDefault(); const v = $('coNm').value.trim().replace(/\s+/g, ' ').slice(0, 20);
+      if (v.length < 2) { $('coErr').textContent = 'Skriv et navn med minst to tegn.'; return; }
+      try { const { auth, au, fs, db } = FB.api; if (!FB.user) { const r = await auth.signInAnonymously(au); FB.user = r.user; }
+        await fs.setDoc(fs.doc(db, 'profiles', FB.user.uid), { name: v, at: fs.serverTimestamp() }); FB.name = v; store.set('name', v); store.set('guestName', v); paintMe(); lobby(); }
+      catch(err2) { console.warn(err2); $('coErr').textContent = 'Fikk ikke startet. Sjekk nettet og prøv igjen.'; } };
+    else { $('coNew').onclick = create; $('coJoin').onsubmit = e => { e.preventDefault(); join($('coCode').value); }; if (joinCode) { const c = joinCode; joinCode = null; join(c); } }
+  }
+  async function create(){
+    const { fs, db } = FB.api; $('coNew').disabled = true;
+    try { for (let i = 0; i < 5; i++) {
+      const code = Array.from({ length: 5 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join(''), ref = fs.doc(db, 'battles', code);
+      if ((await fs.getDoc(ref)).exists()) continue;
+      await fs.setDoc(ref, { code, host: uid(), players: [uid()], max: 2, mode: 'fotball', open: false, state: 'waiting', names: { [uid()]: FB.name }, created: fs.serverTimestamp() });
+      return listen(ref, code); } } catch(e) { console.warn(e); }
+    $('coNew').disabled = false; $('coErr').textContent = 'Fikk ikke laget en kamp. Prøv igjen.';
+  }
+  async function join(code){
+    code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length !== 5) { $('coErr').textContent = 'Koden har fem tegn.'; return; }
+    const { fs, db } = FB.api, ref = fs.doc(db, 'battles', code);
+    try {
+      const m = await fs.runTransaction(db, async tx => { const d = await tx.get(ref); if (!d.exists()) return 'Fant ingen kamp med den koden.'; const r = d.data();
+        if (r.mode !== 'fotball') return 'Den koden er ikke en fotballkamp.'; if (r.players.includes(uid())) return '';
+        if (r.state !== 'waiting' || r.players.length >= 2) return 'Kampen er full eller har startet.';
+        tx.update(ref, { players: [...r.players, uid()], names: { ...r.names, [uid()]: FB.name } }); return ''; });
+      if (m) { $('coErr').textContent = m; return; }
+      listen(ref, code);
+    } catch(e) { console.warn(e); $('coErr').textContent = 'Fikk ikke blitt med. Sjekk koden og prøv igjen.'; }
+  }
+  function listen(ref, code){
+    O.ref = ref; O.code = code; const { fs } = FB.api;
+    O.unsub = fs.onSnapshot(ref, d => { if (O.dead) return; if (!d.exists()) { stopAll('Kampen finnes ikke lenger.'); return; } O.room = d.data(); onRoom(O.room); });
+  }
+  const isHost = () => O.room && O.room.host === uid();
+  const nm = u => (O.room && O.room.names && O.room.names[u]) || 'Spiller';
+  function onRoom(r){
+    if (!O.net && r.players.length === 2 && r.players.includes(uid())) {
+      O.net = fbNet(O.ref, isHost()); O.net.onState = () => paintWait(); O.net.on = m => { if (m.k === 'start' && !O.game) startMatch(); };
+      if (isHost()) O.net.start();
+    }
+    if (O.net) O.net.onDoc(r);
+    if (!O.game) paintWait();
+  }
+  function paintWait(){
+    const r = O.room; if (!r || O.game) return; const host = isHost(), full = r.players.length === 2, ok = O.net && O.net.open;
+    const link = location.origin + location.pathname + '#fotball=' + r.code;
+    const li = (u, t) => u ? `<li><span class="av" style="background:${FB_TEAMS[t].shirt};color:${t ? '#fff' : '#14166b'}">${esc(nm(u)[0].toUpperCase())}</span>${esc(nm(u))}${u === uid() ? ' (deg)' : ''}</li>` : '<li class="empty">Venter på spiller …</li>';
+    const status = !full ? 'Del koden med en venn.' : ok ? `Tilkoblet${O.net.mode === 'relay' ? ' via serveren (litt treigere)' : ''}.` : 'Kobler sammen telefonene …';
+    box.innerHTML = `${bar()}<div class="co"><p class="co-lbl">Koden til kampen</p><div class="co-code">${r.code}</div>
+      <div class="co-share"><button id="coCopy">Kopier lenke</button>${navigator.share ? '<button id="coShare">Del</button>' : ''}</div>
+      <div class="co-teams"><div><h3><span class="dotw" style="background:${FB_TEAMS[0].shirt}"></span>${FB_TEAMS[0].name}</h3><ul>${li(r.players[0], 0)}</ul></div><div><h3><span class="dotw" style="background:${FB_TEAMS[1].shirt}"></span>${FB_TEAMS[1].name}</h3><ul>${li(r.players[1], 1)}</ul></div></div>
+      <p class="co-note ${ok ? 'ok' : ''}">${status}</p>
+      ${host ? `<div class="co-host"><button class="co-go" id="coGo" ${full && ok ? '' : 'disabled'}>${full ? (ok ? 'Start kampen' : 'Kobler til …') : 'Venter på motstander'}</button></div>` : '<p class="co-wait">Venter på at verten starter …</p>'}
+      <button class="co-leave" id="coLeave">Forlat</button></div>`;
+    box.querySelector('.gxhelp').onclick = gxHelp;
+    $('coCopy').onclick = async () => { try { await navigator.clipboard.writeText(link); $('coCopy').textContent = 'Kopiert!'; } catch(e) { prompt('Kopier lenken:', link); } };
+    if ($('coShare')) $('coShare').onclick = () => navigator.share({ title: 'Låtfotball', text: 'Bli med på fotball i Tidslåt Arkade. Kode ' + r.code, url: link }).catch(() => {});
+    if (host && $('coGo')) $('coGo').onclick = () => { if (!O.net || !O.net.open) return; O.net.send({ k: 'start' }); FB.api.fs.updateDoc(O.ref, { state: 'playing' }).catch(() => {}); startMatch(true); };
+    $('coLeave').onclick = leave;
+  }
+  function startMatch(gesture){
+    const r = O.room, h = isHost(), code3 = u => (nm(u).replace(/[^A-Za-zÆØÅæøå]/g, '').slice(0, 3) || 'SPL').toUpperCase();
+    box.innerHTML = `${bar()}<div class="co"><p class="co-wait">Kampen pågår.</p></div>`;
+    O.game = footballGame({ role: h ? 'host' : 'guest', net: O.net, codes: [code3(r.players[0]), code3(r.players[1])], gesture, onLeave: leave });
+  }
+  function stopAll(m){ if (O.unsub) O.unsub(); O.unsub = null; if (O.net) O.net.close(); O.net = null; if (O.game) O.game.stop(); O.game = null; O.room = null; lobby(m); }
+  async function leave(){
+    if (O.left) return; O.left = true;
+    try { if (O.net) O.net.send({ k: 'bye' }); } catch(e) {}
+    try { if (O.ref && O.room) await FB.api.fs.updateDoc(O.ref, { state: 'done' }); } catch(e) {}
+    if (O.unsub) O.unsub(); O.unsub = null; if (O.net) setTimeout(() => O.net && O.net.close(), 400);
+    if (O.game) { O.game.stop(); O.game = null; }
+    stopSong(); G.over = true; gxStop(); goHub();
+  }
+  lobby();
+  return { stop(){ O.dead = true; if (O.unsub) O.unsub(); if (O.net) O.net.close(); if (O.game) O.game.stop(); }, leave, get game(){ return O.game; }, get net(){ return O.net; } };
+}
+function footballFromHash(){
+  const m = location.hash.match(/fotball=([A-Z0-9]{5})/i); if (!m) return;
+  const code = m[1].toUpperCase(); history.replaceState(null, '', location.pathname + location.search);
+  const go = () => { startGame('fotball'); G.pendingBall = code; };
+  if (FB.ready && FB.authKnown) go(); else { const iv = setInterval(() => { if (FB.ready && FB.authKnown) { clearInterval(iv); go(); } }, 200); }
 }
 
 /* ===================== Låtsjakk ===================== */
@@ -3795,7 +4739,7 @@ async function boot(){
     $('head').classList.remove('pre');
     hubEntrance(0);
   }
-  duelFromHash(); chessFromHash();
+  duelFromHash(); chessFromHash(); footballFromHash();
 }
 boot();
 </script>
