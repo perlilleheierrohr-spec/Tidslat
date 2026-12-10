@@ -944,7 +944,145 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
   .fb-radar{left:auto;right:calc(12px + env(safe-area-inset-right));top:calc(52px + env(safe-area-inset-top));bottom:auto;transform:none}
 }
 .co-note.ok{color:#1f8a4c;font-weight:700}
+.co-fb>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:12px;background:#f3f4fb;text-align:center}
+.co-fb h3{margin:2px 0 0;justify-content:center}.co-fb ul{width:100%}.co-fb li{justify-content:center;background:#fff}
+.co-club{display:flex;align-items:center;gap:6px;min-height:64px}.co .co-club .fbm-arr{width:32px;height:32px;padding:0;border-radius:50%;font-size:14px;color:#14166b;background:#e1e5f7;box-shadow:none}
+.co-q{display:grid;place-items:center;width:54px;height:62px;font-size:28px;font-weight:800;color:#b5bbd8}
+.co-fb .fbm-stars i{color:rgba(20,22,107,.18)}.co-fb .fbm-stars i.on{color:#e08a00}
 .gxq-tm{height:5px;border-radius:3px;background:#eef0fb;overflow:hidden;margin:8px 0 0}.gxq-tm i{display:block;height:100%;background:#f4b400;transform-origin:left;animation:gxtm linear forwards}@keyframes gxtm{from{transform:scaleX(1)}to{transform:scaleX(0);background:#d6333a}}
+/* ---------- Låtfotball: meny ---------- */
+.fbm{position:fixed;inset:0;z-index:56;overflow:hidden auto;color:#fff;background:#0a0e36;font-family:inherit;user-select:none;-webkit-user-select:none;overscroll-behavior:contain}
+.fbm-bg{position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(60% 55% at 12% -8%,rgba(120,150,255,.55),transparent 70%),
+  radial-gradient(40% 45% at 92% -4%,rgba(95,208,255,.38),transparent 70%),
+  radial-gradient(70% 60% at 70% 115%,rgba(220,51,137,.42),transparent 70%),
+  linear-gradient(180deg,#141a5c 0%,#0a0e36 55%,#0b0a2e 100%)}
+.fbm-bg::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 22px)}
+.fbm-top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 6px calc(20px + env(safe-area-inset-left))}
+.fbm-brand{display:flex;align-items:baseline;gap:10px}
+.fbm-brand b{font-size:30px;font-weight:800;font-stretch:75%;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.fbm-brand span{font-size:13px;font-weight:700;padding:3px 8px;border-radius:6px;background:#f4b400;color:#14166b}
+.fbm-tr{display:flex;gap:8px}
+.fbm-ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:18px}
+.fbm-ico svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.fbm-screen{position:relative;padding:6px calc(20px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
+/* home */
+.fbm-homes{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,.75fr);grid-template-rows:1fr auto;gap:14px;min-height:calc(100dvh - 76px)}
+.fbm-feat{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:22px 26px;border-radius:6px;background:rgba(12,16,58,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.fbm-feat h1{margin:0;font-size:clamp(40px,6.4vw,82px);font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:.92;color:#ffe14d}
+.fbm-feat p{margin:12px 0 0;max-width:36ch;font-size:16px;line-height:1.45;color:rgba(255,255,255,.82)}
+.fbm-next{margin-top:auto;padding-top:22px}
+.fbm-next>span{font-size:12px;font-weight:700;color:rgba(255,255,255,.6)}
+.fbm-next>div{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:800;font-size:18px}
+.fbm-next em{font-style:normal;font-size:13px;color:rgba(255,255,255,.6);font-weight:700}
+.fbm-hero{position:relative;min-height:280px}
+.fbm-hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.fbm-plate{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:8px 14px 8px 8px;border-radius:6px;background:rgba(10,14,54,.88);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);white-space:nowrap}
+.fbm-plate b{grid-row:span 2;display:grid;place-items:center;width:46px;height:46px;border-radius:4px;background:#ffe14d;color:#14166b;font-size:24px;font-weight:800}
+.fbm-plate span{position:absolute;left:8px;bottom:-14px;font-size:11px;font-weight:800;padding:1px 6px;border-radius:3px;background:#5fd0ff;color:#0a0e36}
+.fbm-plate strong{font-size:17px;font-weight:800}
+.fbm-plate small{font-size:12px;color:rgba(255,255,255,.65)}
+.fbm-club{align-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 14px;border-radius:6px;background:linear-gradient(160deg,rgba(255,225,77,.16),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,225,77,.35);color:#fff;transition:transform .15s,box-shadow .15s}
+.fbm-club:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px #ffe14d}
+.fbm-club-l{font-size:12px;font-weight:700;color:rgba(255,255,255,.6)}
+.fbm-club b{font-size:20px;font-weight:800;font-stretch:85%;text-align:center}
+.fbm-club em{font-style:normal;font-size:13px;font-weight:800;color:#ffe14d}
+.fbm-stars{display:flex;gap:2px;font-size:16px;line-height:1}
+.fbm-stars i{font-style:normal;color:rgba(255,255,255,.22)}
+.fbm-stars i.on{color:#f4b400}.fbm-stars i.half{background:linear-gradient(90deg,#f4b400 50%,rgba(255,255,255,.22) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fbm-tiles{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fbm-tile{position:relative;height:104px;padding:14px 16px;border-radius:4px;overflow:hidden;text-align:left;background:rgba(16,22,70,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#5fd0ff;transition:background .15s,color .15s,transform .15s}
+.fbm-tile-t{position:relative;z-index:1;font-size:clamp(20px,2.6vw,30px);font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:1}
+.fbm-tile-i{position:absolute;right:10px;bottom:6px;width:74px;height:74px;color:rgba(255,255,255,.1)}
+.fbm-tile-i svg{width:100%;height:100%}
+.fbm-tile.on{background:#ffe14d;color:#14166b;transform:translateY(-3px)}
+.fbm-tile.on .fbm-tile-i{color:rgba(20,22,107,.22)}
+.fbm-tile:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* teams */
+.fbm-teamss{display:flex;flex-direction:column;min-height:calc(100dvh - 76px)}
+.fbm-teams{flex:1;display:grid;grid-template-columns:1fr minmax(150px,.42fr) 1fr;gap:12px;align-items:stretch}
+.fbm-tcol{display:flex;flex-direction:column;gap:8px}
+.fbm-country,.fbm-league{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-radius:4px;background:rgba(12,16,58,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-weight:800;font-stretch:85%;text-transform:uppercase;font-size:18px}
+.fbm-league{justify-content:center;font-size:17px;color:rgba(255,255,255,.88)}
+.fbm-flag{display:block;width:44px;height:29px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.fbm-flag svg{display:block;width:100%;height:100%}
+.fbm-tcard{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:4px;background:#ffe14d;color:#14166b}
+.fbm-tcard h2{margin:0;font-size:clamp(24px,3.4vw,40px);font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:1;text-align:center}
+.fbm-tpick{display:flex;align-items:center;gap:clamp(10px,3vw,34px)}
+.fbm-arr{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-size:20px;color:inherit;background:rgba(20,22,107,.08)}
+.fbm-arr:hover{background:rgba(20,22,107,.18)}
+.fbm-badge{display:block;filter:drop-shadow(0 6px 10px rgba(20,22,107,.25))}
+.fbm-stars.big{font-size:30px;gap:4px}
+.fbm-tcard .fbm-stars i{color:rgba(20,22,107,.18)}.fbm-tcard .fbm-stars i.on{color:#e08a00}.fbm-tcard .fbm-stars i.half{background:linear-gradient(90deg,#e08a00 50%,rgba(20,22,107,.18) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fbm-lines{display:flex;gap:clamp(14px,3vw,30px)}
+.fbm-lines span{display:flex;flex-direction:column;align-items:center}
+.fbm-lines small{font-size:14px;font-weight:800}
+.fbm-lines b{font-size:clamp(30px,4vw,46px);font-weight:800;font-stretch:80%;line-height:1}
+.fbm-vs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.fbm-vs>b{font-size:clamp(44px,6vw,72px);font-weight:800;font-stretch:75%;line-height:1}
+.fbm-who{font-size:14px;font-weight:800;color:rgba(255,255,255,.7)}
+.fbm-opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff}
+.fbm-opt small{font-size:11px;font-weight:700;color:rgba(255,255,255,.65)}.fbm-opt b{font-size:16px;font-stretch:90%}
+.fbm-foot{display:flex;justify-content:flex-end;gap:8px;padding-top:12px}
+.fbm-btn{padding:13px 20px;border-radius:4px;background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:16px}
+.fbm-btn:hover{background:rgba(255,255,255,.18)}
+.fbm-btn.go{background:#ffe14d;color:#14166b}
+/* squad */
+.fbm-squads{display:flex;flex-direction:column;gap:10px;min-height:calc(100dvh - 76px)}
+.fbm-sq-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:8px 12px;border-radius:4px;background:rgba(12,16,58,.85)}
+.fbm-sq-head .fbm-arr{color:#fff;background:rgba(255,255,255,.08)}
+.fbm-sq-name{display:flex;flex-direction:column}
+.fbm-sq-head>div b{font-size:20px;font-weight:800;font-stretch:85%}
+.fbm-sq-head>div span{font-size:13px;color:rgba(255,255,255,.7)}.fbm-sq-head strong{color:#ffe14d}
+.fbm-forms{display:flex;gap:6px;margin-left:auto}
+.fbm-forms button{padding:8px 12px;border-radius:4px;background:rgba(255,255,255,.08);color:#fff;font-weight:800}
+.fbm-forms button.on{background:#ffe14d;color:#14166b}
+.fbm-sq{flex:1;display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.1fr);gap:12px;min-height:0}
+.fbm-pitch{position:relative;min-height:380px;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(0deg,#2f9a43 0 10%,#37a84d 10% 20%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7)}
+.fbm-pl-box{position:absolute;left:28%;right:28%;bottom:0;height:17%;border:3px solid rgba(255,255,255,.7);border-bottom:0}
+.fbm-pl-mid{position:absolute;left:0;right:0;top:-3px;height:0;border-top:3px solid rgba(255,255,255,.7)}
+.fbm-pl-mid::after{content:'';position:absolute;left:50%;top:-56px;width:110px;height:110px;margin-left:-55px;border-radius:50%;border:3px solid rgba(255,255,255,.7)}
+.fbm-slot{position:absolute;transform:translate(-50%,-50%)}
+.fbm-card{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:center;column-gap:6px;width:96px;padding:7px 8px 8px;border-radius:8px 8px 14px 14px;color:#1d1a10;text-align:left;box-shadow:0 6px 14px rgba(0,0,0,.3);transition:transform .15s,box-shadow .15s}
+.fbm-card.gold{background:linear-gradient(160deg,#ffe998,#e0b43c 60%,#c99a26)}
+.fbm-card.silver{background:linear-gradient(160deg,#f1f3f8,#b9c0cc 60%,#9aa2b0)}
+.fbm-card.bronze{background:linear-gradient(160deg,#f0c59a,#c4854e 60%,#a8693a);color:#2b170a}
+.fbm-card b{font-size:26px;font-weight:800;line-height:1}
+.fbm-card .fbm-pos{font-size:12px;font-weight:800;align-self:end;padding-bottom:3px}
+.fbm-card em{position:absolute;right:8px;top:7px;font-style:normal;font-size:12px;font-weight:800;opacity:.6}
+.fbm-card strong{grid-column:1/-1;margin-top:4px;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbm-card small{grid-column:1/-1;font-size:10.5px;font-weight:700;opacity:.75}
+.fbm-card.off b{color:#b4321a}
+.fbm-card.sel{transform:translateY(-4px) scale(1.06);box-shadow:0 0 0 3px #fff,0 0 0 6px #dc3389,0 10px 18px rgba(0,0,0,.35)}
+.fbm-card:hover{transform:translateY(-2px)}
+.fbm-bench{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:6px;background:rgba(12,16,58,.75);min-height:0}
+.fbm-bench h3{margin:0;font-size:20px;font-weight:800;font-stretch:80%;text-transform:uppercase}
+.fbm-hint{margin:0;font-size:14px;color:rgba(255,255,255,.75)}
+.fbm-bench-l{display:grid;grid-template-columns:repeat(auto-fill,96px);gap:10px;align-content:start;overflow:auto;padding:4px 2px 8px}
+@media (max-width:900px) and (orientation:portrait),(max-width:640px){
+  .fbm-homes{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto}
+  .fbm-feat{grid-column:1/-1;padding:16px 18px}.fbm-feat h1{font-size:46px}.fbm-feat p{font-size:15px}
+  .fbm-hero{min-height:260px}
+  .fbm-tiles{grid-template-columns:1fr 1fr}.fbm-tile{height:86px}
+  .fbm-teams{grid-template-columns:1fr;grid-auto-rows:auto}
+  .fbm-vs{flex-direction:row;flex-wrap:wrap;padding:8px}.fbm-vs>b{font-size:40px}
+  .fbm-tcard{padding:12px}.fbm-tcard .fbm-badge{width:84px;height:97px}
+  .fbm-sq{grid-template-columns:1fr}.fbm-pitch{min-height:430px}
+  .fbm-forms{margin-left:0;width:100%}
+  .fbm-brand b{font-size:24px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .fbm-homes{grid-template-columns:1.1fr .9fr .7fr;min-height:calc(100dvh - 62px);gap:10px}
+  .fbm-feat{padding:14px 18px}.fbm-feat h1{font-size:44px}.fbm-feat p{font-size:14px;margin-top:6px}.fbm-next{padding-top:10px}
+  .fbm-hero{min-height:200px}.fbm-tile{height:70px;padding:10px 12px}.fbm-tile-t{font-size:22px}.fbm-tile-i{width:52px;height:52px}
+  .fbm-top{padding-top:calc(8px + env(safe-area-inset-top))}
+  .fbm-teamss{min-height:calc(100dvh - 58px)}.fbm-teams{gap:8px}.fbm-tcol{gap:5px}
+  .fbm-tcard{gap:3px;padding:6px}.fbm-tcard h2{font-size:22px}.fbm-tcard .fbm-badge{width:54px;height:63px}.fbm-stars.big{font-size:18px}.fbm-lines small{font-size:11px}.fbm-lines b{font-size:24px}
+  .fbm-country,.fbm-league{padding:4px 10px;font-size:13px}.fbm-flag{width:32px;height:21px}.fbm-arr{width:34px;height:34px;font-size:16px}
+  .fbm-vs>b{font-size:40px}.fbm-vs{gap:6px}.fbm-foot{padding-top:6px}.fbm-btn{padding:9px 16px;font-size:15px}
+  .fbm-pitch{min-height:300px}.fbm-card{width:84px;padding:5px 6px 6px}.fbm-card b{font-size:21px}.fbm-bench-l{grid-template-columns:repeat(auto-fill,84px)}
+}
+@media (prefers-reduced-motion:reduce){.fbm-tile,.fbm-card,.fbm-club{transition:none}}
 </style>
 </head>
 <body class="booting">
@@ -1109,7 +1247,7 @@ const MODES = [
   { id:'tittel', name:'Låttittel', sub:'Skriv hva låta heter. 10 låter.', c:'#2e6be0', icon:'pen', kind:'quiz', types:['titleType'], n:10, time:30, clip:30, light:true },
   { id:'kjenne', name:'Kjennetegn', sub:'Hvilke kjennetegn hører du? 10 låter.', c:'#129e9e', icon:'list', kind:'quiz', types:['traits'], n:10, time:25, clip:30, light:true },
   { id:'lyn', name:'Lynrunde', sub:'60 sekunder. Alt blandet. Svar på rad gir dobbel poeng.', c:'#8545c7', icon:'bolt', kind:'quiz', types:['dec', 'artist', 'title', 'traits'], timer:60, time:12, clip:15, light:true },
-  { id:'fotball', name:'Låtfotball', sub:'3D-fotball fem mot fem. Hvert skudd og hver redning avgjøres av et låtspørsmål.', tags:['3D','Sport','Online 1 mot 1'], c:'#1f8a4c', kind:'arcade', game:'football', arc:true },
+  { id:'fotball', name:'Låtfotball', sub:'3D-fotball med ekte lag og spillere. Hvert skudd og hver redning avgjøres av et låtspørsmål.', tags:['3D','Sport','Online 1 mot 1'], c:'#1f8a4c', kind:'arcade', game:'football', arc:true },
   { id:'lop', name:'Låtløpet', sub:'3D-løpespill: sveip mellom filene og kjør gjennom porten med riktig svar.', tags:['3D','Action'], c:'#dc3389', kind:'arcade', game:'runner', arc:true },
   { id:'straffe', name:'Straffesparket', sub:'3D-straffekonkurranse: sikt på riktig svar og treff i det grønne.', tags:['3D','Sport'], c:'#2fa35a', kind:'arcade', game:'penalty', arc:true },
   { id:'stabel', name:'Stabelen', sub:'Bygg tårnet så høyt du kan. Riktig svar om låta gjør blokka hel igjen.', tags:['Alene'], c:'#a98bd8', kind:'arcade', game:'stack', arc:true },
@@ -1610,6 +1748,7 @@ const RULES = {
   football: {
     lead: 'Fotball i 3D, fem mot fem, der hvert skudd avgjøres av et låtspørsmål.',
     steps: [
+      'Velg lag på hjemskjermen. Under Lagoppsett velger du formasjon og bytter spillere. Ratingen og farten til spillerne påvirker kampen.',
       'Du styrer spilleren med ringen under seg. Bruk styrespaken nede til venstre, eller WASD og piltastene. Hold Sprint for å løpe fortere.',
       'Pasning sender ballen til lagkameraten du peker mot. Uten ballen bytter samme knapp til spilleren nærmest ballen, og Skudd blir til Takle.',
       'Skyter du, starter en låt og et spørsmål. Riktig svar gir et godt skudd som ofte går inn. Feil svar går som regel utenfor eller rett på keeperen.',
@@ -1678,7 +1817,7 @@ const RULES = {
   }
 };
 const SHORT = {"football": ["Styr med spaken og hold Sprint for å løpe fort.", "Skyter du, kommer et låtspørsmål. Riktig svar gir et godt skudd.", "Skyter motstanderen, svarer du for å redde."], "runner": ["Sveip til sidene for å bytte fil og opp for å hoppe.", "Kjør gjennom porten med riktig svar om låta.", "Unngå lastebiler og sperringer. Du har tre liv."], "penalty": ["Hør låta og trykk på riktig svar over målet.", "Skyt når pila er i det grønne.", "Ti spark. Riktig svar og godt skudd gir mål."], "stack": ["Trykk for å slippe blokka over tårnet.", "Det som stikker utenfor, blir kuttet bort.", "Hvert sjette lag gjør et riktig svar blokka hel igjen."], "ttt": ["Tre på rad vinner runden.", "Velg en rute og svar på låta for å sette brikken.", "Feil svar, og du mister trekket. Fem runder."], "word": ["Gjett ordet fra tittelen eller artisten.", "Grønn er riktig plass, gul er feil plass, mørk er ikke med.", "Seks forsøk per låt og fem låter."], "memory": ["Snu to kort og finn parene.", "Låtkortene spiller låta når du snur dem.", "Først tittel og artist, så tittel og kjennetegn."], "bingo": ["Hør låta og trykk på den hvis den står på brettet.", "Står den ikke der, trykker du «Låta er ikke på brettet».", "Fire på rad gir bingo."], "chess": ["Vanlig sjakk mot maskinen eller en venn.", "Svar riktig om låta før hvert trekk, ellers mister du trekket.", "Sett kongen sjakk matt for å vinne."]};
-const GCOVER = g => `covers/${g}.webp?v=1`;
+const GCOVER = g => `covers/${g}.webp?v=${g === "football" ? 2 : 1}`;
 function rulesHTML(game){
   const R = RULES[game];
   return `<p class="gi-lead">${R.lead}</p><h3>Slik spiller du</h3><ol class="gi-steps">${R.steps.map(s => `<li>${s}</li>`).join('')}</ol>
@@ -1698,6 +1837,7 @@ function gxHelp(){
 function gxStart(){
   const m = G.M;
   $('gbody').hidden = true; const box = $('gx'); box.hidden = false; box.className = 'gx gx-' + m.game; box.innerHTML = '';
+  if (m.game === 'football') { if (G.pendingBall) { const c = G.pendingBall; G.pendingBall = null; G.mp = true; X = footballOnline(box, c); } else X = footballMenu(box); return; }
   const modes = m.game === 'chess' ? [['cpu', 'Mot maskinen', 'Teller på topplista'], ['local', 'To spillere her', 'Bytt på samme skjerm'], ['on2', 'Online 1 mot 1', 'Hver på sin skjerm'], ['on4', 'Online 2 mot 2', 'To lag, fire skjermer']]
     : m.game === 'football' ? [['cpu', 'Mot maskinen', 'Teller på topplista'], ['on2', 'Online 1 mot 1', 'Hver på sin skjerm']]
     : m.game === 'ttt' ? [['cpu', 'Mot maskinen: lett', 'Maskinen bommer av og til'], ['cpuh', 'Mot maskinen: vanskelig', 'Spiller perfekt, dobbel bonus'], ['local', 'To spillere her', 'Bytt på samme skjerm']] : null;
@@ -2574,6 +2714,386 @@ function penaltyGame(box){
   return { P, stop(){ P.dead = true; cancelAnimationFrame(P.raf); P.timers.forEach(clearTimeout); if (P.cleanup) P.cleanup(); } };
 }
 
+/* ----- Låtfotball: lag, spillere og formasjoner ----- */
+// Squads as of autumn 2026 (club and UEFA squad lists). Ratings and pace are our own rough game values.
+// Row format: number|name on the shirt|full name|position|rating|pace
+const FB_CLUBS = [
+  { id: 'mci', name: 'Manchester City', short: 'Man City', code: 'MCI', country: 'England', flag: 'eng', league: 'Premier League',
+    kit: { shirt: '#6cabdd', shorts: '#ffffff' }, away: { shirt: '#1d2b53', shorts: '#1d2b53' }, gk: '#2b2b33',
+    squad: ['1|Donnarumma|Gianluigi Donnarumma|GK|88|50', '28|Rulli|Gerónimo Rulli|GK|78|45', '3|Dias|Rúben Dias|CB|86|64', '6|Guéhi|Marc Guéhi|CB|84|72', '24|Gvardiol|Joško Gvardiol|LB|85|80',
+      '82|Lewis|Rico Lewis|RB|79|78', '5|Anderson|Elliot Anderson|CM|84|74', '17|Enzo|Enzo Fernández|CM|85|72', '47|Foden|Phil Foden|CAM|86|83', '10|Cherki|Rayan Cherki|CAM|84|80',
+      '11|Doku|Jérémy Doku|LW|83|94', '42|Semenyo|Antoine Semenyo|RW|83|88', '9|Haaland|Erling Haaland|ST|91|89'] },
+  { id: 'liv', name: 'Liverpool', short: 'Liverpool', code: 'LIV', country: 'England', flag: 'eng', league: 'Premier League',
+    kit: { shirt: '#c8102e', shorts: '#c8102e' }, away: { shirt: '#f3f1ea', shorts: '#1b1b1b' }, gk: '#2bd3a0',
+    squad: ['1|Alisson|Alisson Becker|GK|87|50', '25|Mamardashvili|Giorgi Mamardashvili|GK|82|45', '4|van Dijk|Virgil van Dijk|CB|87|72', '33|Araújo|Ronald Araújo|CB|83|78', '6|Kerkez|Milos Kerkez|LB|81|86',
+      '30|Frimpong|Jeremie Frimpong|RB|82|93', '38|Gravenberch|Ryan Gravenberch|CM|86|78', '10|Mac Allister|Alexis Mac Allister|CM|86|68', '8|Szoboszlai|Dominik Szoboszlai|CM|85|78', '7|Wirtz|Florian Wirtz|CAM|88|80',
+      '29|Barcola|Bradley Barcola|LW|84|92', '18|Gakpo|Cody Gakpo|LW|83|82', '22|Ekitiké|Hugo Ekitiké|ST|84|86', '9|Isak|Alexander Isak|ST|88|86'] },
+  { id: 'ars', name: 'Arsenal', short: 'Arsenal', code: 'ARS', country: 'England', flag: 'eng', league: 'Premier League',
+    kit: { shirt: '#e3121b', shorts: '#ffffff' }, away: { shirt: '#1f2a44', shorts: '#1f2a44' }, gk: '#f2c200',
+    squad: ['1|Raya|David Raya|GK|87|50', '13|Kepa|Kepa Arrizabalaga|GK|79|45', '2|Saliba|William Saliba|CB|88|80', '6|Gabriel|Gabriel Magalhães|CB|87|70', '12|Timber|Jurriën Timber|RB|83|80',
+      '5|Hincapié|Piero Hincapié|LB|82|79', '41|Rice|Declan Rice|CM|88|74', '36|Zubimendi|Martín Zubimendi|CDM|86|66', '39|Guimarães|Bruno Guimarães|CM|86|68', '8|Ødegaard|Martin Ødegaard|CAM|87|72',
+      '10|Eze|Eberechi Eze|CAM|84|80', '20|Madueke|Noni Madueke|RW|81|88', '7|Saka|Bukayo Saka|RW|88|87', '14|Gyökeres|Viktor Gyökeres|ST|86|86'] },
+  { id: 'mun', name: 'Manchester United', short: 'Man United', code: 'MUN', country: 'England', flag: 'eng', league: 'Premier League',
+    kit: { shirt: '#da291c', shorts: '#ffffff' }, away: { shirt: '#16161c', shorts: '#16161c' }, gk: '#3a9bd6',
+    squad: ['1|Lammens|Senne Lammens|GK|80|48', '12|Darlow|Karl Darlow|GK|72|40', '4|de Ligt|Matthijs de Ligt|CB|82|66', '6|Martínez|Lisandro Martínez|CB|83|70', '15|Yoro|Leny Yoro|CB|80|76',
+      '2|Dalot|Diogo Dalot|RB|80|81', '23|Shaw|Luke Shaw|LB|79|72', '37|Mainoo|Kobbie Mainoo|CM|81|72', '18|Tielemans|Youri Tielemans|CM|81|62', '8|Bruno|Bruno Fernandes|CAM|87|70',
+      '19|Mbeumo|Bryan Mbeumo|RW|85|86', '9|Rashford|Marcus Rashford|LW|82|90', '10|Cunha|Matheus Cunha|ST|85|82', '30|Šeško|Benjamin Šeško|ST|82|85'] },
+  { id: 'rma', name: 'Real Madrid', short: 'Real Madrid', code: 'RMA', country: 'Spania', flag: 'esp', league: 'La Liga',
+    kit: { shirt: '#f7f7f7', shorts: '#f7f7f7' }, away: { shirt: '#1c1c3a', shorts: '#1c1c3a' }, gk: '#e0457b',
+    squad: ['1|Courtois|Thibaut Courtois|GK|89|45', '13|Lunin|Andriy Lunin|GK|79|45', '4|Huijsen|Dean Huijsen|CB|84|70', '3|Militão|Éder Militão|CB|84|80', '22|Rüdiger|Antonio Rüdiger|CB|84|74',
+      '12|Alexander-Arnold|Trent Alexander-Arnold|RB|85|74', '18|Carreras|Álvaro Carreras|LB|81|82', '14|Tchouaméni|Aurélien Tchouaméni|CDM|85|68', '8|Valverde|Federico Valverde|CM|88|86', '5|Bellingham|Jude Bellingham|CAM|89|78',
+      '15|Güler|Arda Güler|CAM|83|72', '11|Rodrygo|Rodrygo|RW|84|88', '7|Vinícius Jr.|Vinícius Júnior|LW|89|95', '10|Mbappé|Kylian Mbappé|ST|91|96'] },
+  { id: 'bar', name: 'FC Barcelona', short: 'Barcelona', code: 'BAR', country: 'Spania', flag: 'esp', league: 'La Liga',
+    kit: { shirt: '#a50044', shorts: '#004d98' }, away: { shirt: '#f2c94c', shorts: '#f2c94c' }, gk: '#7ed957',
+    squad: ['1|Joan García|Joan García|GK|85|50', '13|Szczęsny|Wojciech Szczęsny|GK|80|40', '5|Cubarsí|Pau Cubarsí|CB|85|72', '24|Eric|Eric García|CB|80|64', '23|Koundé|Jules Koundé|RB|85|82',
+      '3|Balde|Alejandro Balde|LB|83|91', '16|Rodri|Rodri|CDM|88|60', '21|de Jong|Frenkie de Jong|CM|86|76', '8|Pedri|Pedri|CM|89|76', '20|Olmo|Dani Olmo|CAM|84|76',
+      '7|Fermín|Fermín López|CAM|83|80', '11|Raphinha|Raphinha|LW|87|88', '10|Lamine Yamal|Lamine Yamal|RW|91|89', '9|Jesus|Gabriel Jesus|ST|80|82'] },
+  { id: 'bay', name: 'Bayern München', short: 'Bayern', code: 'FCB', country: 'Tyskland', flag: 'ger', league: 'Bundesliga',
+    kit: { shirt: '#dc052d', shorts: '#dc052d' }, away: { shirt: '#f4f4f4', shorts: '#f4f4f4' }, gk: '#7a3cff',
+    squad: ['1|Neuer|Manuel Neuer|GK|86|45', '40|Urbig|Jonas Urbig|GK|77|48', '2|Upamecano|Dayot Upamecano|CB|85|80', '4|Tah|Jonathan Tah|CB|84|68', '3|Kim|Minjae Kim|CB|83|74',
+      '19|Davies|Alphonso Davies|LB|82|94', '44|Stanišić|Josip Stanišić|RB|80|74', '6|Kimmich|Joshua Kimmich|CDM|87|68', '45|Pavlović|Aleksandar Pavlović|CM|84|66', '10|Musiala|Jamal Musiala|CAM|89|82',
+      '17|Olise|Michael Olise|RW|88|85', '14|Díaz|Luis Díaz|LW|86|90', '7|Gnabry|Serge Gnabry|RW|81|85', '9|Kane|Harry Kane|ST|90|70'] },
+  { id: 'psg', name: 'Paris Saint-Germain', short: 'Paris SG', code: 'PSG', country: 'Frankrike', flag: 'fra', league: 'Ligue 1',
+    kit: { shirt: '#0b2a63', shorts: '#0b2a63' }, away: { shirt: '#f4f4f4', shorts: '#f4f4f4' }, gk: '#f08a24',
+    squad: ['30|Chevalier|Lucas Chevalier|GK|83|48', '39|Safonov|Matvei Safonov|GK|80|45', '5|Marquinhos|Marquinhos|CB|86|70', '51|Pacho|Willian Pacho|CB|84|76', '2|Hakimi|Achraf Hakimi|RB|87|91',
+      '25|Nuno Mendes|Nuno Mendes|LB|87|91', '17|Vitinha|Vitinha|CM|89|72', '87|João Neves|João Neves|CM|87|76', '8|Fabián|Fabián Ruiz|CM|85|62', '33|Zaïre-Emery|Warren Zaïre-Emery|CM|82|74',
+      '7|Kvaratskhelia|Khvicha Kvaratskhelia|LW|88|86', '14|Doué|Désiré Doué|RW|86|86', '9|Ferran|Ferran Torres|ST|82|80', '10|Dembélé|Ousmane Dembélé|ST|90|91'] },
+  { id: 'bod', name: 'Bodø/Glimt', short: 'Bodø/Glimt', code: 'BOD', country: 'Norge', flag: 'nor', league: 'Eliteserien',
+    kit: { shirt: '#ffd400', shorts: '#ffd400' }, away: { shirt: '#1b1b1b', shorts: '#1b1b1b' }, gk: '#3a78ff',
+    squad: ['12|Haikin|Nikita Haikin|GK|78|45', '1|Faye Lund|Julian Faye Lund|GK|70|45', '4|Bjørtuft|Odin Bjørtuft|CB|75|66', '6|Gundersen|Jostein Gundersen|CB|74|64', '15|Bjørkan|Fredrik Bjørkan|LB|76|80',
+      '20|Sjøvold|Fredrik Sjøvold|RB|73|80', '7|Berg|Patrick Berg|CDM|78|66', '26|Evjen|Håkon Evjen|CM|77|76', '14|Saltnes|Ulrik Saltnes|CM|74|70', '8|Auklend|Sondre Auklend|CM|73|72',
+      '10|Hauge|Jens Petter Hauge|LW|79|82', '11|Blomberg|Ole Didrik Blomberg|RW|75|86', '17|Brynhildsen|Ola Brynhildsen|ST|74|84', '21|Helmersen|Andreas Helmersen|ST|72|78'] },
+  { id: 'nor', name: 'Norge', short: 'Norge', code: 'NOR', country: 'Norge', flag: 'nor', league: 'Landslaget', nat: true,
+    kit: { shirt: '#c8102e', shorts: '#ffffff' }, away: { shirt: '#f4f4f4', shorts: '#0b2a63' }, gk: '#2fbf71',
+    squad: ['1|Nyland|Ørjan Nyland|GK|78|45', '|Selvik|Egil Selvik|GK|72|45', '|Østigård|Leo Skiri Østigård|CB|77|62', '|Ajer|Kristoffer Ajer|CB|78|70', '|Heggem|Torbjørn Heggem|CB|76|66',
+      '|Ryerson|Julian Ryerson|RB|80|80', '|Wolfe|David Møller Wolfe|LB|76|82', '6|Berg|Patrick Berg|CDM|78|66', '8|Berge|Sander Berge|CM|80|66', '|Aursnes|Fredrik Aursnes|CM|81|74',
+      '10|Ødegaard|Martin Ødegaard|CAM|87|72', '20|Nusa|Antonio Nusa|LW|83|92', '22|Bobb|Oscar Bobb|RW|80|84', '|Sørloth|Alexander Sørloth|ST|83|78', '9|Haaland|Erling Haaland|ST|91|89'] }
+];
+FB_CLUBS.forEach(c => { c.players = c.squad.map((r, i) => { const [num, s, n, pos, ovr, pace] = r.split('|'); return { i, num: num ? +num : null, s, n, pos, ovr: +ovr, pace: +pace }; }); });
+const FB_CLUB = Object.fromEntries(FB_CLUBS.map(c => [c.id, c]));
+const FB_GROUP = { GK: 'GK', CB: 'DEF', LB: 'DEF', RB: 'DEF', CDM: 'MID', CM: 'MID', CAM: 'MID', LM: 'MID', RM: 'MID', LW: 'ATT', RW: 'ATT', ST: 'ATT' };
+const FB_POSNO = { GK: 'K', CB: 'MS', LB: 'VB', RB: 'HB', CDM: 'DM', CM: 'SM', CAM: 'OM', LM: 'VM', RM: 'HM', LW: 'VV', RW: 'HV', ST: 'SP' };
+// Five-a-side shapes for a team attacking towards +x. role drives the AI: back, mid, fwd.
+const FB_FORMS = {
+  '1-2-1': [{ x: -31.4, z: 0, pos: 'GK', role: 'gk' }, { x: -19, z: 0, pos: 'CB', role: 'back' }, { x: -9, z: -11, pos: 'LM', role: 'wide' }, { x: -9, z: 11, pos: 'RM', role: 'wide' }, { x: -3, z: 0, pos: 'ST', role: 'fwd' }],
+  '2-1-1': [{ x: -31.4, z: 0, pos: 'GK', role: 'gk' }, { x: -20, z: -7, pos: 'CB', role: 'back' }, { x: -20, z: 7, pos: 'CB', role: 'back' }, { x: -10, z: 0, pos: 'CM', role: 'mid' }, { x: -3, z: 0, pos: 'ST', role: 'fwd' }],
+  '2-2': [{ x: -31.4, z: 0, pos: 'GK', role: 'gk' }, { x: -19, z: -7, pos: 'CB', role: 'back' }, { x: -19, z: 7, pos: 'CB', role: 'back' }, { x: -6, z: -9, pos: 'ST', role: 'fwd' }, { x: -3, z: 8, pos: 'ST', role: 'fwd' }]
+};
+// How much a player loses when he plays out of position
+function fbFit(slot, pos){
+  if (slot === pos) return 0;
+  const a = FB_GROUP[slot], b = FB_GROUP[pos];
+  if (a === 'GK' || b === 'GK') return 25;
+  if ((slot === 'LM' || slot === 'RM') && (pos === 'LW' || pos === 'RW' || pos === 'CAM' || pos === 'CM' || pos === 'LM' || pos === 'RM')) return pos === 'CAM' || pos === 'CM' ? 2 : 0;
+  if (slot === 'ST' && (pos === 'LW' || pos === 'RW' || pos === 'CAM')) return pos === 'CAM' ? 3 : 2;
+  if (slot === 'CB' && (pos === 'LB' || pos === 'RB' || pos === 'CDM')) return pos === 'CDM' ? 3 : 2;
+  if (slot === 'CM' && (pos === 'CDM' || pos === 'CAM')) return 1;
+  if (a === b) return 2;
+  const order = ['DEF', 'MID', 'ATT'];
+  return Math.abs(order.indexOf(a) - order.indexOf(b)) === 1 ? 5 : 10;
+}
+// Default line-up: the best keeper, then the best fit for every slot
+function fbAutoPick(club, form){
+  const used = new Set(), ids = [];
+  for (const sl of FB_FORMS[form]) {
+    let best = -1, bv = -1e9;
+    for (const p of club.players) { if (used.has(p.i)) continue; const v = p.ovr - fbFit(sl.pos, p.pos) * 2; if (v > bv) { bv = v; best = p.i; } }
+    used.add(best); ids.push(best);
+  }
+  return ids;
+}
+function fbLineup(id){
+  const club = FB_CLUB[id], saved = store.get('fbLine:' + id, null);
+  if (saved && FB_FORMS[saved.form] && saved.ids && saved.ids.length === 5 && saved.ids.every(i => club.players[i]) && new Set(saved.ids).size === 5) return saved;
+  return { form: '1-2-1', ids: fbAutoPick(club, '1-2-1') };
+}
+function fbSaveLineup(id, l){ store.set('fbLine:' + id, { form: l.form, ids: l.ids.slice() }); }
+const fbEff = (p, slot) => Math.max(40, p.ovr - fbFit(slot, p.pos));
+function fbTeamRating(id, l){ l = l || fbLineup(id); const c = FB_CLUB[id], sl = FB_FORMS[l.form]; return Math.round(l.ids.reduce((s, i, k) => s + fbEff(c.players[i], sl[k].pos), 0) / 5); }
+function fbLines(id){ // ATT / MID / DEF from the whole squad, best players per group
+  const c = FB_CLUB[id], g = k => c.players.filter(p => FB_GROUP[p.pos] === k).map(p => p.ovr).sort((a, b) => b - a);
+  const top = (a, n) => Math.round(a.slice(0, n).reduce((s, v) => s + v, 0) / Math.min(n, a.length));
+  return { att: top(g('ATT'), 3), mid: top(g('MID'), 3), def: top([...g('DEF'), ...g('GK').slice(0, 1)], 4) };
+}
+function fbStars(id){ const l = fbLines(id), v = (l.att + l.mid + l.def) / 3; return Math.max(1, Math.min(5, Math.round((v - 76) / 2) / 2 + 2.5)); }
+// Kit clash: the away side changes into its second kit when the shirts are too alike
+function fbHex(h){ const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+function fbKits(a, b){
+  const d = (x, y) => { const p = fbHex(x), q = fbHex(y); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+  const A = FB_CLUB[a], B = FB_CLUB[b], ka = A.kit; let kb = B.kit;
+  if (d(ka.shirt, kb.shirt) < 140) kb = B.away;
+  return [ka, kb];
+}
+// Team as the match needs it: kit, shape and the five players in their slots
+function fbTeamCfg(id, lineup, kit){
+  const c = FB_CLUB[id], l = lineup || fbLineup(id), sl = FB_FORMS[l.form];
+  return { id, code: c.code, name: c.name, kit: kit || c.kit, gk: c.gk, form: l.form,
+    slots: sl.map((s, k) => { const p = c.players[l.ids[k]]; return { x: s.x, z: s.z, role: s.role, slot: s.pos, s: p.s, n: p.n, num: p.num, ovr: fbEff(p, s.pos), pace: p.pace }; }) };
+}
+const FB_FLAG = {
+  eng: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect x="12.5" width="5" height="20" fill="#ce1124"/><rect y="7.5" width="30" height="5" fill="#ce1124"/></svg>',
+  esp: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>',
+  ger: '<svg viewBox="0 0 30 20"><rect width="30" height="7" fill="#000"/><rect y="6.6" width="30" height="7" fill="#dd0000"/><rect y="13.3" width="30" height="6.7" fill="#ffce00"/></svg>',
+  fra: '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ed2939"/></svg>',
+  nor: '<svg viewBox="0 0 22 16"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205b"/><rect y="7" width="22" height="2" fill="#00205b"/></svg>'
+};
+// Our own badge: a shield in the club colours with the club code. Not the real crest.
+function fbBadge(id, size = 120){
+  const c = FB_CLUB[id], a = c.kit.shirt, b = c.kit.shorts === c.kit.shirt ? (c.id === 'rma' ? '#c9a227' : '#14166b') : c.kit.shorts;
+  const light = (() => { const [r, g, bl] = fbHex(a); return r * .3 + g * .59 + bl * .11 > 160; })();
+  return `<svg class="fbm-badge" viewBox="0 0 100 116" width="${size}" height="${size * 1.16}"><path d="M50 3 92 16v38c0 30-19 50-42 59C27 104 8 84 8 54V16z" fill="${b}"/><path d="M50 11 84 22v32c0 25-15 42-34 50C31 96 16 79 16 54V22z" fill="${a}"/>
+    <path d="M16 62h68" stroke="${b}" stroke-width="7"/><text x="50" y="52" text-anchor="middle" font-family="Bricolage, system-ui, sans-serif" font-weight="800" font-size="25" fill="${light ? '#14166b' : '#fff'}">${c.code}</text>
+    <circle cx="50" cy="83" r="9" fill="${light ? '#14166b' : '#fff'}" opacity=".9"/><circle cx="50" cy="83" r="4" fill="${a}"/></svg>`;
+}
+
+// The crowd: fans rendered from the same 3D character into a sprite sheet when the match loads,
+// in the two teams' colours, then drawn as thousands of cards on the stands. They bounce and cheer.
+function fbCrowd(T, ren, scene, PM, teams, st, mobile){
+  const COLS = 16, ROWS = 8, CW = 64, CH = 128, KINDS = 64;
+  const rt = new T.WebGLRenderTarget(COLS * CW, ROWS * CH); rt.texture.generateMipmaps = true; rt.texture.minFilter = T.LinearMipmapLinearFilter; rt.texture.magFilter = T.LinearFilter;
+  const sc = new T.Scene(); sc.add(new T.HemisphereLight(0xe8eeff, 0x3a3550, 1.5)); const dl = new T.DirectionalLight(0xffffff, 2.4); dl.position.set(1.2, 3, 4); sc.add(dl);
+  const fan = T.SkeletonUtils.clone(PM.scene), mats = {}; let hair = null;
+  fan.traverse(n => { if (n.isMesh) { const m = n.material.clone(); m.roughness = .8; m.metalness = 0; mats[m.name] = m; n.material = m; n.frustumCulled = false; if (m.name === 'Hair') hair = n; } });
+  sc.add(fan);
+  const mixer = new T.AnimationMixer(fan), clip = n => T.AnimationClip.findByName(PM.animations, n);
+  const idle = mixer.clipAction(clip('Idle')), wave = mixer.clipAction(clip('Wave'));
+  const cam = new T.OrthographicCamera(-.46, .46, .92, -.92, .1, 20); cam.position.set(0, 1.74, 5); cam.lookAt(0, 1.74, 0);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const neutral = ['#f4f4f4', '#1b1b22', '#3b4a6b', '#7a7f8c', '#2d5d9f', '#e9e2cf'];
+  const skins = ['#f1c9a5', '#e9b38a', '#c68b5c', '#8a5a3a', '#5e3b24'], hairs = ['#1a120b', '#3b2414', '#6b4423', '#c9a05a', '#8c8c8c', '#a0441f'];
+  const old = { rt: ren.getRenderTarget(), c: new T.Color(), a: ren.getClearAlpha() }; ren.getClearColor(old.c);
+  ren.setClearColor(0x000000, 0);
+  for (let a = 0; a < KINDS; a++) {
+    const r = Math.random(), shirt = r < .55 ? teams[0].kit.shirt : r < .85 ? teams[1].kit.shirt : pick(neutral);
+    if (mats.LightBrown) mats.LightBrown.color.set(shirt);
+    const sk = pick(skins); if (mats.Skin) mats.Skin.color.set(sk); if (mats.Skin_Darker) mats.Skin_Darker.color.set(sk).multiplyScalar(.82);
+    if (mats.Hair) mats.Hair.color.set(pick(hairs)); if (hair) hair.visible = Math.random() < .78;
+    fan.rotation.y = (Math.random() - .5) * .5;
+    for (let pose = 0; pose < 2; pose++) {
+      idle.stop(); wave.stop();
+      if (pose === 0) { idle.play(); idle.time = Math.random() * clip('Idle').duration; }
+      else { wave.play(); wave.time = clip('Wave').duration * (.28 + Math.random() * .14); }
+      mixer.update(0);
+      const cell = a * 2 + pose, x = (cell % COLS) * CW, y = Math.floor(cell / COLS) * CH;
+      rt.viewport.set(x, y, CW, CH); rt.scissor.set(x, y, CW, CH); rt.scissorTest = true;
+      ren.setRenderTarget(rt); ren.clear(); ren.render(sc, cam);
+    }
+  }
+  rt.scissorTest = false; rt.viewport.set(0, 0, COLS * CW, ROWS * CH); rt.scissor.set(0, 0, COLS * CW, ROWS * CH);
+  ren.setRenderTarget(old.rt); ren.setClearColor(old.c, old.a);
+  sc.remove(fan);
+  // places on the stands
+  const pos = [], rot = [], spots = [], gap = mobile ? .74 : .62;
+  const add = (x, y, z, ry) => { if (Math.random() < .07) return; spots.push(x, y, z, ry); };
+  const { L, W } = FBL, SL = st.SL, SW = st.SW;
+  for (const s of [-1, 1]) {
+    const R = st.rowsLong;
+    for (let k = 0; k < R; k++) { const t = (k + .55) / R, y = 1.1 + t * 20.9, z = s * (SW + t * 17), half = SL + 12 + t * 6;
+      for (let x = -half; x < half; x += gap) add(x + (Math.random() - .5) * .12, y - .3, z, s > 0 ? Math.PI : 0); }
+    const Re = st.rowsEnd;
+    for (let k = 0; k < Re; k++) { const t = (k + .55) / Re, y = 1.1 + t * 18.9, x = s * (SL + t * 17), half = SW + 2 + t * 5;
+      for (let z = -half; z < half; z += gap) add(x, y - .3, z + (Math.random() - .5) * .12, -s * Math.PI / 2); }
+  }
+  const n = spots.length / 4;
+  const geo = new T.PlaneGeometry(.8, 1.6); geo.translate(0, .8, 0);
+  const aKind = new Float32Array(n), aPhase = new Float32Array(n), aShade = new Float32Array(n);
+  for (let i = 0; i < n; i++) { aKind[i] = Math.floor(Math.random() * KINDS); aPhase[i] = Math.random(); aShade[i] = .72 + Math.random() * .38; }
+  geo.setAttribute('aKind', new T.InstancedBufferAttribute(aKind, 1)); geo.setAttribute('aPhase', new T.InstancedBufferAttribute(aPhase, 1)); geo.setAttribute('aShade', new T.InstancedBufferAttribute(aShade, 1));
+  const mat = new T.ShaderMaterial({
+    uniforms: { map: { value: rt.texture }, uTime: { value: 0 }, uExcite: { value: 0 } },
+    vertexShader: `attribute float aKind; attribute float aPhase; attribute float aShade; uniform float uTime; uniform float uExcite; varying vec2 vUv; varying float vShade;
+      void main(){
+        float slot = floor(uTime * (.35 + aPhase * .3) + aPhase * 9.0);
+        float cheer = step(.9 - uExcite * .85, fract(sin(slot * 12.9898 + aPhase * 78.233) * 43758.5453));
+        float cell = aKind * 2.0 + cheer;
+        vUv = vec2((mod(cell, ${COLS}.0) + uv.x) / ${COLS}.0, (floor(cell / ${COLS}.0) + uv.y) / ${ROWS}.0);
+        vec3 p = position;
+        p.y += (.025 + uExcite * .22) * max(0.0, sin(uTime * (4.0 + aPhase * 5.0) + aPhase * 40.0)) * (.4 + cheer);
+        vShade = aShade;
+        gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(p, 1.0);
+      }`,
+    fragmentShader: `uniform sampler2D map; varying vec2 vUv; varying float vShade;
+      void main(){ vec4 c = texture2D(map, vUv); if (c.a < .45) discard; gl_FragColor = vec4(c.rgb * vShade, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+    alphaToCoverage: true
+  });
+  const mesh = new T.InstancedMesh(geo, mat, n), m4 = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), v = new T.Vector3(), one = new T.Vector3(1, 1, 1);
+  for (let i = 0; i < n; i++) { q.setFromAxisAngle(up, spots[i * 4 + 3]); v.set(spots[i * 4], spots[i * 4 + 1], spots[i * 4 + 2]); m4.compose(v, q, one); mesh.setMatrixAt(i, m4); }
+  mesh.frustumCulled = false; scene.add(mesh);
+  let ex = 0, boost = 0;
+  return {
+    count: n,
+    cheer(v2 = 1){ boost = Math.max(boost, v2); },
+    update(dt, base){ boost = Math.max(0, boost - dt * .22); const target = Math.max(base, boost); ex += (target - ex) * Math.min(1, dt * 3); mat.uniforms.uExcite.value = ex; mat.uniforms.uTime.value += dt; },
+    dispose(){ rt.dispose(); geo.dispose(); mat.dispose(); }
+  };
+}
+
+/* ----- Låtfotball: hjemskjerm, lagvalg og lagoppsett ----- */
+const FBM_ICON = {
+  kick: '<svg viewBox="0 0 64 64"><path d="M10 44c6 0 12-2 17-6l8-7 6 3c4 2 8 6 9 11l1 3H12c-3 0-5-2-2-4zM27 38l5 5M33 33l5 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  online: '<svg viewBox="0 0 64 64"><circle cx="20" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="44" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M6 50c2-8 8-12 14-12s12 4 14 12M30 50c2-8 8-12 14-12s12 4 14 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',
+  squad: '<svg viewBox="0 0 64 64"><rect x="10" y="6" width="44" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M10 32h44" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="15" r="3" fill="currentColor"/><circle cx="22" cy="44" r="3" fill="currentColor"/><circle cx="42" cy="44" r="3" fill="currentColor"/></svg>',
+  rules: '<svg viewBox="0 0 64 64"><path d="M18 8h22l10 10v38H18z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M25 30h18M25 39h18M25 48h11" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>'
+};
+const FBM_TILES = [
+  { k: 'kick', t: 'Avspark', d: 'Spill en kamp mot maskinen. Velg ditt lag og motstanderen, bytt spillere og sett i gang.' },
+  { k: 'online', t: 'Online 1 mot 1', d: 'Spill mot en venn på hver deres skjerm. Hvert skudd blir en låtduell der den som svarer riktig og raskest vinner.' },
+  { k: 'squad', t: 'Lagoppsett', d: 'Velg formasjon og hvem som starter. Trykk på en spiller og så på en annen for å bytte dem.' },
+  { k: 'rules', t: 'Regler', d: 'Slik styrer du, slik fungerer låtspørsmålene, og slik får du poeng.' }
+];
+const FBM_DIFF = { lett: 'Lett', middels: 'Middels', vanskelig: 'Vanskelig' };
+function fbStarsHTML(v){ let h = ''; for (let i = 1; i <= 5; i++) h += `<i class="${v >= i ? 'on' : v >= i - .5 ? 'half' : ''}">★</i>`; return h; }
+function fbCardTier(r){ return r >= 85 ? 'gold' : r >= 78 ? 'silver' : 'bronze'; }
+
+// A footballer in the club's kit, turning slowly under a spotlight.
+function fbHero(canvas, getKit){
+  const H = { dead: false, raf: 0 };
+  (async () => {
+    let T, PM; try { T = await three(); PM = await g3Model(T, 'footballer.glb'); } catch(e) { return; }
+    if (H.dead) return;
+    const ren = new T.WebGLRenderer({ canvas, antialias: true, alpha: true }); ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.1;
+    const sc = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 50); cam.position.set(0, 1.15, 5.4); cam.lookAt(0, .98, 0);
+    sc.add(new T.HemisphereLight(0xcfd8ff, 0x261a4a, 1.1));
+    const key = new T.DirectionalLight(0xffffff, 2.6); key.position.set(1.5, 4, 3); sc.add(key);
+    const rimA = new T.DirectionalLight(0x5fd0ff, 2.2); rimA.position.set(-3, 2, -2); sc.add(rimA);
+    const rimB = new T.DirectionalLight(0xdc3389, 1.6); rimB.position.set(3, 1.5, -2); sc.add(rimB);
+    const o = T.SkeletonUtils.clone(PM.scene), mats = {};
+    o.traverse(n => { if (n.isMesh) { const m = n.material.clone(); m.roughness = .7; mats[m.name] = m; n.material = m; n.frustumCulled = false; } });
+    const disc = new T.Mesh(new T.CircleGeometry(.9, 48), new T.MeshBasicMaterial({ color: 0x5fd0ff, transparent: true, opacity: .18 })); disc.rotation.x = -Math.PI / 2; disc.position.y = .01; sc.add(disc);
+    sc.add(o);
+    const mixer = new T.AnimationMixer(o); mixer.clipAction(T.AnimationClip.findByName(PM.animations, 'Idle')).play();
+    H.paint = () => { const k = getKit(); if (mats.LightBrown) mats.LightBrown.color.set(k.shirt); if (mats.LightBlue) mats.LightBlue.color.set(k.shorts); if (mats.Red_Dark) mats.Red_Dark.color.set('#15151b'); if (mats.White) mats.White.color.set('#f4f4f4'); };
+    H.paint();
+    const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    let last = 0;
+    const loop = now => { if (H.dead) return; const dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now;
+      if (canvas.width !== Math.round(canvas.clientWidth * ren.getPixelRatio())) size();
+      mixer.update(dt); o.rotation.y = Math.sin(now / 2600) * .55 + .15; ren.render(sc, cam); H.raf = requestAnimationFrame(loop); };
+    size(); H.raf = requestAnimationFrame(loop);
+    H.dispose = () => ren.dispose();
+  })();
+  H.stop = () => { H.dead = true; cancelAnimationFrame(H.raf); if (H.dispose) H.dispose(); };
+  return H;
+}
+
+function footballMenu(box){
+  const M = { dead: false, home: store.get('fbTeam', 'nor'), away: store.get('fbAway', 'rma'), diff: store.get('fbDiff', 'middels'), focus: 0, sel: null, squadId: null, hero: null };
+  if (!FB_CLUB[M.home]) M.home = 'nor'; if (!FB_CLUB[M.away] || M.away === M.home) M.away = M.home === 'rma' ? 'mci' : 'rma';
+  const ov = document.createElement('div'); ov.className = 'fbm'; document.body.appendChild(ov); document.documentElement.classList.add('fb-on');
+  const q = s => ov.querySelector(s);
+  const save = () => { store.set('fbTeam', M.home); store.set('fbAway', M.away); store.set('fbDiff', M.diff); };
+  const star = id => { const c = FB_CLUB[id], l = fbLineup(id), sl = FB_FORMS[l.form]; let best = null, bk = 0; l.ids.forEach((i, k) => { const p = c.players[i]; if (!best || p.ovr > best.ovr) { best = p; bk = k; } }); return { p: best, slot: sl[bk].pos }; };
+  const cycle = (id, d, not) => { const i = FB_CLUBS.findIndex(c => c.id === id); let j = i; do { j = (j + d + FB_CLUBS.length) % FB_CLUBS.length; } while (FB_CLUBS[j].id === not); return FB_CLUBS[j].id; };
+  function shell(inner, cls){
+    if (M.hero) { M.hero.stop(); M.hero = null; }
+    ov.innerHTML = `<div class="fbm-bg"></div><header class="fbm-top"><div class="fbm-brand"><b>Låtfotball</b><span>Tidslåt Arkade</span></div>
+      <div class="fbm-tr"><button class="fbm-ico" id="fbmHelp" aria-label="Regler">?</button><button class="fbm-ico" id="fbmX" aria-label="Lukk"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></header>
+      <div class="fbm-screen ${cls}">${inner}</div>`;
+    q('#fbmX').onclick = () => { if (cls === 'fbm-homes') { close(); goHub(); } else home(); };
+    q('#fbmHelp').onclick = gxHelp;
+    anim(q('.fbm-screen'), [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,1,.35,1)' });
+  }
+  /* ---------- home ---------- */
+  function home(){
+    M.screen = 'home';
+    const c = FB_CLUB[M.home], st = star(M.home);
+    shell(`<section class="fbm-feat"><h1 id="fbmT"></h1><p id="fbmD"></p>
+        <div class="fbm-next"><span>Neste kamp</span><div>${fbBadge(M.home, 34)}<b>${c.code}</b><em>mot</em><b>${FB_CLUB[M.away].code}</b>${fbBadge(M.away, 34)}</div></div></section>
+      <div class="fbm-hero"><canvas id="fbmC"></canvas><div class="fbm-plate"><b>${st.p.ovr}</b><span>${st.slot}</span><strong>${esc(st.p.n)}</strong><small>${esc(c.name)}</small></div></div>
+      <button class="fbm-club" id="fbmClub"><span class="fbm-club-l">Ditt lag</span>${fbBadge(M.home, 62)}<b>${esc(c.name)}</b><span class="fbm-stars">${fbStarsHTML(fbStars(M.home))}</span><em>Bytt lag</em></button>
+      <nav class="fbm-tiles">${FBM_TILES.map((t, i) => `<button class="fbm-tile" data-i="${i}"><span class="fbm-tile-t">${t.t}</span><span class="fbm-tile-i">${FBM_ICON[t.k]}</span></button>`).join('')}</nav>`, 'fbm-homes');
+    const tiles = [...ov.querySelectorAll('.fbm-tile')];
+    const setFocus = i => { M.focus = (i + tiles.length) % tiles.length; tiles.forEach((b, j) => b.classList.toggle('on', j === M.focus)); const t = FBM_TILES[M.focus]; q('#fbmT').textContent = t.t; q('#fbmD').textContent = t.d; };
+    tiles.forEach((b, i) => { b.onmouseenter = () => setFocus(i); b.onfocus = () => setFocus(i); b.onclick = () => { setFocus(i); go(FBM_TILES[i].k); }; });
+    setFocus(M.focus);
+    q('#fbmClub').onclick = () => teams();
+    M.hero = fbHero(q('#fbmC'), () => FB_CLUB[M.home].kit);
+  }
+  function go(k){ if (k === 'kick') teams(); else if (k === 'online') online(); else if (k === 'squad') squad(M.home, 'home'); else gxHelp(); }
+  /* ---------- team select ---------- */
+  function tcol(side){
+    const id = side === 'home' ? M.home : M.away, c = FB_CLUB[id], l = fbLines(id);
+    return `<div class="fbm-tcol" data-side="${side}"><div class="fbm-country"><span>${esc(c.country)}</span><i class="fbm-flag">${FB_FLAG[c.flag]}</i></div>
+      <div class="fbm-tcard"><h2>${esc(c.short)}</h2><div class="fbm-tpick"><button class="fbm-arr" data-d="-1" aria-label="Forrige lag">◀</button>${fbBadge(id, 120)}<button class="fbm-arr" data-d="1" aria-label="Neste lag">▶</button></div>
+        <div class="fbm-stars big">${fbStarsHTML(fbStars(id))}</div>
+        <div class="fbm-lines"><span><small>ATT</small><b>${l.att}</b></span><span><small>MID</small><b>${l.mid}</b></span><span><small>DEF</small><b>${l.def}</b></span></div></div>
+      <div class="fbm-league">${esc(c.league)}</div></div>`;
+  }
+  function teams(){
+    M.screen = 'teams';
+    shell(`<div class="fbm-teams">${tcol('home')}<div class="fbm-vs"><span class="fbm-who">Du</span><b>VS</b><span class="fbm-who">Maskinen</span>
+        <button class="fbm-opt" id="fbmDiff"><small>Vanskelighetsgrad</small><b>${FBM_DIFF[M.diff]}</b></button></div>${tcol('away')}</div>
+      <footer class="fbm-foot"><button class="fbm-btn" id="fbmBack">Tilbake</button><button class="fbm-btn" id="fbmSquad">Lagoppsett</button><button class="fbm-btn go" id="fbmPlay">Spill kampen</button></footer>`, 'fbm-teamss');
+    teamsWire();
+    q('#fbmDiff').onclick = () => { const ks = Object.keys(FBM_DIFF); M.diff = ks[(ks.indexOf(M.diff) + 1) % ks.length]; q('#fbmDiff b').textContent = FBM_DIFF[M.diff]; save(); };
+    q('#fbmBack').onclick = home; q('#fbmSquad').onclick = () => squad(M.home, 'teams');
+    q('#fbmPlay').onclick = play;
+  }
+  function teamsWire(){ ov.querySelectorAll('.fbm-tcol').forEach(col => col.querySelectorAll('.fbm-arr').forEach(b => { if (b._w) return; b._w = 1; b.onclick = () => {
+    const side = col.dataset.side, d = +b.dataset.d; if (side === 'home') M.home = cycle(M.home, d, M.away); else M.away = cycle(M.away, d, M.home);
+    save(); col.outerHTML = tcol(side); teamsWire();
+    const nc = ov.querySelector(`.fbm-tcol[data-side="${side}"] .fbm-badge`); if (nc) anim(nc, [{ transform: `translateX(${d * 24}px) scale(.92)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,1.2,.35,1)' }); }; })); }
+  /* ---------- squad ---------- */
+  function squad(id, back){
+    M.screen = 'squad'; M.squadId = id; M.sel = null;
+    const c = FB_CLUB[id], l = fbLineup(id), sl = FB_FORMS[l.form];
+    const card = (p, slot, where, k) => { const eff = slot ? fbEff(p, slot) : p.ovr, off = slot && eff < p.ovr;
+      return `<button class="fbm-card ${fbCardTier(eff)}${off ? ' off' : ''}" data-w="${where}" data-k="${k}"><b>${eff}</b><span class="fbm-pos">${slot || p.pos}</span>${p.num != null ? `<em>${p.num}</em>` : ''}<strong>${esc(p.s)}</strong>${off ? `<small>${p.pos} · ${p.ovr}</small>` : ''}</button>`; };
+    const pitch = sl.map((s, k) => { const left = 50 + s.z / 26 * 50, top = 88 - (s.x + 34) / 34 * 80;
+      return `<div class="fbm-slot" style="left:${left}%;top:${top}%">${card(c.players[l.ids[k]], s.pos, 'p', k)}</div>`; }).join('');
+    const bench = c.players.filter(p => !l.ids.includes(p.i)).map(p => card(p, null, 'b', p.i)).join('');
+    shell(`<div class="fbm-sq-head"><button class="fbm-arr" data-d="-1" aria-label="Forrige lag">◀</button>${fbBadge(id, 40)}<div class="fbm-sq-name"><b>${esc(c.name)}</b><span>Lagrating <strong>${fbTeamRating(id, l)}</strong></span></div><button class="fbm-arr" data-d="1" aria-label="Neste lag">▶</button>
+        <div class="fbm-forms">${Object.keys(FB_FORMS).map(f => `<button data-f="${f}" class="${f === l.form ? 'on' : ''}">${f}</button>`).join('')}<button data-f="auto" title="Beste lag automatisk">Beste lag</button></div></div>
+      <div class="fbm-sq"><div class="fbm-pitch"><i class="fbm-pl-box"></i><i class="fbm-pl-mid"></i>${pitch}</div>
+        <div class="fbm-bench"><h3>Innbyttere</h3><p class="fbm-hint" id="fbmHint">Trykk på en spiller, og så på den du vil bytte med.</p><div class="fbm-bench-l">${bench}</div></div></div>
+      <footer class="fbm-foot"><button class="fbm-btn go" id="fbmDone">Ferdig</button></footer>`, 'fbm-squads');
+    q('#fbmDone').onclick = () => back === 'teams' ? teams() : home();
+    ov.querySelectorAll('.fbm-sq-head .fbm-arr').forEach(b => b.onclick = () => squad(cycle(id, +b.dataset.d), back));
+    ov.querySelectorAll('.fbm-forms button').forEach(b => b.onclick = () => {
+      const f = b.dataset.f; if (f === 'auto') { const nl = { form: l.form, ids: fbAutoPick(c, l.form) }; fbSaveLineup(id, nl); }
+      else { const nl = { form: f, ids: l.ids.slice() }; // keep the keeper, refit the others if the shape changes a lot
+        fbSaveLineup(id, nl); }
+      squad(id, back); });
+    ov.querySelectorAll('.fbm-card').forEach(b => b.onclick = () => {
+      const w = b.dataset.w, k = +b.dataset.k;
+      if (!M.sel) { M.sel = { w, k }; b.classList.add('sel'); q('#fbmHint').textContent = w === 'p' ? 'Velg en innbytter eller en annen startspiller.' : 'Velg hvem han skal erstatte på banen.'; return; }
+      const a = M.sel; M.sel = null;
+      if (a.w === w && a.k === k) { b.classList.remove('sel'); q('#fbmHint').textContent = 'Trykk på en spiller, og så på den du vil bytte med.'; return; }
+      const ids = l.ids.slice();
+      if (a.w === 'p' && w === 'p') { [ids[a.k], ids[k]] = [ids[k], ids[a.k]]; }
+      else if (a.w === 'p' && w === 'b') ids[a.k] = k;
+      else if (a.w === 'b' && w === 'p') ids[k] = a.k;
+      else { M.sel = { w, k }; ov.querySelectorAll('.fbm-card.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); return; }
+      fbSaveLineup(id, { form: l.form, ids }); squad(id, back);
+      const slotK = w === 'p' ? k : a.k, el = ov.querySelectorAll('.fbm-slot .fbm-card')[slotK]; if (el) anim(el, [{ transform: 'scale(1.25)', filter: 'brightness(1.4)' }, { transform: 'none', filter: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,1.3,.4,1)' });
+    });
+  }
+  /* ---------- go ---------- */
+  function play(){
+    save();
+    const kits = fbKits(M.home, M.away);
+    const teamsCfg = [fbTeamCfg(M.home, fbLineup(M.home), kits[0]), fbTeamCfg(M.away, { form: '1-2-1', ids: fbAutoPick(FB_CLUB[M.away], '1-2-1') }, kits[1])];
+    close(); G.mp = false; G.fbDiff = M.diff;
+    X = footballGame({ role: 'solo', gesture: true, teams: teamsCfg, diff: M.diff });
+  }
+  function online(){ close(); G.mp = true; box.innerHTML = ''; X = footballOnline(box); }
+  function close(){ if (M.dead) return; M.dead = true; if (M.hero) M.hero.stop(); removeEventListener('keydown', kd); ov.remove(); if (!document.querySelector('.fb')) document.documentElement.classList.remove('fb-on'); }
+  const kd = e => {
+    if (M.dead || document.querySelector('.gi-pop')) return;
+    if (e.key === 'Escape') { e.preventDefault(); if (M.screen === 'home') { close(); goHub(); } else home(); return; }
+    if (M.screen !== 'home') return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); ov.querySelectorAll('.fbm-tile')[(M.focus + 1) % 4].focus(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); ov.querySelectorAll('.fbm-tile')[(M.focus + 3) % 4].focus(); }
+  };
+  addEventListener('keydown', kd);
+  home();
+  return { stop: close, menu: true };
+}
+
 /* ===================== Låtfotball: 3D-fotball fem mot fem ===================== */
 // Players: "Casual Character" by Quaternius (CC0). Ball: "Soccer Ball" by jeremy (CC BY 3.0). Both found on poly.pizza.
 const FBL = { L: 34, W: 22, GW: 6.4, GH: 2.3, GD: 1.8 };
@@ -2616,35 +3136,28 @@ function fbStadium(T, scene, mobile){
   pitch.rotation.x = -Math.PI / 2; pitch.receiveShadow = true; scene.add(pitch);
   const apron = new T.Mesh(new T.PlaneGeometry(260, 220), new T.MeshStandardMaterial({ color: 0x24703a, roughness: 1 })); apron.rotation.x = -Math.PI / 2; apron.position.y = -.03; scene.add(apron);
 
-  // crowd texture: tiers of seats with fans in both team colours
-  const cc = document.createElement('canvas'); cc.width = 1024; cc.height = 1024; const cg = cc.getContext('2d');
-  cg.fillStyle = '#10163f'; cg.fillRect(0, 0, 1024, 1024);
-  const fan = ['#f4b400', '#f4b400', '#dc3389', '#dc3389', '#ffffff', '#5fd0c4', '#2339d6', '#ff8fc8', '#e9b38a', '#a06a42', '#1b1b22'];
-  for (let row = 0; row < 60; row++) {
-    const y = 4 + row * 17; cg.fillStyle = row % 2 ? '#141c4e' : '#18205a'; cg.fillRect(0, y + 10, 1024, 6);
-    for (let x = 6; x < 1020; x += 11 + Math.random() * 3) { if (Math.random() < .1) continue;
-      const skin = ['#e9b38a', '#c68b5c', '#8a5a3a', '#f1c9a5'][Math.floor(Math.random() * 4)], up = Math.random() < .12 ? -4 : 0;
-      cg.globalAlpha = .7 + Math.random() * .3; cg.fillStyle = fan[Math.floor(Math.random() * fan.length)]; cg.fillRect(x - 4.5, y + 8 + up, 9, 9);
-      cg.fillStyle = skin; cg.beginPath(); cg.arc(x, y + 5 + up, 3.4, 0, 7); cg.fill();
-      if (up) { cg.fillRect(x - 6, y - 2 + up, 2, 8); cg.fillRect(x + 4, y - 2 + up, 2, 8); } cg.globalAlpha = 1; }
-  }
-  const crowd = new T.CanvasTexture(cc); crowd.colorSpace = T.SRGBColorSpace; crowd.wrapS = T.RepeatWrapping; crowd.anisotropy = 8;
+  // seat rows on the stands; the fans themselves are cards drawn by fbCrowd
+  const cc = document.createElement('canvas'); cc.width = 64; cc.height = 64; const cg = cc.getContext('2d');
+  cg.fillStyle = '#0d1238'; cg.fillRect(0, 0, 64, 64); cg.fillStyle = '#1e2a6e'; cg.fillRect(0, 10, 64, 26); cg.fillStyle = '#2a3a8c'; cg.fillRect(0, 10, 64, 5);
+  for (let x = 0; x < 64; x += 16) { cg.fillStyle = 'rgba(0,0,0,.35)'; cg.fillRect(x, 10, 2, 26); }
+  const crowd = new T.CanvasTexture(cc); crowd.colorSpace = T.SRGBColorSpace; crowd.wrapS = crowd.wrapT = T.RepeatWrapping; crowd.anisotropy = 8;
+  const ROWS_L = mobile ? 22 : 26, ROWS_E = mobile ? 20 : 24;
   const quad = (pts, mat, rep) => {
     const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pts.flat(), 3));
     geo.setAttribute('uv', new T.Float32BufferAttribute([0, 0, rep, 0, rep, 1, 0, 1], 2)); geo.setIndex([0, 1, 2, 0, 2, 3]); geo.computeVertexNormals();
     const m = new T.Mesh(geo, mat); scene.add(m); return m;
   };
-  const crowdMat = rep => { const t = crowd.clone(); t.repeat.set(rep, 1); t.needsUpdate = true; return new T.MeshBasicMaterial({ map: t, side: T.DoubleSide }); };
+  const crowdMat = (rx, ry) => { const t = crowd.clone(); t.repeat.set(rx, ry); t.needsUpdate = true; return new T.MeshStandardMaterial({ map: t, side: T.DoubleSide, roughness: .9 }); };
   const SL = L + 9, SW = W + 5.5;
   // long sides (the far one is what the broadcast camera sees)
   for (const s of [-1, 1]) {
-    quad([[-SL - 16, 1.1, s * SW], [SL + 16, 1.1, s * SW], [SL + 24, 22, s * (SW + 17)], [-SL - 24, 22, s * (SW + 17)]], crowdMat(2.2), 1);
+    quad([[-SL - 16, 1.1, s * SW], [SL + 16, 1.1, s * SW], [SL + 24, 22, s * (SW + 17)], [-SL - 24, 22, s * (SW + 17)]], crowdMat(150, ROWS_L), 1);
     const roof = new T.Mesh(new T.BoxGeometry(2 * SL + 48, 1.2, 14), new T.MeshStandardMaterial({ color: 0x0b0f2e, roughness: .8 })); roof.position.set(0, 27, s * (SW + 15)); scene.add(roof);
     const strip = new T.Mesh(new T.BoxGeometry(2 * SL + 48, .35, .35), new T.MeshBasicMaterial({ color: 0xfff1c8 })); strip.position.set(0, 26.3, s * (SW + 8.2)); scene.add(strip);
     const wall = new T.Mesh(new T.PlaneGeometry(2 * SL + 12, 1.2), new T.MeshStandardMaterial({ color: 0x14166b, roughness: .9 })); wall.position.set(0, .6, s * (SW - .05)); wall.rotation.y = s > 0 ? Math.PI : 0; scene.add(wall);
   }
   for (const s of [-1, 1]) {
-    quad([[s * SL, 1.1, SW + 4], [s * SL, 1.1, -SW - 4], [s * (SL + 17), 20, -SW - 10], [s * (SL + 17), 20, SW + 10]], crowdMat(1.4), 1);
+    quad([[s * SL, 1.1, SW + 4], [s * SL, 1.1, -SW - 4], [s * (SL + 17), 20, -SW - 10], [s * (SL + 17), 20, SW + 10]], crowdMat(100, ROWS_E), 1);
   }
   // floodlight towers with glare
   const glc = document.createElement('canvas'); glc.width = glc.height = 128; { const gg = glc.getContext('2d'), gr = gg.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -2658,10 +3171,22 @@ function fbStadium(T, scene, mobile){
     const sp = new T.Sprite(new T.SpriteMaterial({ map: glare, blending: T.AdditiveBlending, depthWrite: false, transparent: true })); sp.scale.set(30, 30, 1); sp.position.set(x * .98, 35, z * .98); scene.add(sp);
   }
   // LED boards around the pitch, with a scrolling texture
-  const lc = document.createElement('canvas'); lc.width = 2048; lc.height = 64; const lg = lc.getContext('2d');
-  const ads = [['TIDSLÅT ARKADE', '#14166b', '#f4b400'], ['LÅTFOTBALL', '#dc3389', '#ffffff'], ['HØR · GJETT · SCOR', '#0f6a3a', '#ffffff'], ['30 SEKUNDER MUSIKK', '#f4b400', '#14166b']];
-  let lx = 0; lg.font = '800 40px Bricolage, system-ui, sans-serif'; lg.textBaseline = 'middle';
-  while (lx < 2048) for (const [txt, bg, ink] of ads) { const w = lg.measureText(txt).width + 70; lg.fillStyle = bg; lg.fillRect(lx, 0, w, 64); lg.fillStyle = ink; lg.fillText(txt, lx + 35, 34); lx += w; if (lx >= 2048) break; }
+  const lc = document.createElement('canvas'); lc.width = 1960; lc.height = 64; const lg = lc.getContext('2d');
+  const F = (w, sz, it) => `${it ? 'italic ' : ''}${w} ${sz}px Bricolage, system-ui, sans-serif`;
+  const ads = [
+    { w: 300, bg: '#e9f6df', draw(x){ lg.fillStyle = '#1f7a3a'; lg.beginPath(); lg.ellipse(x + 34, 32, 13, 20, -.5, 0, 7); lg.fill(); lg.fillStyle = '#e9f6df'; lg.fillRect(x + 33, 16, 2, 30);
+      lg.fillStyle = '#1f7a3a'; lg.font = F(800, 34); lg.fillText('Frisk Brus', x + 58, 30); lg.font = F(700, 15); lg.fillStyle = '#4c9a5f'; lg.fillText('økologisk brus', x + 60, 52); } },
+    { w: 290, bg: '#14166b', draw(x){ lg.fillStyle = '#f4b400'; lg.font = F(800, 32); lg.fillText('TIDSLÅT', x + 22, 34); lg.fillStyle = '#fff'; lg.font = F(800, 32); lg.fillText('ARKADE', x + 164, 34); } },
+    { w: 280, bg: '#0e6fd8', draw(x){ lg.fillStyle = '#fff'; lg.beginPath(); lg.moveTo(x + 18, 46); lg.lineTo(x + 36, 16); lg.lineTo(x + 54, 46); lg.fill(); lg.font = F(800, 34, 1); lg.fillText('Fjellbris', x + 66, 32); lg.font = F(700, 14); lg.fillText('AIR', x + 210, 46); } },
+    { w: 280, bg: '#111114', draw(x){ lg.fillStyle = '#ff7a1a'; lg.font = F(800, 38, 1); lg.fillText('TOPPFORM', x + 20, 34); lg.fillStyle = '#ff7a1a'; lg.fillRect(x + 20, 50, 200, 4); } },
+    { w: 270, bg: '#5b2bd6', draw(x){ lg.strokeStyle = '#fff'; lg.lineWidth = 4; lg.beginPath(); for (let i = 0; i < 4; i++) { lg.moveTo(x + 18 + i * 9, 32 - (6 + i * 5)); lg.lineTo(x + 18 + i * 9, 32 + (6 + i * 5)); } lg.stroke();
+      lg.fillStyle = '#fff'; lg.font = F(800, 32); lg.fillText('Lydbølge', x + 64, 30); lg.font = F(600, 14); lg.fillText('mobil', x + 66, 50); } },
+    { w: 270, bg: '#0f5a46', draw(x){ lg.fillStyle = '#9fe0c2'; lg.beginPath(); lg.arc(x + 32, 32, 15, 0, 7); lg.fill(); lg.fillStyle = '#0f5a46'; lg.fillRect(x + 17, 30, 30, 4); lg.fillStyle = '#fff'; lg.font = F(800, 32); lg.fillText('Elvebanken', x + 58, 34); } },
+    { w: 270, bg: '#3a2416', draw(x){ lg.fillStyle = '#f2d6a2'; lg.beginPath(); lg.arc(x + 32, 32, 16, 0, 7); lg.fill(); lg.fillStyle = '#3a2416'; lg.beginPath(); lg.arc(x + 32, 32, 4, 0, 7); lg.fill();
+      lg.fillStyle = '#f2d6a2'; lg.font = F(800, 30); lg.fillText('VINYLKAFFE', x + 58, 34); } }
+  ];
+  let lx = 0; lg.textBaseline = 'middle';
+  for (const ad of ads) { lg.fillStyle = ad.bg; lg.fillRect(lx, 0, ad.w, 64); ad.draw(lx); lg.fillStyle = 'rgba(0,0,0,.25)'; lg.fillRect(lx + ad.w - 2, 0, 2, 64); lx += ad.w; }
   const led = new T.CanvasTexture(lc); led.colorSpace = T.SRGBColorSpace; led.wrapS = T.RepeatWrapping; led.anisotropy = 4;
   const ledMat = rep => { const t = led.clone(); t.repeat.set(rep, 1); t.needsUpdate = true; return new T.MeshBasicMaterial({ map: t }); };
   const boards = [];
@@ -2687,7 +3212,7 @@ function fbStadium(T, scene, mobile){
     for (const z of [-W, W]) { const pole = new T.Mesh(new T.CylinderGeometry(.03, .03, 1.5, 6), postM); pole.position.set(s * L, .75, z); scene.add(pole);
       const flag = new T.Mesh(new T.PlaneGeometry(.45, .3), new T.MeshBasicMaterial({ color: 0xf4b400, side: T.DoubleSide })); flag.position.set(s * L + .22, 1.35, z); scene.add(flag); }
   }
-  return { boards };
+  return { boards, SL, SW, rowsLong: ROWS_L, rowsEnd: ROWS_E };
 }
 
 function footballGame(opt){
@@ -2696,10 +3221,12 @@ function footballGame(opt){
   const mobile = matchMedia('(pointer:coarse)').matches;
   const F = { dead: false, raf: 0, timers: [], phase: 'load', clock: 0, sc: [0, 0], half2: false, aiCool: 5, ctrl: ONLINE ? [4, 4] : [4, -1], acts: [[], []], remote: { x: 0, z: 0, sp: false }, qid: 0, ans: null, kickTeam: 0, ended: false, snaps: [], lastRx: performance.now(), goals: [0, 0] };
   const later = (fn, ms) => { const t = setTimeout(() => { if (!F.dead) fn(); }, ms); F.timers.push(t); return t; };
-  const codes = opt.codes || [FB_TEAMS[0].code, FB_TEAMS[1].code];
+  const TEAMS = opt.teams || (() => { const k = fbKits('nor', 'rma'); return [fbTeamCfg('nor', null, k[0]), fbTeamCfg('rma', null, k[1])]; })();
+  const codes = TEAMS.map(t => t.code), DIFF = opt.diff || 'middels', DF = { lett: { sp: .92, tk: .65, gw: .6, gc: .06, win: 400 }, middels: { sp: 1, tk: 1, gw: .72, gc: .1, win: 600 }, vanskelig: { sp: 1.06, tk: 1.35, gw: .8, gc: .15, win: 900 } }[DIFF] || {};
+  const RING = ['#ffe14d', '#ff8fc8'];
   const ov = document.createElement('div'); ov.className = 'fb' + (mobile ? ' touch' : ' fine');
   ov.innerHTML = `<canvas class="fb-c"></canvas>
-    <div class="fb-sb"><span class="fb-clk" id="fbClk">00:00</span><span class="fb-tm"><i style="background:${FB_TEAMS[0].shirt}"></i>${esc(codes[0])}</span><b class="fb-res" id="fbSc">0 – 0</b><span class="fb-tm">${esc(codes[1])}<i style="background:${FB_TEAMS[1].shirt}"></i></span></div>
+    <div class="fb-sb"><span class="fb-clk" id="fbClk">00:00</span><span class="fb-tm"><i style="background:${TEAMS[0].kit.shirt}"></i>${esc(codes[0])}</span><b class="fb-res" id="fbSc">0 – 0</b><span class="fb-tm">${esc(codes[1])}<i style="background:${TEAMS[1].kit.shirt}"></i></span></div>
     <div class="fb-tr">${document.fullscreenEnabled && mobile ? '<button class="fb-ico" id="fbFs" aria-label="Fullskjerm"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>' : ''}<button class="fb-ico" id="fbHelp" aria-label="Regler">?</button><button class="fb-ico fb-x" id="fbX" aria-label="Avslutt"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <canvas class="fb-radar" id="fbRad"></canvas>
     <div class="fb-pl" id="fbPl"></div>
@@ -2758,7 +3285,7 @@ function footballGame(opt){
   const ball = { x: 0, y: .22, z: 0, vx: 0, vy: 0, vz: 0, owner: null, last: null, lockP: null, lockT: 0, shot: null, passTo: null };
   const human = t => t === 0 || ONLINE;
   const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
-  let T, scene, cam, ren, ballM, rings = [], arrow, sun, stad;
+  let T, scene, cam, ren, ballM, rings = [], arrow, sun, stad, crowd = null;
 
   (async () => {
     let PM, BM;
@@ -2786,7 +3313,7 @@ function footballGame(opt){
       const c = mt.clone(); c.roughness = .75; c.metalness = 0;
       if (mt.name === 'LightBrown') c.color.set(shirt); else if (mt.name === 'LightBlue') c.color.set(shorts); else if (mt.name === 'Red_Dark') c.color.set('#15151b'); else if (mt.name === 'White') c.color.set('#f4f4f4');
       m[mt.name] = c; } }); return m; };
-    const mats = FB_TEAMS.map(t => ({ out: matSet(t.shirt, t.shorts), gk: matSet(t.gk, '#1b1d2a') }));
+    const mats = TEAMS.map(t => ({ out: matSet(t.kit.shirt, t.kit.shorts), gk: matSet(t.gk, '#1b1d2a') }));
     for (let t = 0; t < 2; t++) for (let i = 0; i < 5; i++) {
       const o = T.SkeletonUtils.clone(PM.scene), ms = i === 0 ? mats[t].gk : mats[t].out;
       o.traverse(n => { if (n.isMesh) { n.material = ms[n.material.name] || n.material; n.castShadow = true; n.frustumCulled = false; } });
@@ -2795,17 +3322,18 @@ function footballGame(opt){
       for (const nm of FB_ANIMS) { const clip = T.AnimationClip.findByName(PM.animations, nm); if (clip) A[nm] = mixer.clipAction(clip); }
       for (const nm in FB_ONCE) if (A[nm]) { A[nm].setLoop(T.LoopOnce); A[nm].clampWhenFinished = true; }
       A.Idle.play(); mixer.update(Math.random());
-      const side = t === 0 ? 1 : -1;
+      const side = t === 0 ? 1 : -1, sl = TEAMS[t].slots[i];
       P.push({ t, i, gk: i === 0, side, g: gr, o, mixer, A, cur: 'Idle', lock: 0, x: 0, z: 0, vx: 0, vz: 0, face: side * Math.PI / 2, cool: 0, stun: 0, hold: 0, dive: null, tilt: 0, lift: 0,
-        think: Math.random(), name: FB_NAMES[t][i], num: FB_NUM[i], bx: FB_FORM[i][0] * side, bz: FB_FORM[i][1] * side });
+        think: Math.random(), name: sl.s, full: sl.n, num: sl.num, role: sl.role, ovr: sl.ovr, pace: sl.pace, pm: .88 + (sl.pace - 75) * .006, ai: .84 * (!ONLINE && t === 1 ? DF.sp : 1), bx: sl.x * side, bz: sl.z * side });
     }
     // markers: ring under the controlled player of each human team, arrow over mine
     for (let t = 0; t < 2; t++) {
-      const r = new T.Mesh(new T.RingGeometry(.55, .78, 40), new T.MeshBasicMaterial({ color: FB_TEAMS[t].ring, transparent: true, opacity: t === ME ? .95 : .55, depthWrite: false }));
+      const r = new T.Mesh(new T.RingGeometry(.55, .78, 40), new T.MeshBasicMaterial({ color: t === ME ? RING[0] : RING[1], transparent: true, opacity: t === ME ? .95 : .55, depthWrite: false }));
       r.rotation.x = -Math.PI / 2; r.position.y = .03; r.visible = false; scene.add(r); rings.push(r);
     }
-    arrow = new T.Mesh(new T.ConeGeometry(.28, .5, 3), new T.MeshBasicMaterial({ color: FB_TEAMS[ME].ring })); arrow.rotation.x = Math.PI; scene.add(arrow);
+    arrow = new T.Mesh(new T.ConeGeometry(.28, .5, 3), new T.MeshBasicMaterial({ color: RING[0] })); arrow.rotation.x = Math.PI; scene.add(arrow);
     addEventListener('resize', onR); onR();
+    try { crowd = fbCrowd(T, ren, scene, PM, TEAMS, stad, mobile); F.crowd = crowd; } catch(e) { console.error('crowd', e); }
     $f('fbLoad').remove();
     if (SIM) kickoff(0, true);
     else { F.phase = 'play'; }
@@ -2823,7 +3351,7 @@ function footballGame(opt){
     const s = Math.hypot(p.vx, p.vz);
     if (s < .45) play(p, 'Idle');
     else if (s < 3.3) { play(p, 'Walk'); p.A.Walk.timeScale = fbClamp(s / 1.7, .6, 1.8); }
-    else { play(p, 'Run'); p.A.Run.timeScale = fbClamp(s / 6.2, .75, 1.45); }
+    else { play(p, 'Run'); p.A.Run.timeScale = fbClamp(s / 5.8, .72, 1.3); }
   }
   function msg(html, cls = '', ms = 1600){ const m = $f('fbMsg'); if (!m) return; m.className = 'fb-msg show ' + cls; m.innerHTML = html; clearTimeout(m._t); m._t = setTimeout(() => { m.className = 'fb-msg ' + cls; }, ms); }
   // t: the team the news is good for; each screen colours the message from its own side
@@ -2895,7 +3423,7 @@ function footballGame(opt){
     if (o && o.t !== p.t && !(o.gk && o.hold > 0) && dist(p, o) < 2.2) {
       const dx = o.x - p.x, dz = o.z - p.z, d = Math.hypot(dx, dz) || 1; p.vx += dx / d * 4; p.vz += dz / d * 4;
       const humanT = human(p.t) && ctrlP(p.t) === p, humanV = human(o.t) && ctrlP(o.t) === o;
-      const chance = humanT ? (humanV ? .5 : .62) : (humanV ? .3 : .4);
+      const chance = fbClamp((humanT ? (humanV ? .5 : .62) : (humanV ? .3 * (ONLINE ? 1 : DF.tk) : .4)) * (1 + (p.ovr - o.ovr) * .02), .08, .9);
       if (Math.random() < chance) {
         o.stun = .75; once(o, 'HitRecieve', .75); o.vx *= .2; o.vz *= .2;
         if (Math.random() < .55) take(p);
@@ -2927,7 +3455,7 @@ function footballGame(opt){
 
   /* ---------- shots and the song question ---------- */
   function shotQuality(p){ const gx = p.side * L, d = Math.hypot(gx - p.x, p.z), ang = Math.abs(p.z) / Math.max(1, Math.abs(gx - p.x));
-    return fbClamp(.9 - Math.max(0, d - 8) * .016 - Math.max(0, ang - .7) * .2, .45, .88); }
+    const kp = keeper(1 - p.t); return fbClamp(.9 - Math.max(0, d - 8) * .016 - Math.max(0, ang - .7) * .2 + (p.ovr - 82) * .008 - (kp.ovr - 82) * .006, .4, .92); }
   function startShot(p){
     F.phase = 'quiz'; F.shooter = p; ball.passTo = null;
     for (const q of P) { q.vx = q.vz = 0; if (q.lock <= 0) play(q, 'Idle'); }
@@ -2940,7 +3468,7 @@ function footballGame(opt){
     const r = await gxAsk(ov, n, mine ? `${p.name} skal skyte. Svar riktig for et godt skudd!` : `${p.name} skyter mot deg. Svar riktig for å redde!`);
     if (F.dead) return;
     gxScore(r.ok, n, r.type, 100);
-    const pg = mine ? (r.ok ? shotQuality(p) : .1) : (r.ok ? .1 : .72);
+    const pg = mine ? (r.ok ? shotQuality(p) : .1) : (r.ok ? DF.gc : DF.gw);
     fire(p, Math.random() < pg ? 'goal' : Math.random() < .55 ? 'save' : 'wide');
   }
   function nextN(){ if (!G.deck || !G.deck.length) G.deck = smartDeck(34); G.qi++; return G.deck.shift(); }
@@ -3001,9 +3529,9 @@ function footballGame(opt){
     if (opp && od < 5.5) { const ax = opp.x - p.x, az = opp.z - p.z; if ((ax * dx + az * dz) / od > .2) {
       let px = -dz, pz = dx; if (px * ax + pz * az > 0) { px = -px; pz = -pz; } if (Math.abs(p.z + pz * 3) > W - 2) { px = -px; pz = -pz; }
       dx += px * 1.3; dz += pz * 1.3; const n = Math.hypot(dx, dz); dx /= n; dz /= n; } }
-    return { x: dx * 5.5, z: dz * 5.5 };
+    const cv = 5.4 * p.pm * p.ai; return { x: dx * cv, z: dz * cv };
   }
-  function seek(p, x, z, v){ const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz); if (d < .25) return { x: 0, z: 0 }; const sp = Math.min(v, d * 2.2); return { x: dx / d * sp, z: dz / d * sp }; }
+  function seek(p, x, z, v){ const dx = x - p.x, dz = z - p.z, d = Math.hypot(dx, dz); if (d < .25) return { x: 0, z: 0 }; const sp = Math.min(v * p.pm * p.ai, d * 2.2); return { x: dx / d * sp, z: dz / d * sp }; }
   function aiMove(p){
     const s = p.side, b = ball, own = b.owner;
     if (p.gk) {
@@ -3024,7 +3552,7 @@ function footballGame(opt){
       const press = nearest(p.t, own.x, own.z, ctrlP(p.t));
       if (press === p) {
         const hard = !human(p.t);
-        if (dist(p, own) < 1.5 && p.cool <= 0 && Math.random() < (hard ? .05 : .025)) tackle(p);
+        if (dist(p, own) < 1.5 && p.cool <= 0 && Math.random() < (hard ? .05 * (ONLINE ? 1 : DF.tk) : .025)) tackle(p);
         const gs = -s * L, gd = Math.hypot(gs - own.x, own.z) || 1, tx = own.x + (gs - own.x) / gd * .8, tz = own.z - own.z / gd * .8;
         return seek(p, tx, tz, hard ? 6.2 : 5.2);
       }
@@ -3032,8 +3560,8 @@ function footballGame(opt){
     // shape: formation shifted with the ball, pushed up in attack
     const push = atk === p.t ? s * 7 : atk >= 0 ? -s * 3 : 0;
     let tx = p.bx + b.x * .55 + push, tz = p.bz * .9 + b.z * .3;
-    if (atk === p.t && p.i === 4) { tx = Math.max(tx * s, (s * L - s * 9) * s) * s; tx = s > 0 ? Math.min(tx, L - 7) : Math.max(tx, -L + 7); tz = b.z * .4 + (Math.sin(F.clock * .01 + p.i) * 4); }
-    if (atk === p.t && (p.i === 2 || p.i === 3)) tz = Math.sign(p.bz) * (W - 5);
+    if (atk === p.t && p.role === 'fwd') { tx = Math.max(tx * s, L - 9) * s; tx = s > 0 ? Math.min(tx, L - 7) : Math.max(tx, -L + 7); tz = b.z * .4 + p.bz * .6 + Math.sin(F.clock * .01 + p.i) * 4; }
+    if (atk === p.t && p.role === 'wide') tz = Math.sign(p.bz) * (W - 5);
     tx = fbClamp(tx, -L + 3, L - 3); tz = fbClamp(tz, -W + 2, W - 2);
     return seek(p, tx, tz, atk >= 0 && atk !== p.t ? 5.6 : 5);
   }
@@ -3064,17 +3592,17 @@ function footballGame(opt){
       }
       else if (c && human(p.t)) {
         const inp = p.t === ME ? stickWorld() : F.remote, spr = p.t === ME ? (IN.sp || IN.ksp) : F.remote.sp, has = ball.owner === p;
-        const v = spr ? (has ? 7.5 : 8.2) : (has ? 5.7 : 6.1), m = Math.min(1, Math.hypot(inp.x, inp.z));
+        const v = (spr ? (has ? 6.4 : 7.1) : (has ? 4.6 : 5.0)) * p.pm, m = Math.min(1, Math.hypot(inp.x, inp.z));
         want = { x: inp.x * v, z: inp.z * v }; if (m > 1) { want.x /= m; want.z /= m; }
         if (!has && ball.owner && ball.owner.t !== p.t && dist(p, ball.owner) < 1.05 && m < .1) { /* stand your ground */ }
       }
       else if (F.phase === 'play' || F.phase === 'restart') want = aiMove(p);
       if (p.stun > 0) want = { x: 0, z: 0 };
-      const acc = p.stun > 0 ? 6 : 24, dvx = want.x - p.vx, dvz = want.z - p.vz, dv = Math.hypot(dvx, dvz), m = Math.min(dv, acc * dt);
+      const acc = p.stun > 0 ? 5 : 15, dvx = want.x - p.vx, dvz = want.z - p.vz, dv = Math.hypot(dvx, dvz), m = Math.min(dv, acc * dt);
       if (dv > 0) { p.vx += dvx / dv * m; p.vz += dvz / dv * m; }
       p.x = fbClamp(p.x + p.vx * dt, -L - 3, L + 3); p.z = fbClamp(p.z + p.vz * dt, -W - 1.5, W + 1.5);
       const sp = Math.hypot(p.vx, p.vz);
-      if (sp > .35 && !(p.gk && ball.owner === p)) { const tf = Math.atan2(p.vx, p.vz); let df = tf - p.face; df = Math.atan2(Math.sin(df), Math.cos(df)); p.face += df * Math.min(1, dt * 11); }
+      if (sp > .35 && !(p.gk && ball.owner === p)) { const tf = Math.atan2(p.vx, p.vz); let df = tf - p.face; df = Math.atan2(Math.sin(df), Math.cos(df)); p.face += df * Math.min(1, dt * 7.5); }
       // keeper dive
       if (p.dive) { const D = p.dive; D.t += dt; const k = Math.min(1, D.t / D.T);
         p.z = D.z0 + (D.z1 - D.z0) * (1 - (1 - k) * (1 - k)); const dir = Math.sign(D.z1 - D.z0) || 1;
@@ -3136,7 +3664,7 @@ function footballGame(opt){
     if (Math.abs(ball.z) > W + .25) { const lastT = ball.last ? ball.last.t : 0; return restart('throw', 1 - lastT, fbClamp(ball.x, -L + 1, L - 1), Math.sign(ball.z) * (W - .2)); }
   }
   function goal(t){
-    F.phase = 'goal'; F.sc[t]++; ball.shot = null; ball.inNet = true;
+    F.phase = 'goal'; F.sc[t]++; ball.shot = null; ball.inNet = true; if (crowd) crowd.cheer(1);
     const sc = ball.last && ball.last.t === t ? ball.last : P[t * 5 + 4]; F.scorer = sc; sc.vx = sc.vz = 0; play(sc, 'Wave', .15); sc.lock = 3.2;
     const mine = t === ME;
     say(`<b>MÅL!</b><span>${esc(sc.name)} (${esc(codes[t])})${F.why ? '. ' + esc(F.why) : ''}</span>`, '', 2800, t); F.why = '';
@@ -3148,7 +3676,7 @@ function footballGame(opt){
     if (F.ended) return; F.ended = true; F.phase = 'end';
     const [a, b] = F.sc; stopSong();
     say(`<b>Slutt! ${a} – ${b}</b>`, '', 3000);
-    if (!ONLINE) { const res = a > b ? 'win' : a === b ? 'draw' : 'loss'; if (res === 'win') { gxAdd(600); confetti(140); } else if (res === 'draw') gxAdd(200); later(() => endScreen(res), 1600); }
+    if (!ONLINE) { const res = a > b ? 'win' : a === b ? 'draw' : 'loss'; if (res === 'win') { gxAdd(DF.win); confetti(140); } else if (res === 'draw') gxAdd(200); later(() => endScreen(res), 1600); }
     else { net.send({ k: 'end', sc: F.sc }); later(() => endScreen(), 1600); }
   }
   function endScreen(){
@@ -3178,7 +3706,7 @@ function footballGame(opt){
     else if (m.k === 'q' && !SIM) onQuestion(m);
     else if (m.k === 'ans' && SIM) gotAns(1, m.ok, m.ms, m.id);
     else if (m.k === 'm' && !SIM) msg(m.h, m.t == null ? m.c : m.t === ME ? 'good' : 'bad', m.ms);
-    else if (m.k === 'goal' && !SIM) { if (m.t === ME) confetti(70); }
+    else if (m.k === 'goal' && !SIM) { if (m.t === ME) confetti(70); if (crowd) crowd.cheer(1); }
     else if (m.k === 'end' && !SIM) { F.sc = m.sc; F.ended = true; stopSong(); later(endScreen, 1600); }
     else if (m.k === 'again' && !SIM) again();
     else if (m.k === 'bye') { msg('<b>Motstanderen forlot kampen.</b>', 'bad', 4000); F.ended = true; later(leave, 3200); }
@@ -3214,7 +3742,7 @@ function footballGame(opt){
     const narrow = cam.aspect < .95, sideZ = ME === 0 ? 1 : -1, dir = ME === 0 ? 1 : -1;
     let px, py, pz, lx, ly, lz, fov;
     if (F.phase === 'goal' && F.scorer) { const s = F.scorer; px = s.x - dir * 6; py = 5; pz = s.z + sideZ * 9; lx = s.x; ly = 1.2; lz = s.z; fov = 40; }
-    else if (!narrow) { const cx = fbClamp(ball.x, -L + 10, L - 10); px = cx; py = 15.5; pz = sideZ * 27 + ball.z * .3; lx = cx; ly = 0; lz = ball.z * .7 + sideZ * 1; fov = cam.aspect > 1.9 ? 30 : cam.aspect > 1.5 ? 33 : 38; }
+    else if (!narrow) { const cx = fbClamp(ball.x, -L + 10, L - 10); px = cx; py = 17; pz = sideZ * 31 + ball.z * .55; lx = cx; ly = 0; lz = ball.z * .8 - sideZ * 5; fov = cam.aspect > 1.9 ? 30 : cam.aspect > 1.5 ? 32 : 37; }
     else { const cx = fbClamp(ball.x, -L + 2, L - 2); px = cx - dir * 15; py = 23; pz = ball.z * .6; lx = cx + dir * 6; ly = 0; lz = ball.z * .7; fov = 62; }
     const k = camInit ? Math.min(1, dt * (F.phase === 'goal' ? 1.6 : 3.2)) : 1; camInit = true;
     camPos.x += (px - camPos.x) * k; camPos.y += (py - camPos.y) * k; camPos.z += (pz - camPos.z) * k;
@@ -3239,7 +3767,7 @@ function footballGame(opt){
     const sc = `${F.sc[0]} – ${F.sc[1]}`; if ($f('fbSc').textContent !== sc) { $f('fbSc').textContent = sc; anim($f('fbSc'), [{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'cubic-bezier(.2,1.4,.4,1)' }); }
     const me = ctrlP(ME), has = me && ball.owner === me, key = (me ? me.t * 5 + me.i : -1) + ':' + has;
     if (key !== hudKey) { hudKey = key;
-      $f('fbPl').innerHTML = me ? `<b style="background:${FB_TEAMS[ME].ring}">${me.num}</b><span>${esc(me.name)}</span>${has ? '<i>Har ballen</i>' : ''}` : '';
+      $f('fbPl').innerHTML = me ? `<b>${me.num != null ? me.num : me.ovr}</b><span>${esc(me.name)}</span>${has ? '<i>Har ballen</i>' : ''}` : '';
       $f('fbShoot').firstElementChild.textContent = has ? 'Skudd' : 'Takle'; $f('fbPass').firstElementChild.textContent = has ? 'Pasning' : 'Bytt';
       $f('fbShoot').classList.toggle('def', !has); $f('fbPass').classList.toggle('def', !has); }
     // radar
@@ -3247,7 +3775,7 @@ function footballGame(opt){
     const X = x => (sx * x + L + 2) / (2 * L + 4) * w, Z = z => (sx * z + W + 1.5) / (2 * W + 3) * h;
     g.clearRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = Math.max(1, w / 150);
     g.strokeRect(X(-L * sx), Z(-W * sx), X(L * sx) - X(-L * sx), Z(W * sx) - Z(-W * sx)); g.beginPath(); g.moveTo(X(0), Z(-W)); g.lineTo(X(0), Z(W)); g.stroke();
-    for (const p of P) { g.fillStyle = p.gk ? FB_TEAMS[p.t].gk : FB_TEAMS[p.t].shirt; g.beginPath(); g.arc(X(p.x), Z(p.z), w / 42, 0, 7); g.fill();
+    for (const p of P) { g.fillStyle = p.gk ? TEAMS[p.t].gk : TEAMS[p.t].kit.shirt; g.beginPath(); g.arc(X(p.x), Z(p.z), w / 42, 0, 7); g.fill();
       if (ctrlP(ME) === p) { g.strokeStyle = '#fff'; g.lineWidth = w / 110; g.stroke(); } }
     g.fillStyle = '#fff'; g.beginPath(); g.arc(X(ball.x), Z(ball.z), w / 60, 0, 7); g.fill();
   }
@@ -3258,6 +3786,7 @@ function footballGame(opt){
     if (SIM) { accT += dt; const h = 1 / 60; let n = 0; while (accT >= h && n < 4) { tick(h); accT -= h; n++; } if (n === 4) accT = 0; }
     else guestApply(now);
     if (ONLINE && net) netSend(now);
+    if (crowd) crowd.update(dt, F.phase === 'goal' ? 1 : fbClamp((Math.abs(ball.x) - 20) / 22, 0, .45));
     camUpdate(dt); draw(dt); hud(); ren.render(scene, cam);
     F.raf = requestAnimationFrame(loop);
   }
@@ -3266,7 +3795,7 @@ function footballGame(opt){
   return {
     F, leave,
     stop(){ F.dead = true; cancelAnimationFrame(F.raf); F.timers.forEach(clearTimeout); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', blur); removeEventListener('resize', onR);
-      if (ren) ren.dispose(); ov.remove(); document.documentElement.classList.remove('fb-on'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+      if (crowd) crowd.dispose(); if (ren) ren.dispose(); ov.remove(); document.documentElement.classList.remove('fb-on'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
   };
 }
 
@@ -3323,7 +3852,7 @@ function fbNet(ref, isHost){
 }
 
 function footballOnline(box, joinCode){
-  const O = { dead: false, unsub: null, ref: null, room: null, net: null, game: null, code: null };
+  const O = { dead: false, unsub: null, ref: null, room: null, net: null, game: null, code: null, mine: FB_CLUB[store.get('fbTeam', 'nor')] ? store.get('fbTeam', 'nor') : 'nor', theirs: null };
   const uid = () => myUid();
   const bar = () => `${gxBar('Låtfotball online')}`;
   function lobby(err){
@@ -3372,33 +3901,43 @@ function footballOnline(box, joinCode){
   const nm = u => (O.room && O.room.names && O.room.names[u]) || 'Spiller';
   function onRoom(r){
     if (!O.net && r.players.length === 2 && r.players.includes(uid())) {
-      O.net = fbNet(O.ref, isHost()); O.net.onState = () => paintWait(); O.net.on = m => { if (m.k === 'start' && !O.game) startMatch(); };
+      O.net = fbNet(O.ref, isHost()); O.net.onState = () => paintWait(); O.net.on = m => { if (m.k === 'team' && FB_CLUB[m.id]) { O.theirs = { id: m.id, line: m.line }; paintWait(); } else if (m.k === 'start' && !O.game) startMatch(false, m.teams); };
+      const st0 = O.net.onState; O.net.onState = () => { sendTeam(); st0(); };
       if (isHost()) O.net.start();
     }
     if (O.net) O.net.onDoc(r);
     if (!O.game) paintWait();
   }
+  function sendTeam(){ if (O.net && O.net.open) O.net.send({ k: 'team', id: O.mine, line: fbLineup(O.mine) }); }
   function paintWait(){
     const r = O.room; if (!r || O.game) return; const host = isHost(), full = r.players.length === 2, ok = O.net && O.net.open;
+    const tid = t => (t === 0) === host ? O.mine : (O.theirs ? O.theirs.id : null);
     const link = location.origin + location.pathname + '#fotball=' + r.code;
-    const li = (u, t) => u ? `<li><span class="av" style="background:${FB_TEAMS[t].shirt};color:${t ? '#fff' : '#14166b'}">${esc(nm(u)[0].toUpperCase())}</span>${esc(nm(u))}${u === uid() ? ' (deg)' : ''}</li>` : '<li class="empty">Venter på spiller …</li>';
+    const li = (u, t) => u ? `<li>${esc(nm(u))}${u === uid() ? ' (deg)' : ''}</li>` : '<li class="empty">Venter på spiller …</li>';
+    const side = t => { const id = tid(t), mine = (t === 0) === host, c = id && FB_CLUB[id];
+      return `<div class="co-club">${c ? `${mine ? '<button class="fbm-arr co-arr" data-d="-1" aria-label="Forrige lag">◀</button>' : ''}${fbBadge(id, 54)}${mine ? '<button class="fbm-arr co-arr" data-d="1" aria-label="Neste lag">▶</button>' : ''}` : '<span class="co-q">?</span>'}</div>
+        <h3>${c ? esc(c.name) : 'Velger lag …'}</h3>${c ? `<span class="fbm-stars">${fbStarsHTML(fbStars(id))}</span>` : ''}<ul>${li(r.players[t], t)}</ul>`; };
     const status = !full ? 'Del koden med en venn.' : ok ? `Tilkoblet${O.net.mode === 'relay' ? ' via serveren (litt treigere)' : ''}.` : 'Kobler sammen telefonene …';
     box.innerHTML = `${bar()}<div class="co"><p class="co-lbl">Koden til kampen</p><div class="co-code">${r.code}</div>
       <div class="co-share"><button id="coCopy">Kopier lenke</button>${navigator.share ? '<button id="coShare">Del</button>' : ''}</div>
-      <div class="co-teams"><div><h3><span class="dotw" style="background:${FB_TEAMS[0].shirt}"></span>${FB_TEAMS[0].name}</h3><ul>${li(r.players[0], 0)}</ul></div><div><h3><span class="dotw" style="background:${FB_TEAMS[1].shirt}"></span>${FB_TEAMS[1].name}</h3><ul>${li(r.players[1], 1)}</ul></div></div>
+      <div class="co-teams co-fb"><div>${side(0)}</div><div>${side(1)}</div></div>
       <p class="co-note ${ok ? 'ok' : ''}">${status}</p>
       ${host ? `<div class="co-host"><button class="co-go" id="coGo" ${full && ok ? '' : 'disabled'}>${full ? (ok ? 'Start kampen' : 'Kobler til …') : 'Venter på motstander'}</button></div>` : '<p class="co-wait">Venter på at verten starter …</p>'}
       <button class="co-leave" id="coLeave">Forlat</button></div>`;
     box.querySelector('.gxhelp').onclick = gxHelp;
     $('coCopy').onclick = async () => { try { await navigator.clipboard.writeText(link); $('coCopy').textContent = 'Kopiert!'; } catch(e) { prompt('Kopier lenken:', link); } };
     if ($('coShare')) $('coShare').onclick = () => navigator.share({ title: 'Låtfotball', text: 'Bli med på fotball i Tidslåt Arkade. Kode ' + r.code, url: link }).catch(() => {});
-    if (host && $('coGo')) $('coGo').onclick = () => { if (!O.net || !O.net.open) return; O.net.send({ k: 'start' }); FB.api.fs.updateDoc(O.ref, { state: 'playing' }).catch(() => {}); startMatch(true); };
+    box.querySelectorAll('.co-arr').forEach(b => b.onclick = () => { const i = FB_CLUBS.findIndex(c => c.id === O.mine); O.mine = FB_CLUBS[(i + +b.dataset.d + FB_CLUBS.length) % FB_CLUBS.length].id; store.set('fbTeam', O.mine); sendTeam(); paintWait(); });
+    if (host && $('coGo')) $('coGo').onclick = () => { if (!O.net || !O.net.open) return;
+      const other = O.theirs || { id: O.mine === 'rma' ? 'mci' : 'rma', line: null }, kits = fbKits(O.mine, other.id);
+      const teams = [fbTeamCfg(O.mine, fbLineup(O.mine), kits[0]), fbTeamCfg(other.id, other.line && other.line.ids ? other.line : null, kits[1])];
+      O.net.send({ k: 'start', teams }); FB.api.fs.updateDoc(O.ref, { state: 'playing' }).catch(() => {}); startMatch(true, teams); };
     $('coLeave').onclick = leave;
   }
-  function startMatch(gesture){
-    const r = O.room, h = isHost(), code3 = u => (nm(u).replace(/[^A-Za-zÆØÅæøå]/g, '').slice(0, 3) || 'SPL').toUpperCase();
+  function startMatch(gesture, teams){
+    const h = isHost();
     box.innerHTML = `${bar()}<div class="co"><p class="co-wait">Kampen pågår.</p></div>`;
-    O.game = footballGame({ role: h ? 'host' : 'guest', net: O.net, codes: [code3(r.players[0]), code3(r.players[1])], gesture, onLeave: leave });
+    O.game = footballGame({ role: h ? 'host' : 'guest', net: O.net, teams, gesture, onLeave: leave });
   }
   function stopAll(m){ if (O.unsub) O.unsub(); O.unsub = null; if (O.net) O.net.close(); O.net = null; if (O.game) O.game.stop(); O.game = null; O.room = null; lobby(m); }
   async function leave(){
