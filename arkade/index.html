@@ -1089,6 +1089,25 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
 .nm-c input{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #dfe3f3;font:700 18px inherit;color:#14166b;background:#f6f7fc}.nm-c input:focus{outline:none;border-color:#2339d6}
 .nm-err{min-height:1em;margin:6px 0 0!important;color:#c8283a;opacity:1!important;font-size:14px!important}
 .nm-b{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}.nm-b button{padding:11px 18px;border-radius:12px;font-weight:800;font-size:16px;background:#eef0fb;color:#14166b}.nm-b .nm-ok{background:#dc3389;color:#fff}
+.fb-lb{position:absolute;left:0;right:0;height:0;background:#000;z-index:4;transition:height .45s cubic-bezier(.2,.8,.3,1);pointer-events:none}.fb-lbt{top:0}.fb-lbb{bottom:0}
+.fb.cine .fb-lb{height:9vh}
+.fb.cine .fb-btns,.fb.cine .fb-joy,.fb.cine .fb-radar,.fb.cine .fb-pl,.fb.cine .fb-keys,.fb.cine .fb-sb,.fb.cine .fb-msg{opacity:0;pointer-events:none}
+.fb-btns,.fb-joy,.fb-radar,.fb-pl,.fb-sb{transition:opacity .3s}
+.fb-cine{position:absolute;inset:0;z-index:5;pointer-events:none}
+.fb-skip{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(9vh + 10px);z-index:6;font-size:13px;font-weight:700;opacity:.75;pointer-events:none}
+.fb-skip[hidden]{display:none}
+.fb-ci{position:absolute;left:50%;bottom:calc(9vh + 28px);transform:translateX(-50%);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px 22px;padding:16px 26px;border-radius:14px;background:rgba(8,11,40,.82);white-space:nowrap}
+.fb-ci>div{display:flex;flex-direction:column;align-items:center;gap:6px}.fb-ci b{font-size:20px;font-weight:800;font-stretch:85%}
+.fb-ci>span{font-size:15px;font-weight:700;opacity:.7}.fb-ci small{grid-column:1/-1;text-align:center;font-size:13px;opacity:.7}
+.fb-rp{position:absolute;left:calc(18px + env(safe-area-inset-left));top:calc(9vh + 14px);padding:6px 12px;border-radius:6px;background:#dc3389;font-weight:800;font-size:15px;letter-spacing:.02em;animation:fbrp 1.2s ease-in-out infinite}
+@keyframes fbrp{50%{opacity:.55}}
+.fb-lt{position:absolute;left:calc(18px + env(safe-area-inset-left));bottom:calc(9vh + 18px);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;max-width:calc(100% - 36px);padding:10px 16px 10px 10px;border-radius:10px;background:rgba(8,11,40,.88)}
+.fb-lt-k{padding:5px 10px;border-radius:6px;background:#ffe14d;color:#14166b;font-weight:800;font-size:18px;text-transform:uppercase;font-stretch:80%}
+.fb-lt.good .fb-lt-k{background:#2fbf71;color:#fff}.fb-lt.bad .fb-lt-k{background:#d6333a;color:#fff}
+.fb-lt>b{font-size:22px;font-weight:800;font-stretch:85%}.fb-lt>span:not(.fb-lt-k):not(.fb-cs){font-weight:800;opacity:.8}
+.fb-cs{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px}.fb-cs i{width:5px;height:16px;border-radius:2px}.fb-cs b{padding:2px 8px;border-radius:4px;background:#fff;color:#14166b}
+.fb-lt small{flex-basis:100%;font-size:13px;opacity:.75}
+@media (max-height:500px){.fb.cine .fb-lb{height:7vh}.fb-ci{padding:10px 18px;gap:8px 16px}.fb-ci .fbm-badge{width:48px;height:56px}.fb-lt>b{font-size:18px}}
 </style>
 </head>
 <body class="booting">
@@ -2931,7 +2950,7 @@ function fbCrowd(T, ren, scene, PM, teams, st, mobile){
   mesh.frustumCulled = false; scene.add(mesh);
   let ex = 0, boost = 0;
   return {
-    count: n,
+    count: n, mesh,
     cheer(v2 = 1){ boost = Math.max(boost, v2); },
     update(dt, base){ boost = Math.max(0, boost - dt * .22); const target = Math.max(base, boost); ex += (target - ex) * Math.min(1, dt * 3); mat.uniforms.uExcite.value = ex; mat.uniforms.uTime.value += dt; },
     dispose(){ rt.dispose(); geo.dispose(); mat.dispose(); }
@@ -2981,7 +3000,7 @@ function fbHero(canvas, getKit){
       if (canvas.width !== Math.round(canvas.clientWidth * ren.getPixelRatio())) size();
       mixer.update(dt); o.rotation.y = Math.sin(now / 2600) * .55 + .15; ren.render(sc, cam); H.raf = requestAnimationFrame(loop); };
     size(); H.raf = requestAnimationFrame(loop);
-    H.dispose = () => ren.dispose();
+    H.dispose = () => { ren.dispose(); ren.forceContextLoss(); };
   })();
   H.stop = () => { H.dead = true; cancelAnimationFrame(H.raf); if (H.dispose) H.dispose(); };
   return H;
@@ -3238,6 +3257,7 @@ function footballGame(opt){
     <canvas class="fb-radar" id="fbRad"></canvas>
     <div class="fb-pl" id="fbPl"></div>
     <div class="fb-msg" id="fbMsg"></div>
+    <div class="fb-lb fb-lbt"></div><div class="fb-lb fb-lbb"></div><div class="fb-cine" id="fbCine"></div><div class="fb-skip" id="fbSkip">Trykk for å hoppe over</div>
     <div class="fb-joy" id="fbJoy"><i></i></div>
     <div class="fb-btns"><button class="fb-b fb-pa" id="fbPass"><span>Pasning</span><kbd>J</kbd></button><button class="fb-b fb-sh" id="fbShoot"><span>Skudd</span><kbd>Mellomrom</kbd></button><button class="fb-b fb-sp" id="fbSprint"><span>Sprint</span><kbd>Shift</kbd></button></div>
     <p class="fb-keys">WASD eller piler: løp · Q: bytt spiller</p>
@@ -3257,6 +3277,7 @@ function footballGame(opt){
   const IN = { k: {}, jx: 0, jy: 0, sp: false, ksp: false };
   const joy = $f('fbJoy'), knob = joy.firstElementChild; let jid = null, jo = null;
   ov.addEventListener('pointerdown', e => {
+    if (CINE[F.phase] && !e.target.closest('button, .gxq, .fb-end, .gi-pop')) { skipCine(); return; }
     if (jid !== null || e.target.closest('button, .gxq, .fb-end, .gi-pop')) return;
     if (e.clientX > innerWidth * .56) return;
     jid = e.pointerId; jo = { x: e.clientX, y: e.clientY }; joy.style.left = jo.x + 'px'; joy.style.top = jo.y + 'px'; joy.classList.add('on'); knob.style.transform = '';
@@ -3270,6 +3291,7 @@ function footballGame(opt){
   const MOVEK = ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'];
   const kd = e => {
     if (F.dead || document.querySelector('.gi-pop') || ov.querySelector('.gxq')) return;
+    if (CINE[F.phase] && (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); if (!e.repeat) skipCine(); return; }
     const k = e.key.toLowerCase(); if (MOVEK.includes(k) || k === ' ') e.preventDefault();
     if (k === 'shift') IN.ksp = true;
     IN.k[k] = true; if (e.repeat) return;
@@ -3301,6 +3323,8 @@ function footballGame(opt){
     if (F.dead) return;
     const cv = ov.querySelector('canvas.fb-c');
     ren = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); F.lost = true; }, false);
+    cv.addEventListener('webglcontextrestored', () => { F.lost = false; try { if (crowd) { crowd.dispose(); scene.remove(crowd.mesh); } crowd = fbCrowd(T, ren, scene, F.PM, TEAMS, stad, mobile); F.crowd = crowd; } catch(e) {} }, false);
     ren.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.35 : 2)); ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFShadowMap;
     ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.08;
     scene = new T.Scene(); scene.background = new T.Color(0x070b26); scene.fog = new T.Fog(0x070b26, 90, 190);
@@ -3340,9 +3364,9 @@ function footballGame(opt){
     }
     arrow = new T.Mesh(new T.ConeGeometry(.28, .5, 3), new T.MeshBasicMaterial({ color: RING[0] })); arrow.rotation.x = Math.PI; scene.add(arrow);
     addEventListener('resize', onR); onR();
-    try { crowd = fbCrowd(T, ren, scene, PM, TEAMS, stad, mobile); F.crowd = crowd; } catch(e) { console.error('crowd', e); }
+    F.PM = PM; try { crowd = fbCrowd(T, ren, scene, PM, TEAMS, stad, mobile); F.crowd = crowd; } catch(e) { console.error('crowd', e); }
     $f('fbLoad').remove();
-    if (SIM) kickoff(0, true);
+    if (SIM) intro();
     else { F.phase = 'play'; }
     if (mobile && innerHeight > innerWidth) msg('<b>Tips</b><span>Snu mobilen for å se mer av banen.</span>', '', 2600);
     F.raf = requestAnimationFrame(loop);
@@ -3374,7 +3398,25 @@ function footballGame(opt){
       if (!p.gk) p.x = p.side > 0 ? Math.min(p.x, -1.2) : Math.max(p.x, 1.2); }
     if (kick) { const s = P[t * 5 + 4]; s.x = -s.side * .45; s.z = 0; }
   }
+  const CINE = { intro: 1, goal: 1, replay: 1, half: 1, end: 1 };
+  const cue = (ms, fn) => { const tok = F.seq; later(() => { if (F.seq === tok) fn(); }, ms); };
+  function intro(){
+    formation(0, true); formation(1, false); F.seq++;
+    Object.assign(ball, { x: 0, y: .22, z: 0, vx: 0, vy: 0, vz: 0, owner: null, last: null, shot: null, passTo: null, lockT: 0, inNet: false });
+    F.phase = 'intro'; if (crowd) crowd.cheer(.7);
+    cue(5600, () => kickoff(0, true));
+  }
+  function skipCine(){
+    if (!SIM || F.ended && F.phase === 'end') return;
+    if (F.phase === 'intro') { F.seq++; kickoff(0, true); }
+    else if (F.phase === 'goal') replayPhase();
+    else if (F.phase === 'replay') afterReplay();
+    else if (F.phase === 'half') { F.seq++; kickoff(1); }
+  }
+  function replayPhase(){ F.seq++; F.phase = 'replay'; startReplay(); const ms = F.rp ? F.rp.dur / F.rp.speed * 1000 + 300 : 0; cue(ms, afterReplay); }
+  function afterReplay(){ F.seq++; endReplay(); F.scorer = null; if (F.clock < 90 * 60) kickoff(F.lastGoal ? 1 - F.lastGoal.t : 0); }
   function kickoff(t, first){
+    F.seq++;
     formation(0, t === 0); formation(1, t === 1);
     const s = P[t * 5 + 4]; Object.assign(ball, { x: s.x + s.side * .6, y: .22, z: 0, vx: 0, vy: 0, vz: 0, owner: s, last: s, shot: null, passTo: null, lockT: 0, inNet: false });
     setCtrl(t, 4); if (human(1 - t)) setCtrl(1 - t, 4);
@@ -3400,10 +3442,16 @@ function footballGame(opt){
     Object.assign(ball, { owner: null, vx, vy, vz, last: p, lockP: p, lockT: .32, y: Math.max(ball.y, .22) });
     if (p.gk) p.hold = 0;
   }
+  // a lofted ball is aimed to come down a little short of the receiver, so it never sails out of the pitch
+  function lob(p, tx, tz){
+    tx = fbClamp(tx, -L + 3, L - 3); tz = fbClamp(tz, -W + 3, W - 3);
+    const dx = tx - ball.x, dz = tz - ball.z, d = Math.hypot(dx, dz) || 1, Tf = fbClamp(d / 11, .9, 2), vh = d / Tf * .8;
+    kick(p, dx / d * vh, 4.9 * Tf, dz / d * vh);
+  }
   function passTo(p, r){
-    const tx = r.x + r.vx * .45, tz = r.z + r.vz * .45, dx = tx - ball.x, dz = tz - ball.z, d = Math.hypot(dx, dz) || 1;
-    const sp = fbClamp(d * 1.05 + 7, 10, 22), lob = d > 24 || (p.gk && d > 14);
-    kick(p, dx / d * (lob ? sp * .82 : sp), lob ? Math.min(9, d * .32) : .4, dz / d * (lob ? sp * .82 : sp));
+    const tx = fbClamp(r.x + r.vx * .45, -L + 2, L - 2), tz = fbClamp(r.z + r.vz * .45, -W + 2, W - 2), dx = tx - ball.x, dz = tz - ball.z, d = Math.hypot(dx, dz) || 1;
+    const sp = fbClamp(d * 1.05 + 7, 10, 22);
+    if (d > 24 || (p.gk && d > 14)) lob(p, tx, tz); else kick(p, dx / d * sp, .4, dz / d * sp);
     ball.passTo = r; p.face = Math.atan2(dx, dz);
     if (human(p.t)) setCtrl(p.t, r.i);
   }
@@ -3455,7 +3503,7 @@ function footballGame(opt){
     if (a === 'shoot') {
       if (ball.owner !== p) return tackle(p);
       const gx = p.side * L, d = Math.hypot(gx - p.x, p.z);
-      if (d > 33) { const fx = Math.sin(p.face), fz = Math.cos(p.face); return kick(p, (fx * .6 + p.side * .8) * 19, 7, fz * 10); }
+      if (d > 33) { const fx = Math.sin(p.face), fz = Math.cos(p.face); return lob(p, p.x + (fx * .5 + p.side * .7) * 26, p.z + fz * 14); }
       startShot(p);
     }
   }
@@ -3577,10 +3625,10 @@ function footballGame(opt){
   function tick(dt){
     const ph = F.phase;
     for (const p of P) { if (p.lock > 0) p.lock -= dt; p.cool = Math.max(0, p.cool - dt); p.stun = Math.max(0, p.stun - dt); p.think -= dt; }
-    if (ph === 'quiz' || ph === 'load' || ph === 'end') { for (const p of P) loco(p); return; }
+    if (ph === 'quiz' || ph === 'load' || ph === 'end' || ph === 'intro' || ph === 'replay') { for (const p of P) loco(p); return; }
     if (ph === 'play' || ph === 'restart') {
       F.clock += dt * 25; if (F.aiCool > 0) F.aiCool -= dt;
-      if (!F.half2 && F.clock >= 45 * 60) { F.half2 = true; F.clock = 45 * 60; F.phase = 'half'; say('<b>Pause</b><span>Andre omgang starter straks.</span>', '', 2400); later(() => kickoff(1), 2600); }
+      if (!F.half2 && F.clock >= 45 * 60) { F.half2 = true; F.clock = 45 * 60; F.phase = 'half'; F.seq++; if (crowd) crowd.cheer(.5); cue(4600, () => kickoff(1)); }
       else if (F.clock >= 90 * 60) { F.clock = 90 * 60; return finish(); }
     }
     // actions from the humans
@@ -3590,12 +3638,16 @@ function footballGame(opt){
     for (const p of P) {
       let want = { x: 0, z: 0 };
       const c = ctrlP(p.t) === p;
-      if (F.phase === 'goal' || F.phase === 'half') want = p === F.scorer ? { x: 0, z: 0 } : seek(p, p.bx * .7, p.bz, 2.6);
+      if (F.phase === 'goal' && F.scorer) { const sc = F.scorer, C = F.celeb;
+        if (p === sc) { if (C.run && Math.hypot(C.x - p.x, C.z - p.z) > 1.2 && F.cineT < 2.6) want = seek(p, C.x, C.z, 8.5); else { if (C.run) { C.run = false; play(p, 'Wave', .15); p.lock = 9; } } }
+        else if (p.t === sc.t && !p.gk) { const a = p.i * 1.7; want = seek(p, sc.x + Math.cos(a) * 1.5, sc.z + Math.sin(a) * 1.5, 8); if (F.cineT > 2.4 && p.lock <= 0 && dist(p, sc) < 2.4) { play(p, 'Wave', .2); p.lock = 9; } }
+        else want = seek(p, p.bx * .7, p.bz, 2.2); }
+      else if (F.phase === 'half') want = seek(p, p.bx * .7, p.bz, 2.6);
       else if (F.phase === 'kickoff' || (F.phase === 'restart' && ball.owner === p)) want = { x: 0, z: 0 };
       else if (p.dive) want = { x: 0, z: 0 };
       else if (p.gk && ball.owner === p) {
         p.hold -= dt; p.face = p.side * Math.PI / 2;
-        if (p.hold <= 0 && live) { const r = aiPassPick(p) || nearest(p.t, p.x, p.z, p); if (r) passTo(p, r); }
+        if (p.hold <= 0 && live) { const r = aiPassPick(p) || nearest(p.t, p.x + p.side * 12, p.z, p); if (r) passTo(p, r); }
       }
       else if (c && human(p.t)) {
         const inp = p.t === ME ? stickWorld() : F.remote, spr = p.t === ME ? (IN.sp || IN.ksp) : F.remote.sp, has = ball.owner === p;
@@ -3630,7 +3682,7 @@ function footballGame(opt){
       ball.vx = o.vx; ball.vz = o.vz; ball.vy = 0;
     } else {
       ball.vy -= 9.8 * dt; ball.x += ball.vx * dt; ball.y += ball.vy * dt; ball.z += ball.vz * dt;
-      if (ball.y < .22) { ball.y = .22; ball.vy = ball.vy < -1.6 ? -ball.vy * .5 : 0; }
+      if (ball.y < .22) { ball.y = .22; if (ball.vy < -1.6) { ball.vy = -ball.vy * .45; if (!ball.shot) { ball.vx *= .6; ball.vz *= .6; } } else ball.vy = 0; }
       if (ball.y < .24) { const s = Math.hypot(ball.vx, ball.vz); if (s > 0) { const ns = Math.max(0, s - (1.4 + s * .42) * dt); ball.vx *= ns / s; ball.vz *= ns / s; } }
       // the net and the posts' back frame
       if (ball.inNet && Math.abs(ball.x) > L) {
@@ -3672,19 +3724,21 @@ function footballGame(opt){
   }
   function goal(t){
     F.phase = 'goal'; F.sc[t]++; ball.shot = null; ball.inNet = true; if (crowd) crowd.cheer(1);
-    const sc = ball.last && ball.last.t === t ? ball.last : P[t * 5 + 4]; F.scorer = sc; sc.vx = sc.vz = 0; play(sc, 'Wave', .15); sc.lock = 3.2;
+    const sc = ball.last && ball.last.t === t ? ball.last : P[t * 5 + 4]; F.scorer = sc; F.seq++;
+    const cs = Math.sign(sc.z) || 1; F.celeb = { x: sc.side * (L - 3), z: cs * (W - 3), run: true };
+    for (const p of P) p.lock = 0;
     const mine = t === ME;
-    say(`<b>MÅL!</b><span>${esc(sc.name)} (${esc(codes[t])})${F.why ? '. ' + esc(F.why) : ''}</span>`, '', 2800, t); F.why = '';
+    F.lastGoal = { t, i: sc.i, n: sc.full || sc.name, num: sc.num, min: Math.min(90, Math.floor(F.clock / 60) + 1), why: F.why || '' }; F.why = '';
     if (!ONLINE) { if (t === 0) { gxAdd(300); confetti(70); } else flashRed(); }
-    else { if (mine) confetti(70); net.send({ k: 'goal', t }); }
-    later(() => { F.scorer = null; if (F.clock < 90 * 60) kickoff(1 - t); }, 3300);
+    else { if (mine) confetti(70); net.send({ k: 'goal', ...F.lastGoal }); }
+    cue(4300, replayPhase);
   }
   function finish(){
     if (F.ended) return; F.ended = true; F.phase = 'end';
     const [a, b] = F.sc; stopSong();
-    say(`<b>Slutt! ${a} – ${b}</b>`, '', 3000);
-    if (!ONLINE) { const res = a > b ? 'win' : a === b ? 'draw' : 'loss'; if (res === 'win') { gxAdd(DF.win); confetti(140); } else if (res === 'draw') gxAdd(200); later(() => endScreen(res), 1600); }
-    else { net.send({ k: 'end', sc: F.sc }); later(() => endScreen(), 1600); }
+    if (crowd) crowd.cheer(.8);
+    if (!ONLINE) { const res = a > b ? 'win' : a === b ? 'draw' : 'loss'; if (res === 'win') { gxAdd(DF.win); confetti(140); } else if (res === 'draw') gxAdd(200); later(() => endScreen(res), 3800); }
+    else { net.send({ k: 'end', sc: F.sc }); later(() => endScreen(), 3800); }
   }
   function endScreen(){
     if (F.dead) return; const [a, b] = F.sc, my = F.sc[ME], th = F.sc[1 - ME];
@@ -3697,7 +3751,7 @@ function footballGame(opt){
     if (!ONLINE) $f('fbDone').onclick = () => gxEnd(0); else { $f('fbLeave').onclick = leave; if ($f('fbAgain')) $f('fbAgain').onclick = () => { net.send({ k: 'again' }); again(); }; }
     if (!ONLINE) later(() => gxEnd(0), 9000);
   }
-  function again(){ const e = ov.querySelector('.fb-end'); if (e) e.remove(); F.sc = [0, 0]; F.clock = 0; F.half2 = false; F.ended = false; F.why = ''; G.correct = G.total = 0; if (SIM) kickoff(0, true); else F.phase = 'play'; }
+  function again(){ const e = ov.querySelector('.fb-end'); if (e) e.remove(); F.sc = [0, 0]; F.clock = 0; F.half2 = false; F.ended = false; F.why = ''; G.correct = G.total = 0; if (SIM) intro(); else F.phase = 'play'; }
 
   /* ---------- network ---------- */
   let lastSend = 0, lastIn = 0;
@@ -3713,8 +3767,8 @@ function footballGame(opt){
     else if (m.k === 'q' && !SIM) onQuestion(m);
     else if (m.k === 'ans' && SIM) gotAns(1, m.ok, m.ms, m.id);
     else if (m.k === 'm' && !SIM) msg(m.h, m.t == null ? m.c : m.t === ME ? 'good' : 'bad', m.ms);
-    else if (m.k === 'goal' && !SIM) { if (m.t === ME) confetti(70); if (crowd) crowd.cheer(1); }
-    else if (m.k === 'end' && !SIM) { F.sc = m.sc; F.ended = true; stopSong(); later(endScreen, 1600); }
+    else if (m.k === 'goal' && !SIM) { F.lastGoal = m; F.scorer = P[m.t * 5 + m.i]; if (m.t === ME) confetti(70); if (crowd) crowd.cheer(1); }
+    else if (m.k === 'end' && !SIM) { F.sc = m.sc; F.ended = true; stopSong(); later(endScreen, 3800); }
     else if (m.k === 'again' && !SIM) again();
     else if (m.k === 'bye') { msg('<b>Motstanderen forlot kampen.</b>', 'bad', 4000); F.ended = true; later(leave, 3200); }
   }
@@ -3729,7 +3783,7 @@ function footballGame(opt){
     const delay = net.mode === 'relay' ? 750 : 110, rt = now - delay;
     let a = S2[0], b = S2[0];
     for (let i = S2.length - 1; i >= 0; i--) if (S2[i].at <= rt) { a = S2[i]; b = S2[i + 1] || S2[i]; break; }
-    const k = b === a ? 0 : fbClamp((rt - a.at) / (b.at - a.at), 0, 1), L2 = (x, y) => x + (y - x) * k;
+    const k = b === a || !(b.at > a.at) ? 0 : fbClamp((rt - a.at) / (b.at - a.at), 0, 1), L2 = (x, y) => x + (y - x) * k;
     const prevB = { x: ball.x, z: ball.z };
     P.forEach((p, i) => { const o = i * 7, pa = a.p, pb = b.p;
       const nx = L2(pa[o], pb[o]), nz = L2(pa[o + 1], pb[o + 1]);
@@ -3742,16 +3796,66 @@ function footballGame(opt){
   }
   function leave(){ if (F.left) return; F.left = true; try { net && net.send({ k: 'bye' }); } catch(e) {} if (opt.onLeave) opt.onLeave(); }
 
+  /* ---------- replay ---------- */
+  F.rec = []; F.recAcc = 0; F.cineT = 0; F.prevPh = null; F.seq = 0;
+  function record(dt){
+    const ok = F.phase === 'play' || F.phase === 'restart' || F.phase === 'kickoff' || (F.phase === 'goal' && F.cineT < 1.3);
+    if (!ok) return; F.recAcc += dt;
+    while (F.recAcc >= 1 / 30) { F.recAcc -= 1 / 30;
+      const pp = []; for (const p of P) pp.push(p.x, p.z, p.face, FB_ANIMS.indexOf(p.cur), p.A[p.cur] ? p.A[p.cur].timeScale : 1, p.tilt, p.lift);
+      F.rec.push({ b: [ball.x, ball.y, ball.z], p: pp });
+      if (F.rec.length > 330 && F.phase !== 'goal') { F.rec.shift(); if (F.goalMark != null) F.goalMark--; } }
+  }
+  function startReplay(){
+    if (F.rp) return; const gi = F.goalMark != null ? F.goalMark : F.rec.length, a = Math.max(0, gi - 100), clip = F.rec.slice(a, Math.min(F.rec.length, gi + 32));
+    if (clip.length < 20) return;
+    F.rp = { clip, t: 0, speed: .6, dur: (clip.length - 1) / 30, cam: null };
+    for (const p of P) p.lock = 0;
+  }
+  function endReplay(){ if (!F.rp) return; F.rp = null; F.goalMark = null; camInit = false; }
+  function rpStep(dt){
+    const R = F.rp; R.t = Math.min(R.dur, R.t + dt * R.speed);
+    const fi = R.t * 30, i0 = Math.floor(fi), i1 = Math.min(R.clip.length - 1, i0 + 1), k = fi - i0, A = R.clip[i0], B = R.clip[i1], lerp = (x, y) => x + (y - x) * k;
+    P.forEach((p, i) => { const o = i * 7; p.g.position.set(lerp(A.p[o], B.p[o]), 0, lerp(A.p[o + 1], B.p[o + 1]));
+      let df = B.p[o + 2] - A.p[o + 2]; df = Math.atan2(Math.sin(df), Math.cos(df)); p.g.rotation.y = A.p[o + 2] + df * k;
+      p.o.rotation.z = lerp(A.p[o + 5], B.p[o + 5]); p.o.position.y = lerp(A.p[o + 6], B.p[o + 6]);
+      const an = FB_ANIMS[A.p[o + 3]] || 'Idle'; if (an !== p.cur) play(p, an, FB_ONCE[an] ? .06 : .15); if (p.A[an]) p.A[an].timeScale = A.p[o + 4] || 1;
+      p.mixer.update(dt * R.speed); });
+    const bx = lerp(A.b[0], B.b[0]), by = lerp(A.b[1], B.b[1]), bz = lerp(A.b[2], B.b[2]), vx = (B.b[0] - A.b[0]) * 30, vz = (B.b[2] - A.b[2]) * 30;
+    ballM.position.set(bx, by, bz); const bsp = Math.hypot(vx, vz); if (bsp > .05) ballM.rotateOnWorldAxis(new T.Vector3(vz / bsp, 0, -vx / bsp), bsp * dt * R.speed / .22);
+    rings.forEach(r => r.visible = false); arrow.visible = false;
+    // two angles: close from the side, then low behind the goal
+    const sideZ = ME === 0 ? 1 : -1, g = F.lastGoal ? (F.lastGoal.t === 0 ? 1 : -1) : Math.sign(bx) || 1, u = R.t / R.dur;
+    let px, py, pz, lx = bx, ly = .9, lz = bz;
+    if (u < .55) { px = bx - g * 7; py = 3.4; pz = bz + sideZ * 11; }
+    else { px = g * (L + 8); py = 2.4; pz = bz * .35 + sideZ * 2; lx = bx - g * 2; }
+    const cut = u < .55 ? 0 : 1, k2 = R.cam === cut ? Math.min(1, dt * 4) : 1; R.cam = cut;
+    camPos.x += (px - camPos.x) * k2; camPos.y += (py - camPos.y) * k2; camPos.z += (pz - camPos.z) * k2;
+    camLook.x += (lx - camLook.x) * k2; camLook.y += (ly - camLook.y) * k2; camLook.z += (lz - camLook.z) * k2;
+    if (Math.abs(cam.fov - 38) > .05) { cam.fov = 38; cam.updateProjectionMatrix(); }
+    cam.position.set(camPos.x, camPos.y, camPos.z); cam.lookAt(camLook.x, camLook.y, camLook.z);
+    sun.position.set(camLook.x - 18, 42, camLook.z + 20); sun.target.position.set(camLook.x, 0, camLook.z);
+  }
+  function onPhase(from, to){
+    F.cineT = 0;
+    if (to === 'goal') { F.goalMark = F.rec.length; if (!SIM) for (const p of P) p.lock = 0; }
+    if (to === 'replay' && !F.rp) startReplay();
+    if (from === 'replay' && to !== 'replay') endReplay();
+  }
   /* ---------- drawing ---------- */
   const camPos = { x: 0, y: 22, z: 40 }, camLook = { x: 0, y: 0, z: 0 };
   let camInit = false;
   function camUpdate(dt){
     const narrow = cam.aspect < .95, sideZ = ME === 0 ? 1 : -1, dir = ME === 0 ? 1 : -1;
     let px, py, pz, lx, ly, lz, fov;
-    if (F.phase === 'goal' && F.scorer) { const s = F.scorer; px = s.x - dir * 6; py = 5; pz = s.z + sideZ * 9; lx = s.x; ly = 1.2; lz = s.z; fov = 40; }
+    const ct = F.cineT;
+    if (F.phase === 'intro') { const u = Math.min(1, ct / 5.2), e = u * u * (3 - 2 * u); px = -52 + 52 * e + Math.sin(ct * .4) * 3; py = 38 - 27 * e; pz = sideZ * (62 - 34 * e); lx = 0; ly = 1; lz = 0; fov = 40 - 6 * e; }
+    else if (F.phase === 'half' || F.phase === 'end') { const a = ct * .16 + (sideZ > 0 ? 0 : Math.PI); px = Math.sin(a) * 36; py = 15; pz = Math.cos(a) * 36; lx = 0; ly = 0; lz = 0; fov = 40; }
+    else if (F.phase === 'goal' && F.scorer) { const s = F.scorer, a = (sideZ > 0 ? 0 : Math.PI) + ct * .32 - .6; px = s.x + Math.sin(a) * 7.5; py = 2.6 + Math.max(0, 1.6 - ct * .6); pz = s.z + Math.cos(a) * 7.5; lx = s.x; ly = 1.15; lz = s.z; fov = 36; }
     else if (!narrow) { const cx = fbClamp(ball.x, -L + 10, L - 10); px = cx; py = 17; pz = sideZ * 31 + ball.z * .55; lx = cx; ly = 0; lz = ball.z * .8 - sideZ * 5; fov = cam.aspect > 1.9 ? 30 : cam.aspect > 1.5 ? 32 : 37; }
     else { const cx = fbClamp(ball.x, -L + 2, L - 2); px = cx - dir * 15; py = 23; pz = ball.z * .6; lx = cx + dir * 6; ly = 0; lz = ball.z * .7; fov = 62; }
-    const k = camInit ? Math.min(1, dt * (F.phase === 'goal' ? 1.6 : 3.2)) : 1; camInit = true;
+    const k = camInit ? Math.min(1, dt * (F.phase === 'goal' ? 2.2 : CINE[F.phase] ? 2.6 : 3.2)) : 1; camInit = true;
+    if (![camPos.x, camPos.y, camPos.z, camLook.x, camLook.z].every(isFinite)) { Object.assign(camPos, { x: 0, y: 22, z: 40 }); Object.assign(camLook, { x: 0, y: 0, z: 0 }); }
     camPos.x += (px - camPos.x) * k; camPos.y += (py - camPos.y) * k; camPos.z += (pz - camPos.z) * k;
     camLook.x += (lx - camLook.x) * k; camLook.y += (ly - camLook.y) * k; camLook.z += (lz - camLook.z) * k;
     if (Math.abs(cam.fov - fov) > .05) { cam.fov += (fov - cam.fov) * k; cam.updateProjectionMatrix(); }
@@ -3768,8 +3872,21 @@ function footballGame(opt){
     const me = ctrlP(ME); arrow.visible = !!me && F.phase !== 'goal' && F.phase !== 'end'; if (me) { arrow.position.set(me.x, 2.35 + Math.sin(performance.now() / 220) * .07, me.z); arrow.rotation.y += dt * 2; }
     for (const b of stad.boards) b.material.map.offset.x = (b.material.map.offset.x + dt * .035) % 1;
   }
-  let hudKey = '';
+  let hudKey = '', cineKey = '';
+  function cineHud(){
+    const ph = F.phase, on = !!CINE[ph]; ov.classList.toggle('cine', on); $f('fbSkip').hidden = !on || !SIM || ph === 'end';
+    const g = F.lastGoal, key = on ? ph + ':' + (g ? g.min + g.n : '') + F.sc.join() : '';
+    if (key === cineKey) return; cineKey = key; const el = $f('fbCine');
+    const score = `<span class="fb-cs"><i style="background:${TEAMS[0].kit.shirt}"></i>${esc(codes[0])} <b>${F.sc[0]} – ${F.sc[1]}</b> ${esc(codes[1])}<i style="background:${TEAMS[1].kit.shirt}"></i></span>`;
+    if (ph === 'intro') el.innerHTML = `<div class="fb-ci"><div>${fbBadge(TEAMS[0].id, 74)}<b>${esc(TEAMS[0].name)}</b></div><span>mot</span><div>${fbBadge(TEAMS[1].id, 74)}<b>${esc(TEAMS[1].name)}</b></div><small>Tidslåt Arena · ${fbClamp(14000 + (crowd ? crowd.count : 0), 0, 99999).toLocaleString('nb-NO')} tilskuere</small></div>`;
+    else if ((ph === 'goal' || ph === 'replay') && g) el.innerHTML = `${ph === 'replay' ? '<span class="fb-rp">Reprise</span>' : ''}<div class="fb-lt ${g.t === ME ? 'good' : 'bad'}"><span class="fb-lt-k">Mål</span><b>${g.num != null ? g.num + ' ' : ''}${esc(g.n)}</b><span>${g.min}'</span>${score}${g.why ? `<small>${esc(g.why)}</small>` : ''}</div>`;
+    else if (ph === 'half') el.innerHTML = `<div class="fb-lt"><span class="fb-lt-k">Pause</span>${score}<small>Andre omgang starter straks.</small></div>`;
+    else if (ph === 'end') el.innerHTML = `<div class="fb-lt"><span class="fb-lt-k">Slutt</span>${score}</div>`;
+    else el.innerHTML = '';
+    if (el.firstElementChild) anim(el.lastElementChild, [{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.2,.35,1)' });
+  }
   function hud(){
+    cineHud();
     $f('fbClk').textContent = fbTime(F.clock);
     const sc = `${F.sc[0]} – ${F.sc[1]}`; if ($f('fbSc').textContent !== sc) { $f('fbSc').textContent = sc; anim($f('fbSc'), [{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'cubic-bezier(.2,1.4,.4,1)' }); }
     const me = ctrlP(ME), has = me && ball.owner === me, key = (me ? me.t * 5 + me.i : -1) + ':' + has;
@@ -3793,8 +3910,13 @@ function footballGame(opt){
     if (SIM) { accT += dt; const h = 1 / 60; let n = 0; while (accT >= h && n < 4) { tick(h); accT -= h; n++; } if (n === 4) accT = 0; }
     else guestApply(now);
     if (ONLINE && net) netSend(now);
-    if (crowd) crowd.update(dt, F.phase === 'goal' ? 1 : fbClamp((Math.abs(ball.x) - 20) / 22, 0, .45));
-    camUpdate(dt); draw(dt); hud(); ren.render(scene, cam);
+    if (!isFinite(ball.x + ball.y + ball.z) || P.some(p => !isFinite(p.x + p.z + p.face))) { P.forEach(p => { if (!isFinite(p.x + p.z + p.face)) { p.x = p.bx; p.z = p.bz; p.vx = p.vz = 0; p.face = 0; } }); Object.assign(ball, { x: 0, y: .22, z: 0, vx: 0, vy: 0, vz: 0, owner: null, shot: null }); }
+    if (F.phase !== F.prevPh) { onPhase(F.prevPh, F.phase); F.prevPh = F.phase; }
+    if (CINE[F.phase]) F.cineT += dt;
+    record(dt);
+    if (crowd) crowd.update(dt, F.phase === 'goal' ? 1 : F.phase === 'replay' ? .55 : F.phase === 'intro' ? .6 : fbClamp((Math.abs(ball.x) - 20) / 22, 0, .45));
+    if (F.rp) rpStep(dt); else { camUpdate(dt); draw(dt); }
+    hud(); if (!F.lost) ren.render(scene, cam);
     F.raf = requestAnimationFrame(loop);
   }
   F.P = P; F.ball = ball; F.dbg = () => ({ T, scene, cam, ren, ballM, draw, tick, IN });
@@ -3802,7 +3924,7 @@ function footballGame(opt){
   return {
     F, leave,
     stop(){ F.dead = true; cancelAnimationFrame(F.raf); F.timers.forEach(clearTimeout); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', blur); removeEventListener('resize', onR);
-      if (crowd) crowd.dispose(); if (ren) ren.dispose(); ov.remove(); document.documentElement.classList.remove('fb-on'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+      if (crowd) crowd.dispose(); if (ren) { ren.dispose(); ren.forceContextLoss(); } ov.remove(); document.documentElement.classList.remove('fb-on'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
   };
 }
 
