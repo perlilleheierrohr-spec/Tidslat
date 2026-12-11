@@ -1083,6 +1083,12 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
   .fbm-pitch{min-height:300px}.fbm-card{width:84px;padding:5px 6px 6px}.fbm-card b{font-size:21px}.fbm-bench-l{grid-template-columns:repeat(auto-fill,84px)}
 }
 @media (prefers-reduced-motion:reduce){.fbm-tile,.fbm-card,.fbm-club{transition:none}}
+.nm-pop{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:18px;background:rgba(10,14,54,.55);backdrop-filter:blur(3px)}
+.nm-c{width:min(100%,360px);padding:22px 20px 18px;border-radius:22px;background:#fff;color:#14166b;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.nm-c h2{margin:0;font-size:28px;font-weight:800;font-stretch:85%}.nm-c p{margin:6px 0 12px;font-size:15px;opacity:.75}
+.nm-c input{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #dfe3f3;font:700 18px inherit;color:#14166b;background:#f6f7fc}.nm-c input:focus{outline:none;border-color:#2339d6}
+.nm-err{min-height:1em;margin:6px 0 0!important;color:#c8283a;opacity:1!important;font-size:14px!important}
+.nm-b{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}.nm-b button{padding:11px 18px;border-radius:12px;font-weight:800;font-size:16px;background:#eef0fb;color:#14166b}.nm-b .nm-ok{background:#dc3389;color:#fff}
 </style>
 </head>
 <body class="booting">
@@ -1531,6 +1537,7 @@ function hud(){
   $('gSub').textContent = m.kind === 'timeline' ? `${G.line ? G.line.length : 1} kort i tidslinja` : m.timer ? 'Svar så fort du kan' : m.lives || m.kind === 'arcade' ? `${G.correct} riktige svar` : `Låt ${Math.min(G.qi, m.n || 99)} av ${m.n}`;
 }
 function startGame(id, fromEl){
+  if (!validName(FB.name)) { askName(() => startGame(id)); return; }
   const m = MODE[id];
   G = { M: m, score: 0, correct: 0, total: 0, streak: 0, bestStreak: 0, combo: 1, lives: m.lives || 0, qi: 0, marks: [], log: [], level: 0,
         timeLeft: m.timer || 0, started: Date.now(), over: false };
@@ -3857,7 +3864,7 @@ function footballOnline(box, joinCode){
   const bar = () => `${gxBar('Låtfotball online')}`;
   function lobby(err){
     if (!FB.ready) { box.innerHTML = `${bar()}<div class="co"><p class="co-err">Fikk ikke kontakt med serveren. Sjekk nettet og prøv igjen.</p></div>`; box.querySelector('.gxhelp').onclick = gxHelp; return; }
-    const needName = !FB.user || !FB.name;
+    const needName = !FB.user || !validName(FB.name);
     box.innerHTML = `${bar()}<div class="co"><h2>1 mot 1</h2><p>Spill fotball mot en venn på hver deres skjerm. Hvert skudd blir et låtspørsmål til dere begge, og den som svarer riktig og raskest, vinner duellen.</p>
       ${needName ? `<form class="co-name" id="coName"><label>Hva skal motstanderen kalle deg?</label><div><input id="coNm" maxlength="20" placeholder="Navnet ditt" autocomplete="nickname" value="${esc(store.get('guestName', ''))}"><button>OK</button></div><small>Du trenger ikke logge inn.</small></form>` : `<p class="co-me">Du spiller som <b>${esc(FB.name)}</b>.</p>`}
       <div class="co-acts" ${needName ? 'hidden' : ''} id="coActs"><button class="co-new" id="coNew">Lag ny kamp</button>
@@ -4163,7 +4170,7 @@ function chessOnline(box, max, quiz, joinCode){
   const uid = () => myUid();
   function lobby(err){
     if (!FB.ready) { box.innerHTML = `${gxBar('Låtsjakk online')}<div class="co"><p class="co-err">Fikk ikke kontakt med serveren. Sjekk nettet og prøv igjen.</p></div>`; box.querySelector('.gxhelp').onclick = gxHelp; return; }
-    const needName = !FB.user || !FB.name;
+    const needName = !FB.user || !validName(FB.name);
     box.innerHTML = `${gxBar('Låtsjakk online')}<div class="co"><h2>${max === 4 ? '2 mot 2' : '1 mot 1'}</h2>
       <p>${max === 4 ? 'To lag med to spillere hver. Lagkameratene bytter på å gjøre trekkene.' : 'Spill mot en venn på hver deres skjerm.'} ${quiz ? 'Låtspørsmål før hvert trekk.' : 'Uten låtspørsmål.'}</p>
       ${needName ? `<form class="co-name" id="coName"><label>Hva skal de andre kalle deg?</label><div><input id="coNm" maxlength="20" placeholder="Navnet ditt" autocomplete="nickname" value="${esc(store.get('guestName', ''))}"><button>OK</button></div><small>Du trenger ikke logge inn.</small></form>` : `<p class="co-me">Du spiller som <b>${esc(FB.name)}</b>.</p>`}
@@ -4623,7 +4630,35 @@ document.addEventListener('click', e => {
 $('optRandom').onchange = e => store.set('random', e.target.checked);
 
 /* ================= Firebase: innlogging og toppliste ================= */
-const FB = { ready: false, user: null, name: store.get('name', ''), api: null, err: null };
+const validName = n => typeof n === 'string' && n.trim().length >= 2 && !/^(undefined|null|spiller)$/i.test(n.trim());
+const FB = { ready: false, user: null, name: validName(store.get('name', '')) ? store.get('name', '') : (validName(store.get('guestName', '')) ? store.get('guestName', '') : ''), api: null, err: null };
+// Everyone writes a name before they play. With a name, the result goes on the list (as a guest if not signed in).
+async function setPlayerName(v){
+  v = String(v || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+  if (!validName(v)) return false;
+  FB.name = v; store.set('name', v); store.set('guestName', v);
+  try {
+    if (FB.ready) { const { auth, au, fs, db } = FB.api;
+      if (!FB.user) { const r = await auth.signInAnonymously(au); FB.user = r.user; }
+      await fs.setDoc(fs.doc(db, 'profiles', FB.user.uid), { name: v, at: fs.serverTimestamp() }); }
+  } catch(e) { console.warn(e); }
+  paintMe(); flushPending(); return true;
+}
+function askName(then){
+  if (validName(FB.name)) { then(); return; }
+  const el = document.createElement('div'); el.className = 'nm-pop';
+  el.innerHTML = `<form class="nm-c" autocomplete="off"><h2>Hva heter du?</h2><p>Navnet vises på topplista. Du trenger ikke logge inn.</p>
+    <input maxlength="20" placeholder="Navnet ditt" autocomplete="nickname" value="${esc(store.get('guestName', '') || '')}"><p class="nm-err"></p>
+    <div class="nm-b"><button type="button" class="nm-no">Avbryt</button><button class="nm-ok">Spill</button></div></form>`;
+  document.body.appendChild(el);
+  const inp = el.querySelector('input'), f = el.querySelector('form');
+  setTimeout(() => inp.focus(), 50);
+  el.querySelector('.nm-no').onclick = () => el.remove();
+  f.onsubmit = async e => { e.preventDefault(); const btn = el.querySelector('.nm-ok'); btn.disabled = true;
+    if (!(await setPlayerName(inp.value))) { btn.disabled = false; el.querySelector('.nm-err').textContent = 'Skriv navnet ditt, minst to bokstaver.'; shake(inp); return; }
+    el.remove(); then(); };
+  anim(el.firstChild, [{ transform: 'translateY(30px) scale(.95)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,1.2,.35,1)' });
+}
 async function fbInit(){
   try {
     const v = '10.14.1', base = `https://www.gstatic.com/firebasejs/${v}/`;
@@ -4637,8 +4672,10 @@ async function fbInit(){
     auth.onAuthStateChanged(au, async u => {
       FB.user = u;
       if (u) {
-        try { const p = await fs.getDoc(fs.doc(db, 'profiles', u.uid)); if (p.exists()) { FB.name = p.data().name; store.set('name', FB.name); } } catch(e) {}
-        if (!FB.name) { FB.name = (u.displayName || '').split(' ')[0].slice(0, 20); }
+        let pn = null; try { const p = await fs.getDoc(fs.doc(db, 'profiles', u.uid)); if (p.exists()) pn = p.data().name; } catch(e) {}
+        if (validName(pn)) { FB.name = pn; store.set('name', pn); }
+        else { const n = validName(FB.name) ? FB.name : (u.displayName || '').split(' ')[0].slice(0, 20); FB.name = validName(n) ? n : '';
+          if (FB.name) { try { await fs.setDoc(fs.doc(db, 'profiles', u.uid), { name: FB.name, at: fs.serverTimestamp() }); } catch(e) {} } }
         flushPending();
       }
       FB.authKnown = true;
@@ -4719,12 +4756,13 @@ async function saveName(v){
 }
 async function submitResult(mode, res){
   const pend = store.get('pending', {});
-  if (!FB.user || !FB.name) {
+  if (!FB.user && validName(FB.name) && FB.ready) { await setPlayerName(FB.name); }
+  if (!FB.user || !validName(FB.name)) {
     if (!pend[mode] || res.score > pend[mode].score) { pend[mode] = res; store.set('pending', pend); }
     $('rankN').textContent = '?';
-    $('rankP').textContent = FB.user ? 'Velg et spillernavn, så kommer resultatet ditt på topplista.' : 'Logg inn for å komme på topplista. Resultatet blir lagret og sendt inn når du logger inn.';
-    $('rankBtns').innerHTML = `<button id="rankIn">${FB.user ? 'Velg navn' : 'Logg inn'}</button>`;
-    $('rankIn').onclick = () => { renderMe(); openSheet($('meSheet')); };
+    $('rankP').textContent = 'Skriv navnet ditt, så kommer resultatet på topplista.';
+    $('rankBtns').innerHTML = '<button id="rankIn">Skriv navn</button>';
+    $('rankIn').onclick = () => askName(() => submitResult(mode, res));
     return;
   }
   const r = await pushScore(mode, res);
@@ -4737,7 +4775,7 @@ async function submitResult(mode, res){
   $('rankBtns').innerHTML = '<button id="rankLb">Se topplista</button>'; $('rankLb').onclick = () => lbOpen(mode);
 }
 async function pushScore(mode, res){
-  if (!FB.ready || !FB.user) return null;
+  if (!FB.ready || !FB.user || !validName(FB.name)) return null;
   const { fs, db } = FB.api, uid = FB.user.uid, ref = fs.doc(db, 'boards', mode, 'scores', uid);
   try {
     const s = await fs.getDoc(ref); const old = s.exists() ? s.data() : null;
@@ -4753,7 +4791,7 @@ async function rankOf(mode, score){
   } catch(e) { return null; }
 }
 async function flushPending(){
-  if (!FB.user || !FB.name) return;
+  if (!FB.user || !validName(FB.name)) return;
   const pend = store.get('pending', {}); const left = {};
   for (const [mode, res] of Object.entries(pend)) { const r = await pushScore(mode, res); if (!r) left[mode] = res; }
   store.set('pending', left);
@@ -4792,7 +4830,7 @@ async function lbModeRows(mode){
   const { fs, db } = FB.api;
   const snap = await fs.getDocs(fs.query(fs.collection(db, 'boards', mode, 'scores'), fs.orderBy('score', 'desc'), fs.limit(100)));
   const m = (mode === 'duell' || mode === 'gruppe') ? { kind:'duel' } : MODE[mode];
-  return snap.docs.map(d => { const r = d.data();
+  return snap.docs.filter(d => validName(d.data().name)).map(d => { const r = d.data();
     return { id: d.id, name: r.name, big: m.kind === 'duel' ? r.correct : r.score, unit: m.kind === 'duel' ? 'seire' : 'poeng',
       sub: m.kind === 'duel' ? `${r.correct} seire av ${r.total} ${mode === 'duell' ? 'dueller' : 'spill'}` : m.kind === 'exam' ? (r.score / 100).toFixed(1).replace('.', ',') + ' av 40 poeng' : m.kind === 'timeline' ? r.correct + ' låter plassert' : r.correct + ' av ' + r.total + ' riktige' }; });
 }
@@ -4800,7 +4838,7 @@ async function lbTotalRows(){
   const { fs, db } = FB.api;
   const snaps = await Promise.all(MODES.map(m => fs.getDocs(fs.query(fs.collection(db, 'boards', m.id, 'scores'), fs.orderBy('score', 'desc'), fs.limit(300)))));
   const tot = {};
-  snaps.forEach((snap, mi) => snap.docs.forEach(d => { const r = d.data(); const t = tot[d.id] || (tot[d.id] = { id: d.id, name: r.name, big: 0, modes: new Set() }); t.big += r.score; t.modes.add(MODES[mi].id); }));
+  snaps.forEach((snap, mi) => snap.docs.forEach(d => { const r = d.data(); if (!validName(r.name)) return; const t = tot[d.id] || (tot[d.id] = { id: d.id, name: r.name, big: 0, modes: new Set() }); t.big += r.score; t.modes.add(MODES[mi].id); }));
   return Object.values(tot).sort((a, b) => b.big - a.big).map(t => ({ ...t, unit: 'poeng', sub: `${t.modes.size} av ${MODES.length} spill`,
     extra: `<span class="lb-sum">${MODES.map(m => `<i class="${t.modes.has(m.id) ? 'on' : ''}" title="${m.name}"></i>`).join('')}</span>` }));
 }
@@ -4867,7 +4905,7 @@ function duelErr(t){ const e = $('dErr'); if (e) { e.textContent = t; shake(e); 
 
 function duelLobby(msg){
   const b = $('duelBody');
-  if (!FB.user || !FB.name) {
+  if (!FB.user || !validName(FB.name)) {
     b.innerHTML = `<h1>Spill <em>sammen</em></h1><p>1 mot 1, alle mot alle eller lag mot lag. Alle får de samme låtene og spørsmålene og ser poengene live.</p>
       <div class="dbox"><b>Spill uten å logge inn</b><span style="opacity:.8;font-size:14px;margin:-4px 0 4px">Skriv bare navnet ditt. Det er alt.</span>
         <form class="codef" id="gForm" autocomplete="off"><input id="gName" maxlength="20" placeholder="Navnet ditt" value="${esc(FB.name || store.get('guestName', ''))}" style="letter-spacing:0;text-transform:none;font-size:18px"><button>Spill</button></form>
@@ -5177,7 +5215,7 @@ function renderPartyResult(o){
   $('toHub').onclick = goHub; $('dLb').onclick = () => lbOpen(pl().length === 2 && !isTeam() ? 'duell' : 'gruppe');
 }
 async function recordParty(o){
-  if (!D || D.recorded) return; D.recorded = true;
+  if (!D || D.recorded || !validName(FB.name)) return; D.recorded = true;
   const board = pl().length === 2 && !isTeam() ? 'duell' : 'gruppe';
   const { fs, db } = FB.api, uid = myUid(), ref = fs.doc(db, 'boards', board, 'scores', uid);
   try {
