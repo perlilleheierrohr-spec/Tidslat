@@ -4812,7 +4812,7 @@ function lbRender(rows){
       <span class="av">${i === 0 && r ? CROWN : ''}${r ? esc((r.name || '?')[0].toUpperCase()) : '?'}</span>
       <b>${r ? esc(r.name) : 'Ledig plass'}</b><span class="sc">${r ? r.big : '–'}<small>${r ? r.unit : ''}</small></span>
       <span class="ped">${i + 1}</span></div>`; };
-  const row = (r, i) => `<div class="lb-row ${r.id === me ? 'me' : ''}"><span class="lb-rank">${1 + o.st.filter(y => y.s > x.s).length}</span><span class="lb-name">${esc(r.name)}<small>${r.sub}</small>${r.extra || ''}</span><span class="lb-pts">${r.big}<small>${r.unit}</small></span></div>`;
+  const row = (r, i) => `<div class="lb-row ${r.id === me ? 'me' : ''}"><span class="lb-rank">${1 + rows.filter(y => y.big > r.big).length}</span><span class="lb-name">${esc(r.name)}<small>${r.sub}</small>${r.extra || ''}</span><span class="lb-pts">${r.big}<small>${r.unit}</small></span></div>`;
   list.innerHTML = `<div class="podium">${pod(1)}${pod(0)}${pod(2)}</div>
     ${rows.length > 3 ? `<div class="lbrows">${rows.slice(3, 100).map((r, i) => row(r, i + 3)).join('')}</div>` : rows.length ? '' : '<p class="lb-empty" style="text-align:center">Ingen er på lista ennå. Spill en runde og ta førsteplassen!</p>'}`;
   // podium: pedestals grow, players drop in
