@@ -868,6 +868,122 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .co-wait{font-weight:700;opacity:.75}
 .co-leave{background:transparent !important;color:#14166b !important;text-decoration:underline;padding:6px !important;font-weight:600 !important}
 .co-me{font-size:15px}
+/* ---------- Låtløypa ---------- */
+.lp{position:fixed;inset:0;z-index:55;background:#1b1446;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;font-family:inherit}
+.lp-c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lp-hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));pointer-events:none}
+.lp-rd{display:flex;flex-direction:column;background:rgba(16,10,40,.78);border-radius:12px;padding:6px 12px;min-width:104px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.lp-rd b{font-size:12px;font-weight:700;opacity:.85;white-space:nowrap}
+.lp-rd span{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.lp-rd span.hurry{color:#ff6b8a;animation:lpPulse .5s infinite alternate}
+@keyframes lpPulse{to{transform:scale(1.08)}}
+.lp-prog{position:relative;flex:1;height:30px;margin:0 8px}
+.lp-line{position:absolute;left:0;right:0;top:13px;height:5px;border-radius:3px;background:rgba(16,10,40,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.lp-gm{position:absolute;top:9px;width:4px;height:13px;margin-left:-2px;background:#ffd23f;border-radius:2px}
+.lp-flag{position:absolute;right:-4px;top:5px;width:10px;height:20px;background:repeating-conic-gradient(#fff 0 25%,#1b1446 0 50%) 0 0/6px 6px;border-radius:2px}
+.lp-dot{position:absolute;top:3px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--c);border:2.5px solid #1b1446;display:grid;place-items:center;transition:left .2s linear}
+.lp-dot em{font-style:normal;font-size:11px;font-weight:800;color:#1b1446}
+.lp-dot.me{z-index:2;width:28px;height:28px;margin-left:-14px;top:1px;box-shadow:0 0 0 2.5px #fff}
+.lp-tr{display:flex;gap:8px;pointer-events:auto}
+.lp-ico{width:40px;height:40px;border-radius:50%;border:0;background:rgba(16,10,40,.78);color:#fff;font:800 18px/1 inherit;display:grid;place-items:center;cursor:pointer}
+.lp-ico svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
+.lp-x.sure{background:#d6333a;width:auto;border-radius:20px;padding:0 14px}
+.lp-x.sure::after{content:"Avslutt?";font-size:14px;margin-left:6px}
+.lp-q{position:absolute;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);width:min(420px,calc(100% - 24px));background:rgba(16,10,40,.88);border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);pointer-events:auto;border:2px solid rgba(255,255,255,.12)}
+.lp-q.ok{border-color:#7dff6a}
+.lp-qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.lp-qh b{font-weight:800;color:#ffd23f}
+.lp-q.ok .lp-qh b{color:#7dff6a}
+.lp-qh span{opacity:.9}
+.lp-snd{margin-left:auto;border:0;border-radius:14px;background:#ffd23f;color:#1b1446;font:700 13px inherit;padding:5px 10px}
+.lp-eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.lp-eq i{width:3px;background:#ffd23f;border-radius:1px;animation:lpEq .6s infinite alternate}
+.lp-eq i:nth-child(2){animation-delay:-.2s}.lp-eq i:nth-child(3){animation-delay:-.4s}.lp-eq i:nth-child(4){animation-delay:-.1s}
+@keyframes lpEq{from{height:3px}to{height:14px}}
+.lp-qo{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+.lp-qo li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border-radius:10px;padding:6px 10px;border-left:6px solid var(--dc);font-weight:700;font-size:15px}
+.lp-qo li em{font-style:normal;font-size:11px;font-weight:700;color:var(--dc);min-width:52px;text-transform:none}
+.lp-qo li.no{opacity:.45;text-decoration:line-through}
+.lp-q.ok .lp-qo{display:none}
+.lp-msg{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.lp-msg button{pointer-events:auto}
+.lp-cd{font-size:min(28vw,150px);font-weight:900;color:#fff;-webkit-text-stroke:6px #1b1446;paint-order:stroke;text-shadow:0 8px 0 #1b1446}
+.lp-cd.go{color:#ffd23f}
+.lp-intro{text-align:center;background:rgba(16,10,40,.82);border-radius:20px;padding:18px 28px;display:flex;flex-direction:column;gap:2px}
+.lp-intro small{font-size:13px;opacity:.8;font-weight:700}
+.lp-intro b{font-size:34px;font-weight:900;color:#ffd23f}
+.lp-intro span{font-size:14px;opacity:.85}
+.lp-fin{text-align:center;background:rgba(16,10,40,.85);border-radius:20px;padding:16px 26px;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-30vh}
+.lp-fin b{font-size:30px;font-weight:900;color:#ffd23f}
+.lp-fin span{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.lp-fin small{opacity:.8}
+.lp-fin button{margin-top:6px;border:0;border-radius:14px;background:#fff;color:#1b1446;font:700 14px inherit;padding:8px 14px;cursor:pointer}
+.lp-ban{align-self:start;margin-top:calc(70px + env(safe-area-inset-top));background:#ff4fa3;color:#fff;font-weight:800;border-radius:14px;padding:8px 16px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.lp-q:not([hidden]) ~ .lp-msg .lp-ban{margin-top:calc(220px + env(safe-area-inset-top))}
+.lp-pad{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));display:none;gap:12px}
+.lp.touch .lp-pad{display:flex}
+.lp-padl{left:calc(14px + env(safe-area-inset-left))}
+.lp-padr{right:calc(14px + env(safe-area-inset-right));align-items:flex-end}
+.lp-pad button{width:74px;height:74px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(16,10,40,.5);color:#fff;display:grid;place-items:center;font:800 15px inherit;touch-action:none;-webkit-tap-highlight-color:transparent}
+.lp-pad button svg{width:30px;height:30px;stroke:currentColor;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lp-pad button.dn{background:rgba(255,255,255,.35);transform:scale(.94)}
+.lp-pad .lp-jb{width:92px;height:92px;background:rgba(255,79,163,.55);border-color:#fff}
+.lp-pad .lp-dv{width:64px;height:64px;font-size:13px;margin-bottom:8px}
+.lp-keys{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:13px;opacity:.75;margin:0;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.lp.touch .lp-keys{display:none}
+.lp-res{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,6,30,.55);padding:16px;overflow:auto;pointer-events:auto}
+.lp-rc{width:min(560px,100%);background:#fff;color:#1b1446;border-radius:22px;padding:18px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.4);max-height:calc(100% - 10px);overflow:auto}
+.lp-rc small{font-weight:700;opacity:.6}
+.lp-rc h2{margin:2px 0 10px;font-size:28px;font-weight:900;line-height:1.1}
+.lp-tb{width:100%;border-collapse:collapse;font-size:14px}
+.lp-tb th{text-align:left;font-size:12px;opacity:.55;font-weight:700;padding:4px 6px}
+.lp-tb td{padding:7px 6px;border-top:1px solid #eceaf6;font-variant-numeric:tabular-nums}
+.lp-tb td:first-child{font-weight:800;width:22px}
+.lp-tb td i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:2px solid #1b1446}
+.lp-tb td small{opacity:.55;font-weight:600}
+.lp-tb tr.me td{background:#fff5cc}
+.lp-tb tr.me td:first-child{border-radius:8px 0 0 8px}.lp-tb tr.me td:last-child{border-radius:0 8px 8px 0}
+.lp-rule{font-size:12px;opacity:.6;margin:10px 0 0}
+.lp-ra{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.lp-ra button{border:0;border-radius:14px;padding:12px 18px;font:800 16px inherit;background:#eceaf6;color:#1b1446;cursor:pointer}
+.lp-ra button.pri{background:#ff4fa3;color:#fff;flex:1}
+.lp-ra p{margin:0;font-weight:700;opacity:.7;flex:1}
+.lp-pod{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:4px 0 12px}
+.lp-pd{display:flex;flex-direction:column;align-items:center;gap:2px;width:30%;max-width:130px}
+.lp-pd b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lp-pd em{font-style:normal;font-size:12px;opacity:.65;font-weight:700}
+.lp-pd i{font-style:normal;width:100%;display:grid;place-items:center;font-size:26px;font-weight:900;color:#fff;border-radius:10px 10px 0 0;background:#b07cff}
+.lp-pd.p1 i{height:86px;background:#ffb800}.lp-pd.p2 i{height:62px;background:#9aa3c7}.lp-pd.p3 i{height:44px;background:#d98b4a}
+.lp-bean{display:inline-block;width:26px;height:32px;border-radius:13px;background:var(--c);border:2.5px solid #1b1446;position:relative;vertical-align:middle}
+.lp-bean::after{content:"";position:absolute;left:7px;top:7px;width:12px;height:6px;border-radius:4px;background:#fff;box-shadow:inset 3px 0 0 #1b1446}
+.lp-pd .lp-bean{width:34px;height:42px;border-radius:17px}
+.lp-pd.p1 .lp-bean{transform:scale(1.15)}
+.lp-lob{list-style:none;padding:0;margin:14px 0 6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;text-align:left}
+.lp-lob li{display:flex;align-items:center;gap:10px;background:#f1effa;border-radius:12px;padding:8px 10px;font-weight:700}
+.lp-lob li small{opacity:.55;font-weight:600}
+.lp-lob li.empty{opacity:.5;font-weight:600;border:2px dashed #cfcbe6;background:transparent}
+@media (orientation:landscape) and (max-height:520px){
+  .lp-q{top:calc(50px + env(safe-area-inset-top));width:min(620px,calc(100% - 300px));padding:6px 8px}
+  .lp-qh{font-size:13px}.lp-snd{padding:3px 8px}
+  .lp-qo{grid-template-columns:repeat(3,1fr);margin-top:5px;gap:4px}
+  .lp-qo li{padding:3px 6px;font-size:12px;flex-direction:column;align-items:flex-start;gap:0;line-height:1.2}
+  .lp-qo li em{font-size:10px;min-width:0}
+  .lp-pad button{width:64px;height:64px}.lp-pad .lp-jb{width:80px;height:80px}.lp-pad .lp-dv{width:56px;height:56px}
+  .lp-rd span{font-size:18px}
+}
+@media (max-width:560px){ .lp-rd{min-width:0;padding:5px 9px}.lp-rd span{font-size:17px}.lp-rd b{font-size:11px}.lp-ico{width:36px;height:36px}.lp-tb{font-size:13px}.lp-rc h2{font-size:24px} }
+@font-face{font-family:"Pixelify";src:url(lp/pixelify.woff2) format("woff2");font-weight:400 700;font-display:swap}
+.lp,.lp button{font-family:"Pixelify","Bricolage",system-ui,sans-serif}
+.lp-rd,.lp-q,.lp-intro,.lp-fin,.lp-ban,.lp-ico,.lp-rc{border-radius:4px !important}
+.lp-rd,.lp-q,.lp-intro,.lp-fin{box-shadow:0 0 0 3px #1d1426,0 6px 0 3px rgba(0,0,0,.25);background:#2a1d38}
+.lp-cd{font-weight:700;-webkit-text-stroke:8px #1d1426;text-shadow:0 6px 0 #1d1426}
+.lp-pad button{border-radius:8px;border-width:3px}
+.lp-rc{box-shadow:0 0 0 4px #1d1426,0 10px 0 4px rgba(0,0,0,.3)}
+.lp-ra button{border-radius:4px;box-shadow:0 4px 0 #1d1426}
+
+.lp-foxi{width:72px;height:auto;image-rendering:pixelated;margin-bottom:-10px}
+.lp-pd.p1 .lp-foxi{width:84px}
+@media (max-height:520px){ .lp-pd.p1 i{height:48px}.lp-pd.p2 i{height:34px}.lp-pd.p3 i{height:24px}.lp-pd i{font-size:18px}.lp-foxi{width:54px}.lp-pd.p1 .lp-foxi{width:62px}.lp-rc{padding:12px 14px}.lp-rc h2{font-size:22px;margin-bottom:4px}.lp-tb td{padding:4px 6px}.lp-rule{display:none} }
 /* ---------- Låtfotball ---------- */
 html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
 .fb{position:fixed;inset:0;z-index:55;background:#070b26;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;font-family:inherit}
@@ -1142,7 +1258,7 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
       <button class="bigbtn" id="bookBtn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Låtboka: alle 34 låter</button>
       <button class="bigbtn ghost" id="lbBtn2"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg>Toppliste</button>
     </div>
-    <p class="foot">Låtene er 30-sekunders smakebiter fra Apple Music, uten reklame. Har du de trykte kortene, bruk <a href="../">Tidslåt</a> i stedet.<br>3D-modeller: Kenney, Quaternius og Tomás Laulhé (CC0), fotball av jeremy (CC BY 3.0). 2D-effekter: Kenney (CC0). Sjakkbrikker: Colin M.L. Burnett (CC BY-SA 3.0).</p>
+    <p class="foot">Låtene er 30-sekunders smakebiter fra Apple Music, uten reklame. Har du de trykte kortene, bruk <a href="../">Tidslåt</a> i stedet.<br>3D-modeller: Kenney, Quaternius og Tomás Laulhé (CC0), fotball av jeremy (CC BY 3.0). 2D-effekter: Kenney (CC0). Pikselgrafikk i Låtløypa: Sunny Land av Luis Zuno (ansimuz, CC0), skrift Pixelify Sans (OFL). Sjakkbrikker: Colin M.L. Burnett (CC BY-SA 3.0).</p>
   </section>
 
   <!-- ================= GAME ================= -->
@@ -1278,6 +1394,7 @@ const MODES = [
   { id:'kjenne', name:'Kjennetegn', sub:'Hvilke kjennetegn hører du? 10 låter.', c:'#129e9e', icon:'list', kind:'quiz', types:['traits'], n:10, time:25, clip:30, light:true },
   { id:'lyn', name:'Lynrunde', sub:'60 sekunder. Alt blandet. Svar på rad gir dobbel poeng.', c:'#8545c7', icon:'bolt', kind:'quiz', types:['dec', 'artist', 'title', 'traits'], timer:60, time:12, clip:15, light:true },
   { id:'fotball', name:'Låtfotball', sub:'3D-fotball med ekte lag og spillere. Hvert skudd og hver redning avgjøres av et låtspørsmål.', tags:['3D','Sport','Online 1 mot 1'], c:'#1f8a4c', kind:'arcade', game:'football', arc:true },
+  { id:'loypa', name:'Låtløypa', sub:'2D-hinderløp i pikselstil over tre runder. Løp, hopp og dykk, og velg døra med riktig svar om låta.', tags:['2D','Gruppespill','Online 2–8','Mot boter'], c:'#2fa35a', kind:'arcade', game:'loypa', arc:true },
   { id:'lop', name:'Låtløpet', sub:'3D-løpespill: sveip mellom filene og kjør gjennom porten med riktig svar.', tags:['3D','Action'], c:'#dc3389', kind:'arcade', game:'runner', arc:true },
   { id:'straffe', name:'Straffesparket', sub:'3D-straffekonkurranse: sikt på riktig svar og treff i det grønne.', tags:['3D','Sport'], c:'#2fa35a', kind:'arcade', game:'penalty', arc:true },
   { id:'stabel', name:'Stabelen', sub:'Bygg tårnet så høyt du kan. Riktig svar om låta gjør blokka hel igjen.', tags:['Alene'], c:'#a98bd8', kind:'arcade', game:'stack', arc:true },
@@ -1748,6 +1865,19 @@ function arcOptions(n, type, k){
 }
 let X = null;
 const RULES = {
+  loypa: {
+    lead: 'Et hinderløp i tre runder der du kjemper mot vennene dine eller mot boter. Låtene avgjør hvor fort du kommer deg gjennom.',
+    steps: [
+      'Løp mot høyre og kom deg i mål så fort du kan. Faller du ned eller treffer noe farlig, starter du igjen fra siste flagg.',
+      'Hopp med Hopp-knappen. Holder du lenger, hopper du høyere. Trykk Dykk mens du er i lufta for å kaste deg langt framover.',
+      'Svingende kasser og ildstaver slår deg bakover, steinfjesene knuser alt under seg, og strålene er farlige når de lyser. Hopp på pungrottene for å bli kvitt dem.',
+      'Murstein faller etter et øyeblikk, treplattformene flytter seg, og soppene sender deg høyt opp.',
+      'Før hver låtport begynner en låt å spille, og du ser et spørsmål med tre svar. Hver dør har et svar: nederst, i midten og øverst.',
+      'Bare døra med riktig svar åpner seg og gir deg fart. De andre dørene er låst og kaster deg tilbake.',
+      'Når den første er i mål, har resten 30 sekunder på seg.'
+    ],
+    points: 'Plassering gir 10, 7, 5, 4, 3, 2 og 1 poeng. Riktig dør på første forsøk gir 2 poeng ekstra. Mest poeng etter tre runder vinner. Alene gir hvert poeng 100 på topplista, og hver diamant 5.'
+  },
   stack: {
     lead: 'Bygg tårnet så høyt du kan mens låtene går.',
     steps: [
@@ -1851,7 +1981,7 @@ const RULES = {
     points: 'Mot maskinen: 100 poeng per riktig svar, poeng for brikker du slår, og 1500 for sjakk matt.'
   }
 };
-const SHORT = {"football": ["Styr med spaken og hold Sprint for å løpe fort.", "Skyter du, kommer et låtspørsmål. Riktig svar gir et godt skudd.", "Skyter motstanderen, svarer du for å redde."], "runner": ["Sveip til sidene for å bytte fil og opp for å hoppe.", "Kjør gjennom porten med riktig svar om låta.", "Unngå lastebiler og sperringer. Du har tre liv."], "penalty": ["Hør låta og trykk på riktig svar over målet.", "Skyt når pila er i det grønne.", "Ti spark. Riktig svar og godt skudd gir mål."], "stack": ["Trykk for å slippe blokka over tårnet.", "Det som stikker utenfor, blir kuttet bort.", "Hvert sjette lag gjør et riktig svar blokka hel igjen."], "ttt": ["Tre på rad vinner runden.", "Velg en rute og svar på låta for å sette brikken.", "Feil svar, og du mister trekket. Fem runder."], "word": ["Gjett ordet fra tittelen eller artisten.", "Grønn er riktig plass, gul er feil plass, mørk er ikke med.", "Seks forsøk per låt og fem låter."], "memory": ["Snu to kort og finn parene.", "Låtkortene spiller låta når du snur dem.", "Først tittel og artist, så tittel og kjennetegn."], "bingo": ["Hør låta og trykk på den hvis den står på brettet.", "Står den ikke der, trykker du «Låta er ikke på brettet».", "Fire på rad gir bingo."], "chess": ["Vanlig sjakk mot maskinen eller en venn.", "Svar riktig om låta før hvert trekk, ellers mister du trekket.", "Sett kongen sjakk matt for å vinne."]};
+const SHORT = {"loypa": ["Løp, hopp og dykk gjennom løypa. Faller du, starter du fra siste flagg.", "Ved hver låtport spilles en låt. Løp inn døra med riktig svar.", "Tre runder. Plassering og riktige dører gir poeng."], "football": ["Styr med spaken og hold Sprint for å løpe fort.", "Skyter du, kommer et låtspørsmål. Riktig svar gir et godt skudd.", "Skyter motstanderen, svarer du for å redde."], "runner": ["Sveip til sidene for å bytte fil og opp for å hoppe.", "Kjør gjennom porten med riktig svar om låta.", "Unngå lastebiler og sperringer. Du har tre liv."], "penalty": ["Hør låta og trykk på riktig svar over målet.", "Skyt når pila er i det grønne.", "Ti spark. Riktig svar og godt skudd gir mål."], "stack": ["Trykk for å slippe blokka over tårnet.", "Det som stikker utenfor, blir kuttet bort.", "Hvert sjette lag gjør et riktig svar blokka hel igjen."], "ttt": ["Tre på rad vinner runden.", "Velg en rute og svar på låta for å sette brikken.", "Feil svar, og du mister trekket. Fem runder."], "word": ["Gjett ordet fra tittelen eller artisten.", "Grønn er riktig plass, gul er feil plass, mørk er ikke med.", "Seks forsøk per låt og fem låter."], "memory": ["Snu to kort og finn parene.", "Låtkortene spiller låta når du snur dem.", "Først tittel og artist, så tittel og kjennetegn."], "bingo": ["Hør låta og trykk på den hvis den står på brettet.", "Står den ikke der, trykker du «Låta er ikke på brettet».", "Fire på rad gir bingo."], "chess": ["Vanlig sjakk mot maskinen eller en venn.", "Svar riktig om låta før hvert trekk, ellers mister du trekket.", "Sett kongen sjakk matt for å vinne."]};
 const GCOVER = g => `covers/${g}.webp?v=${g === "football" ? 2 : 1}`;
 function rulesHTML(game){
   const R = RULES[game];
@@ -1875,6 +2005,7 @@ function gxStart(){
   if (m.game === 'football') { if (G.pendingBall) { const c = G.pendingBall; G.pendingBall = null; G.mp = true; X = footballOnline(box, c); } else X = footballMenu(box); return; }
   const modes = m.game === 'chess' ? [['cpu', 'Mot maskinen', 'Teller på topplista'], ['local', 'To spillere her', 'Bytt på samme skjerm'], ['on2', 'Online 1 mot 1', 'Hver på sin skjerm'], ['on4', 'Online 2 mot 2', 'To lag, fire skjermer']]
     : m.game === 'football' ? [['cpu', 'Mot maskinen', 'Teller på topplista'], ['on2', 'Online 1 mot 1', 'Hver på sin skjerm']]
+    : m.game === 'loypa' ? [['on', 'Spill med venner', '2–8 spillere, hver på sin skjerm'], ['cpu', 'Mot boter', 'Tre runder mot fem boter. Teller på topplista']]
     : m.game === 'ttt' ? [['cpu', 'Mot maskinen: lett', 'Maskinen bommer av og til'], ['cpuh', 'Mot maskinen: vanskelig', 'Spiller perfekt, dobbel bonus'], ['local', 'To spillere her', 'Bytt på samme skjerm']] : null;
   box.innerHTML = `<div class="gi"><img class="gi-art" src="${GCOVER(m.game)}" alt=""><div class="gi-body"><h2>${m.name}</h2><p class="gi-lead">${RULES[m.game].lead}</p>
     <ul class="gi-short">${SHORT[m.game].map(s => `<li>${s}</li>`).join('')}</ul>
@@ -1885,7 +2016,8 @@ function gxStart(){
   anim(box.firstChild, [{opacity:0, transform:'translateY(20px)'},{opacity:1, transform:'none'}], {duration:420, easing:'cubic-bezier(.2,1.2,.35,1)'});
   const go = k => {
     box.innerHTML = ''; G.mp = k !== 'cpu' && k !== 'cpuh';
-    if (m.game === 'stack') X = stackGame(box);
+    if (m.game === 'loypa') X = k === 'cpu' ? loypaSolo() : loypaOnline(box);
+    else if (m.game === 'stack') X = stackGame(box);
     else if (m.game === 'runner') X = runnerGame(box);
     else if (m.game === 'penalty') X = penaltyGame(box);
     else if (m.game === 'word') X = wordGame(box);
@@ -1900,6 +2032,7 @@ function gxStart(){
   else $('giStart').onclick = () => go('cpu');
   const q = $('giQuiz'); if (q) q.checked = store.get('chessQuiz', true);
   if (G.pendingBall) { const c = G.pendingBall; G.pendingBall = null; G.mp = true; box.innerHTML = ''; X = footballOnline(box, c); }
+  if (G.pendingLoypa) { const c = G.pendingLoypa; G.pendingLoypa = null; G.mp = true; box.innerHTML = ''; X = loypaOnline(box, c); }
   if (G.pendingChess) { const c = G.pendingChess; G.pendingChess = null; G.mp = true; box.innerHTML = ''; X = chessOnline(box, 2, true, c); }
 }
 function gxStop(){ if (X) { try { X.stop(); } catch(e) {} X = null; } const b = $('gx'); b.hidden = true; b.innerHTML = ''; $('gbody').hidden = false; }
@@ -4096,6 +4229,933 @@ function footballFromHash(){
   if (FB.ready && FB.authKnown) go(); else { const iv = setInterval(() => { if (FB.ready && FB.authKnown) { clearInterval(iv); go(); } }, 200); }
 }
 
+/* ===================== Låtløypa: 2D-hinderløp med låtporter ===================== */
+// Side-view obstacle race in three rounds. The course is built from a shared seed, so every phone gets the
+// same track. Obstacles are concert gear: swinging speakers, drumstick windmills, bass-drum crushers, stage
+// lasers, piano keys that drop and cassette platforms. At each song gate a song plays and three doors show
+// three answers. Only the right door opens; the wrong ones are solid and bounce you back.
+const LP = { T: 40, G: 2500, JV: 880, RUN: 300, MAXF: 1150, PW: 30, PH: 42, DEATH: 640, BOOST: 1.45, PX: .4 };
+const LP_COLS = ['#ff8a3d', '#ff4fa3', '#38d6ff', '#7dff6a', '#b07cff', '#ffd23f', '#ff5a5a', '#3dffd0'];
+const LP_PTS = [10, 7, 5, 4, 3, 2, 1, 1];
+const LP_DOOR = [{ c: '#ffd23f', n: 'Nederst' }, { c: '#ff4fa3', n: 'I midten' }, { c: '#38d6ff', n: 'Øverst' }];
+const LP_BOTS = ['Nora', 'Jonas', 'Emma', 'Elias', 'Sofie', 'Lukas', 'Ingrid', 'Henrik', 'Maja', 'Oskar'];
+const LP_ROUNDS = [null, { name: 'Oppvarming', d: .22, segs: 6, gates: 2 }, { name: 'Kaosrunden', d: .55, segs: 7, gates: 2 }, { name: 'Finalen', d: .85, segs: 8, gates: 3 }];
+function lpRng(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// Seeded question: the same song, type and door order on every phone. No random calls inside sort comparators.
+function lpQuestion(rng, used){
+  let n = NUMS[Math.floor(rng() * NUMS.length)], tries = 0;
+  while (used.has(n) && tries++ < 60) n = NUMS[Math.floor(rng() * NUMS.length)];
+  used.add(n);
+  const type = ['artist', 'dec', 'title'][Math.floor(rng() * 3)], s = S(n);
+  let opts;
+  if (type === 'dec') {
+    const i = DECS.indexOf(s.d), pool = DECS.filter(d => d !== s.d).map(d => [d, Math.abs(DECS.indexOf(d) - i), rng()]).sort((a, b) => a[1] - b[1] || a[2] - b[2]);
+    opts = [DNAME[s.d], DNAME[pool[0][0]], DNAME[pool[1][0]]];
+  } else {
+    const f = type === 'artist' ? 'a' : 't', seen = new Set([norm(s[f])]);
+    const cand = NUMS.filter(k => k !== n).map(k => [k, S(k).d === s.d ? 0 : 1, rng()]).sort((a, b) => a[1] - b[1] || a[2] - b[2]);
+    opts = [s[f]];
+    for (const [k] of cand) { const v = S(k)[f]; if (!seen.has(norm(v))) { seen.add(norm(v)); opts.push(v); } if (opts.length === 3) break; }
+  }
+  const order = [0, 1, 2].map(i => [i, rng()]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
+  return { n, type, opts: order.map(i => opts[i]), ok: order.indexOf(0) };
+}
+
+/* ----- course ----- */
+function lpCourse(seed, round){
+  const rng = lpRng((seed * 7919 + round * 104729) >>> 0), T = LP.T, RD = LP_ROUNDS[round], d = RD.d;
+  const C = { st: [], mv: [], hz: [], notes: [], cps: [], gates: [], deco: [], round, d, fin: 0, theme: round };
+  let x = 0, gy = 0;
+  const R = (a, b) => a + rng() * (b - a), RI = (a, b) => Math.floor(R(a, b + 1)), pick = a => a[Math.floor(rng() * a.length)];
+  const clampGy = v => Math.max(-280, Math.min(80, v));
+  const ground = (x0, w, y = gy, k = 'g') => C.st.push({ x: x0, y, w, h: 900, k });
+  const block = (x0, y, w, h, k = 'p', o) => { const b = { x: x0, y, w, h, k, ...(o || {}) }; C.st.push(b); return b; };
+  const pad = n => { ground(x, n * T); x += n * T; };
+  const note = (nx, ny) => C.notes.push({ x: nx, y: ny, id: C.notes.length });
+  const arc = (x0, y0, n, sp = T, up = 1.6 * T) => { for (let i = 0; i < n; i++) { const u = n > 1 ? i / (n - 1) : .5; note(x0 + i * sp, y0 - Math.sin(u * Math.PI) * up); } };
+  const cp = () => C.cps.push({ x: x + T * .6, y: gy });
+  // left boundary and start
+  block(-9 * T, -60 * T, T, 60 * T + 900, 'w');
+  ground(-8 * T, 8 * T); pad(9); C.start = { x: 2 * T, y: gy };
+  const SEG = {
+    gaps(){ pad(3); const n = RI(2, 3 + Math.round(d * 2));
+      for (let i = 0; i < n; i++) { const gw = R(1.8, 2.3 + 1.7 * d) * T; arc(x + gw * .5 - T, gy - 1.2 * T, 3, T * .9, T); x += gw;
+        if (d > .3 && rng() < .55) gy = clampGy(gy + pick([-1, 1, 1]) * T); pad(Math.max(2, RI(2, 4) - (d > .7 ? 1 : 0))); } },
+    pillars(){ pad(2); const n = RI(3, 4 + Math.round(d * 2));
+      for (let i = 0; i < n; i++) { x += R(1.5, 2 + d) * T; gy = clampGy(gy + pick([-1, 0, 1]) * T * (d > .4 ? 1 : .5)); const w = (d > .7 ? pick([1.5, 2]) : pick([2, 2.5])) * T;
+        ground(x, w); note(x + w / 2, gy - 1.6 * T); x += w; }
+      x += 1.8 * T; pad(3); },
+    movers(){ pad(3); const n = d > .45 ? 2 : 1, pw = (n === 2 ? RI(10, 12) : RI(7, 8)) * T, per = 3.6 - 1.3 * d, vert = d > .5 && rng() < .5;
+      for (let k = 0; k < n; k++) { const w = 3 * T, x0 = x + .4 * T + k * pw / n, span = pw / n - w - .8 * T;
+        C.mv.push({ k: 'm', x0, y0: gy, x: x0, y: gy, w, h: 22, dx: Math.max(T, span), dy: vert && k === 1 ? -1.5 * T : 0, per: per * (k ? 1.15 : 1), ph: R(0, 1) });
+        arc(x0 + T * .5, gy - 1.5 * T, 3, T * .9, T * .6); }
+      x += pw; pad(3); },
+    lift(){ if (gy < -160) return SEG.drop(); pad(3); const H = RI(4, 5) * T;
+      C.mv.push({ k: 'm', x0: x, y0: gy, x, y: gy, w: 2.5 * T, h: 22, dx: 0, dy: -H - 4, per: 3.4 - .8 * d, ph: R(0, 1) });
+      arc(x + 1.25 * T, gy - H * .5, 3, 1, H * .3);
+      x += 2.5 * T; gy = clampGy(gy - H); pad(4); },
+    drop(){ pad(3); const steps = gy < -120 ? 3 : 1; for (let i = 0; i < steps; i++) { gy = clampGy(gy + RI(2, 3) * T * .5); x += T * (d > .5 ? 1.2 : .4); pad(2); }
+      if (d > .4) { C.hz.push({ k: 'sp', x: x - T * 1.6, y: gy - 14, w: T * 1.2, h: 14 }); } pad(2); },
+    sweep(){ pad(1); const x0 = x; ground(x, 14 * T); const n = d > .6 ? 3 : 2;
+      C.hz.push({ k: 'sw', cx: x0 + 7 * T, cy: gy - 3.3 * T, L: 3.0 * T, n, w: (1.35 + 1.1 * d) * (rng() < .5 ? 1 : -1), ph: R(0, 6.28) });
+      arc(x0 + 5 * T, gy - 4.6 * T, 5, T, T * .3); x += 14 * T; pad(2); },
+    hammers(){ pad(1); const x0 = x, k = 2 + (d > .5 ? 1 : 0); ground(x, (4 + k * 4) * T);
+      for (let i = 0; i < k; i++) C.hz.push({ k: 'hm', px: x0 + (3.5 + i * 4) * T, py: gy - 6.6 * T, L: 5.5 * T, r: T, amp: .85 + .3 * d, per: 2.6 - .6 * d, ph: i * .5 + R(0, .3) });
+      x += (4 + k * 4) * T; pad(2); },
+    crush(){ pad(1); const x0 = x, k = 2 + (d > .45 ? 1 : 0) + (d > .75 ? 1 : 0), w = 2 * T, per = 2.7 - .7 * d; ground(x, (3 + k * 3.4) * T);
+      for (let i = 0; i < k; i++) { const cx = x0 + (2 + i * 3.4) * T; C.mv.push({ k: 'cr', x0: cx, y0: gy - w - 3 * T, x: cx, y: gy - w - 3 * T, w, h: w, drop: 3 * T, per, ph: i * .23 + R(0, .1) }); note(cx + w / 2, gy - .9 * T); }
+      x += (3 + k * 3.4) * T; pad(2); },
+    fall(){ pad(3); const n = RI(9, 11) + Math.round(3 * d), sh = .55 - .22 * d;
+      for (let i = 0; i < n; i++) block(x + i * T, gy, T, 30, 'f', { id: 'f' + C.st.length, sh });
+      arc(x + T, gy - 1.5 * T, Math.min(8, n - 2), T, T * .8); x += n * T; pad(3); },
+    conv(){ pad(2); const L = 13, cv = -(95 + 120 * d); block(x, gy, L * T, 900, 'c', { cv });
+      block(x + 4 * T, gy - T, T, T, 'p'); block(x + 8.5 * T, gy - (d > .5 ? 1.5 : 1) * T, T, (d > .5 ? 1.5 : 1) * T, 'p');
+      arc(x + 4.5 * T, gy - 2.6 * T, 4, T, T * .4); x += L * T; pad(2); },
+    bounce(){ pad(3); const up = d > .5 ? 3 : 2;
+      x += 1.5 * T; ground(x, 1.5 * T, gy + T); block(x, gy + T - 14, 1.5 * T, 14, 'b'); arc(x + 2.5 * T, gy - 6 * T, 4, T, T * .8); x += 1.5 * T;
+      x += (4.2 + 1.2 * d) * T; gy = clampGy(gy - up * T); pad(4); },
+    laser(){ pad(1); const x0 = x, k = 3 + (d > .6 ? 1 : 0), per = 2.5 - .6 * d; ground(x, (3 + k * 3) * T);
+      for (let i = 0; i < k; i++) C.hz.push({ k: 'lz', x: x0 + (2.5 + i * 3) * T, y0: gy - 4.4 * T, y1: gy, per, on: .48 + .1 * d, ph: i * .3 });
+      x += (3 + k * 3) * T; pad(2); },
+    critters(){ pad(2); const x0 = x, L = 16; ground(x, L * T); const k = 2 + (d > .5 ? 1 : 0);
+      for (let i = 0; i < k; i++) C.hz.push({ k: 'op', x0: x0 + (1.5 + i * 5) * T, span: 3.2 * T, y: gy, per: (3.6 - 1.2 * d) * (1 + i * .13), ph: R(0, 1), id: 'op' + C.hz.length });
+      arc(x0 + 3 * T, gy - 2.6 * T, 3, T, T * .5); arc(x0 + 9 * T, gy - 2.6 * T, 3, T, T * .5); x += L * T; pad(2); },
+    spikes(){ pad(2); const n = 2 + Math.round(d * 2);
+      for (let i = 0; i < n; i++) { const w = (1.2 + d * 1.1) * T; ground(x, w + 2.5 * T); C.hz.push({ k: 'sp', x: x + T * .5, y: gy - 14, w, h: 14 }); note(x + T * .5 + w / 2, gy - 2.2 * T); x += w + 2.5 * T; }
+      if (d > .5) { block(x - 4 * T, gy - 3 * T, 2 * T, 22, 'p'); arc(x - 3.5 * T, gy - 4.4 * T, 2, T, 0); }
+      pad(2); }
+  };
+  const gate = () => {
+    pad(2); cp();
+    const q = lpQuestion(rng, C.used || (C.used = new Set())), gi = C.gates.length, gx = x + 11 * T;
+    ground(x, 26 * T);
+    block(gx - 7 * T, gy - 3 * T, 7 * T, .5 * T, 'p'); block(gx - 4.5 * T, gy - 6 * T, 4.5 * T, .5 * T, 'p');
+    block(gx + T, gy - 3 * T, 1.6 * T, .5 * T, 'p'); block(gx + T, gy - 6 * T, 1.6 * T, .5 * T, 'p');
+    const DH = 2.2 * T, ys = [gy - DH, gy - 3 * T - DH, gy - 6 * T - DH];
+    block(gx, gy - 60 * T, T, 60 * T - 6 * T - DH, 'w');
+    block(gx, gy - 6 * T, T, .8 * T, 'w'); block(gx, gy - 3 * T, T, .8 * T, 'w');
+    ys.forEach((y, i) => block(gx, y, T, DH, 'd', { g: gi, i }));
+    C.hz.push({ k: 'bs', x: gx + 2.8 * T, y: gy - 8, w: 3 * T, h: 8 });
+    const prev = C.gates[gi - 1];
+    C.gates.push({ x: gx, gy, ys, q, trig: Math.max(prev ? prev.x + 4 * T : 6 * T, gx - 56 * T), i: gi, ledge: [gy, gy - 3 * T, gy - 6 * T], edge: [null, gx - 7 * T, gx - 4.5 * T] });
+    arc(gx - 6.5 * T, gy - 7.5 * T, 3, T, 0);
+    x += 26 * T; pad(2);
+  };
+  // pick segments: no immediate repeats, harder kinds in later rounds
+  const pools = { 1: ['gaps', 'movers', 'sweep', 'fall', 'critters', 'bounce', 'hammers', 'pillars', 'conv'], 2: ['gaps', 'movers', 'sweep', 'fall', 'conv', 'bounce', 'hammers', 'crush', 'laser', 'lift', 'pillars', 'spikes', 'critters'],
+    3: ['crush', 'laser', 'hammers', 'sweep', 'pillars', 'movers', 'fall', 'lift', 'spikes', 'gaps', 'bounce', 'critters'] };
+  let bag = [], lastK = '';
+  const nextSeg = () => { if (!bag.length) bag = pools[round].map(k => [k, rng()]).sort((a, b) => a[1] - b[1]).map(a => a[0]); let k = bag.shift(); if (k === lastK && bag.length) { bag.push(k); k = bag.shift(); } lastK = k; return k; };
+  const gateAt = new Set(); const step = RD.segs / (RD.gates + .4); for (let g = 1; g <= RD.gates; g++) gateAt.add(Math.max(2, Math.round(g * step)));
+  for (let i = 0; i < RD.segs; i++) {
+    cp(); const k0 = nextSeg(), sx = x; SEG[k0](); (C.segs || (C.segs = [])).push([k0, sx, x]);
+    if (gateAt.has(i + 1)) gate();
+  }
+  if (gy < -40) SEG.drop();
+  cp(); pad(3); C.fin = x + T; C.finY = gy; ground(x, 22 * T); x += 22 * T;
+  block(x, gy - 60 * T, T, 60 * T, 'w');
+  C.end = x;
+  // buckets for static solids
+  C.bk = new Map(); const B = 320;
+  C.st.forEach((s, i) => { for (let b = Math.floor(s.x / B); b <= Math.floor((s.x + s.w) / B); b++) { if (!C.bk.has(b)) C.bk.set(b, []); C.bk.get(b).push(s); } });
+  C.near = (x0, x1, out) => { out.length = 0; const seen = out.seen || (out.seen = new Set()); seen.clear();
+    for (let b = Math.floor(x0 / B); b <= Math.floor(x1 / B); b++) { const a = C.bk.get(b); if (a) for (const s of a) if (!seen.has(s)) { seen.add(s); out.push(s); } } return out; };
+  // decoration: crowd-light poles and speaker stacks in the far background are drawn procedurally from the seed
+  C.seed = seed;
+  return C;
+}
+function lpOp(h, t){ const u = ((t / h.per + h.ph) % 1 + 1) % 1, tri = u < .5 ? u * 2 : 2 - u * 2; h.x = h.x0 + h.span * tri; h.dir = u < .5 ? 1 : -1; return h; }
+// position of a moving solid at time t
+function lpMv(m, t){
+  if (m.k === 'cr') { const u = ((t / m.per + m.ph) % 1 + 1) % 1; let f;
+    if (u < .45) f = 0; else if (u < .6) f = 0; else if (u < .66) { const k = (u - .6) / .06; f = k * k; } else if (u < .8) f = 1; else f = 1 - (u - .8) / .2;
+    m.x = m.x0; m.y = m.y0 + m.drop * f; m.shake = u >= .45 && u < .6; m.f = f; return m; }
+  const c = .5 - .5 * Math.cos(2 * Math.PI * (t / m.per + m.ph)); m.x = m.x0 + m.dx * c; m.y = m.y0 + m.dy * c; return m;
+}
+
+/* ----- physics: one function for the player, the bots and the bots' look-ahead ----- */
+function lpActor(C, o){ return { x: C.start.x + (o && o.dx || 0), y: C.start.y - LP.PH, vx: 0, vy: 0, t: 0, on: null, face: 1, coy: 0, buf: 0, jumped: false, dive: false, slide: 0, stun: 0, boost: 0,
+  dead: 0, cp: -1, fin: null, doors: {}, fall: {}, got: new Set(), gate: -1, hitCD: 0, sq: 0, air: 0, wrong: {}, ...(o || {}) }; }
+const LP_TMP = [];
+function lpSolid(s, b){
+  if (b.k === 'd') { const st = s.doors[b.g + ':' + b.i]; return st !== 'open' && !(s.sim && s.aiOpen === b.g + ':' + b.i); }
+  if (b.k === 'f') { const tr = s.fall[b.id]; if (tr == null) return true; const a = s.t - tr; return a < b.sh || a > b.sh + 2.6; }
+  return true;
+}
+const lpHit = (s, b) => s.x < b.x + b.w && s.x + LP.PW > b.x && s.y < b.y + b.h && s.y + LP.PH > b.y;
+function lpStep(C, s, inp, dt, ev){
+  const PW = LP.PW, PH = LP.PH, t1 = s.t + dt;
+  if (s.fin != null) { s.t = t1; s.vx *= .9; return; }
+  if (s.dead > 0) { s.t = t1; s.dead -= dt; if (s.dead <= 0) lpRespawn(C, s, ev); return; }
+  // ride a moving solid
+  if (s.on && s.on.x0 != null) { const m = s.on; lpMv(m, s.t); const x0 = m.x, y0 = m.y; lpMv(m, t1); s.x += m.x - x0; s.y += m.y - y0; }
+  s.t = t1;
+  for (const m of C.mv) lpMv(m, t1);
+  let dir = (inp.r ? 1 : 0) - (inp.l ? 1 : 0);
+  if (s.stun > 0) { s.stun -= dt; dir = 0; }
+  if (s.hitCD > 0) s.hitCD -= dt;
+  if (s.boost > 0) s.boost -= dt;
+  const top = LP.RUN * (s.boost > 0 ? LP.BOOST : 1);
+  if (!s.dive) {
+    if (dir) s.face = dir;
+    if (s.slide > 0) { s.slide -= dt; s.vx *= Math.max(0, 1 - 5 * dt); }
+    else if (s.stun <= 0) { const a = s.on ? 2700 : 1700, tg = dir * top; s.vx += Math.max(-a * dt, Math.min(a * dt, tg - s.vx)); }
+    else s.vx *= Math.max(0, 1 - 1.2 * dt);
+  }
+  if (inp.jp) s.buf = .13; else s.buf -= dt;
+  if (s.on) s.coy = .1; else s.coy -= dt;
+  if (s.buf > 0 && s.coy > 0 && s.stun <= 0) { s.vy = -LP.JV; s.on = null; s.coy = 0; s.buf = 0; s.jumped = true; s.sq = -1; ev && ev('jump', s); }
+  else if (inp.dv && !s.on && !s.dive && s.stun <= 0) { s.dive = true; s.vx = s.face * 560; s.vy = Math.min(s.vy, -200); s.jumped = false; ev && ev('dive', s); }
+  if (!inp.j && s.jumped && s.vy < -330) s.vy = -330;
+  s.vy = Math.min(LP.MAXF, s.vy + LP.G * dt);
+  const cvx = s.on && s.on.k === 'c' ? s.on.cv : 0;
+  const near = C.near(s.x - 120, s.x + PW + 120, LP_TMP);
+  const wasOn = s.on; s.on = null;
+  // X
+  let dx = (s.vx + cvx) * dt; const nx = Math.max(1, Math.ceil(Math.abs(dx) / 14)); dx /= nx;
+  for (let k = 0; k < nx; k++) { s.x += dx; let hit = null;
+    for (const b of near) if (lpHit(s, b) && lpSolid(s, b)) { hit = b; break; }
+    if (!hit) for (const m of C.mv) if (lpHit(s, m)) { hit = m; break; }
+    if (hit) { if (dx > 0) s.x = hit.x - PW - .01; else s.x = hit.x + hit.w + .01;
+      if (hit.k === 'd' && dx > 0 && !s.sim) lpDoor(C, s, hit, ev);
+      else { if (s.dive && Math.abs(s.vx) > 200) { s.dive = false; s.vx = -s.face * 120; s.stun = .25; ev && ev('bonk', s); } else s.vx = 0; }
+      break; } }
+  // Y
+  let dy = s.vy * dt; const ny = Math.max(1, Math.ceil(Math.abs(dy) / 14)); dy /= ny;
+  for (let k = 0; k < ny; k++) { s.y += dy; let hit = null;
+    for (const b of near) if (lpHit(s, b) && lpSolid(s, b)) { hit = b; break; }
+    if (!hit) for (const m of C.mv) if (lpHit(s, m)) { hit = m; break; }
+    if (hit) {
+      if (dy > 0) { s.y = hit.y - PH - .01;
+        if (hit.k === 'b') { s.vy = -1290; s.jumped = false; s.dive = false; s.sq = -1.4; ev && ev('boing', s, hit); break; }
+        if (s.vy > 500 && !wasOn) { s.sq = Math.min(1, s.vy / 1100); ev && ev('land', s); }
+        s.vy = 0; s.on = hit; s.jumped = false; if (s.dive) { s.dive = false; s.slide = .22; }
+        if (hit.k === 'f' && s.fall[hit.id] == null && !s.sim) { s.fall[hit.id] = s.t; ev && ev('key', s, hit); }
+      } else { s.y = hit.y + hit.h + .01; s.vy = Math.max(0, s.vy * .1); }
+      break; } }
+  if (s.on) s.air = 0; else s.air += dt;
+  // pushed or squashed by a moving solid
+  for (const m of C.mv) if (lpHit(s, m) && s.on !== m) {
+    const ox1 = m.x + m.w - s.x, ox2 = s.x + PW - m.x, oy1 = m.y + m.h - s.y, oy2 = s.y + PH - m.y, mn = Math.min(ox1, ox2, oy1, oy2);
+    if (mn === oy1) s.y += oy1 + .01; else if (mn === oy2) { s.y -= oy2 + .01; s.on = m; s.vy = 0; } else if (mn === ox1) s.x += ox1 + .01; else s.x -= ox2 + .01;
+    for (const b of near) if (lpHit(s, b) && lpSolid(s, b)) { lpDie(s, ev, 'squash'); return; } }
+  if (s.sq) s.sq *= Math.max(0, 1 - 9 * dt);
+  // hazards
+  const cx = s.x + PW / 2, cy = s.y + PH / 2;
+  for (const h of C.hz) {
+    if (h.k === 'sw') { if (Math.abs(cx - h.cx) > h.L + 40) continue;
+      for (let a = 0; a < h.n; a++) { const ang = h.w * s.t + h.ph + a * 6.2832 / h.n, ex = h.cx + Math.cos(ang) * h.L, ey = h.cy + Math.sin(ang) * h.L;
+        const vx = ex - h.cx, vy = ey - h.cy, u = Math.max(0, Math.min(1, ((cx - h.cx) * vx + (cy - h.cy) * vy) / (vx * vx + vy * vy))), px = h.cx + vx * u, py = h.cy + vy * u;
+        if (Math.hypot(cx - px, cy - py) < 26 && s.hitCD <= 0) { const tx = -Math.sin(ang) * Math.sign(h.w); lpKnock(s, (tx >= 0 ? 1 : -1) * 620, -560, ev, h); } } }
+    else if (h.k === 'hm') { if (Math.abs(cx - h.px) > h.L + 60) continue;
+      const ph = 2 * Math.PI * (s.t / h.per + h.ph), ang = h.amp * Math.sin(ph), bx = h.px + Math.sin(ang) * h.L, by = h.py + Math.cos(ang) * h.L;
+      if (Math.abs(cx - bx) < h.r + 13 && Math.abs(cy - by) < h.r + 17 && s.hitCD <= 0) { const w = Math.cos(ph); lpKnock(s, (Math.abs(w) > .15 ? Math.sign(w) : Math.sign(cx - bx) || 1) * 760, -520, ev, h); } }
+    else if (h.k === 'lz') { if (Math.abs(cx - h.x) > 20) continue; const u = ((s.t / h.per + h.ph) % 1 + 1) % 1;
+      if (u < h.on && s.x < h.x + 5 && s.x + PW > h.x - 5 && s.y + PH > h.y0 && s.y < h.y1) { lpDie(s, ev, 'zap'); return; } }
+    else if (h.k === 'sp') { if (lpHit(s, h)) { lpDie(s, ev, 'spike'); return; } }
+    else if (h.k === 'op') { if (Math.abs(cx - h.x0 - h.span / 2) > h.span + 80) continue; const k2 = s.kills && s.kills[h.id]; if (k2 != null && s.t - k2 < 5) continue;
+      lpOp(h, s.t); const ox = h.x - 28, oy = h.y - 40;
+      if (s.x < ox + 56 && s.x + LP.PW > ox && s.y < oy + 40 && s.y + LP.PH > oy) {
+        if (s.vy > 60 && s.y + LP.PH - s.vy * dt < oy + 14) { s.vy = -700; s.jumped = false; s.dive = false; if (!s.sim) { (s.kills || (s.kills = {}))[h.id] = s.t; ev && ev('stomp', s, h); } }
+        else if (s.hitCD <= 0) lpKnock(s, (cx < h.x ? -1 : 1) * 520, -480, ev, h); } }
+    else if (h.k === 'bs') { if (lpHit(s, h)) { if (s.boost < 1.5 && !s.sim) ev && ev('boost', s); s.boost = Math.max(s.boost, 2.2); } }
+  }
+  if (s.y > LP.DEATH) { lpDie(s, ev, 'fall'); return; }
+  if (s.sim) return;
+  for (let i = s.cp + 1; i < C.cps.length && C.cps[i].x <= cx; i++) { s.cp = i; ev && ev('cp', s, i); }
+  for (const nt of C.notes) if (!s.got.has(nt.id) && Math.abs(nt.x - cx) < 24 && Math.abs(nt.y - cy) < 28) { s.got.add(nt.id); ev && ev('note', s, nt); }
+  const g = C.gates[s.gate + 1]; if (g && cx > g.trig) { s.gate++; ev && ev('gate', s, g); }
+  if (cx > C.fin) { s.fin = s.t; s.vx = Math.min(s.vx, 200); ev && ev('fin', s); }
+}
+function lpKnock(s, vx, vy, ev, h){ s.vx = vx; s.vy = vy; s.stun = .5; s.dive = false; s.on = null; s.hitCD = .7; s.jumped = false; ev && ev('knock', s, h); }
+function lpDie(s, ev, why){ if (s.dead > 0) return; s.dead = .75; s.dive = false; ev && ev('die', s, why); }
+function lpRespawn(C, s, ev){ const c = C.cps[s.cp] || { x: C.start.x, y: C.start.y }; Object.assign(s, { x: c.x, y: c.y - LP.PH - 1, vx: 0, vy: 0, on: null, stun: 0, dive: false, slide: 0, dead: 0, sq: 0, hitCD: .8, boost: 0 }); ev && ev('spawn', s); }
+function lpDoor(C, s, b, ev){
+  const key = b.g + ':' + b.i, g = C.gates[b.g];
+  if (s.doors[key] === 'no') { s.vx = -260; s.vy = -200; s.stun = .2; return; }
+  if (b.i === g.q.ok) { s.doors[key] = 'open'; s.boost = 2.6; ev && ev('door', s, { g, ok: true, first: !s.wrong[b.g] }); }
+  else { s.doors[key] = 'no'; s.wrong[b.g] = (s.wrong[b.g] || 0) + 1; s.vx = -430; s.vy = -380; s.stun = .45; s.on = null; ev && ev('door', s, { g, ok: false, i: b.i }); }
+}
+
+/* ----- bots: they plan by trying a few inputs a second ahead and keeping the best ----- */
+const LP_PLANS = [
+  k => ({ r: 1 }), k => ({ r: 1, j: k < 16, jp: k === 0 }), k => ({ r: 1, j: k < 3, jp: k === 0 }), k => ({}),
+  k => ({ l: 1 }), k => ({ r: 1, j: k < 8, jp: k === 0, dv: k === 10 }), k => ({ r: 1, j: k >= 4, jp: k === 4 }),
+  k => ({ l: 1, j: k < 16, jp: k === 0 }), k => ({ r: k > 6, j: k < 16, jp: k === 0 }),
+  k => ({ r: k < 6, j: k < 16, jp: k === 0 }), k => ({ r: k < 11, j: k < 16, jp: k === 0 }), k => ({ r: k < 5, l: k >= 11 && k < 18, j: k < 16, jp: k === 0 }),
+  k => ({ r: k < 3 }), k => ({ r: 1, j: k >= 2, jp: k === 2 }), k => ({ r: 1, j: k >= 8, jp: k === 8 }), k => ({ r: 1, j: k < 16, jp: k === 0, dv: k === 6 }),
+  k => ({ r: 1, j: 1 }), k => ({ j: 1 }), k => ({ r: k < 5, j: 1 }), k => ({ l: 1, j: 1 }), k => ({ r: k < 8, l: k >= 8, j: 1 })
+];
+function lpLevel(g, b){ const f = b.y + LP.PH; let best = b.lvl || 0;
+  for (let L = 0; L < 3; L++) { const inX = L === 0 || (b.x + LP.PW > g.edge[L] && b.x < g.x); if (inX && Math.abs(f - g.ledge[L]) < 8 && b.on) best = L; } return best; }
+function lpBotTarget(C, b){
+  const T = LP.T, cx = b.x + LP.PW / 2;
+  for (const g of C.gates) {
+    if (cx > g.x + T * 1.2) continue;
+    if (cx < g.x - 13 * T) return null;
+    if (b.tgG !== g.i) { b.tgG = g.i; b.tgT = 0; b.tg = b.rng() < b.skill * .85 ? g.q.ok : [0, 1, 2].filter(i => i !== g.q.ok)[Math.floor(b.rng() * 2)]; }
+    if (b.doors[g.i + ':' + b.tg] === 'no') { const left = [0, 1, 2].filter(i => b.doors[g.i + ':' + i] !== 'no'); b.tg = left.includes(g.q.ok) && b.rng() < .6 + b.skill * .3 ? g.q.ok : left[Math.floor(b.rng() * left.length)]; }
+    b.aiOpen = g.i + ':' + b.tg; const L = b.tg, cur = b.lvl = lpLevel(g, b);
+    if (cur === L) return { x: g.x + T * 2, y: g.ys[L] + T, force: b.on ? { r: 1 } : null };
+    if (cur > L) return { x: g.edge[cur] - 1.6 * T, y: g.ledge[cur - 1] - T, force: { l: 1 } };
+    const e = g.edge[cur + 1];
+    if (b.x + LP.PW > e - .2 * T && b.on) return { x: e - 1.8 * T, y: g.ledge[cur] - T, under: true, force: { l: 1 } };
+    return { x: e + 1.6 * T, y: g.ledge[cur + 1] - T };
+  }
+  return null;
+}
+function lpBotThink(C, b){
+  const tg = lpBotTarget(C, b), N = 28, dt = 1 / 30;
+  if (!tg) b.aiOpen = null;
+  b.force = tg && tg.force && b.stun <= 0 ? tg.force : null; if (b.force) { b.plan = 0; b.pk = 0; b.pt = 0; return; }
+  const score = s => tg ? -Math.hypot(s.x + LP.PW / 2 - tg.x, (s.y + LP.PH / 2 - tg.y) * 1.3) : s.x;
+  const res = [];
+  for (let p = 0; p < LP_PLANS.length; p++) {
+    const s = { ...b, sim: true }; let bad = 0;
+    for (let k = 0; k < N; k++) { const i = LP_PLANS[p](k); lpStep(C, s, i, dt, null); if (s.dead > 0) { bad = 1e6 - k * 1000; break; } if (s.stun > .3 && b.stun <= 0) bad = Math.max(bad, 260); }
+    res.push([p, score(s) - bad - (p === 3 || p === 4 ? 4 : 0) - (p === 0 ? -2 : 0)]);
+  }
+  res.sort((a, c) => c[1] - a[1]);
+  let pick = res[0][0];
+  if (b.rng() < (1 - b.skill) * .3) { const ok = res.filter(r => r[1] > res[0][1] - 9e5); pick = ok[Math.floor(b.rng() * ok.length)][0]; }
+  else if (b.rng() < (1 - b.skill) * .035) pick = res[res.length - 1][0];
+  b.plan = pick; b.pk = 0; b.pt = 0; b.lastJp = -1;
+}
+function lpBotStep(C, b, dt, ev){
+  if (b.fin != null || b.dead > 0) { lpStep(C, b, {}, dt, ev); return; }
+  b.think -= dt; if (b.think <= 0 || b.plan == null) { lpBotThink(C, b); b.think = .1 + (1 - b.skill) * .12; }
+  const k = Math.floor(b.pt * 30); b.pt += dt;
+  const i = b.force ? { ...b.force } : { ...LP_PLANS[b.plan](k) }; if (i.jp && b.lastJp === k) i.jp = false; if (i.jp) b.lastJp = k; if (i.dv && b.lastDv === k) i.dv = false; if (i.dv) b.lastDv = k;
+  lpStep(C, b, i, dt, ev);
+  // unstick
+  if (b.x > b.best + 24) { b.best = b.x; b.still = 0; } else b.still += dt;
+  const inGate = C.gates.some(g => b.x > g.x - 14 * LP.T && b.x < g.x + LP.T);
+  if (inGate && b.still > 11 && b.aiOpen) { b.doors[b.aiOpen] = 'open'; b.still = 6; }
+  else if (!inGate && b.still > 7) { const nx = C.cps.findIndex(c => c.x > b.x + 40); if (nx >= 0) { b.cp = nx; lpRespawn(C, b, ev); } b.best = b.x; b.still = 0; }
+}
+
+const LP_SPR = {"cherry":[[108,0,21,21],[131,0,21,21],[154,0,21,21],[200,0,21,21],[177,0,21,21],[223,0,21,21],[85,0,21,21]],"eagle-attack":[[332,102,40,41],[416,102,40,41],[374,102,40,41],[290,102,40,41]],"enemy-death":[[248,102,40,41],[122,102,40,41],[206,102,40,41],[164,102,40,41],[80,102,40,41],[38,102,40,41]],"frog-idle":[[181,68,35,32],[255,68,35,32],[144,68,35,32],[107,68,35,32]],"frog-jump":[[218,68,35,32],[70,68,35,32]],"gem":[[68,0,15,13],[51,0,15,13],[17,0,15,13],[34,0,15,13],[0,0,15,13]],"item-feedback":[[348,0,32,32],[246,0,32,32],[314,0,32,32],[280,0,32,32]],"opossum":[[368,68,36,28],[292,68,36,28],[330,68,36,28],[406,68,36,28],[0,102,36,28],[444,68,36,28]],"player-climb":[[382,0,33,32],[70,34,33,32],[140,34,33,32]],"player-crouch":[[245,34,33,32],[210,34,33,32]],"player-hurt":[[280,34,33,32],[175,34,33,32]],"player-idle":[[105,34,33,32],[350,34,33,32],[452,0,33,32],[315,34,33,32]],"player-jump":[[35,34,33,32],[0,34,33,32]],"player-run":[[385,34,33,32],[35,68,33,32],[0,68,33,32],[420,34,33,32],[455,34,33,32],[417,0,33,32]]};
+const LP_PROP = {"big-crate":[50,59,32,32],"block-big":[2,93,32,32],"block":[84,19,16,16],"bush":[2,59,46,28],"crank-down":[2,37,22,16],"crank-up":[44,37,22,16],"crate":[26,37,16,16],"door":[70,93,22,33],"face-block":[36,93,32,32],"house":[2,223,87,108],"platform-long":[50,19,32,16],"rock":[2,19,28,15],"shrooms":[73,2,16,15],"sign":[68,37,18,20],"skulls":[36,2,16,10],"small-platform":[32,19,16,16],"spike-skull":[54,2,17,12],"spikes-top":[2,2,15,9],"spikes":[19,2,15,10],"tree":[2,128,105,93]};
+// Art loader for Låtløypa: "Sunny Land" by Luis Zuno (ansimuz), CC0. Tinted copies for sunset and night,
+// and the fox recoloured for each player.
+const LPA = (() => {
+  const A = { ready: false }; let p = null;
+  const img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = 'lp/' + src + '?v=1'; });
+  const canv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const tint = (im, col, a, mode = 'source-atop') => { const c = canv(im.width, im.height), x = c.getContext('2d'); x.drawImage(im, 0, 0); if (col) { x.globalCompositeOperation = mode; x.globalAlpha = a; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); if (mode === 'multiply') { x.globalCompositeOperation = 'destination-in'; x.globalAlpha = 1; x.drawImage(im, 0, 0); } } return c; };
+  const crop = (im, r) => { const c = canv(r[2], r[3]); c.getContext('2d').drawImage(im, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); return c; };
+  const hexHue = h => { const n = parseInt(h.slice(1), 16), r = (n >> 16) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    if (!d) return 0; let hu = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return (hu * 60 + 360) % 360; };
+  const foxCache = new Map();
+  A.fox = col => { if (foxCache.has(col)) return foxCache.get(col); if (col === '#ff8a3d') { foxCache.set(col, A.atlas); return A.atlas; }
+    const c = canv(A.atlas.width, A.atlas.height), x = c.getContext('2d'); x.drawImage(A.atlas, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), px = d.data, shift = hexHue(col) - 22;
+    for (let i = 0; i < px.length; i += 4) { if (!px[i + 3]) continue; const r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), dd = mx - mn; if (dd < .25 || mx < .25) continue;
+      let hu = mx === r ? ((g - b) / dd) % 6 : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4; hu = (hu * 60 + 360) % 360; if (hu > 50 && hu < 340) continue;
+      const nh = ((hu + shift) % 360 + 360) % 360 / 60, C = dd, X2 = C * (1 - Math.abs(nh % 2 - 1)), m = mn; let rr = 0, gg = 0, bb = 0;
+      if (nh < 1) [rr, gg, bb] = [C, X2, 0]; else if (nh < 2) [rr, gg, bb] = [X2, C, 0]; else if (nh < 3) [rr, gg, bb] = [0, C, X2]; else if (nh < 4) [rr, gg, bb] = [0, X2, C]; else if (nh < 5) [rr, gg, bb] = [X2, 0, C]; else [rr, gg, bb] = [C, 0, X2];
+      px[i] = (rr + m) * 255; px[i + 1] = (gg + m) * 255; px[i + 2] = (bb + m) * 255; }
+    x.putImageData(d, 0, 0); foxCache.set(col, c); return c; };
+  A.load = () => p || (p = Promise.all(['tileset', 'atlas', 'atlas-props', 'back', 'middle'].map(n => img(n + '.png'))).then(([tiles, atlas, props, back, middle]) => {
+    Object.assign(A, { tiles, atlas, props });
+    const tree = crop(props, LP_PROP.tree), bush = crop(props, LP_PROP.bush);
+    A.back = { 1: back, 2: tint(back, '#ff7a4a', .38), 3: tint(back, '#0b0a3a', .72) };
+    A.mid = { 1: middle, 2: tint(middle, '#4a1d5c', .45), 3: tint(middle, '#05061c', .6) };
+    A.treeD = { 1: tint(tree, '#1e3f3b', .55), 2: tint(tree, '#3a1840', .65), 3: tint(tree, '#060716', .72) };
+    A.bushD = { 1: tint(bush, '#1e3f3b', .55), 2: tint(bush, '#3a1840', .65), 3: tint(bush, '#060716', .72) };
+    A.skyTop = { 1: '#47f3ff', 2: '#ff9a6e', 3: '#0f0f3c' }; A.midBot = { 1: '#325762', 2: '#3d2a55', 3: '#0f1426' }; A.treeCol = { 1: '#24423f', 2: '#3a1f45', 3: '#080918' };
+    A.ready = true; return A; }));
+  A.get = () => A;
+  return A;
+})();
+
+/* ----- the match: three rounds, solo against bots or online against friends ----- */
+const LP_THEMES = [null,
+  { sky: ['#36a9ff', '#9fdcff', '#ffd6f0'], far: '#8b9cff', hill: ['#6c63ff', '#5145d6'], body: '#3a2a8c', top: '#ffd23f', plat: '#ff4fa3', ink: '#1b1446', sun: '#fff3b0', name: 'Festivaldag' },
+  { sky: ['#5b2a8f', '#ff7a59', '#ffd166'], far: '#4a2275', hill: ['#8a2f7a', '#5d1f63'], body: '#2b1a4f', top: '#ff4fa3', plat: '#38d6ff', ink: '#170b2e', sun: '#ffe9a8', name: 'Solnedgang' },
+  { sky: ['#07041f', '#1d0b45', '#47136b'], far: '#2a1260', hill: ['#25104f', '#180a38'], body: '#120a2c', top: '#38d6ff', plat: '#ffd23f', ink: '#05030f', sun: '#e8e6ff', name: 'Nattkonsert', night: true }
+];
+const lpFmt = t => t == null ? '–' : `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
+function loypaMatch(o){
+  // o: { mode: 'solo'|'online', seed, me: { id, name, col }, players: [{ id, name, col }], net, onQuit }
+  const mobile = matchMedia('(pointer:coarse)').matches, online = o.mode === 'online';
+  const ov = document.createElement('div'); ov.className = 'lp' + (mobile ? ' touch' : '');
+  ov.innerHTML = `<canvas class="lp-c"></canvas>
+    <div class="lp-hud"><div class="lp-rd"><b id="lpRd"></b><span id="lpTm">0:00.0</span></div><div class="lp-prog" id="lpProg"><i class="lp-line"></i></div>
+      <div class="lp-tr"><button class="lp-ico" id="lpHelp" aria-label="Regler">?</button><button class="lp-ico lp-x" id="lpX" aria-label="Avslutt"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <div class="lp-q" id="lpQ" hidden></div>
+    <div class="lp-msg" id="lpMsg"></div>
+    <div class="lp-pad lp-padl"><button id="lpL" aria-label="Venstre"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="lpR" aria-label="Høyre"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="lp-pad lp-padr"><button id="lpD" class="lp-dv">Dykk</button><button id="lpJ" class="lp-jb">Hopp</button></div>
+    <p class="lp-keys">Piler eller A/D: løp · Mellomrom eller W: hopp · Shift eller S i lufta: dykk</p>
+    <div class="lp-res" id="lpRes" hidden></div>`;
+  document.body.appendChild(ov); document.documentElement.classList.add('fb-on');
+  const $l = id => ov.querySelector('#' + id), cv = ov.querySelector('canvas'), g = cv.getContext('2d');
+  const M = { r: 0, dead: false, raf: 0, C: null, me: null, bots: [], ghosts: {}, fins: {}, res: {}, total: {}, doors: {}, notes: 0, phase: 'idle', t0: 0, firstFin: null, cam: { x: 0, y: 0, s: 1 }, parts: [], shake: 0, timers: [], q: null, lastSend: 0, samples: [], sentFin: {} };
+  const players = o.players, byId = Object.fromEntries(players.map(p => [p.id, p]));
+  players.forEach(p => { M.total[p.id] = 0; M.doors[p.id] = 0; });
+  let W = 0, H = 0, DPR = 1;
+  const size = () => { DPR = Math.min(2, devicePixelRatio || 1); W = ov.clientWidth; H = ov.clientHeight; cv.width = W * DPR; cv.height = H * DPR; if (typeof resizeBuf === 'function' && pbReady) resizeBuf(); };
+  let pbReady = false;
+  addEventListener('resize', size); size();
+  if (mobile && document.fullscreenEnabled) { try { document.documentElement.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); } catch(e) {} }
+
+  /* input */
+  const IN = { l: 0, r: 0, j: 0, jp: 0, dv: 0 }, KEYS = {};
+  const kd = e => { if (e.target.closest && e.target.closest('input')) return; const k = e.key.toLowerCase();
+    if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', ' ', 'a', 'd', 'w', 's', 'shift'].includes(k)) e.preventDefault();
+    if (KEYS[k]) return; KEYS[k] = 1;
+    if (k === ' ' || k === 'w' || k === 'arrowup') { IN.jp = 1; IN.j = 1; } if (k === 'shift' || k === 's' || k === 'arrowdown') IN.dv = 1; syncK(); };
+  const ku = e => { const k = e.key.toLowerCase(); KEYS[k] = 0; if (k === ' ' || k === 'w' || k === 'arrowup') IN.j = KEYS[' '] || KEYS.w || KEYS.arrowup ? 1 : 0; syncK(); };
+  const syncK = () => { IN.l = KEYS.arrowleft || KEYS.a || TB.l ? 1 : 0; IN.r = KEYS.arrowright || KEYS.d || TB.r ? 1 : 0; };
+  const blur = () => { for (const k in KEYS) KEYS[k] = 0; TB.l = TB.r = 0; IN.j = 0; syncK(); };
+  addEventListener('keydown', kd); addEventListener('keyup', ku); addEventListener('blur', blur);
+  const TB = { l: 0, r: 0 };
+  const hold = (id, dn, up) => { const b = $l(id); b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('dn'); try { b.setPointerCapture(e.pointerId); } catch(err) {} dn(); });
+    const u = () => { b.classList.remove('dn'); up && up(); }; b.addEventListener('pointerup', u); b.addEventListener('pointercancel', u); b.addEventListener('lostpointercapture', u); };
+  hold('lpL', () => { TB.l = 1; syncK(); }, () => { TB.l = 0; syncK(); });
+  hold('lpR', () => { TB.r = 1; syncK(); }, () => { TB.r = 0; syncK(); });
+  hold('lpJ', () => { IN.jp = 1; IN.j = 1; }, () => { IN.j = 0; });
+  hold('lpD', () => { IN.dv = 1; });
+  // slide between the two left buttons without lifting the thumb
+  const padl = ov.querySelector('.lp-padl'); padl.addEventListener('pointermove', e => { if (!(TB.l || TB.r)) return; const r = padl.getBoundingClientRect(), left = e.clientX < r.left + r.width / 2; TB.l = left ? 1 : 0; TB.r = left ? 0 : 1; $l('lpL').classList.toggle('dn', left); $l('lpR').classList.toggle('dn', !left); syncK(); });
+  $l('lpHelp').onclick = gxHelp;
+  let armX = 0;
+  $l('lpX').onclick = () => { if (Date.now() - armX > 2600) { armX = Date.now(); $l('lpX').classList.add('sure'); setTimeout(() => $l('lpX') && $l('lpX').classList.remove('sure'), 2600); return; } quit(); };
+  ov.addEventListener('contextmenu', e => e.preventDefault());
+
+  /* pixel particles: little squares, plus the pack's own puff and sparkle animations */
+  const R = (a, b) => a + Math.random() * (b - a);
+  const part = p => { if (M.parts.length < 300) M.parts.push({ vx: 0, vy: 0, t: 0, grav: 0, sz: 2, col: '#fff', life: .5, ...p }); };
+  const puff = (x, y, n = 6, col = '#f4efe6') => { for (let k = 0; k < n; k++) part({ x: x + R(-10, 10), y: y + R(-4, 0), vx: R(-70, 70), vy: R(-60, -10), sz: R(2, 4), life: R(.3, .5), col }); };
+  const sparks = (x, y, col, n = 10, sp = 300) => { for (let k = 0; k < n; k++) { const a = R(0, 6.28), v = R(sp * .3, sp); part({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, grav: 600, sz: R(1.5, 3), life: R(.4, .8), col: k % 3 ? col : '#fff' }); } };
+  const flash = (x, y, col) => { part({ anim: 'item-feedback', x, y, life: .4 }); sparks(x, y, col, 10, 260); };
+  const poof = (x, y) => part({ anim: 'enemy-death', x, y, life: .5 });
+
+  /* events from the physics */
+  const sfx = (f, d = .08, type = 'square', v = .05) => { try { const A = M.ac || (M.ac = new (window.AudioContext || window.webkitAudioContext)()); const os = A.createOscillator(), gn = A.createGain(); os.type = type; os.frequency.setValueAtTime(f, A.currentTime);
+    os.frequency.exponentialRampToValueAtTime(f * 1.5, A.currentTime + d); gn.gain.setValueAtTime(v, A.currentTime); gn.gain.exponentialRampToValueAtTime(.0001, A.currentTime + d); os.connect(gn); gn.connect(A.destination); os.start(); os.stop(A.currentTime + d); } catch(e) {} };
+  function ev(k, s, x){
+    const me = s === M.me, cx = s.x + LP.PW / 2, fy = s.y + LP.PH;
+    if (k === 'land' && (me || Math.random() < .5)) puff(cx, fy, 4);
+    if (k === 'jump' && me) { puff(cx, fy, 3); sfx(330, .09, 'triangle', .04); }
+    if (k === 'dive' && me) { puff(cx, fy - 10, 4); sfx(220, .12, 'sawtooth', .025); }
+    if (k === 'boing') { sparks(cx, fy, '#ff6b81', 6, 160); if (me) sfx(180, .25, 'sine', .08); x.squish = 1; }
+    if (k === 'knock') { sparks(cx, s.y + 16, '#ffd23f', 8, 260); if (me) { M.shake = .35; sfx(110, .18, 'square', .06); if (navigator.vibrate) navigator.vibrate(40); } }
+    if (k === 'die') { poof(cx, s.y + 20); sparks(cx, s.y + 20, x === 'zap' ? '#7dfcff' : '#ff6b6b', 8, 220); if (me) { M.shake = .4; sfx(90, .3, 'sawtooth', .06); if (navigator.vibrate) navigator.vibrate([30, 40, 30]); } }
+    if (k === 'spawn' && me) { flash(cx, s.y + 20, '#fff'); }
+    if (k === 'note' && me) { M.notes++; part({ anim: 'item-feedback', x: x.x, y: x.y, life: .35 }); sfx(880 + (M.notes % 5) * 110, .07, 'triangle', .035); }
+    if (k === 'cp' && me) { const c = M.C.cps[x]; c.on = 1; if (x > 0) { sparks(c.x + 10, c.y - 60, '#7dff6a', 8, 200); sfx(520, .15, 'triangle', .04); } }
+    if (k === 'boost' && me) { sparks(cx, fy - 6, '#9cff7a', 6, 140); sfx(660, .2, 'sawtooth', .03); }
+    if (k === 'stomp') { poof(x.x, x.y - 20); if (me) { sfx(520, .12, 'square', .05); M.shake = .15; } }
+    if (k === 'key' && me) sfx(262 + (x.x % 7) * 30, .06, 'triangle', .025);
+    if (k === 'gate' && me) startGate(x);
+    if (k === 'door') {
+      if (x.ok) { flash(x.g.x + LP.T / 2, s.y + 20, '#7dff6a'); sparks(x.g.x + LP.T / 2, s.y + 20, '#7dff6a', 14, 380); }
+      else { sparks(x.g.x, s.y + 20, '#ff5a5a', 10, 240); }
+      if (me) doorResult(x);
+    }
+    if (k === 'fin') { sparks(cx, s.y, me ? '#ffd23f' : byId[s.id] ? byId[s.id].col : '#fff', me ? 26 : 8, 420); if (me) onMyFinish(); else if (s.bot) M.fins[s.id] = { t: s.fin, d: s.firstDoors || 0 }; }
+  }
+
+  /* gates: song, question card, door result */
+  function startGate(gt){
+    M.q = gt; const q = gt.q, card = $l('lpQ');
+    playSong(q.n, { clip: 29, random: false });
+    card.hidden = false; card.className = 'lp-q';
+    card.innerHTML = `<div class="lp-qh"><span class="lp-eq"><i></i><i></i><i></i><i></i></span><b>Låtport ${gt.i + 1}</b><span>${ARCQ[q.type]}</span><button class="lp-snd" id="lpSnd" hidden>Trykk for lyd</button></div>
+      <ol class="lp-qo">${[2, 1, 0].map(i => `<li style="--dc:${LP_DOOR[i].c}"><em>${LP_DOOR[i].n}</em><span>${esc(q.opts[i])}</span></li>`).join('')}</ol>`;
+    anim(card, [{ marginTop: '-24px', opacity: 0 }, { marginTop: '0px', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' });
+    M.timers.push(setTimeout(() => { if (M.q === gt && audio.paused && !M.dead) { const b = $l('lpSnd'); if (b) { b.hidden = false; b.onclick = () => { audio.play().catch(() => {}); b.hidden = true; }; } } }, 1600));
+    sfx(440, .3, 'triangle', .04);
+  }
+  function doorResult(x){
+    const q = x.g.q, card = $l('lpQ');
+    if (x.ok) {
+      const first = x.first; if (first) M.doors[o.me.id]++;
+      gxScore(first, q.n, q.type, first ? 50 : 0); if (!online) { /* score is counted at the end of each round */ }
+      card.classList.add('ok'); card.querySelector('.lp-qh').innerHTML = `<b>${first ? 'Riktig dør!' : 'Endelig!'}</b><span>${esc(S(q.n).t)}, ${esc(S(q.n).a)} (${S(q.n).y})</span>`;
+      sfx(784, .18, 'triangle', .06); setTimeout(() => sfx(1046, .2, 'triangle', .06), 120);
+      FX.burst({ x: innerWidth / 2, y: 90 }, '#7dff6a');
+      M.timers.push(setTimeout(() => { if (M.q === x.g) { card.hidden = true; M.q = null; stopSong(); } }, 2600));
+    } else {
+      const li = card.querySelectorAll('.lp-qo li')[2 - x.i]; if (li) li.classList.add('no');
+      shake(card); sfx(150, .25, 'square', .05); if (navigator.vibrate) navigator.vibrate(60);
+    }
+  }
+
+  /* rounds */
+  function startRound(r){
+    if (M.dead) return;
+    clearTimers(); stopSong();
+    M.r = r; M.C = lpCourse(o.seed, r); M.phase = 'count'; M.firstFin = null; M.firstFinAt = null; M.endT = null; M.fins = {}; M.ghosts = {}; M.q = null; M.samples = []; M.lastSend = 0; M.lastS = 0; M.applied = M.applied; M.parts.length = 0; M.notes = 0;
+    $l('lpQ').hidden = true; $l('lpRes').hidden = true;
+    M.me = lpActor(M.C, { id: o.me.id, col: o.me.col }); M.me.wrongAny = 0;
+    M.bots = [];
+    if (!online) players.filter(p => p.bot).forEach((p, i) => { const b = lpActor(M.C, { id: p.id, bot: true, col: p.col, skill: p.skill + (r - 1) * .03, rng: lpRng(o.seed + r * 31 + i * 7), best: 0, still: 0, think: R(0, .2), dx: -6 - i * 5 }); M.bots.push(b); });
+    const RD = LP_ROUNDS[r];
+    $l('lpRd').textContent = r === 3 ? 'Finalen' : `Runde ${r} av 3`;
+    paintProg(true);
+    M.cam.x = M.me.x; M.cam.y = M.me.y; M.cam.init = true;
+    const msg = $l('lpMsg');
+    msg.innerHTML = `<div class="lp-intro"><small>${r === 3 ? 'Siste runde' : 'Runde ' + r}</small><b>${RD.name}</b><span>${RD.gates} låtporter · ${LP_THEMES[r].name}</span></div>`;
+    const cnt = [3, 2, 1];
+    cnt.forEach((n, i) => M.timers.push(setTimeout(() => { msg.innerHTML = `<div class="lp-cd">${n}</div>`; anim(msg.firstChild, [{ transform: 'scale(2)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,1.4,.4,1)' }); sfx(440, .12, 'square', .05); }, 1700 + i * 750)));
+    M.timers.push(setTimeout(() => { msg.innerHTML = '<div class="lp-cd go">Løp!</div>'; anim(msg.firstChild, [{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 300 }); sfx(880, .25, 'square', .06); M.phase = 'run'; M.last = 0; M.acc = 0; }, 1700 + 3 * 750));
+    M.timers.push(setTimeout(() => { if (msg.firstChild && msg.firstChild.classList.contains('go')) msg.innerHTML = ''; }, 1700 + 3 * 750 + 900));
+  }
+  function onMyFinish(){
+    const t = M.me.fin; M.fins[o.me.id] = { t, d: countFirst(M.me) };
+    stopSong(); $l('lpQ').hidden = true; M.q = null;
+    const place = Object.values(M.fins).filter(f => f.t != null && f.t < t).length + 1;
+    $l('lpMsg').innerHTML = `<div class="lp-fin"><b>${place === 1 ? 'Først i mål!' : place + '. plass'}</b><span>${lpFmt(t)}</span><small>${online ? 'Venter på de andre …' : 'Venter på botene …'}</small>${!online ? '<button id="lpFF">Hopp til resultatet</button>' : ''}</div>`;
+    anim($l('lpMsg').firstChild, [{ transform: 'translateY(30px) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.3,.4,1)' });
+    if (place === 1) FX.fireworks(3); else FX.burst({ x: innerWidth / 2, y: innerHeight * .4 }, '#ffd23f');
+    sfx(660, .15, 'triangle', .06); setTimeout(() => sfx(990, .3, 'triangle', .06), 150);
+    if ($l('lpFF')) $l('lpFF').onclick = fastForward;
+    if (online) { M.sentFin[M.r] = true; o.net.finish(M.r, { t: Math.round(t * 1000), d: M.fins[o.me.id].d, n: M.notes }); flushGhost(true); }
+  }
+  const countFirst = s => M.C.gates.filter(gt => s.doors[gt.i + ':' + gt.q.ok] === 'open' && !s.wrong[gt.i]).length;
+  function fastForward(){ if (M.phase !== 'run') return; const lim = (M.firstFin != null ? M.firstFin : M.me.t) + 30; let n = 0;
+    while (M.bots.some(b => b.fin == null) && n++ < 60 * 40) { for (const b of M.bots) if (b.fin == null) { lpBotStep(M.C, b, 1 / 60, ev); if (b.fin != null) b.firstDoors = countFirst(b); } if (M.bots[0] && M.bots[0].t > lim) break; }
+    M.bots.forEach(b => { if (b.fin != null && !M.fins[b.id]) M.fins[b.id] = { t: b.fin, d: countFirst(b) }; });
+    endRound(); }
+  function standings(r){
+    const rs = online && M.res[r];
+    if (rs) return rs.map(x => ({ ...x, p: byId[x.id] || { name: x.name || 'Spiller', col: '#ccc' } }));
+    const list = players.filter(p => !(online && o.net.left(p.id)) || M.fins[p.id]).map(p => { const f = M.fins[p.id]; return { id: p.id, name: p.name, t: f && f.t != null ? f.t : null, d: f ? f.d || 0 : 0, p }; });
+    list.sort((a, b) => (a.t == null) - (b.t == null) || (a.t - b.t) || a.name.localeCompare(b.name));
+    let pl = 0; list.forEach(x => { x.pts = x.t == null ? 0 : LP_PTS[pl++] || 1; x.bonus = x.t == null ? 0 : x.d * 2; });
+    return list;
+  }
+  function endRound(){
+    if (M.phase !== 'run' && M.phase !== 'wait') return;
+    M.phase = 'res'; clearTimers(); stopSong(); $l('lpRd').textContent = M.r === 3 ? 'Finalen' : `Runde ${M.r} av 3`; $l('lpTm').classList.remove('hurry'); $l('lpQ').hidden = true; $l('lpMsg').innerHTML = '';
+    if (online && M.me.fin == null && !M.sentFin[M.r]) { M.sentFin[M.r] = true; o.net.finish(M.r, { dnf: true, d: countFirst(M.me) }); }
+    const st = standings(M.r);
+    if (online && o.net.leader()) o.net.result(M.r, st.map(x => ({ id: x.id, name: x.name, t: x.t, d: x.d, pts: x.pts, bonus: x.bonus })));
+    M.stand = st; applyRound(st); showResults(st);
+  }
+  function applyRound(st){ if (M.applied === M.r) return; M.applied = M.r; st.forEach(x => { M.total[x.id] = (M.total[x.id] || 0) + x.pts + x.bonus; });
+    if (!online) { const mine = st.find(x => x.id === o.me.id); if (mine) gxAdd((mine.pts + mine.bonus) * 100 + M.notes * 5); } }
+  function showResults(st){
+    const box = $l('lpRes'), last = M.r === 3, ord = players.slice().sort((a, b) => (M.total[b.id] || 0) - (M.total[a.id] || 0));
+    const me = st.findIndex(x => x.id === o.me.id) + 1;
+    box.hidden = false;
+    box.innerHTML = `<div class="lp-rc"><small>Runde ${M.r} av 3 · ${LP_ROUNDS[M.r].name}</small><h2>${last ? (ord[0].id === o.me.id ? 'Du vant Låtløypa!' : esc(ord[0].name) + ' vant!') : me === 1 ? 'Du vant runden!' : st[me - 1] && st[me - 1].t == null ? 'Du rakk ikke målet' : me + '. plass'}</h2>
+      ${last ? `<div class="lp-pod">${[1, 0, 2].map(i => ord[i] ? `<div class="lp-pd p${i + 1}"><img class="lp-foxi" src="${foxURL(ord[i].col)}" alt=""><b>${esc(ord[i].name)}</b><em>${M.total[ord[i].id]} p</em><i>${i + 1}</i></div>` : '').join('')}</div>` : ''}
+      <table class="lp-tb"><thead><tr><th></th><th>Spiller</th><th>Tid</th><th>Poeng</th><th>Totalt</th></tr></thead><tbody>
+      ${(last ? ord.map(p => st.find(x => x.id === p.id) || { id: p.id, name: p.name, t: null, pts: 0, bonus: 0, p }) : st).map((x, i) => `<tr class="${x.id === o.me.id ? 'me' : ''}"><td>${i + 1}</td><td><i style="background:${(byId[x.id] || x.p || {}).col || '#ccc'}"></i>${esc(x.name)}${byId[x.id] && byId[x.id].bot ? ' <small>bot</small>' : ''}</td><td>${x.t == null ? 'Ikke i mål' : lpFmt(x.t)}</td><td>+${x.pts + x.bonus}${x.bonus ? `<small> (${x.bonus / 2} dør${x.bonus > 2 ? 'er' : ''})</small>` : ''}</td><td><b>${M.total[x.id] || 0}</b></td></tr>`).join('')}</tbody></table>
+      <p class="lp-rule">Plassering gir 10, 7, 5, 4, 3, 2 og 1 poeng. Hver låtport der du tok riktig dør på første forsøk, gir 2 poeng ekstra.</p>
+      <div class="lp-ra">${last ? (online ? (o.net.leader() ? '<button class="pri" id="lpAgain">Spill igjen</button>' : '<p>Venter på at verten starter et nytt løp …</p>') + '<button id="lpOut">Forlat</button>' : '<button class="pri" id="lpDone">Se resultatet</button>')
+        : online ? `<p id="lpNext">Neste runde starter snart …</p>` : '<button class="pri" id="lpNextB">Neste runde</button>'}</div></div>`;
+    anim(box.firstChild, [{ transform: 'translateY(40px) scale(.96)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.2,1.25,.35,1)' });
+    box.querySelectorAll('tbody tr').forEach((tr, i) => anim(tr, [{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 200 + i * 70, fill: 'backwards' }));
+    if (last && ord[0].id === o.me.id) FX.fireworks(7); else if (me === 1) FX.fireworks(3);
+    if ($l('lpNextB')) { $l('lpNextB').onclick = () => startRound(M.r + 1); M.timers.push(setTimeout(() => { if (M.phase === 'res' && !last) startRound(M.r + 1); }, 12000)); }
+    if ($l('lpDone')) $l('lpDone').onclick = finishSolo;
+    if ($l('lpAgain')) $l('lpAgain').onclick = () => o.net.again();
+    if ($l('lpOut')) $l('lpOut').onclick = quit;
+    if (online && !last && o.net.leader()) M.timers.push(setTimeout(() => o.net.go(M.r + 1), 9000));
+    if (last && online) M.timers.push(setTimeout(() => o.net.done && o.net.done(), 500));
+  }
+  const foxU = {}; function foxURL(col){ if (foxU[col]) return foxU[col]; const f = LP_SPR['player-idle'][0], c = document.createElement('canvas'); c.width = f[2] * 3; c.height = f[3] * 3; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(LPA.fox(col), f[0], f[1], f[2], f[3], 0, 0, c.width, c.height); return foxU[col] = c.toDataURL(); }
+  function finishSolo(){ if (M.dead) return; const g0 = G; stop(); G.correct = Object.values(M.doors).length ? M.doors[o.me.id] : 0; endGame(); }
+  function quit(){ if (online) o.onQuit && o.onQuit(); else { stop(); if (G && G.total) { G.correct = M.doors[o.me.id] || 0; endGame(true); } else { G.over = true; gxStop(); goHub(); } } }
+  function clearTimers(){ M.timers.forEach(clearTimeout); M.timers = []; }
+
+  /* online: ghosts */
+  function sample(){ const s = M.me; M.samples.push([Math.round(s.t * 100), Math.round(s.x), Math.round(s.y), (s.dive ? 1 : 0) | (s.dead > 0 ? 2 : 0) | (s.face < 0 ? 4 : 0) | (s.on ? 8 : 0) | (s.stun > 0 ? 16 : 0)]); if (M.samples.length > 40) M.samples.splice(0, M.samples.length - 40); }
+  function flushGhost(force){ if (!online || !M.samples.length) return; const now = performance.now(), iv = Math.max(650, Math.min(2000, players.length * 260));
+    if (!force && now - M.lastSend < iv) return; M.lastSend = now; o.net.ghost(M.r, M.samples.slice(-Math.ceil(iv / 100) - 6)); }
+  function ingest(room){
+    const r = M.r; if (!r) return;
+    const gh = room.g || {};
+    for (const id in gh) { if (id === o.me.id || !gh[id] || gh[id].r !== r) continue; const arr = M.ghosts[id] || (M.ghosts[id] = []), last = arr.length ? arr[arr.length - 1][0] : -1;
+      for (const sm of gh[id].s || []) if (sm[0] > last) arr.push(sm); if (arr.length > 400) arr.splice(0, arr.length - 400); }
+    const f = room.f || {};
+    for (const id in f) { const x = f[id] && f[id]['r' + r]; if (!x) continue; if (!M.fins[id] || (M.fins[id].t == null && x.t != null)) M.fins[id] = x.dnf ? { t: null, d: x.d || 0, dnf: true } : { t: x.t / 1000, d: x.d || 0 }; }
+    if (room.res && room.res['r' + r]) { M.res[r] = room.res['r' + r]; if (M.phase === 'res') { const st = standings(r); if (M.applied === r) { /* recompute totals from scratch for consistency */ recomputeTotals(); } showResults(st); } }
+  }
+  function recomputeTotals(){ players.forEach(p => M.total[p.id] = 0); for (let r = 1; r <= M.r; r++) { const st = M.res[r] || (r === M.r ? M.stand : null); if (st) st.forEach(x => M.total[x.id] = (M.total[x.id] || 0) + (x.pts || 0) + (x.bonus || 0)); } }
+  function ghostAt(id, tau){
+    const a = M.ghosts[id]; if (!a || !a.length) return null; const T = tau * 100;
+    if (T <= a[0][0]) return { x: a[0][1], y: a[0][2], f: a[0][3] };
+    const l = a[a.length - 1];
+    if (T >= l[0]) { const p = a.length > 1 ? a[a.length - 2] : l, dt = Math.max(1, l[0] - p[0]), ex = Math.min(70, T - l[0]); return { x: l[1] + (l[1] - p[1]) / dt * ex, y: l[2] + ((l[3] & 8) ? 0 : (l[2] - p[2]) / dt * ex * .5), f: l[3], stale: T - l[0] > 250 }; }
+    let lo = 0, hi = a.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (a[m][0] <= T) lo = m; else hi = m; }
+    const p = a[lo], q = a[hi], u = (T - p[0]) / Math.max(1, q[0] - p[0]);
+    if (Math.abs(q[1] - p[1]) > 200) return { x: q[1], y: q[2], f: q[3] };
+    return { x: p[1] + (q[1] - p[1]) * u, y: p[2] + (q[2] - p[2]) * u, f: u < .5 ? p[3] : q[3] };
+  }
+
+  /* progress bar */
+  let progEls = {};
+  function paintProg(full){
+    const bar = $l('lpProg');
+    if (full) { bar.innerHTML = '<i class="lp-line"></i>' + M.C.gates.map(gt => `<b class="lp-gm" style="left:${prog(gt.x) * 100}%"></b>`).join('') + '<b class="lp-flag"></b>' +
+      players.map(p => `<span class="lp-dot ${p.id === o.me.id ? 'me' : ''}" data-id="${p.id}" style="--c:${p.col}"><em>${esc(p.name.slice(0, 1).toUpperCase())}</em></span>`).join('');
+      progEls = {}; bar.querySelectorAll('.lp-dot').forEach(e => progEls[e.dataset.id] = e); }
+    for (const p of players) { const e = progEls[p.id]; if (!e) continue; const x = posOf(p.id); if (x == null) { e.style.opacity = .35; continue; } e.style.opacity = 1; e.style.left = (prog(x) * 100).toFixed(2) + '%'; }
+  }
+  const prog = x => Math.max(0, Math.min(1, (x - M.C.start.x) / (M.C.fin - M.C.start.x)));
+  function posOf(id){ if (id === o.me.id) return M.me && M.me.x; const b = M.bots.find(b => b.id === id); if (b) return b.fin != null ? M.C.fin : b.x;
+    if (M.fins[id] && M.fins[id].t != null) return M.C.fin; const a = M.ghosts[id]; return a && a.length ? a[a.length - 1][1] : null; }
+
+  /* main loop */
+  M.lastS = 0; M.frame = 0;
+  function loop(now){
+    if (M.dead) return;
+    const dt = Math.min(.05, M.last ? (now - M.last) / 1000 : .016); M.last = now; M.frame++;
+    if (M.phase === 'run' || M.phase === 'wait') {
+      M.acc += dt; const h = 1 / 120; let n = 0;
+      while (M.acc >= h && n < 12) {
+        const inp = { l: IN.l, r: IN.r, j: IN.j, jp: IN.jp, dv: IN.dv }; IN.jp = 0; IN.dv = 0;
+        if (window.__autoMe) { if (!M.me.rng) Object.assign(M.me, { skill: window.__autoMe, rng: lpRng(7 + M.r), best: 0, still: 0, think: 0 }); lpBotStep(M.C, M.me, h, ev); } else lpStep(M.C, M.me, inp, h, ev);
+        if (M.frame % 1 === 0 && (n & 1)) for (const b of M.bots) { lpBotStep(M.C, b, 1 / 60, ev); if (b.fin != null && b.firstDoors == null) { b.firstDoors = countFirst(b); M.fins[b.id] = { t: b.fin, d: b.firstDoors }; } }
+        if (M.me.t - M.lastS >= .1) { M.lastS = M.me.t; if (online) sample(); }
+        M.acc -= h; n++;
+      }
+      if (n === 12) M.acc = 0;
+      flushGhost(false);
+      roundCheck(now);
+    }
+    if (M.frame % 6 === 0 && M.C) { paintProg(false); $l('lpTm').textContent = lpFmt(M.me ? (M.me.fin != null ? M.me.fin : M.phase === 'count' ? 0 : M.me.t) : 0); }
+    if (M.C) render(dt, now);
+    M.raf = requestAnimationFrame(loop);
+  }
+  function roundCheck(now){
+    const fins = Object.values(M.fins).filter(f => f.t != null);
+    if (fins.length && M.firstFinAt == null) { M.firstFinAt = now; M.firstFin = Math.min(...fins.map(f => f.t)); if (M.me.fin == null) banner('Noen er i mål! 30 sekunder igjen.'); }
+    const active = online ? players.filter(p => !o.net.left(p.id)) : players;
+    const all = active.every(p => M.fins[p.id] && (M.fins[p.id].t != null || M.fins[p.id].dnf));
+    if (all && !M.endT) { M.endT = setTimeout(() => { M.endT = null; endRound(); }, 1400); M.timers.push(M.endT); }
+    const late = M.firstFinAt != null && now - M.firstFinAt > 30000, max = M.me.t > 240;
+    if ((late || max) && M.phase === 'run') endRound();
+    const left = M.firstFinAt != null ? Math.max(0, 30 - (now - M.firstFinAt) / 1000) : null;
+    const tl = $l('lpTm'); tl.classList.toggle('hurry', left != null && left < 10 && M.me.fin == null);
+    if (left != null && M.me.fin == null && M.frame % 6 === 0) $l('lpRd').textContent = `Mål stenger om ${Math.ceil(left)} s`;
+  }
+  function banner(t){ const m = $l('lpMsg'); if (m.querySelector('.lp-fin')) return; m.innerHTML = `<div class="lp-ban">${esc(t)}</div>`; anim(m.firstChild, [{ transform: 'translateY(-20px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 }); M.timers.push(setTimeout(() => { if (m.querySelector('.lp-ban')) m.innerHTML = ''; }, 2600)); }
+
+  /* ----- pixel-art drawing -----
+     Art: "Sunny Land" by Luis Zuno (ansimuz), CC0. The world is drawn into a small canvas at the art's own
+     resolution (16 px per tile) and scaled up without smoothing. Text is drawn sharp on top. */
+  const T = LP.T, TAU = Math.PI * 2, PX = LP.PX;
+  const hsh = i => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const pb = document.createElement('canvas'), q = pb.getContext('2d');
+  let bw = 0, bh = 0, SC = 2, L0 = 0, T0 = 0;
+  const X = wx => Math.round((wx - L0) * PX), Y = wy => Math.round((wy - T0) * PX);
+  const ART = LPA.get(); pbReady = true; resizeBuf();
+  const tile = (c, r, dx, dy) => q.drawImage(ART.tiles, c * 16, r * 16, 16, 16, dx, dy, 16, 16);
+  const prop = (n, dx, dy, flip) => { const f = LP_PROP[n]; if (flip) { q.save(); q.translate(dx + f[2], dy); q.scale(-1, 1); q.drawImage(ART.props, f[0], f[1], f[2], f[3], 0, 0, f[2], f[3]); q.restore(); } else q.drawImage(ART.props, f[0], f[1], f[2], f[3], dx, dy, f[2], f[3]); };
+  const spr = (img, n, i, cx, by, flip, a) => { const fr = LP_SPR[n][i % LP_SPR[n].length], dx = Math.round(cx - fr[2] / 2), dy = Math.round(by - fr[3]);
+    if (a != null) q.globalAlpha = a; if (flip) { q.save(); q.translate(dx + fr[2], dy); q.scale(-1, 1); q.drawImage(img, fr[0], fr[1], fr[2], fr[3], 0, 0, fr[2], fr[3]); q.restore(); } else q.drawImage(img, fr[0], fr[1], fr[2], fr[3], dx, dy, fr[2], fr[3]); q.globalAlpha = 1; };
+  const box = (x, y, w, h, c) => { q.fillStyle = c; q.fillRect(x, y, w, h); };
+  function resizeBuf(){ SC = Math.max(1.6, Math.min(H / 215, W / 300)); bw = Math.ceil(W / SC); bh = Math.ceil(H / SC); pb.width = bw; pb.height = bh; q.imageSmoothingEnabled = false; }
+  // pixel particles
+  function drawParts(dt){
+    for (let i = M.parts.length - 1; i >= 0; i--) { const p = M.parts[i]; p.t += dt; if (p.t >= p.life) { M.parts.splice(i, 1); continue; }
+      p.vy += (p.grav || 0) * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.anim) { spr(ART.atlas, p.anim, Math.min(LP_SPR[p.anim].length - 1, Math.floor(p.t / p.life * LP_SPR[p.anim].length)), X(p.x), Y(p.y) + 20, false); continue; }
+      const k = p.t / p.life, z = Math.max(1, Math.round(p.sz * (1 - k * .6)));
+      q.globalAlpha = Math.min(1, (1 - k) * 1.6); box(X(p.x) - (z >> 1), Y(p.y) - (z >> 1), z, z, p.col); q.globalAlpha = 1; }
+  }
+  // sky, sea and jungle from the pack, tinted for sunset and night
+  function background(th, t){
+    const bk = ART.back[M.r] || ART.back[1], md = ART.mid[M.r] || ART.mid[1];
+    q.fillStyle = ART.skyTop[M.r] || '#47f3ff'; q.fillRect(0, 0, bw, bh);
+    const by = bh - 240 + Math.round(Math.max(-30, Math.min(40, -(M.cam.y + 200) * PX * .06)));
+    if (th.night) { for (let i = 0; i < 60; i++) { const sx = Math.floor(((hsh(i) * 900 - L0 * PX * .03) % bw + bw) % bw), sy = Math.floor(hsh(i + 9) * (by + 110)); q.globalAlpha = .35 + .65 * Math.abs(Math.sin(t * (1 + hsh(i + 3) * 2) + i)); box(sx, sy, 1, 1, '#fff'); } q.globalAlpha = 1; }
+    let ox = -Math.floor((L0 * PX * .08) % 384); for (let x = ox - 384; x < bw; x += 384) q.drawImage(bk, x, by);
+    const my = bh - 150 + Math.round(-(M.cam.y + 100) * PX * .2);
+    ox = -Math.floor((L0 * PX * .25) % 176); for (let x = ox - 176; x < bw; x += 176) q.drawImage(md, x, my);
+    q.fillStyle = ART.midBot[M.r] || '#325762'; if (my + 368 < bh) q.fillRect(0, my + 368, bw, bh - my - 368);
+    // a row of trees and bushes, closer and darker
+    const p3 = .5, base = bh - 40 + Math.round(-(M.cam.y + 60) * PX * .45), off = L0 * PX * p3;
+    for (let i = Math.floor(off / 70) - 2; i < Math.floor((off + bw) / 70) + 2; i++) { const x = Math.round(i * 70 - off + hsh(i) * 30);
+      if (hsh(i + 5) < .55) q.drawImage(ART.treeD[M.r] || ART.treeD[1], x - 52, base - 93 + Math.round(hsh(i + 8) * 18)); else q.drawImage(ART.bushD[M.r] || ART.bushD[1], x - 23, base - 22); }
+    q.fillStyle = ART.treeCol[M.r] || '#24423f'; q.fillRect(0, base + 6, bw, bh);
+  }
+  // ground: grass top and dirt, with the tiles locked to the world grid
+  function drawGround(b){
+    const x0 = X(b.x), x1 = X(b.x + b.w), y0 = Y(b.y), y1 = Math.min(bh, Y(b.y + b.h)); if (x1 <= 0 || x0 >= bw || y0 >= bh || y1 <= 0) return;
+    q.save(); q.beginPath(); q.rect(x0, y0, x1 - x0, y1 - y0); q.clip();
+    box(x0, y0, x1 - x0, y1 - y0, '#694055');
+    const c0 = Math.floor(b.x / T), c1 = Math.ceil((b.x + b.w) / T);
+    for (let r = 1; y0 + r * 16 < y1; r++) for (let c = c0; c <= c1; c++) { const hv = hsh(c * 7.1 + r * 13.3); if (hv < .13) tile(hv < .07 ? 3 : 1, 5, X(c * T), y0 + r * 16); }
+    for (let c = c0; c <= c1; c++) { if (b.k === 'c') { tile(3, 5, X(c * T), y0); } else tile(3, 1, X(c * T), y0); }
+    if (b.k === 'c') { box(x0, y0, x1 - x0, 5, '#3a2a2e'); box(x0, y0 + 5, x1 - x0, 1, '#1d1418'); const o = Math.floor(((M.me.t * b.cv * PX) % 12 + 12) % 12);
+      for (let x = x0 - 12 + o; x < x1 + 12; x += 12) { box(x + 3, y0 + 1, 1, 1, '#ffd23f'); box(x + 2, y0 + 2, 1, 1, '#ffd23f'); box(x + 3, y0 + 3, 1, 1, '#ffd23f'); } }
+    q.restore();
+    if (b.k !== 'c') { if (x0 > -16) { tile(1, 1, x0, y0); for (let r = 1; y0 + r * 16 < y1; r++) tile(1, 3, x0, y0 + r * 16); }
+      if (x1 < bw + 16) { tile(5, 1, x1 - 16, y0); for (let r = 1; y0 + r * 16 < y1; r++) tile(5, 3, x1 - 16, y0 + r * 16); } }
+    // decoration on wide stretches
+    if (b.k === 'g' && b.w >= 3 * T && b.h > 100) for (let c = c0 + 1; c < c1 - 1; c++) { const hv = hsh(c * 3.7 + b.y);
+      if (hv < .16) tile(hv < .08 ? 1 : 3, 7, X(c * T), y0 - 16); else if (hv < .2) prop('shrooms', X(c * T), y0 - 15); else if (hv < .23) prop('rock', X(c * T), y0 - 15); }
+  }
+  function drawWall(b){ const x0 = X(b.x), y0 = Math.max(Y(b.y), -16), y1 = Math.min(bh + 16, Y(b.y + b.h)); if (x0 > bw || x0 + 16 < 0 || y1 < 0 || y0 > bh) return;
+    const gy0 = Y(b.y); for (let y = gy0 + Math.max(0, Math.floor((y0 - gy0) / 16)) * 16; y < y1; y += 16) prop('block', x0, y); }
+  function drawPlat(b){ const x0 = X(b.x), y0 = Y(b.y), w = X(b.x + b.w) - x0;
+    if (b.h >= 30) { for (let y = 0; y < Math.round(b.h * PX); y += 16) for (let x = 0; x < w; x += 16) prop('crate', x0 + x, y0 + y); return; }
+    q.save(); q.beginPath(); q.rect(x0, y0 - 2, w, 20); q.clip(); for (let x = 0; x < w; x += 32) prop('platform-long', x0 + x, y0); q.restore();
+    if (w % 32) { const f = LP_PROP['platform-long']; q.drawImage(ART.props, f[0] + 32 - 4, f[1], 4, 16, x0 + w - 4, y0, 4, 16); } }
+  function drawDoor(b){ const st = M.me.doors[b.g + ':' + b.i], c = LP_DOOR[b.i].c, x0 = X(b.x), y0 = Y(b.y), h = Math.round(b.h * PX);
+    box(x0 - 4, y0 - 2, 24, h + 2, c); box(x0 - 3, y0 - 1, 22, h, '#1d1426');
+    if (st === 'open') { box(x0 - 1, y0 + 1, 18, h - 1, '#0b0714'); q.globalAlpha = .3 + .2 * Math.sin(performance.now() / 120); box(x0 - 1, y0 + 1, 18, h - 1, '#7dff6a'); q.globalAlpha = 1; return; }
+    prop('door', x0 - 3, y0 + h - 33);
+    if (st === 'no') { q.globalAlpha = .55; box(x0 - 3, y0 + h - 33, 22, 33, '#3a0010'); q.globalAlpha = 1; for (let k = 0; k < 9; k++) { box(x0 + 3 + k, y0 + 8 + k, 2, 2, '#ff4d5e'); box(x0 + 11 - k, y0 + 8 + k, 2, 2, '#ff4d5e'); } } }
+  function drawFall(b){ const tr = M.me.fall[b.id]; let ox = 0, oy = 0, al = 1;
+    if (tr != null) { const a = M.me.t - tr; if (a < b.sh) ox = Math.round(Math.sin(a * 70)); else if (a < b.sh + 2.6) { const u = a - b.sh; oy = 1250 * u * u; al = Math.max(0, 1 - u / .7); } else if (a < b.sh + 2.9) al = (a - b.sh - 2.6) / .3; }
+    if (al <= 0) return; q.globalAlpha = al; prop('block', X(b.x) + ox, Y(b.y + oy)); q.globalAlpha = 1; }
+  // springy mushroom, drawn by hand in the same palette
+  const MUSH = ['....rrrrrrrrrrrrrrr.....', '..rrrwwrrrrrrrrwwrrrr...', '.rrrwwwwrrrrrrwwwwrrrrr.', 'rrrrrwwrrrrwwrrrwwrrrrrr', 'rRRRRRRRRRwwwwRRRRRRRRRr', '.RRRRRRRRRRRRRRRRRRRRRR.', '..kkkkkkkkkkkkkkkkkkkk..', '.......cccccccccc.......', '.......cCCCCCCCCc.......', '.......cCCCCCCCCc.......', '......kcCCCCCCCCck......', '.....kkkkkkkkkkkkkk.....'];
+  const MCOL = { r: '#e8384f', R: '#a3213a', w: '#ffe9e9', k: '#2c1a2a', c: '#e9c79c', C: '#c89a6b' };
+  function pix(rows, cols, x, y, squash){ const sy = squash ? 1 : 0; for (let j = 0; j < rows.length; j++) { const row = rows[j]; for (let i = 0; i < row.length; i++) { const ch = row[i]; if (ch === '.') continue; q.fillStyle = cols[ch]; q.fillRect(x + i, y + j + (squash && j < 6 ? 2 : 0), 1, 1); } } }
+  function drawSolid(b){
+    if (b.k === 'g' || b.k === 'c') return drawGround(b);
+    if (b.k === 'w') return drawWall(b);
+    if (b.k === 'd') return drawDoor(b);
+    if (b.k === 'f') return drawFall(b);
+    if (b.k === 'b') { const sq = b.squish || 0; b.squish = sq * .9; pix(MUSH, MCOL, X(b.x + b.w / 2) - 12, Y(b.y + 14) - 12, sq > .2); return; }
+    drawPlat(b);
+  }
+  function drawMover(m){
+    if (m.k === 'cr') { const cx = X(m.x + m.w / 2), gyy = Y(m.y0 + m.drop + m.h), sh = m.shake ? Math.round(Math.sin(performance.now() / 18)) : 0;
+      const sw = Math.round(8 + 10 * m.f); q.globalAlpha = .35; box(cx - sw, gyy - 2, sw * 2, 2, '#1b1030'); q.globalAlpha = 1;
+      for (let y = Y(m.y) - 2; y > -4; y -= 4) box(cx - 1, y, 2, 2, '#4a3d5c');
+      prop('face-block', X(m.x) + sh, Y(m.y)); return; }
+    // wooden lift with its rail
+    q.globalAlpha = .5; const ax = X(m.x0 + m.w / 2), ay = Y(m.y0) + 4, bx2 = X(m.x0 + m.dx + m.w / 2), by2 = Y(m.y0 + m.dy) + 4, n = Math.max(1, Math.round(Math.hypot(bx2 - ax, by2 - ay) / 6));
+    for (let i = 0; i <= n; i++) box(Math.round(ax + (bx2 - ax) * i / n), Math.round(ay + (by2 - ay) * i / n), 2, 2, '#fff'); q.globalAlpha = 1;
+    drawPlat({ x: m.x, y: m.y, w: m.w, h: m.h });
+  }
+  function drawHaz(h, t){
+    if (h.k === 'sw') { const cx = X(h.cx), cy = Y(h.cy); for (let y = cy - 4; y > -4; y -= 4) box(cx - 1, y, 2, 2, '#4a3d5c');
+      const fl = Math.floor(t * 12) % 2, n2 = Math.max(2, Math.round(h.L / 30));
+      for (let a = 0; a < h.n; a++) { const ang = h.w * t + h.ph + a * TAU / h.n;
+        for (let i = 1; i <= n2; i++) { const r = h.L * i / n2 * PX, fx = Math.round(cx + Math.cos(ang) * r), fy = Math.round(cy + Math.sin(ang) * r);
+          if (fl) { q.save(); q.translate(fx + 8, fy - 8); q.scale(-1, 1); tile(17, 20, 0, 0); q.restore(); } else tile(17, 20, fx - 8, fy - 8); } }
+      prop('block', cx - 8, cy - 8); return; }
+    if (h.k === 'hm') { const ang = h.amp * Math.sin(TAU * (t / h.per + h.ph)), bx = h.px + Math.sin(ang) * h.L, by = h.py + Math.cos(ang) * h.L;
+      const ax = X(h.px), ay = Y(h.py), ex = X(bx), ey = Y(by), n = Math.round(Math.hypot(ex - ax, ey - ay) / 4);
+      for (let i = 0; i <= n; i++) box(Math.round(ax + (ex - ax) * i / n) - 1, Math.round(ay + (ey - ay) * i / n) - 1, 2, 2, i % 2 ? '#8a7f9e' : '#4a3d5c');
+      prop('small-platform', ax - 8, ay - 10); prop('big-crate', ex - 16, ey - 16); return; }
+    if (h.k === 'lz') { const u = ((t / h.per + h.ph) % 1 + 1) % 1, on = u < h.on, warn = !on && u > 1 - .14, x = X(h.x), y0 = Y(h.y0), y1 = Y(h.y1);
+      if (on) { const c = ['#ff3b6b', '#3bd6ff', '#7dff6a'][Math.floor(h.x / 120) % 3]; q.globalAlpha = .35; box(x - 3, y0, 6, y1 - y0, c); q.globalAlpha = 1; box(x - 1, y0, 2, y1 - y0, c); box(x, y0, 1, y1 - y0, '#fff');
+        if (Math.floor(t * 20) % 2) { box(x - 3, y1 - 2, 7, 2, '#fff'); } }
+      else if (warn && Math.floor(t * 16) % 2) for (let y = y0; y < y1; y += 4) box(x, y, 1, 2, '#ffd23f');
+      prop('block', x - 8, y0 - 16); box(x - 2, y0 - 4, 4, 3, on ? '#ff3b6b' : warn ? '#ffd23f' : '#3a2a3e'); return; }
+    if (h.k === 'sp') { const x0 = X(h.x), w = Math.round(h.w * PX), y = Y(h.y + h.h); for (let x = 0; x < w; x += 15) prop('spikes', x0 + Math.min(x, w - 15), y - 10); return; }
+    if (h.k === 'bs') { const x0 = X(h.x), w = Math.round(h.w * PX), y = Y(h.y), o = Math.floor(t * 30) % 8; box(x0, y + 1, w, 2, '#2e8b57');
+      for (let x = o; x < w; x += 8) { box(x0 + x, y - 1, 1, 1, '#9cff7a'); box(x0 + x + 1, y, 1, 1, '#9cff7a'); box(x0 + x, y + 1, 1, 1, '#9cff7a'); } return; }
+    if (h.k === 'op') { const kk = M.me.kills && M.me.kills[h.id]; if (kk != null && M.me.t - kk < 5) return; lpOp(h, t); spr(ART.atlas, 'opossum', Math.floor(t * 10), X(h.x), Y(h.y) + 1, h.dir > 0); }
+  }
+  function drawFox(s, img, a, t){ const cx = X(s.x + LP.PW / 2), by = Y(s.y + LP.PH) + 1, flip = (s.face || 1) < 0;
+    let n = 'player-idle', i = Math.floor(t * 8);
+    if (s.stun > 0) { n = 'player-hurt'; i = Math.floor(t * 10); }
+    else if (s.dive || s.slide > 0) { n = 'player-crouch'; i = 1; }
+    else if (!s.on && s.air > .05) { n = 'player-jump'; i = s.vy < 0 ? 0 : 1; }
+    else if (Math.abs(s.vx) > 30) { n = 'player-run'; i = Math.floor((s.dist || t * 3) * .065); }
+    spr(img, n, i, cx, by, flip, a); }
+  // names, door signs and titles are drawn sharp on the big canvas
+  const labels = [];
+  const lab = (wx, wy, txt, o2) => labels.push({ x: X(wx) * SC, y: Y(wy) * SC, txt, ...o2 });
+  function drawLabels(){ g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const l of labels) { g.font = `${l.w || 600} ${l.fs || 13}px Pixelify, Bricolage, system-ui, sans-serif`;
+      if (l.sign) { let t2 = l.txt; while (g.measureText(t2).width > l.max && t2.length > 4) t2 = t2.slice(0, -2) + '…'; const w = Math.max(l.max * .55, g.measureText(t2).width + 22), x = l.x - w;
+        g.fillStyle = 'rgba(29,20,38,.88)'; g.fillRect(x, l.y - 13, w, 26); g.fillStyle = l.col; g.fillRect(x, l.y - 13, 6, 26); g.fillRect(x, l.y + 11, w, 2);
+        g.fillStyle = l.no ? '#ff8a8a' : '#fff'; g.textAlign = 'left'; g.fillText(t2, x + 13, l.y + 1); if (l.no) { g.fillStyle = '#ff5a5a'; g.fillRect(x + 12, l.y, g.measureText(t2).width + 2, 2); } g.textAlign = 'center'; continue; }
+      if (l.big) { g.lineWidth = 6; g.strokeStyle = '#1d1426'; g.lineJoin = 'round'; g.strokeText(l.txt, l.x, l.y); g.fillStyle = l.col || '#fff'; g.fillText(l.txt, l.x, l.y); continue; }
+      const w = g.measureText(l.txt).width + 12; g.globalAlpha = l.a == null ? 1 : l.a; g.fillStyle = 'rgba(29,20,38,.8)'; g.fillRect(l.x - w / 2, l.y - 9, w, 18); g.fillStyle = l.col || '#fff'; g.fillText(l.txt, l.x, l.y + 1); g.globalAlpha = 1;
+      if (l.me) { g.fillStyle = '#fff'; g.beginPath(); g.moveTo(l.x - 6, l.y + 12); g.lineTo(l.x + 6, l.y + 12); g.lineTo(l.x, l.y + 19); g.fill(); } }
+    labels.length = 0; }
+  function render(dt, now){
+    const C = M.C, th = LP_THEMES[M.r || 1], tw = M.me.t, rt = now / 1000;
+    if (pb.width !== Math.ceil(W / SC) || !bw) resizeBuf();
+    // follow me, or the leader still running once I am through
+    let fx0 = M.me, label = null;
+    if (M.me.fin != null && M.phase === 'run' && M.me.t - M.me.fin > 2.5) { let best = null, bx = -1e9;
+      for (const b of M.bots) if (b.fin == null && b.x > bx) { bx = b.x; best = b; }
+      for (const id in M.ghosts) if (!(M.fins[id] && M.fins[id].t != null)) { const gq = ghostAt(id, tw - .1); if (gq && gq.x > bx) { bx = gq.x; best = { x: gq.x, y: gq.y, face: 1, id }; } }
+      if (best) { fx0 = best; label = byId[best.id] ? byId[best.id].name : null; } }
+    const vw = bw / PX, vh = bh / PX;
+    if (fx0 !== M.camFx) { M.camFx = fx0; M.gyT = fx0.y; }
+    if (fx0.on || fx0.dead > 0 || fx0.y > M.gyT + 30) M.gyT = fx0.on || fx0.y > M.gyT + 30 ? fx0.y : M.gyT; if (fx0.y < M.gyT - 130) M.gyT = fx0.y + 130; if (fx0 !== M.me && !fx0.on) M.gyT += (fx0.y - M.gyT) * Math.min(1, dt * 2);
+    const tx = fx0.x + LP.PW / 2 + (fx0.face || 1) * Math.min(150, vw * .16), ty = M.gyT - vh * .04;
+    if (M.cam.init) { M.cam.x = tx; M.cam.y = ty; M.cam.init = false; }
+    if (!(fx0 === M.me && M.me.dead > 0)) { M.cam.x += (tx - M.cam.x) * Math.min(1, dt * 5); M.cam.y += (ty - M.cam.y) * Math.min(1, dt * 3.5); }
+    M.cam.y = Math.min(M.cam.y, 330 - vh / 2);
+    let shx = 0, shy = 0; if (M.shake > 0) { M.shake -= dt; shx = Math.round((Math.random() - .5) * 10 * M.shake); shy = Math.round((Math.random() - .5) * 10 * M.shake); }
+    L0 = Math.round((M.cam.x - vw / 2) * PX) / PX + shx; T0 = Math.round((M.cam.y - vh / 2) * PX) / PX + shy;
+    const vl = L0 - 120, vr = L0 + vw + 120; M.view = { l: vl, r: vr, t: T0 - 60, b: T0 + vh + 60 };
+    q.imageSmoothingEnabled = false;
+    background(th, rt);
+    for (const m of C.mv) lpMv(m, tw);
+    // props behind the track
+    if (C.start.x > vl - 300) { prop('tree', X(C.start.x - 2 * T) - 52, Y(C.start.y) - 92); prop('sign', X(C.start.x + 1.5 * T), Y(C.start.y) - 20); }
+    if (C.fin > vl - 400 && C.fin < vr + 400) { prop('house', X(C.fin + 3 * T), Y(C.finY) - 108);
+      const fx = X(C.fin), fy = Y(C.finY); box(fx - 1, fy - 56, 3, 56, '#3a2a3e'); for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) box(fx + 2 + i * 3, fy - 56 + j * 3, 3, 3, (i + j) % 2 ? '#1d1426' : '#fff');
+      lab(C.fin + 18, C.finY - 160, 'MÅL', { big: true, fs: 26, w: 700, col: '#ffd23f' }); }
+    for (const h of C.hz) { const hx = h.cx != null ? h.cx : h.px != null ? h.px : h.x != null ? h.x : h.x0; if (hx > vl - 320 && hx < vr + 320 && h.k !== 'sp' && h.k !== 'bs' && h.k !== 'op') drawHaz(h, tw); }
+    for (let i = 1; i < C.cps.length; i++) { const c = C.cps[i]; if (c.x < vl || c.x > vr) continue; const on = M.me.cp >= i, x = X(c.x), y = Y(c.y), wv = Math.floor(rt * 4 + i) % 2;
+      box(x, y - 30, 2, 30, '#3a2a3e'); box(x + 2, y - 30 + wv, 10, 6, on ? '#7dff6a' : '#b9b3d6'); box(x + 2, y - 24 + wv, 6, 2, on ? '#3fbf4f' : '#8f88ad'); }
+    // gates: signs and title
+    for (const gt of C.gates) { if (gt.x < vl - 400 || gt.x > vr + 300) continue; const sel = M.q === gt || M.me.gate >= gt.i;
+      gt.ys.forEach((y, i) => { const st = M.me.doors[gt.i + ':' + i]; lab(gt.x - 6, y + 20, sel || st ? gt.q.opts[i] : '♪ ♪ ♪', { sign: true, col: LP_DOOR[i].c, max: 3.6 * T * PX * SC, no: st === 'no', fs: 14, w: 700 }); });
+      lab(gt.x + T / 2, gt.ys[2] - 1.3 * T, 'LÅTPORT ' + (gt.i + 1), { big: true, fs: 20, w: 700, col: '#fff' }); }
+    // track
+    const near = C.near(vl, vr, []);
+    for (const b of near) if (b.x + b.w > vl && b.x < vr && b.y < M.view.b && b.y + Math.min(b.h, 2000) > M.view.t) drawSolid(b);
+    for (const m of C.mv) if (m.x + m.w > vl && m.x < vr) drawMover(m);
+    for (const h of C.hz) if ((h.k === 'sp' || h.k === 'bs' || h.k === 'op') && (h.x != null ? h.x : h.x0) + (h.w || h.span || 0) + 80 > vl && (h.x != null ? h.x : h.x0) - 80 < vr) drawHaz(h, tw);
+    const gf = Math.floor(rt * 9); for (const nt of C.notes) if (nt.x > vl && nt.x < vr && !M.me.got.has(nt.id)) spr(ART.atlas, 'gem', gf + nt.id, X(nt.x), Y(nt.y) + 6 + Math.round(Math.sin(rt * 3 + nt.id) * 1.5));
+    // racers
+    for (const id in M.ghosts) { const gq = ghostAt(id, tw - .1), p = byId[id]; if (!gq || !p || gq.x < vl || gq.x > vr || (gq.f & 2)) continue;
+      const fake = { x: gq.x, y: gq.y, face: gq.f & 4 ? -1 : 1, dive: gq.f & 1, stun: gq.f & 16 ? 1 : 0, on: gq.f & 8, air: gq.f & 8 ? 0 : 1, vy: gq.vy || 0, vx: gq.vx == null ? 200 : gq.vx, dist: gq.x };
+      drawFox(fake, ART.fox(p.col), .62, rt + id.length); lab(gq.x + LP.PW / 2, gq.y - 32, p.name, { a: .8, crown: M.lead === id }); }
+    for (const b of M.bots) { if (b.dead > 0 || b.x < vl || b.x > vr) continue; const p = byId[b.id]; b.dist = (b.dist || 0) + Math.abs(b.vx) * dt;
+      drawFox(b, ART.fox(p.col), .85, rt + b.skill * 3); lab(b.x + LP.PW / 2, b.y - 32, (M.lead === b.id ? '♛ ' : '') + p.name, { a: .85 }); }
+    const me = M.me; me.dist = (me.dist || 0) + Math.abs(me.vx) * dt;
+    if (me.dead <= 0) { drawFox(me, ART.fox(o.me.col), 1, rt); lab(me.x + LP.PW / 2, me.y - 32, (M.lead === o.me.id ? '♛ ' : '') + 'Du', { me: true, col: '#ffd23f' }); }
+    if (me.boost > 0 && M.frame % 2 === 0) part({ x: me.x + LP.PW / 2 - me.face * 12, y: me.y + 30 + R(-8, 8), vx: -me.face * 80, life: .3, col: '#9cff7a', sz: 2 });
+    drawParts(dt);
+    if (th.night) { q.globalCompositeOperation = 'multiply'; q.fillStyle = '#8b86c9'; q.fillRect(0, 0, bw, bh); q.globalCompositeOperation = 'source-over';
+      for (let i = 0; i < 14; i++) { const fx2 = Math.floor(((hsh(i + 70) * 1600 - L0 * PX * .7 + Math.sin(rt * .7 + i) * 20) % bw + bw) % bw), fy2 = Math.floor(bh * (.3 + hsh(i + 80) * .6) + Math.sin(rt * 1.3 + i) * 8); q.globalAlpha = .5 + .5 * Math.sin(rt * 3 + i); box(fx2, fy2, 1, 1, '#eaff8a'); } q.globalAlpha = 1; }
+    else if (M.r === 2) { q.globalCompositeOperation = 'multiply'; q.fillStyle = '#ffd9c2'; q.fillRect(0, 0, bw, bh); q.globalCompositeOperation = 'source-over'; }
+    // to the screen
+    g.setTransform(DPR, 0, 0, DPR, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(pb, 0, 0, bw, bh, 0, 0, bw * SC, bh * SC);
+    drawLabels();
+    if (label && M.phase === 'run') { g.font = '600 15px Pixelify, Bricolage, system-ui, sans-serif'; g.textAlign = 'center'; const t2 = 'Ser på ' + label, w2 = g.measureText(t2).width + 24; g.fillStyle = 'rgba(29,20,38,.8)'; g.fillRect(W / 2 - w2 / 2, H - 150, w2, 28); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(t2, W / 2, H - 135); }
+  }
+  M.lead = null;
+  function stop(){ if (M.dead) return; M.dead = true; cancelAnimationFrame(M.raf); clearTimers(); stopSong(); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', blur); removeEventListener('resize', size);
+    ov.remove(); if (!document.querySelector('.fb, .fbm, .lp')) document.documentElement.classList.remove('fb-on'); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); try { M.ac && M.ac.close(); } catch(e) {} }
+  M.raf = requestAnimationFrame(loop);
+  const api = { M, stop, startRound, ingest, endRound, get phase(){ return M.phase; }, get round(){ return M.r; },
+    setLead(){ let b = null, bv = 0; for (const id in M.total) if (M.total[id] > bv) { bv = M.total[id]; b = id; } M.lead = b; } };
+  const sr = startRound; api.startRound = r => { api.setLead(); sr(r); };
+  return api;
+}
+
+function loypaSolo(){
+  const me = { id: 'me', name: validName(FB.name) ? FB.name : 'Deg', col: LP_COLS[0] };
+  const names = shuffle(LP_BOTS.slice()), bots = [.62, .7, .76, .82, .9].map((sk, i) => ({ id: 'bot' + i, name: names[i], col: LP_COLS[i + 1], bot: true, skill: sk }));
+  const H = { stop(){ H.dead = true; if (H.match) H.match.stop(); }, match: null, dead: false };
+  LPA.load().then(() => { if (H.dead) return; H.match = loypaMatch({ mode: 'solo', seed: Math.floor(Math.random() * 1e9), me, players: [me, ...bots] }); H.match.startRound(1); })
+    .catch(() => { if (!H.dead) { G.over = true; gxStop(); goHub(); } });
+  return H;
+}
+function loypaOnline(box, joinCode){
+  const O = { dead: false, unsub: null, ref: null, room: null, game: null, code: null };
+  const uid = () => myUid();
+  const bar = () => gxBar('Låtløypa sammen');
+  function lobby(err){
+    if (!FB.ready) { box.innerHTML = `${bar()}<div class="co"><p class="co-err">Fikk ikke kontakt med serveren. Sjekk nettet og prøv igjen.</p></div>`; box.querySelector('.gxhelp').onclick = gxHelp; return; }
+    if (!validName(FB.name)) { askName(() => lobby()); return; }
+    box.innerHTML = `${bar()}<div class="co"><h2>Spill med venner</h2><p>Opptil åtte spillere løper den samme løypa, hver på sin skjerm. Tre runder. Plassering og riktige dører gir poeng.</p>
+      <p class="co-me">Du spiller som <b>${esc(FB.name)}</b>.</p>
+      <div class="co-acts"><button class="co-new" id="coNew">Lag nytt løp</button><form class="co-join" id="coJoin"><input id="coCode" maxlength="5" placeholder="KODE" autocomplete="off" value="${esc(joinCode || '')}"><button>Bli med</button></form></div>
+      <p class="co-err" id="coErr">${err || ''}</p></div>`;
+    box.querySelector('.gxhelp').onclick = gxHelp;
+    $('coNew').onclick = create; $('coJoin').onsubmit = e => { e.preventDefault(); join($('coCode').value); };
+    if (joinCode) { const c = joinCode; joinCode = null; join(c); }
+  }
+  async function ensureUser(){ if (FB.user) return true; if (setPlayerName.sync) { try { await setPlayerName.sync; } catch(e) {} } if (FB.user) return true;
+    try { const { auth, au } = FB.api; const r = await auth.signInAnonymously(au); FB.user = r.user; return true; } catch(e) { return false; } }
+  async function create(){
+    const { fs, db } = FB.api; $('coNew').disabled = true;
+    if (!await ensureUser()) { $('coErr').textContent = 'Fikk ikke startet. Sjekk nettet og prøv igjen.'; $('coNew').disabled = false; return; }
+    try { for (let i = 0; i < 5; i++) {
+      const code = Array.from({ length: 5 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join(''), ref = fs.doc(db, 'battles', code);
+      if ((await fs.getDoc(ref)).exists()) continue;
+      await fs.setDoc(ref, { code, host: uid(), players: [uid()], max: 8, mode: 'loypa', open: false, state: 'waiting', names: { [uid()]: FB.name }, seed: Math.floor(Math.random() * 1e9), round: 0, go: {}, g: {}, f: {}, res: {}, left: {}, created: fs.serverTimestamp() });
+      return listen(ref, code); } } catch(e) { console.warn(e); }
+    $('coNew').disabled = false; $('coErr').textContent = 'Fikk ikke laget et løp. Prøv igjen.';
+  }
+  async function join(code){
+    code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length !== 5) { $('coErr').textContent = 'Koden har fem tegn.'; return; }
+    if (!await ensureUser()) { $('coErr').textContent = 'Fikk ikke startet. Sjekk nettet og prøv igjen.'; return; }
+    const { fs, db } = FB.api, ref = fs.doc(db, 'battles', code);
+    try {
+      const m = await fs.runTransaction(db, async tx => { const d = await tx.get(ref); if (!d.exists()) return 'Fant ingen løp med den koden.'; const r = d.data();
+        if (r.mode !== 'loypa') return 'Den koden er ikke et løp i Låtløypa.'; if (r.players.includes(uid())) return '';
+        if (r.state !== 'waiting') return 'Løpet har allerede startet.'; if (r.players.length >= 8) return 'Løpet er fullt.';
+        tx.update(ref, { players: [...r.players, uid()], ['names.' + uid()]: FB.name }); return ''; });
+      if (m) { $('coErr').textContent = m; return; }
+      listen(ref, code);
+    } catch(e) { console.warn(e); $('coErr').textContent = 'Fikk ikke blitt med. Sjekk koden og prøv igjen.'; }
+  }
+  function listen(ref, code){
+    if (O.unsub && O.code === code) return; if (O.unsub) O.unsub();
+    O.ref = ref; O.code = code; const { fs } = FB.api;
+    O.unsub = fs.onSnapshot(ref, d => { if (O.dead) return; if (!d.exists()) { stopAll('Løpet finnes ikke lenger.'); return; } O.room = d.data(); onRoom(O.room); });
+  }
+  const isLeft = id => !!(O.room && O.room.left && O.room.left[id]);
+  const active = () => (O.room ? O.room.players : []).filter(id => !isLeft(id));
+  const leader = () => active()[0] === uid();
+  const up = u => FB.api.fs.updateDoc(O.ref, u).catch(e => console.warn(e));
+  function onRoom(r){
+    if (!r.players.includes(uid())) { stopAll('Du er ikke med i løpet lenger.'); return; }
+    if (r.state === 'waiting') { if (O.game) { O.game.stop(); O.game = null; G.over = false; } paintWait(); return; }
+    if (r.state === 'playing') {
+      if (!O.game && !LPA.ready) { if (!O.loading) { O.loading = true; LPA.load().then(() => { O.loading = false; if (O.room && !O.dead) onRoom(O.room); }); } return; }
+      if (!O.game) {
+        const players = r.players.map((id, i) => ({ id, name: (r.names && r.names[id]) || 'Spiller', col: LP_COLS[i % LP_COLS.length] }));
+        const me = players.find(p => p.id === uid());
+        box.innerHTML = `${bar()}<div class="co"><p class="co-wait">Løpet pågår.</p></div>`;
+        O.game = loypaMatch({ mode: 'online', seed: r.seed, me, players, onQuit: leave, net: {
+          ghost: (rd, s) => up({ ['g.' + uid()]: { r: rd, s } }),
+          finish: (rd, x) => up({ ['f.' + uid() + '.r' + rd]: x }),
+          result: (rd, st) => { if (!(O.room.res && O.room.res['r' + rd])) up({ ['res.r' + rd]: st }); },
+          go: rd => { if (leader() && !(O.room.go && O.room.go['r' + rd])) up({ round: rd, ['go.r' + rd]: true }); },
+          again: () => up({ state: 'waiting', round: 0, go: {}, g: {}, f: {}, res: {}, seed: Math.floor(Math.random() * 1e9), players: active(), left: {} }),
+          left: isLeft, leader }
+        });
+      }
+      for (let k = 1; k <= 3; k++) if (r.go && r.go['r' + k] && O.game.round < k) O.game.startRound(k);
+      O.game.ingest(r);
+      // keep the race moving if the leader dropped out during the results
+      if (O.game.phase === 'res' && leader() && O.game.round < 3) { clearTimeout(O.nudge); O.nudge = setTimeout(() => { if (O.game && O.game.phase === 'res' && O.room && !(O.room.go && O.room.go['r' + (O.game.round + 1)])) up({ round: O.game.round + 1, ['go.r' + (O.game.round + 1)]: true }); }, 12000); }
+    }
+    if (r.state === 'left') stopAll('Verten avsluttet løpet.');
+  }
+  function paintWait(){
+    const r = O.room; if (!r || O.game) return; const host = leader(), n = active().length;
+    const link = location.origin + location.pathname + '#loypa=' + r.code;
+    box.innerHTML = `${bar()}<div class="co"><p class="co-lbl">Koden til løpet</p><div class="co-code">${r.code}</div>
+      <div class="co-share"><button id="coCopy">Kopier lenke</button>${navigator.share ? '<button id="coShare">Del</button>' : ''}</div>
+      <ul class="lp-lob">${active().map((id, i) => `<li><span class="lp-bean" style="--c:${LP_COLS[r.players.indexOf(id) % LP_COLS.length]}"></span>${esc((r.names && r.names[id]) || 'Spiller')}${id === uid() ? ' <small>(deg)</small>' : ''}${i === 0 ? ' <small>vert</small>' : ''}</li>`).join('')}
+        ${Array.from({ length: Math.max(0, Math.min(2, 8 - n)) }, () => '<li class="empty">Venter på spiller …</li>').join('')}</ul>
+      <p class="co-note">${n < 2 ? 'Del koden. Dere må være minst to.' : n + ' av 8 spillere er med.'}</p>
+      ${host ? `<div class="co-host"><button class="co-go" id="coGo" ${n >= 2 ? '' : 'disabled'}>${n >= 2 ? 'Start løpet' : 'Venter på spillere'}</button></div>` : '<p class="co-wait">Venter på at verten starter …</p>'}
+      <button class="co-leave" id="coLeave">Forlat</button></div>`;
+    box.querySelector('.gxhelp').onclick = gxHelp;
+    $('coCopy').onclick = async () => { try { await navigator.clipboard.writeText(link); $('coCopy').textContent = 'Kopiert!'; } catch(e) { prompt('Kopier lenken:', link); } };
+    if ($('coShare')) $('coShare').onclick = () => navigator.share({ title: 'Låtløypa', text: 'Bli med på Låtløypa i Tidslåt Arkade. Kode ' + r.code, url: link }).catch(() => {});
+    if (host && $('coGo')) $('coGo').onclick = () => { $('coGo').disabled = true; up({ state: 'playing', players: active(), left: {}, round: 1, go: { r1: true }, g: {}, f: {}, res: {} }); };
+    $('coLeave').onclick = leave;
+  }
+  function stopAll(m){ if (O.unsub) O.unsub(); O.unsub = null; if (O.game) O.game.stop(); O.game = null; O.room = null; O.code = null; lobby(m); }
+  async function leave(){
+    if (O.left) return; O.left = true;
+    const r = O.room;
+    try { if (r) { if (r.state === 'waiting') { const rest = r.players.filter(id => id !== uid()); await FB.api.fs.updateDoc(O.ref, rest.length ? { players: rest, host: rest[0] } : { players: rest, state: 'left' }); }
+      else await FB.api.fs.updateDoc(O.ref, { ['left.' + uid()]: true }); } } catch(e) {}
+    if (O.unsub) O.unsub(); O.unsub = null; if (O.game) { O.game.stop(); O.game = null; }
+    stopSong(); G.over = true; gxStop(); goHub();
+  }
+  lobby();
+  return { stop(){ O.dead = true; clearTimeout(O.nudge); if (O.unsub) O.unsub(); if (O.game) O.game.stop(); }, leave, get game(){ return O.game; } };
+}
+function loypaFromHash(){
+  const m = location.hash.match(/loypa=([A-Z0-9]{5})/i); if (!m) return;
+  const code = m[1].toUpperCase(); history.replaceState(null, '', location.pathname + location.search);
+  const go = () => { startGame('loypa'); if (G) G.pendingLoypa = code; };
+  if (FB.ready && FB.authKnown) go(); else { const iv = setInterval(() => { if (FB.ready && FB.authKnown) { clearInterval(iv); go(); } }, 200); }
+}
+
 /* ===================== Låtsjakk ===================== */
 const CH = (() => {
   const START = 'rnbqkbnrpppppppp' + '.'.repeat(32) + 'PPPPPPPPRNBQKBNR';
@@ -5104,7 +6164,7 @@ function duelLobby(msg){
       <button class="mcard" id="dTeam" style="--c:#2e6be0;--ink:#fff"><span class="mi">${ICONS.heart}</span><b>Lag mot lag</b><span>Gul mot rosa. Poengene på laget legges sammen.</span></button>
     </div>
     <h3 class="moreh">Flere spillmoduser for grupper</h3>
-    <div class="modes3 more">${['buzz', 'lives', 'lyn'].map(k => `<button class="mcard" data-v="${k}" style="--c:${VARIANTS[k].c};--ink:#fff"><span class="mi">${ICONS[VARIANTS[k].icon]}</span><b>${VARIANTS[k].name}</b><span>${VARIANTS[k].desc}</span></button>`).join('')}</div>
+    <div class="modes3 more">${['buzz', 'lives', 'lyn'].map(k => `<button class="mcard" data-v="${k}" style="--c:${VARIANTS[k].c};--ink:#fff"><span class="mi">${ICONS[VARIANTS[k].icon]}</span><b>${VARIANTS[k].name}</b><span>${VARIANTS[k].desc}</span></button>`).join('')}<button class="mcard" id="dLoypa" style="--c:#2fa35a;--ink:#fff"><span class="mi">${ICONS.wing}</span><b>Låtløypa</b><span>2D-hinderløp for 2–8 spillere. Løp inn døra med riktig svar.</span></button></div>
     <div class="dbox"><b>Har du fått en kode?</b>
       <form class="codef" id="dJoinF" autocomplete="off"><input id="dCode" maxlength="5" placeholder="KODE" autocapitalize="characters" spellcheck="false"><button>Bli med</button></form></div>
     <div class="err2" id="dErr">${msg ? esc(msg) : ''}</div>
@@ -5113,7 +6173,10 @@ function duelLobby(msg){
   $('dFfa').onclick = () => createRoom({ mode: 'ffa', max: MAXP, open: false });
   $('dTeam').onclick = () => createRoom({ mode: 'team', max: MAXP, open: false });
   b.querySelectorAll('.mcard[data-v]').forEach(x => x.onclick = () => { FX.twirl(x, VARIANTS[x.dataset.v].c); createRoom({ mode: 'ffa', max: MAXP, open: false, variant: x.dataset.v }); });
-  $('dJoinF').onsubmit = e => { e.preventDefault(); const c = $('dCode').value.trim().toUpperCase(); if (c.length !== 5) { shake($('dCode')); return; } joinRoom(c); };
+  $('dJoinF').onsubmit = async e => { e.preventDefault(); const c = $('dCode').value.trim().toUpperCase(); if (c.length !== 5) { shake($('dCode')); return; }
+    try { const d = await FB.api.fs.getDoc(FB.api.fs.doc(FB.api.db, 'battles', c)); if (d.exists() && d.data().mode === 'loypa') { startGame('loypa'); if (G) G.pendingLoypa = c; return; } } catch(err) {}
+    joinRoom(c); };
+  if ($('dLoypa')) $('dLoypa').onclick = () => startGame('loypa');
   $('dBack').onclick = goHub;
   stagger(b);
   b.querySelectorAll('.mcard').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(30px) rotate(3deg) scale(.92)'},{opacity:1, transform:'none'}], {duration:560, delay:150 + i * 90, easing:'cubic-bezier(.2,1.3,.35,1)', fill:'backwards'}));
@@ -5153,6 +6216,7 @@ async function joinRoom(code, quiet){
       if (!s.exists()) throw new Error('Fant ikke noe rom med koden ' + code + '.');
       const r = s.data(), players = r.players || [];
       if (players.includes(uid)) return;
+      if (r.mode === 'fotball' || r.mode === 'chess' || r.mode === 'loypa') throw new Error('Den koden hører til et annet spill.');
       if (r.state !== 'waiting') throw new Error('Det spillet har allerede startet.');
       if (players.length >= (r.max || 2)) throw new Error('Rommet er fullt.');
       const a = players.filter(u => (r.teams || {})[u] === 'A').length, bb = players.length - a;
@@ -5526,7 +6590,7 @@ async function boot(){
     $('head').classList.remove('pre');
     hubEntrance(0);
   }
-  duelFromHash(); chessFromHash(); footballFromHash();
+  duelFromHash(); chessFromHash(); footballFromHash(); loypaFromHash();
 }
 boot();
 </script>

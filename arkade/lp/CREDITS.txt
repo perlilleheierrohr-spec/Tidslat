@@ -1,0 +1,5 @@
+Låtløypa – grafikk og skrift
+- "Sunny Land" pixel art (tileset, atlas, bakgrunner) av Luis Zuno (ansimuz), CC0 / public domain.
+  https://opengameart.org/content/sunny-land-2d-pixel-art-pack  (hentet via github.com/PhaserEditor2D/starter-example-sunny-land)
+- Pixelify Sans av Stefie Justprince, SIL Open Font License 1.1 (se OFL-PixelifySans.txt).
+- Sopp-sprettbrett og flagg er tegnet for spillet.
