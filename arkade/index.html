@@ -1108,6 +1108,11 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
 .fb-cs{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px}.fb-cs i{width:5px;height:16px;border-radius:2px}.fb-cs b{padding:2px 8px;border-radius:4px;background:#fff;color:#14166b}
 .fb-lt small{flex-basis:100%;font-size:13px;opacity:.75}
 @media (max-height:500px){.fb.cine .fb-lb{height:7vh}.fb-ci{padding:10px 18px;gap:8px 16px}.fb-ci .fbm-badge{width:48px;height:56px}.fb-lt>b{font-size:18px}}
+.fx2d{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:96}
+.moreh{margin:14px 0 4px;font-size:18px;font-weight:800}
+.modes3.more .mcard{min-height:0}
+.rk .hl{font-style:normal;color:#ff5a6e;font-size:11px;margin-left:3px;letter-spacing:-1px}
+.rk.outp{opacity:.45;text-decoration:line-through}
 </style>
 </head>
 <body class="booting">
@@ -1137,7 +1142,7 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
       <button class="bigbtn" id="bookBtn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Låtboka: alle 34 låter</button>
       <button class="bigbtn ghost" id="lbBtn2"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg>Toppliste</button>
     </div>
-    <p class="foot">Låtene er 30-sekunders smakebiter fra Apple Music, uten reklame. Har du de trykte kortene, bruk <a href="../">Tidslåt</a> i stedet.<br>3D-modeller: Kenney, Quaternius og Tomás Laulhé (CC0), fotball av jeremy (CC BY 3.0). Sjakkbrikker: Colin M.L. Burnett (CC BY-SA 3.0).</p>
+    <p class="foot">Låtene er 30-sekunders smakebiter fra Apple Music, uten reklame. Har du de trykte kortene, bruk <a href="../">Tidslåt</a> i stedet.<br>3D-modeller: Kenney, Quaternius og Tomás Laulhé (CC0), fotball av jeremy (CC BY 3.0). 2D-effekter: Kenney (CC0). Sjakkbrikker: Colin M.L. Burnett (CC BY-SA 3.0).</p>
   </section>
 
   <!-- ================= GAME ================= -->
@@ -1583,7 +1588,7 @@ function overlevParams(){ const lv = G.level; return { time: Math.max(8, 20 - lv
 function nextQ(){
   if (G.over) return;
   const m = G.M;
-  if (m.kind === 'duel' && G.qi >= m.n) return duelFinish();
+  if (m.kind === 'duel' && (G.qi >= m.n || (m.lives && G.lives <= 0))) return duelFinish();
   if (m.n && G.qi >= m.n) return endGame();
   let n, type, preset = null;
   if (m.kind === 'duel') { const qd = D.room.qs[G.qi]; n = qd.n; type = qd.type; preset = qd.opts || null; G.qi++; }
@@ -1598,7 +1603,7 @@ function startQTimer(){
   cancelAnimationFrame(qTimerRaf);
   const bar = $('tbar'); const T = G.q.time * 1000; const t0 = G.q.t0;
   if (G.M.timer) startLyn();
-  if (noTime() && !G.M.timer) { if (bar) bar.parentNode.hidden = true; return; }
+  if (noTime() && !G.M.timer && !G.M.force) { if (bar) bar.parentNode.hidden = true; return; }
   const step = () => {
     if (!G || G.q.done) return;
     const left = Math.max(0, 1 - (performance.now() - t0) / T);
@@ -1646,7 +1651,7 @@ function renderQ(){
   else if (q.type === 'artist' || q.type === 'title') { q.opts = q.preset || optionsFor(n, q.type === 'artist' ? 'a' : 't'); body = `<div class="opts" id="opts">${q.opts.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join('')}</div>`; }
   else if (q.type === 'traits') { q.opts = q.preset || traitOptions(n); body = `<div class="opts one" id="opts">${q.opts.map((k, i) => `<button data-i="${i}"><ul>${S(k).k.map(x => `<li>${esc(x)}</li>`).join('')}</ul></button>`).join('')}</div>`; }
   else if (q.type === 'titleType') body = `<form class="typer" id="typer" autocomplete="off"><input id="tin" placeholder="Skriv tittelen" enterkeyhint="done" autocapitalize="off" spellcheck="false"><button>Svar</button></form><button class="linkbtn" id="dunno">Vet ikke</button>`;
-  box.innerHTML = `<h2>${QTEXT[q.type]}</h2><p class="sub">${G.M.kind === 'duel' ? 'Samme spørsmål for alle. Fort og riktig vinner.' : G.M.id === 'lyn' ? 'Svar på rad gir mer poeng.' : 'Hør på låta. Trykk på kassetten for å pause eller høre igjen.'}</p><div class="tbar" ${noTime() && !G.M.timer ? 'hidden' : ''}><i id="tbar"></i></div>${G.M.timer ? '' : `<button class="timetog" id="timeTog">${noTime() ? 'Tid: av' : 'Tid: på'}</button>`}${body}<div id="after"></div>`;
+  box.innerHTML = `<h2>${QTEXT[q.type]}</h2><p class="sub">${G.M.kind === 'duel' ? 'Samme spørsmål for alle. Fort og riktig vinner.' : G.M.id === 'lyn' ? 'Svar på rad gir mer poeng.' : 'Hør på låta. Trykk på kassetten for å pause eller høre igjen.'}</p><div class="tbar" ${noTime() && !G.M.timer && !G.M.force ? 'hidden' : ''}><i id="tbar"></i></div>${G.M.timer || G.M.force ? '' : `<button class="timetog" id="timeTog">${noTime() ? 'Tid: av' : 'Tid: på'}</button>`}${body}<div id="after"></div>`;
   box.querySelectorAll('#opts button').forEach((b, i) => {
     anim(b, [{opacity:0, transform:'translateY(14px) scale(.94)'},{opacity:1, transform:'none'}], {duration:360, delay:60 + i * 45, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
     b.onclick = () => choose(b);
@@ -1685,7 +1690,7 @@ function answer(ok, el, why, half){
   G.total++;
   if (ok) {
     G.streak++; G.bestStreak = Math.max(G.bestStreak, G.streak); G.correct++;
-    pts = 100 + (noTime() && !m.timer ? 25 : Math.round(50 * Math.max(0, 1 - t / q.time))) + Math.min(50, (G.streak - 1) * 10);
+    pts = 100 + (noTime() && !m.timer && !m.force ? 25 : Math.round((m.force ? 100 : 50) * Math.max(0, 1 - t / q.time))) + Math.min(50, (G.streak - 1) * 10);
     if (q.type === 'titleType') pts += 50;
     if (m.id === 'lyn') { G.combo = Math.min(4, 1 + Math.floor((G.streak - 1) / 3)); pts *= G.combo; }
     if (m.id === 'overlev') pts += G.level * 25;
@@ -1708,9 +1713,13 @@ function answer(ok, el, why, half){
   const verdict = ok ? `<div class="verdict ok">Riktig! <span>+${pts}</span></div>` : half ? `<div class="verdict half">Nesten! <span>+${pts}, tiåret ved siden av</span></div>` : `<div class="verdict no">${why || 'Feil'}</div>`;
   const last = (m.n && G.qi >= m.n) || (m.lives && G.lives <= 0);
   if (m.kind === 'duel') {
-    $('after').innerHTML = `${verdict}<div class="dwait" id="dwait"><span class="dot"></span><span id="dwaitT">Venter på ${esc(duelOppName())} …</span></div>${cardHTML(q.n)}`;
+    if (ok) FX.burst(el || $('qbox'), m.variant === 'lyn' ? '#c79bff' : '#ffd23f'); else { FX.puff(el || $('qbox')); if (m.lives) FX.heart($('lives') || el); }
+    const v2 = m.variant === 'buzz' ? (ok ? `<div class="verdict ok">Riktig! <span>Var du først?</span></div>` : verdict) : verdict;
+    const out = m.lives && G.lives <= 0;
+    $('after').innerHTML = `${v2}<div class="dwait" id="dwait"><span class="dot"></span><span id="dwaitT">${out ? 'Du er ute! Du kan se på mens de andre spiller ferdig.' : `Venter på ${esc(duelOppName())} …`}</span></div>${cardHTML(q.n)}`;
     anim($('after').querySelector('.card'), [{opacity:0, transform:'perspective(800px) rotateX(-40deg)'},{opacity:1, transform:'none'}], {duration:520, easing:'cubic-bezier(.2,1.2,.35,1)'});
-    duelAnswered(ok, pts);
+    duelAnswered(ok, pts, Math.round(t * 1000));
+    if (out) setTimeout(() => { if (G && G.q === q && !G.over) duelFinish(); }, 1800);
     return;
   }
   const auto = m.id === 'lyn';
@@ -2875,7 +2884,7 @@ function fbBadge(id, size = 120){
 // The crowd: fans rendered from the same 3D character into a sprite sheet when the match loads,
 // in the two teams' colours, then drawn as thousands of cards on the stands. They bounce and cheer.
 function fbCrowd(T, ren, scene, PM, teams, st, mobile){
-  const COLS = 16, ROWS = 8, CW = 64, CH = 128, KINDS = 64;
+  const COLS = 16, ROWS = 8, CW = 64, CH = 128, KINDS = mobile ? 32 : 64;
   const rt = new T.WebGLRenderTarget(COLS * CW, ROWS * CH); rt.texture.generateMipmaps = true; rt.texture.minFilter = T.LinearMipmapLinearFilter; rt.texture.magFilter = T.LinearFilter;
   const sc = new T.Scene(); sc.add(new T.HemisphereLight(0xe8eeff, 0x3a3550, 1.5)); const dl = new T.DirectionalLight(0xffffff, 2.4); dl.position.set(1.2, 3, 4); sc.add(dl);
   const fan = T.SkeletonUtils.clone(PM.scene), mats = {}; let hair = null;
@@ -2909,7 +2918,7 @@ function fbCrowd(T, ren, scene, PM, teams, st, mobile){
   ren.setRenderTarget(old.rt); ren.setClearColor(old.c, old.a);
   sc.remove(fan);
   // places on the stands
-  const pos = [], rot = [], spots = [], gap = mobile ? .74 : .62;
+  const pos = [], rot = [], spots = [], gap = mobile ? .9 : .62;
   const add = (x, y, z, ry) => { if (Math.random() < .07) return; spots.push(x, y, z, ry); };
   const { L, W } = FBL, SL = st.SL, SW = st.SW;
   for (const s of [-1, 1]) {
@@ -3137,7 +3146,7 @@ const fbTime = c => `${String(Math.floor(c / 60)).padStart(2, '0')}:${String(Mat
 
 // The stadium: striped pitch with lines, goals with nets, LED boards, stands with a crowd and floodlights.
 function fbStadium(T, scene, mobile){
-  const { L, W, GW, GH, GD } = FBL, PW = 92, PH = 66, S = mobile ? 16 : 22;
+  const { L, W, GW, GH, GD } = FBL, PW = 92, PH = 66, S = mobile ? 12 : 22;
   const c = document.createElement('canvas'); c.width = PW * S; c.height = PH * S; const g = c.getContext('2d');
   const X = x => (x + PW / 2) * S, Z = z => (z + PH / 2) * S;
   g.fillStyle = '#2b8a3b'; g.fillRect(0, 0, c.width, c.height);
@@ -3325,7 +3334,7 @@ function footballGame(opt){
     ren = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
     cv.addEventListener('webglcontextlost', e => { e.preventDefault(); F.lost = true; }, false);
     cv.addEventListener('webglcontextrestored', () => { F.lost = false; try { if (crowd) { crowd.dispose(); scene.remove(crowd.mesh); } crowd = fbCrowd(T, ren, scene, F.PM, TEAMS, stad, mobile); F.crowd = crowd; } catch(e) {} }, false);
-    ren.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.35 : 2)); ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFShadowMap;
+    ren.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.2 : 2)); ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFShadowMap;
     ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.08;
     scene = new T.Scene(); scene.background = new T.Color(0x070b26); scene.fog = new T.Fog(0x070b26, 90, 190);
     cam = new T.PerspectiveCamera(34, 1, .5, 400);
@@ -3996,7 +4005,7 @@ function footballOnline(box, joinCode){
     if (needName) $('coName').onsubmit = async e => { e.preventDefault(); const v = $('coNm').value.trim().replace(/\s+/g, ' ').slice(0, 20);
       if (v.length < 2) { $('coErr').textContent = 'Skriv et navn med minst to tegn.'; return; }
       try { const { auth, au, fs, db } = FB.api; if (!FB.user) { const r = await auth.signInAnonymously(au); FB.user = r.user; }
-        await fs.setDoc(fs.doc(db, 'profiles', FB.user.uid), { name: v, at: fs.serverTimestamp() }); FB.name = v; store.set('name', v); store.set('guestName', v); paintMe(); lobby(); }
+        await fs.setDoc(fs.doc(db, 'profiles', FB.user.uid), { name: v, at: fs.serverTimestamp() }); FB.name = v; store.set('name', v); store.set('guestName', v); nameCookie.set(v); paintMe(); lobby(); }
       catch(err2) { console.warn(err2); $('coErr').textContent = 'Fikk ikke startet. Sjekk nettet og prøv igjen.'; } };
     else { $('coNew').onclick = create; $('coJoin').onsubmit = e => { e.preventDefault(); join($('coCode').value); }; if (joinCode) { const c = joinCode; joinCode = null; join(c); } }
   }
@@ -4303,7 +4312,7 @@ function chessOnline(box, max, quiz, joinCode){
     if (needName) $('coName').onsubmit = async e => { e.preventDefault(); const v = $('coNm').value.trim().replace(/\s+/g, ' ').slice(0, 20);
       if (v.length < 2) { $('coErr').textContent = 'Skriv et navn med minst to tegn.'; return; }
       try { const { auth, au, fs, db } = FB.api; if (!FB.user) { const r = await auth.signInAnonymously(au); FB.user = r.user; }
-        await fs.setDoc(fs.doc(db, 'profiles', FB.user.uid), { name: v, at: fs.serverTimestamp() }); FB.name = v; store.set('name', v); store.set('guestName', v); paintMe(); lobby(); }
+        await fs.setDoc(fs.doc(db, 'profiles', FB.user.uid), { name: v, at: fs.serverTimestamp() }); FB.name = v; store.set('name', v); store.set('guestName', v); nameCookie.set(v); paintMe(); lobby(); }
       catch(err2) { console.warn(err2); $('coErr').textContent = 'Fikk ikke startet. Sjekk nettet og prøv igjen.'; } };
     else {
       $('coNew').onclick = create;
@@ -4753,18 +4762,23 @@ $('optRandom').onchange = e => store.set('random', e.target.checked);
 
 /* ================= Firebase: innlogging og toppliste ================= */
 const validName = n => typeof n === 'string' && n.trim().length >= 2 && !/^(undefined|null|spiller)$/i.test(n.trim());
-const FB = { ready: false, user: null, name: validName(store.get('name', '')) ? store.get('name', '') : (validName(store.get('guestName', '')) ? store.get('guestName', '') : ''), api: null, err: null };
+const nameCookie = { get(){ const m = document.cookie.match(/(?:^|; )arkname=([^;]*)/); try { return m ? decodeURIComponent(m[1]) : ''; } catch(e) { return ''; } },
+  set(v){ try { document.cookie = 'arkname=' + encodeURIComponent(v) + ';max-age=31536000;path=/;SameSite=Lax'; } catch(e) {} } };
+const FB = { ready: false, user: null, name: [store.get('name', ''), store.get('guestName', ''), nameCookie.get()].find(validName) || '', api: null, err: null };
 // Everyone writes a name before they play. With a name, the result goes on the list (as a guest if not signed in).
 async function setPlayerName(v){
   v = String(v || '').trim().replace(/\s+/g, ' ').slice(0, 20);
   if (!validName(v)) return false;
-  FB.name = v; store.set('name', v); store.set('guestName', v);
-  try {
+  FB.name = v; store.set('name', v); store.set('guestName', v); nameCookie.set(v);
+  paintMe();
+  // the guest sign-in runs in the background; the game starts right away
+  const sync = (async () => { try {
     if (FB.ready) { const { auth, au, fs, db } = FB.api;
       if (!FB.user) { const r = await auth.signInAnonymously(au); FB.user = r.user; }
-      await fs.setDoc(fs.doc(db, 'profiles', FB.user.uid), { name: v, at: fs.serverTimestamp() }); }
-  } catch(e) { console.warn(e); }
-  paintMe(); flushPending(); return true;
+      await fs.setDoc(fs.doc(db, 'profiles', FB.user.uid), { name: v, at: fs.serverTimestamp() }); paintMe(); flushPending(); }
+  } catch(e) { console.warn(e); } })();
+  setPlayerName.sync = sync;
+  return true;
 }
 function askName(then){
   if (validName(FB.name)) { then(); return; }
@@ -4795,7 +4809,7 @@ async function fbInit(){
       FB.user = u;
       if (u) {
         let pn = null; try { const p = await fs.getDoc(fs.doc(db, 'profiles', u.uid)); if (p.exists()) pn = p.data().name; } catch(e) {}
-        if (validName(pn)) { FB.name = pn; store.set('name', pn); }
+        if (validName(pn)) { FB.name = pn; store.set('name', pn); nameCookie.set(pn); }
         else { const n = validName(FB.name) ? FB.name : (u.displayName || '').split(' ')[0].slice(0, 20); FB.name = validName(n) ? n : '';
           if (FB.name) { try { await fs.setDoc(fs.doc(db, 'profiles', u.uid), { name: FB.name, at: fs.serverTimestamp() }); } catch(e) {} } }
         flushPending();
@@ -4867,7 +4881,7 @@ async function saveName(v){
   const { fs, db } = FB.api, uid = FB.user.uid;
   try {
     await fs.setDoc(fs.doc(db, 'profiles', uid), { name: v, at: fs.serverTimestamp() });
-    FB.name = v; store.set('name', v);
+    FB.name = v; store.set('name', v); nameCookie.set(v);
     // oppdater navnet på resultatene som allerede ligger på topplista
     for (const m of MODES) { const ref = fs.doc(db, 'boards', m.id, 'scores', uid); const s = await fs.getDoc(ref);
       if (s.exists()) { const d = s.data(); await fs.setDoc(ref, { name: v, score: d.score, correct: d.correct, total: d.total, at: fs.serverTimestamp() }); } }
@@ -4878,7 +4892,7 @@ async function saveName(v){
 }
 async function submitResult(mode, res){
   const pend = store.get('pending', {});
-  if (!FB.user && validName(FB.name) && FB.ready) { await setPlayerName(FB.name); }
+  if (!FB.user && validName(FB.name) && FB.ready) { await setPlayerName(FB.name); try { await setPlayerName.sync; } catch(e) {} }
   if (!FB.user || !validName(FB.name)) {
     if (!pend[mode] || res.score > pend[mode].score) { pend[mode] = res; store.set('pending', pend); }
     $('rankN').textContent = '?';
@@ -4993,6 +5007,49 @@ function lbRender(rows){
 }
 
 /* ================= Flerspiller: 1 mot 1, alle mot alle, lag mot lag ================= */
+// 2D effects drawn with sprites from Kenney's Particle Pack (CC0): stars, flares, smoke, hearts, lightning.
+const FX = (() => {
+  const img = new Image(); img.src = 'fx.webp?v=1';
+  const cv = document.createElement('canvas'); cv.className = 'fx2d'; document.body.appendChild(cv); const g = cv.getContext('2d');
+  const parts = [], cache = new Map(), C = { star: 0, sparkle: 1, bolt: 2, flare: 3, magic: 4, smoke: 5, glow: 6, heart: 7, star5: 8, ring: 9, twirl: 10, burst: 11 };
+  let raf = 0, last = 0;
+  const tint = (i, col) => { const k = i + col; if (cache.has(k)) return cache.get(k); const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+    x.drawImage(img, (i % 4) * 128, Math.floor(i / 4) * 128, 128, 128, 0, 0, 128, 128); if (col !== '#fff') { x.globalCompositeOperation = 'source-atop'; x.globalAlpha = .72; x.fillStyle = col; x.fillRect(0, 0, 128, 128); }
+    if (img.complete && img.naturalWidth) cache.set(k, c); return c; };
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  addEventListener('resize', size); size();
+  function frame(now){
+    const dt = Math.min(.05, last ? (now - last) / 1000 : .016); last = now;
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.t += dt; if (p.t >= p.life) { parts.splice(i, 1); continue; }
+      const k = p.t / p.life; p.vy += (p.grav || 0) * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - (p.drag || 0) * dt; p.vy *= 1 - (p.drag || 0) * dt; p.rot += p.vr * dt;
+      const sz = p.size * (1 + (p.grow || 0) * k), a = p.alpha * (k < .15 ? k / .15 : 1 - Math.pow((k - .15) / .85, 1.6));
+      g.save(); g.globalAlpha = Math.max(0, a); g.globalCompositeOperation = p.add ? 'lighter' : 'source-over'; g.translate(p.x, p.y); g.rotate(p.rot);
+      g.drawImage(tint(p.i, p.col), -sz / 2, -sz / 2, sz, sz); g.restore(); }
+    if (parts.length) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; g.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  const add = o => { if (reduce && parts.length > 8) return; parts.push({ vx: 0, vy: 0, rot: 0, vr: 0, alpha: 1, add: true, col: '#fff', t: 0, ...o }); if (!raf) raf = requestAnimationFrame(frame); };
+  const at = el => { if (!el) return { x: innerWidth / 2, y: innerHeight / 2 }; if (el.x != null) return el; const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+  const R = (a, b) => a + Math.random() * (b - a);
+  return {
+    C,
+    burst(el, col = '#ffd23f'){ const { x, y } = at(el); add({ i: C.flare, x, y, size: 220, grow: .6, life: .55, col });
+      add({ i: C.ring, x, y, size: 40, grow: 5, life: .6, col, alpha: .9 });
+      for (let k = 0; k < 12; k++) { const a = R(0, 6.28), v = R(140, 420); add({ i: k % 3 ? C.sparkle : C.star, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, drag: 2.4, grav: 260, size: R(18, 44), life: R(.6, 1.1), vr: R(-6, 6), col: k % 2 ? col : '#fff' }); } },
+    puff(el){ const { x, y } = at(el); for (let k = 0; k < 6; k++) add({ i: C.smoke, x: x + R(-20, 20), y: y + R(-10, 10), vx: R(-60, 60), vy: R(-90, -30), size: R(50, 90), grow: .9, life: R(.7, 1.1), col: '#9aa0b8', add: false, alpha: .55, vr: R(-1, 1) }); },
+    bolt(el){ const { x, y } = at(el); add({ i: C.bolt, x, y: y - 40, size: 220, life: .45, col: '#fff7b0' }); add({ i: C.glow, x, y, size: 200, grow: .8, life: .5, col: '#ffe14d' }); },
+    heart(el){ const { x, y } = at(el); add({ i: C.heart, x, y, vy: -40, grav: 600, size: 54, life: .9, vr: R(-3, 3), col: '#ff5a6e', add: false }); add({ i: C.burst, x, y, size: 70, grow: 1.2, life: .4, col: '#ff5a6e' }); },
+    fireworks(n = 6){ for (let k = 0; k < n; k++) setTimeout(() => this.burst({ x: R(.15, .85) * innerWidth, y: R(.12, .45) * innerHeight }, ['#ffd23f', '#ff5ab4', '#5fd0ff', '#7dff9a'][k % 4]), k * 260); },
+    twirl(el, col = '#5fd0ff'){ const { x, y } = at(el); add({ i: C.twirl, x, y, size: 160, grow: .5, vr: 7, life: .8, col }); add({ i: C.magic, x, y, size: 90, grow: 1.4, vr: -2, life: .7, col }); }
+  };
+})();
+const VARIANTS = {
+  classic: { n: 10, time: 15 },
+  buzz: { name: 'Kjappest vinner', n: 10, time: 15, desc: 'Bare den som svarer riktig først, får full pott. De andre riktige får litt.', c: '#ff7a1a', icon: 'bolt' },
+  lives: { name: 'Tre liv', n: 15, time: 15, desc: 'Feil svar koster et liv. Den som har liv igjen til slutt, vinner.', c: '#2fbf71', icon: 'heart' },
+  lyn: { name: 'Lynrunde', n: 15, time: 8, desc: 'Femten låter, åtte sekunder hver. Fart gir dobbelt bonus.', c: '#8e44ff', icon: 'mic' }
+};
+const variantOf = r => (r && VARIANTS[r.variant]) ? r.variant : 'classic';
 const DUEL = { id:'duell', name:'Flerspiller', kind:'duel', c:'#f4b400', n:10, time:15, clip:20, types:['dec', 'artist', 'title', 'traits'] };
 const TEAMS = { A: { name:'Lag Gul', c:'#f4b400', ink:'#14166b' }, B: { name:'Lag Rosa', c:'#dc3389', ink:'#fff' } };
 const MAXP = 8;
@@ -5006,13 +5063,13 @@ const nameOf = u => (R() && R().names && R().names[u]) || 'Spiller';
 const pOf = u => (R() && R().p && R().p[u]) || { score: 0, r: 0 };
 const isTeam = () => R() && R().mode === 'team';
 const teamOf = u => (R() && R().teams && R().teams[u]) || 'A';
-const activeOthers = () => others().filter(u => !pOf(u).left);
+const activeOthers = () => others().filter(u => !pOf(u).left && !pOf(u).out);
 // used by the shared quiz engine
 function duelOppName(){ const o = activeOthers(); return o.length === 1 ? nameOf(o[0]) : 'de andre'; }
-function modeLabel(r){ return !r ? '' : r.mode === 'team' ? 'Lag mot lag' : (r.max === 2 ? '1 mot 1' : 'Alle mot alle'); }
+function modeLabel(r){ return !r ? '' : variantOf(r) !== 'classic' ? VARIANTS[r.variant].name : r.mode === 'team' ? 'Lag mot lag' : (r.max === 2 ? '1 mot 1' : 'Alle mot alle'); }
 
-function makeQs(){
-  return shuffle(NUMS.slice()).slice(0, DUEL.n).map(n => {
+function makeQs(count = DUEL.n){
+  return shuffle(NUMS.slice()).slice(0, count).map(n => {
     const type = DUEL.types[Math.floor(Math.random() * DUEL.types.length)];
     const q = { n, type };
     if (type === 'artist' || type === 'title') q.opts = optionsFor(n, type === 'artist' ? 'a' : 't');
@@ -5046,6 +5103,8 @@ function duelLobby(msg){
       <button class="mcard" id="dFfa" style="--c:#dc3389;--ink:#fff"><span class="mi">${ICONS.bolt}</span><b>Alle mot alle</b><span>Opptil ${MAXP} spillere. Lag et rom og del koden.</span></button>
       <button class="mcard" id="dTeam" style="--c:#2e6be0;--ink:#fff"><span class="mi">${ICONS.heart}</span><b>Lag mot lag</b><span>Gul mot rosa. Poengene på laget legges sammen.</span></button>
     </div>
+    <h3 class="moreh">Flere spillmoduser for grupper</h3>
+    <div class="modes3 more">${['buzz', 'lives', 'lyn'].map(k => `<button class="mcard" data-v="${k}" style="--c:${VARIANTS[k].c};--ink:#fff"><span class="mi">${ICONS[VARIANTS[k].icon]}</span><b>${VARIANTS[k].name}</b><span>${VARIANTS[k].desc}</span></button>`).join('')}</div>
     <div class="dbox"><b>Har du fått en kode?</b>
       <form class="codef" id="dJoinF" autocomplete="off"><input id="dCode" maxlength="5" placeholder="KODE" autocapitalize="characters" spellcheck="false"><button>Bli med</button></form></div>
     <div class="err2" id="dErr">${msg ? esc(msg) : ''}</div>
@@ -5053,6 +5112,7 @@ function duelLobby(msg){
   $('dQuick').onclick = quickMatch;
   $('dFfa').onclick = () => createRoom({ mode: 'ffa', max: MAXP, open: false });
   $('dTeam').onclick = () => createRoom({ mode: 'team', max: MAXP, open: false });
+  b.querySelectorAll('.mcard[data-v]').forEach(x => x.onclick = () => { FX.twirl(x, VARIANTS[x.dataset.v].c); createRoom({ mode: 'ffa', max: MAXP, open: false, variant: x.dataset.v }); });
   $('dJoinF').onsubmit = e => { e.preventDefault(); const c = $('dCode').value.trim().toUpperCase(); if (c.length !== 5) { shake($('dCode')); return; } joinRoom(c); };
   $('dBack').onclick = goHub;
   stagger(b);
@@ -5065,23 +5125,21 @@ async function playAsGuest(v){
   if (!FB.ready) { duelErr('Fikk ikke kontakt. Sjekk nettet og prøv igjen.'); return; }
   const btn = $('gForm').querySelector('button'); btn.disabled = true; btn.textContent = '…';
   try {
-    const { auth, au, fs, db } = FB.api;
-    if (!FB.user) { const r = await auth.signInAnonymously(au); FB.user = r.user; }
-    await fs.setDoc(fs.doc(db, 'profiles', FB.user.uid), { name: v, at: fs.serverTimestamp() });
-    FB.name = v; store.set('name', v); store.set('guestName', v); paintMe();
+    await setPlayerName(v); await setPlayerName.sync;
+    if (!FB.user) throw new Error('no user');
     duelLobby();
     if (pendingCode) { const c = pendingCode; pendingCode = null; joinRoom(c); }
   } catch(e) { console.warn(e); btn.disabled = false; btn.textContent = 'Spill'; duelErr((e.code || '').includes('operation-not-allowed') ? 'Gjestespill er ikke slått på ennå.' : 'Fikk ikke startet. Sjekk nettet og prøv igjen.'); }
 }
-async function createRoom({ mode, max, open }){
+async function createRoom({ mode, max, open, variant = 'classic' }){
   const { fs, db } = FB.api, uid = myUid();
   try {
     for (let tries = 0; tries < 5; tries++) {
       const code = Array.from({ length: 5 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join('');
       const ref = fs.doc(db, 'battles', code);
       if ((await fs.getDoc(ref)).exists()) continue;
-      await fs.setDoc(ref, { code, host: uid, players: [uid], max, mode, open, state: 'waiting', names: { [uid]: FB.name }, teams: { [uid]: 'A' },
-        qs: makeQs(), created: fs.serverTimestamp(), p: { [uid]: { score: 0, r: 0 } } });
+      await fs.setDoc(ref, { code, host: uid, players: [uid], max, mode, open, variant, state: 'waiting', names: { [uid]: FB.name }, teams: { [uid]: 'A' },
+        qs: makeQs((VARIANTS[variant] || VARIANTS.classic).n), created: fs.serverTimestamp(), p: { [uid]: { score: 0, r: 0 } } });
       listen(ref, code, open); return true;
     }
   } catch(e) { console.warn(e); duelErr('Fikk ikke laget et rom. Sjekk nettet og prøv igjen.'); }
@@ -5118,7 +5176,8 @@ async function quickMatch(){
   } catch(e) { console.warn(e); duelErr('Fikk ikke kontakt. Sjekk nettet og prøv igjen.'); btn.disabled = false; btn.querySelector('b').textContent = '1 mot 1'; }
 }
 function listen(ref, code, quick){
-  duelLeave();
+  if (D && D.code === code && !D.finished) return;
+  duelLeave(); $('duelBody').innerHTML = '';
   D = { code, ref, room: null, quick, started: false, finished: false, recorded: false };
   D.unsub = FB.api.fs.onSnapshot(ref, snap => {
     if (!D || D.ref !== ref) return;
@@ -5200,20 +5259,22 @@ function renderReady(){
     head = `<div class="ffa" id="pMe">${pl().map(u => `<div class="prow ${u === uid ? 'mine' : ''}">${avatar(u)}<span>${esc(nameOf(u))}</span></div>`).join('')}</div>`;
   }
   b.innerHTML = `<h1 style="text-align:center">${pl().length === 2 && !isTeam() ? 'Klar for <em>duell</em>' : esc(modeLabel(r))}</h1>${head}
-    <p style="text-align:center">Ti låter. Samme spørsmål. Alle svarer før neste låt starter.</p>
+    <p style="text-align:center">${variantOf(r) !== 'classic' ? esc(VARIANTS[r.variant].desc) : 'Ti låter. Samme spørsmål. Alle svarer før neste låt starter.'}</p>
     <button class="bigbtn" id="vsGo" style="align-self:center"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Start</button>`;
   if ($('pOp')) {
     anim($('pMe'), [{transform:'translateX(-120%) rotate(-12deg)', opacity:0},{transform:'translateX(6%) rotate(2deg)', opacity:1, offset:.7},{transform:'none', opacity:1}], {duration:700, easing:'cubic-bezier(.2,1,.3,1)'});
     anim($('pOp'), [{transform:'translateX(120%) rotate(12deg)', opacity:0},{transform:'translateX(-6%) rotate(-2deg)', opacity:1, offset:.7},{transform:'none', opacity:1}], {duration:700, easing:'cubic-bezier(.2,1,.3,1)'});
     anim($('vsW'), [{transform:'scale(4) rotate(-20deg)', opacity:0},{transform:'scale(1) rotate(-6deg)', opacity:1}], {duration:500, delay:560, easing:'cubic-bezier(.5,0,.4,1.6)', fill:'backwards'});
-    setTimeout(() => notesFrom($('vsW'), 16), reduce ? 0 : 900);
+    setTimeout(() => { notesFrom($('vsW'), 16); FX.burst($('vsW'), '#ff5ab4'); }, reduce ? 0 : 900);
   } else b.querySelectorAll('.ffa .prow').forEach((el, i) => anim(el, [{opacity:0, transform:'scale(.5) rotate(-8deg)'},{opacity:1, transform:'none'}], {duration:480, delay:i * 80, easing:'cubic-bezier(.3,1.6,.5,1)', fill:'backwards'}));
   anim($('vsGo'), [{opacity:0, transform:'translateY(20px)'},{opacity:1, transform:'none'}], {duration:400, delay:900, fill:'backwards'});
   $('vsGo').onclick = startDuel;
 }
 function startDuel(){
   D.started = true;
-  G = { M: { ...DUEL, name: modeLabel(R()) }, score: 0, correct: 0, total: 0, streak: 0, bestStreak: 0, combo: 1, lives: 0, qi: 0, marks: [], log: [], level: 0, timeLeft: 0, started: Date.now(), over: false };
+  clearTimeout(window.__advT);
+  const V = VARIANTS[variantOf(R())];
+  G = { M: { ...DUEL, name: modeLabel(R()), n: (R().qs || []).length || V.n, time: V.time, variant: variantOf(R()), force: variantOf(R()) === 'lyn', lives: variantOf(R()) === 'lives' ? 3 : 0 }, score: 0, correct: 0, total: 0, streak: 0, bestStreak: 0, combo: 1, lives: variantOf(R()) === 'lives' ? 3 : 0, qi: 0, marks: [], log: [], level: 0, timeLeft: 0, started: Date.now(), over: false };
   $('gScore').textContent = '0'; $('gScore').dataset.v = 0;
   nextQ();   // first song inside the tap
   show('game');
@@ -5221,7 +5282,7 @@ function startDuel(){
 
 /* ---------- live stilling ---------- */
 function standings(){
-  const ps = pl().map(u => ({ u, s: u === myUid() && G ? G.score : (pOf(u).score || 0) })).sort((a, b) => b.s - a.s);
+  const ps = pl().map(u => ({ u, s: scoreOf(u), l: G && G.M.lives ? (u === myUid() ? G.lives : (pOf(u).lives ?? 3)) : 0 })).sort((a, b) => b.l - a.l || b.s - a.s);
   return ps;
 }
 function teamScores(){ const t = { A: 0, B: 0 }; pl().forEach(u => t[teamOf(u)] += (u === myUid() && G ? G.score : (pOf(u).score || 0))); return t; }
@@ -5232,27 +5293,42 @@ function duelBar(){
     return `<div class="vsbar" id="vsbar"><span class="who" style="color:${TEAMS.A.c}"><span>Gul</span><b style="color:${TEAMS.A.c}">${t.A}</b></span><span class="mid"><i style="width:${w}%"></i></span><span class="who op"><b>${t.B}</b><span>Rosa</span></span></div>`;
   }
   if (pl().length === 2) {
-    const op = others()[0], me = G ? G.score : 0, os = pOf(op).score || 0, tot = Math.max(1, me + os);
+    const op = others()[0], me = scoreOf(myUid()), os = scoreOf(op), tot = Math.max(1, me + os);
     const w = (me || os) ? Math.round(100 * me / tot) : 50;
     return `<div class="vsbar" id="vsbar"><span class="who"><span>${esc(FB.name)}</span><b>${me}</b></span><span class="mid"><i style="width:${w}%"></i></span><span class="who op"><b>${os}</b><span>${esc(nameOf(op))}</span></span></div>`;
   }
   const st = standings(), mine = st.findIndex(x => x.u === myUid());
-  return `<div class="vsbar rankbar" id="vsbar">${st.slice(0, 4).map((x, i) => `<span class="rk ${x.u === myUid() ? 'mine' : ''}"><i>${i + 1}</i>${esc(nameOf(x.u).slice(0, 10))}<b>${x.s}</b></span>`).join('')}${mine > 3 ? `<span class="rk mine"><i>${mine + 1}</i>Deg<b>${G.score}</b></span>` : ''}</div>`;
+  const lv = x => G && G.M.lives ? `<em class="hl">${'♥'.repeat(Math.max(0, x.l))}</em>` : '';
+  return `<div class="vsbar rankbar" id="vsbar">${st.slice(0, 4).map((x, i) => `<span class="rk ${x.u === myUid() ? 'mine' : ''} ${G && G.M.lives && x.l <= 0 ? 'outp' : ''}"><i>${i + 1}</i>${esc(nameOf(x.u).slice(0, 10))}${lv(x)}<b>${x.s}</b></span>`).join('')}${mine > 3 ? `<span class="rk mine"><i>${mine + 1}</i>Deg<b>${scoreOf(myUid())}</b></span>` : ''}</div>`;
 }
-async function duelAnswered(ok, pts){
-  const uid = myUid(), r = G.qi;
-  G.log.push({ n: G.q.n, ok, pts, type: G.q.type });
-  try { await FB.api.fs.updateDoc(D.ref, { ['p.' + uid + '.score']: G.score, ['p.' + uid + '.r']: r, ['p.' + uid + '.res.' + (r - 1)]: { ok, pts } }); } catch(e) { console.warn(e); }
-  clearTimeout(G.advT);
-  G.advT = setTimeout(() => duelAdvance(true), 30000);   // ikke vent for evig
+async function duelAnswered(ok, pts, ms){
+  const uid = myUid(), r = G.qi, g = G;
+  if (G.log.length) G.log[G.log.length - 1].ms = ms;   // answer() already logged this song
+  const upd = { ['p.' + uid + '.score']: G.score, ['p.' + uid + '.r']: r, ['p.' + uid + '.res.' + (r - 1)]: { ok, pts, ms: ms || 0 } };
+  if (G.M.lives) { upd['p.' + uid + '.lives'] = G.lives; if (G.lives <= 0) upd['p.' + uid + '.out'] = true; }
+  try { await FB.api.fs.updateDoc(D.ref, upd); } catch(e) { console.warn(e); }
+  if (G !== g) return;
+  clearTimeout(window.__advT);
+  window.__advT = setTimeout(() => { if (G === g) duelAdvance(true); }, 30000);   // ikke vent for evig
   onDuelUpdate();
 }
+// "Kjappest vinner": the fastest right answer to each song gets 200, other right answers 60
+function buzzScore(u){
+  const r = R(); if (!r) return 0; let tot = 0; const me = myUid();
+  const resOf = (v, i) => v === me ? (G && G.log[i]) : (pOf(v).res && pOf(v).res[i]);
+  for (let i = 0; i < (r.qs || []).length; i++) { const x = resOf(u, i); if (!x || !x.ok) continue;
+    const right = pl().map(v => [v, resOf(v, i)]).filter(([, y]) => y && y.ok), fast = right.reduce((a, b) => (b[1].ms || 1e9) < (a[1].ms || 1e9) ? b : a, right[0]);
+    tot += fast && fast[0] === u ? 200 : 60; }
+  return tot;
+}
+function scoreOf(u){ if (G && G.M.variant === 'buzz') return buzzScore(u); return u === myUid() && G ? G.score : (pOf(u).score || 0); }
 function onDuelUpdate(){
   if (!G || G.over || G.M.kind !== 'duel' || !D || !D.room) return;
   const old = $('vsbar');
   if (old) { const fresh = document.createElement('div'); fresh.innerHTML = duelBar(); old.replaceWith(fresh.firstChild); }
   const act = activeOthers();
-  if (!act.length && others().length && !D.finished) { if ($('dwaitT')) $('dwaitT').textContent = 'De andre ga seg. Du vinner!'; clearTimeout(G.advT); setTimeout(() => duelFinish(true), 1200); return; }
+  if (!act.length && others().length && !D.finished && !G.finishing && !(G.M.lives && G.lives <= 0)) { const lastMan = others().some(u => pOf(u).out);
+    if ($('dwaitT')) $('dwaitT').textContent = lastMan ? 'Du er den siste med liv igjen. Du vinner!' : 'De andre ga seg. Du vinner!'; clearTimeout(window.__advT); if (lastMan) FX.fireworks(4); setTimeout(() => duelFinish(true), 1400); return; }
   if (!G.q || !G.q.done) return;
   const done = act.filter(u => (pOf(u).r || 0) >= G.qi);
   const w = $('dwait');
@@ -5266,17 +5342,27 @@ function onDuelUpdate(){
       if ($('dwaitT').textContent !== txt) { $('dwaitT').textContent = txt; if (done.length === act.length) { w.classList.add('ok'); pop(w); } }
     }
   }
-  if (done.length >= act.length) duelAdvance(false);
+  if (done.length >= act.length) {
+    if (G.M.variant === 'buzz' && w && !w.dataset.buzz) { w.dataset.buzz = '1'; const i = G.qi - 1, me = myUid();
+      const right = pl().map(v => [v, v === me ? G.log[i] : pOf(v).res && pOf(v).res[i]]).filter(([, y]) => y && y.ok);
+      if (right.length) { const fast = right.reduce((a, b) => (b[1].ms || 1e9) < (a[1].ms || 1e9) ? b : a);
+        if (fast[0] === me) { $('dwaitT').textContent = 'Du var først! +200'; FX.bolt(w); } else $('dwaitT').textContent = `${nameOf(fast[0])} var først${G.log[i] && G.log[i].ok ? '. Du får 60' : ''}.`;
+        G.score = buzzScore(me); countTo($('gScore'), G.score, 500); } }
+    duelAdvance(false);
+  }
 }
 function duelAdvance(timeout){
-  if (!G || G.over || G.advancing === G.qi) return;
-  G.advancing = G.qi; clearTimeout(G.advT);
+  if (!G || G.over || G.finishing || G.advancing === G.qi) return;
+  G.advancing = G.qi; clearTimeout(window.__advT); const g = G, qi = G.qi;
   if (timeout && $('dwaitT')) $('dwaitT').textContent = 'Noen bruker lang tid. Vi går videre.';
-  setTimeout(() => { if (G && G.M.kind === 'duel' && !G.over) nextQ(); }, timeout ? 1200 : 1800);
+  setTimeout(() => { if (G === g && G.M.kind === 'duel' && !G.over && !G.finishing && G.qi === qi) nextQ(); }, timeout ? 1200 : G.M.variant === 'lyn' ? 1100 : 1800);
 }
 async function duelFinish(walkover){
-  if (!G || G.over) return;
+  if (!G || G.over || G.finishing) return;
+  G.finishing = true; clearTimeout(window.__advT);
   const uid = myUid();
+  if (G.M.lives && G.lives > 0) { G.score += G.lives * 150; }
+  if (G.M.variant === 'buzz') G.score = buzzScore(uid);
   stopSong();
   try { await FB.api.fs.updateDoc(D.ref, { ['p.' + uid + '.done']: true, ['p.' + uid + '.score']: G.score }); } catch(e) {}
   const t0 = Date.now();
@@ -5285,12 +5371,13 @@ async function duelFinish(walkover){
     $('qbox').innerHTML = `<h2>Ferdig!</h2><div class="dwait"><span class="dot"></span><span id="finT">Venter på at ${esc(duelOppName())} blir ferdig …</span></div>`;
     await new Promise(res => { const iv = setInterval(() => { if (allDone()) { clearInterval(iv); res(); } }, 400); });
   }
+  if (!D) return;
   G.over = true; D.finished = true;
   const out = partyOutcome(walkover);
   renderPartyResult(out);
   await show('result');
   countTo($('rBig'), G.score, 1100);
-  if (out.win) setTimeout(() => confetti(140), reduce ? 0 : 500);
+  if (out.win) setTimeout(() => { confetti(140); FX.fireworks(6); }, reduce ? 0 : 500);
   document.querySelectorAll('#res .rl2, #res .lb-row').forEach((el, i) => anim(el, [{opacity:0, transform:'translateX(-16px)'},{opacity:1, transform:'none'}], {duration:320, delay:400 + i * 40, fill:'backwards'}));
   recordParty(out);
 }
@@ -5301,8 +5388,9 @@ function partyOutcome(walkover){
     const t = teamScores(), mine = teamOf(uid), other = mine === 'A' ? 'B' : 'A';
     return { win: t[mine] > t[other], draw: t[mine] === t[other], team: mine, t, st };
   }
-  const place = 1 + st.filter(x => x.s > (st.find(y => y.u === uid) || {}).s).length, top = st[0].s, tied = st.filter(x => x.s === top).length;
-  return { win: place === 1 && tied === 1, draw: (st.find(y => y.u === uid) || {}).s === top && tied > 1, place, of: st.length, st };
+  const me = st.find(y => y.u === uid) || { s: 0, l: 0 }, better = (x, y) => (x.l || 0) > (y.l || 0) || ((x.l || 0) === (y.l || 0) && x.s > y.s), same = (x, y) => (x.l || 0) === (y.l || 0) && x.s === y.s;
+  const place = 1 + st.filter(x => better(x, me)).length, tied = st.filter(x => same(x, st[0])).length;
+  return { win: place === 1 && tied === 1, draw: place === 1 && tied > 1, place, of: st.length, st };
 }
 function renderPartyResult(o){
   const r = R(), uid = myUid();
@@ -5310,14 +5398,14 @@ function renderPartyResult(o){
   const col = o.win ? (isTeam() ? TEAMS[o.team].c : '#f4b400') : o.draw ? '#2e6be0' : '#dc3389';
   const light = !(o.win && (!isTeam() || o.team === 'A'));
   const sub = isTeam() ? `Gul ${o.t.A} mot Rosa ${o.t.B}` : pl().length === 2 ? `mot ${o.st.find(x => x.u !== uid).s}` : `av ${o.of} spillere`;
-  const table = o.st.map((x, i) => `<div class="lb-row ${x.u === uid ? 'me' : ''}" ${isTeam() ? `style="box-shadow:inset 6px 0 0 ${TEAMS[teamOf(x.u)].c}"` : ''}><span class="lb-rank">${1 + o.st.filter(y => y.s > x.s).length}</span><span class="lb-name">${esc(nameOf(x.u))}<small>${isTeam() ? TEAMS[teamOf(x.u)].name : (pOf(x.u).left ? 'ga seg' : '')}</small></span><span class="lb-pts">${x.s}<small>poeng</small></span></div>`).join('');
+  const table = o.st.map((x, i) => `<div class="lb-row ${x.u === uid ? 'me' : ''}" ${isTeam() ? `style="box-shadow:inset 6px 0 0 ${TEAMS[teamOf(x.u)].c}"` : ''}><span class="lb-rank">${1 + o.st.filter(y => (y.l || 0) > (x.l || 0) || ((y.l || 0) === (x.l || 0) && y.s > x.s)).length}</span><span class="lb-name">${esc(nameOf(x.u))}<small>${isTeam() ? TEAMS[teamOf(x.u)].name : (pOf(x.u).left ? 'ga seg' : '')}</small></span><span class="lb-pts">${x.s}<small>poeng</small></span></div>`).join('');
   const rows = r.qs.map((q, i) => { const s = S(q.n), mr = G.log[i], right = pl().filter(u => { const x = u === uid ? mr : pOf(u).res && pOf(u).res[i]; return x && x.ok; }).length;
     return `<div class="rl2"><span><b>${esc(s.t)}</b><span>${esc(s.a)}, ${s.y}</span></span><i class="me ${mr ? (mr.ok ? 'ok' : 'no') : ''}">${mr ? (mr.ok ? '✓' : '✗') : '–'}</i><span style="font-weight:800;font-size:13px;min-width:3.2em;text-align:right">${right}/${pl().length}</span></div>`; }).join('');
   $('res').innerHTML = `
     <div class="resc ${light ? 'light' : ''}" style="--c:${col}"><span class="rec"></span>
       <h2>${title}</h2>
       <div class="big"><span id="rBig" data-v="0">0</span><small>${esc(sub)}</small></div>
-      <div class="stats"><span>${esc(modeLabel(r))}</span><span>${G.correct} av ${DUEL.n} riktige</span></div>
+      <div class="stats"><span>${esc(modeLabel(r))}</span><span>${G.correct} av ${G.total} riktige</span></div>
       ${o.win ? '<span class="stamp" id="stamp">Seier!</span>' : ''}
     </div>
     <div class="acts"><button class="pri" id="again">Spill igjen</button><button id="toHub">Andre spill</button></div>
@@ -5327,7 +5415,7 @@ function renderPartyResult(o){
   const r0 = R(), host = r0.host === uid, ref0 = D && D.ref;
   if (host) { $('again').textContent = 'Spill igjen med de samme';
     $('again').onclick = async () => { const btn = $('again'); btn.disabled = true; btn.textContent = 'Lager ny runde …';
-      const ok = await createRoom({ mode: r0.mode, max: r0.max, open: false });
+      const ok = await createRoom({ mode: r0.mode, max: r0.max, open: false, variant: variantOf(r0) });
       if (!ok) { btn.disabled = false; btn.textContent = 'Spill igjen med de samme'; return; }
       try { await FB.api.fs.updateDoc(ref0, { next: D.code }); } catch(e) {}
       show('duel'); }; }
@@ -5337,8 +5425,8 @@ function renderPartyResult(o){
   $('toHub').onclick = goHub; $('dLb').onclick = () => lbOpen(pl().length === 2 && !isTeam() ? 'duell' : 'gruppe');
 }
 async function recordParty(o){
-  if (!D || D.recorded || !validName(FB.name)) return; D.recorded = true;
-  const board = pl().length === 2 && !isTeam() ? 'duell' : 'gruppe';
+  if (!D || D.recorded || !validName(FB.name)) return; D.recorded = true; const rr = D;
+  const board = (rr.room.players || []).length === 2 && rr.room.mode !== 'team' && variantOf(rr.room) === 'classic' ? 'duell' : 'gruppe';
   const { fs, db } = FB.api, uid = myUid(), ref = fs.doc(db, 'boards', board, 'scores', uid);
   try {
     const s = await fs.getDoc(ref); const old = s.exists() ? s.data() : { score: 0, correct: 0, total: 0 };
@@ -5346,10 +5434,10 @@ async function recordParty(o){
     await fs.setDoc(ref, { name: FB.name, score: wins * 100 + Math.min(99, played), correct: Math.min(wins, played), total: played, at: fs.serverTimestamp() });
   } catch(e) { console.warn(e); }
   // keep listening: the host may start a new round with the same group (field "next")
-  const rr = D;
-  try { if (rr && rr.room && rr.room.host === uid) FB.api.fs.updateDoc(rr.ref, { state: 'done' }); } catch(e) {}
+  try { if (rr && rr.room && rr.room.host === uid && !rr.room.next) FB.api.fs.updateDoc(rr.ref, { state: 'done' }); } catch(e) {}
 }
 async function rematchJoin(code){
+  if (rematchJoin.busy === code) return; rematchJoin.busy = code; setTimeout(() => { if (rematchJoin.busy === code) rematchJoin.busy = null; }, 8000);
   const btn = $('again'); if (btn) { btn.disabled = true; btn.textContent = 'Blir med …'; }
   const ok = await joinRoom(code, true);
   if (ok) show('duel'); else { openDuel(); setTimeout(() => duelErr('Fikk ikke blitt med på neste runde. Skriv inn koden ' + code + '.'), 100); }
