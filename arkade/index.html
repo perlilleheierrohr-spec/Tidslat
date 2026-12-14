@@ -4767,12 +4767,12 @@ function loypaMatch(o){
   /* online: ghosts */
   function sample(){ const s = M.me; M.samples.push([Math.round(s.t * 100), Math.round(s.x), Math.round(s.y), (s.dive ? 1 : 0) | (s.dead > 0 ? 2 : 0) | (s.face < 0 ? 4 : 0) | (s.on ? 8 : 0) | (s.stun > 0 ? 16 : 0)]); if (M.samples.length > 40) M.samples.splice(0, M.samples.length - 40); }
   function flushGhost(force){ if (!online || !M.samples.length) return; const now = performance.now(), iv = Math.max(650, Math.min(2000, players.length * 260));
-    if (!force && now - M.lastSend < iv) return; M.lastSend = now; o.net.ghost(M.r, M.samples.slice(-Math.ceil(iv / 100) - 6)); }
+    if (!force && now - M.lastSend < iv) return; M.lastSend = now; o.net.ghost(M.r, M.samples.slice(-Math.ceil(iv / 100) - 6).flat()); }
   function ingest(room){
     const r = M.r; if (!r) return;
     const gh = room.g || {};
     for (const id in gh) { if (id === o.me.id || !gh[id] || gh[id].r !== r) continue; const arr = M.ghosts[id] || (M.ghosts[id] = []), last = arr.length ? arr[arr.length - 1][0] : -1;
-      for (const sm of gh[id].s || []) if (sm[0] > last) arr.push(sm); if (arr.length > 400) arr.splice(0, arr.length - 400); }
+      const fl = gh[id].s || []; for (let i = 0; i + 3 < fl.length; i += 4) if (fl[i] > last) arr.push([fl[i], fl[i + 1], fl[i + 2], fl[i + 3]]); if (arr.length > 400) arr.splice(0, arr.length - 400); }
     const f = room.f || {};
     for (const id in f) { const x = f[id] && f[id]['r' + r]; if (!x) continue; if (!M.fins[id] || (M.fins[id].t == null && x.t != null)) M.fins[id] = x.dnf ? { t: null, d: x.d || 0, dnf: true } : { t: x.t / 1000, d: x.d || 0 }; }
     if (room.res && room.res['r' + r]) { M.res[r] = room.res['r' + r]; if (M.phase === 'res') { const st = standings(r); if (M.applied === r) { /* recompute totals from scratch for consistency */ recomputeTotals(); } showResults(st); } }
