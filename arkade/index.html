@@ -43,6 +43,24 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 @media (min-width:900px){header{padding:22px 40px 4px}.mark{font-size:36px}.mark small{font-size:17px}}
 
 main{flex:1;width:100%;position:relative}
+/* games use the whole screen: no site header, the game fills what is left under its own slim bar */
+html.gfs,html.gfs body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.gfs header#head{display:none}
+html.gfs #game{position:fixed;inset:0;z-index:30;max-width:none;margin:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+  padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 10px);background:var(--bg,#2339d6)}
+html.gfs #game .hud{margin-bottom:6px;flex:none}
+html.gfs #game .hud .x{width:38px;height:38px}
+html.gfs #game .hud .mname{font-size:19px}
+html.gfs #game .score{font-size:30px}
+html.gfs #game .meta{flex:none;margin:0 0 6px;min-height:0}
+html.gfs #game .meta:empty{display:none}
+html.gfs #gx:not([hidden]){flex:1;min-height:0;width:100%;padding-top:0;justify-content:flex-start}
+html.gfs #gx .gxbar{display:none}
+html.gfs #gbody{flex:1;min-height:0}
+.hhelp{display:none;width:38px;height:38px;border-radius:50%;background:var(--deep);font-weight:800;font-size:18px;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+html.gfs #game.arc .hhelp{display:grid;place-items:center}
+#game.mp .score{visibility:hidden}
+@media (min-width:900px){html.gfs #game{padding-left:28px;padding-right:28px}}
 .view{width:100%;max-width:1180px;margin:0 auto;padding:10px 16px 40px}
 @media (min-width:900px){.view{padding:16px 40px 60px}}
 
@@ -97,6 +115,113 @@ main{flex:1;width:100%;position:relative}
 .sl.feat .h{font-size:clamp(38px,11vw,64px)}
 .sl.feat .rec,.wall .sl.wide .rec{left:auto;right:7%;width:38%}
 .tag{position:absolute;left:12px;top:-9px;z-index:2;background:#fff;color:var(--ink);font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;transform:rotate(-4deg);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+
+/* ================= home: clearer sections, live previews ================= */
+.hnav{position:sticky;top:0;z-index:8;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 6px;padding:10px 16px;background:linear-gradient(var(--cobalt) 70%,rgba(35,57,214,0))}
+.hnav::-webkit-scrollbar{display:none}
+.hnav a{flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;font-size:14px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);transition:background .2s}
+.hnav a.on{background:#fff;color:var(--ink)}
+.hnav a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:900px){.hnav{margin:0 -40px 6px;padding:12px 40px}}
+.hsec{scroll-margin-top:64px;margin-top:26px}
+.hsec>h2{margin:0;font-weight:800;font-stretch:75%;font-size:clamp(34px,9vw,58px);line-height:.9;letter-spacing:-.02em}
+.hsec>p.lead{margin:8px 0 14px;font-size:16px;opacity:.9;max-width:36em;line-height:1.4}
+.hsub{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;font-size:19px;font-weight:800}
+.hsub small{font-size:14px;font-weight:600;opacity:.75}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.pgrid{grid-template-columns:repeat(4,1fr)}.pgrid.three{grid-template-columns:repeat(3,1fr)}}
+.pc{position:relative;display:flex;flex-direction:column;border-radius:20px;background:var(--c);color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.22),0 14px 28px rgba(8,12,70,.3);overflow:hidden;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.pc.light{color:#fff}
+.pc:hover{transform:translateY(-4px)}
+.pc-main{display:flex;flex-direction:column;text-align:left;color:inherit;padding:10px 10px 0;gap:9px;flex:1}
+.pc-main:active{transform:scale(.985)}
+.pc-tx{display:flex;flex-direction:column;gap:3px;padding:0 3px}
+.pc-skill{align-self:flex-start;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.85);color:var(--ink)}
+.pc.light .pc-skill{background:rgba(0,0,0,.22);color:#fff}
+.pc-tx b{font-size:22px;font-weight:800;font-stretch:80%;line-height:1;margin-top:2px}
+.pc-sub{font-size:13.5px;line-height:1.3;font-weight:600;opacity:.92}
+.pc-meta{font-size:12px;font-weight:700;opacity:.75}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px 10px 13px}
+.pc-best{font-size:12px;font-weight:700;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-how{flex:none;display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.18);color:inherit}
+.pc.light .pc-how{background:rgba(255,255,255,.2)}
+.pc-how svg{width:11px;height:11px;fill:currentColor}
+.pc.feat{grid-column:1/-1}
+.pc.feat .pc-main{display:grid;grid-template-columns:minmax(0,440px) 1fr;align-items:center;gap:18px;padding:12px 12px 0}
+.pc.feat .pc-tx b{font-size:clamp(30px,8vw,46px)}
+.pc.feat .pc-sub{font-size:15px}
+@media (max-width:560px){.pc.feat .pc-main{grid-template-columns:1fr}}
+/* the little screen inside each card */
+.pv{--pvd:5.2s;position:relative;display:flex;flex-direction:column;gap:6%;aspect-ratio:16/10.5;border-radius:13px;background:#101654;color:#fff;overflow:hidden;padding:7% 7% 6%;font-size:clamp(8.5px,2.45vw,12px);line-height:1.15;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);container-type:inline-size;pointer-events:none}
+.pc.feat .pv{font-size:clamp(9px,2.8vw,13px)}
+.pvbig .pv{font-size:clamp(12px,3.6vw,17px)}
+.pv-tape{display:flex;align-items:center;gap:5%;font-size:.85em;font-weight:700;opacity:.85}
+.pv-tape i{width:1.25em;height:1.25em;border-radius:50%;border:2px dashed #fff;animation:spin 1.6s linear infinite;flex:none}
+.pv-tape span{display:flex;align-items:flex-end;gap:2px;height:1em}
+.pv-tape span u{width:2px;background:#f4b400;animation:pvEq .7s ease-in-out infinite alternate}
+.pv-tape span u:nth-child(2){animation-delay:-.3s}.pv-tape span u:nth-child(3){animation-delay:-.5s}.pv-tape span u:nth-child(4){animation-delay:-.15s}
+@keyframes pvEq{from{height:20%}to{height:100%}}
+.pv-q{font-weight:800;font-size:1.15em}
+.pv-o{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.pv-o.col{grid-template-columns:1fr;gap:4%}
+.pv-o i,.pv-in,.pv-chip{position:relative;font-style:normal;font-weight:700;background:rgba(255,255,255,.13);border-radius:.55em;padding:.45em .6em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv .hit{animation:pvHit var(--pvd) infinite;animation-delay:var(--d,0s)}
+@keyframes pvHit{0%,46%{background:rgba(255,255,255,.13)}50%,90%{background:#2fa35a}96%,100%{background:rgba(255,255,255,.13)}}
+.pv .miss{animation:pvMiss var(--pvd) infinite;animation-delay:var(--d,0s)}
+@keyframes pvMiss{0%,46%{background:rgba(255,255,255,.13)}50%,90%{background:#d6333a}96%,100%{background:rgba(255,255,255,.13)}}
+.pv-o i{overflow:visible}
+.pv-tap{position:absolute;width:1.9em;height:1.9em;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 .35em rgba(255,255,255,.25);transform:translate(-50%,-50%) scale(0);opacity:0;animation:pvTap var(--pvd) infinite;animation-delay:var(--d,0s);left:70%;top:60%;pointer-events:none}
+@keyframes pvTap{0%,28%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}36%{opacity:.95;transform:translate(-50%,-50%) scale(1)}44%{opacity:.95;transform:translate(-50%,-50%) scale(.72)}52%,100%{opacity:0;transform:translate(-50%,-50%) scale(.72)}}
+.pv-plus{position:absolute;right:7%;top:8%;font-weight:800;font-size:1.3em;color:#7dff6a;opacity:0;animation:pvPlus var(--pvd) infinite;animation-delay:var(--d,0s)}
+@keyframes pvPlus{0%,48%{opacity:0;transform:translateY(40%)}56%,84%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-40%)}}
+.pv-type{display:inline-block;vertical-align:bottom;overflow:hidden;white-space:nowrap;max-width:0;animation:pvType var(--pvd) steps(var(--n,10)) infinite;animation-delay:var(--d,0s)}
+@keyframes pvType{0%,12%{max-width:0}42%,94%{max-width:var(--w,9em)}100%{max-width:0}}
+.pv-in{display:flex;align-items:center;gap:.4em;background:#fff;color:#14166b}
+.pv-in .lbl{opacity:.5;font-weight:700;flex:none}
+.pv-in .ok{margin-left:auto;color:#2fa35a;font-weight:900;opacity:0;animation:pvShow var(--pvd) infinite;animation-delay:var(--d,0s)}
+@keyframes pvShow{0%,46%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
+.pv-chips{display:flex;flex-wrap:wrap;gap:.4em}
+.pv-chip{padding:.35em .6em;border-radius:99px}
+.pv-bar{height:.55em;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.pv-bar b{display:block;height:100%;width:100%;background:#f4b400;transform-origin:left;animation:pvBar var(--pvd) linear infinite}
+@keyframes pvBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.pv-row{display:flex;align-items:center;justify-content:space-between;gap:.5em;font-weight:800}
+.pv-x2{color:#f4b400;font-weight:900;font-size:1.25em;animation:pvPulse .7s ease-in-out infinite alternate}
+@keyframes pvPulse{to{transform:scale(1.18)}}
+.pv-hearts{display:flex;gap:.3em}
+.pv-hearts i{width:1.2em;height:1.1em;background:#ff4d6a;clip-path:path('M6 10.6 1.2 6A3 3 0 0 1 6 2.4 3 3 0 0 1 10.8 6z');-webkit-clip-path:polygon(50% 100%,0 35%,15% 5%,50% 20%,85% 5%,100% 35%)}
+.pv-hearts i.lose{animation:pvLose var(--pvd) infinite}
+@keyframes pvLose{0%,52%{opacity:1;transform:none}60%{opacity:1;transform:scale(1.4)}68%,92%{opacity:.18;transform:scale(.8)}100%{opacity:1;transform:none}}
+.pv-line{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:4%;margin-top:auto;padding-bottom:4%}
+.pv-line::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+.pv-card{flex:1;display:flex;flex-direction:column;align-items:center;gap:.2em;padding:.5em .3em;border-radius:.5em;background:#fff;color:#14166b;font-weight:800;font-size:.95em}
+.pv-card small{font-size:.75em;opacity:.6;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-card.drop{background:#f4b400;animation:pvDrop var(--pvd) infinite}
+@keyframes pvDrop{0%,14%{transform:translateY(-170%) rotate(-6deg);opacity:0}22%{opacity:1}40%{transform:translateY(-170%) rotate(-6deg)}48%,92%{transform:none;background:#2fa35a;color:#fff}100%{transform:translateY(-170%);opacity:0}}
+.pv-card.drop .yr{opacity:0;animation:pvShow var(--pvd) infinite}
+.pv-score{margin-top:auto;display:flex;justify-content:space-between;font-weight:800}
+.pv-score b{color:#7dff6a;opacity:0;animation:pvShow var(--pvd) infinite;animation-delay:var(--d,0s)}
+@media (prefers-reduced-motion:reduce){.pv *{animation:none !important}.pv .hit{background:#2fa35a}.pv-type{max-width:var(--w,9em)}.pv-tap{display:none}}
+/* "Se hvordan" */
+.howpop{position:fixed;inset:0;z-index:72;background:rgba(8,10,50,.6);display:flex;align-items:center;justify-content:center;padding:14px}
+.how-card{width:min(480px,100%);max-height:calc(100dvh - 28px);overflow:auto;border-radius:24px;background:var(--c);color:var(--ink);padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.how-card.light{color:#fff}
+.how-card h2{margin:0;font-size:30px;font-weight:800;font-stretch:80%;line-height:1}
+.how-card ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:hw}
+.how-card li{counter-increment:hw;display:flex;gap:10px;align-items:flex-start;font-size:15.5px;font-weight:600;line-height:1.35}
+.how-card li::before{content:counter(hw);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.85);color:#14166b;font-weight:800;font-size:14px}
+.how-card .how-go{display:flex;gap:10px}
+.how-card .how-go button{flex:1;padding:14px;border-radius:16px;font-weight:800;font-size:17px;background:#fff;color:#14166b;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.how-card .how-go button.ghost{flex:none;background:rgba(0,0,0,.18);color:inherit;box-shadow:none}
+/* group games */
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ggrid .gcard .tx{padding:10px 12px 12px}
+.ggrid .gcard b{font-size:20px}
+.vsb{margin:0}
+@media (max-width:560px){#games{grid-template-columns:1fr 1fr;gap:12px}#games .gcard b,.ggrid .gcard b{font-size:18px}#games .gcard .tx,.ggrid .gcard .tx{padding:9px 10px 11px;gap:3px}
+  #games .gcard .tx>span:not(.tags),.ggrid .gcard .tx>span:not(.tags){font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#games .gcard .tags i,.ggrid .gcard .tags i{font-size:11px;padding:2px 7px}}
+@media (min-width:760px){#games{grid-template-columns:repeat(3,1fr)}.ggrid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){#games{grid-template-columns:repeat(4,1fr)}}
 
 .study{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .bigbtn{display:flex;align-items:center;gap:10px;height:56px;padding:0 24px 0 18px;border-radius:99px;background:var(--mustard);color:var(--ink);font-weight:800;font-size:18px;box-shadow:0 5px 0 #a87b00;transition:transform .12s,box-shadow .12s}
@@ -582,6 +707,23 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .gi-moves span{font-size:12.5px;line-height:1.3;opacity:.8}
 .gi-pts{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:#fff4cc;color:#6b4700;font-size:14px;line-height:1.4}
 .gi-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msheet{position:fixed;inset:0;z-index:70;background:rgba(8,10,50,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.ms-card{width:min(520px,100%);background:#fff;color:#14166b;border-radius:24px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:12px;max-height:calc(100dvh - 24px);overflow:auto}
+.ms-top{display:flex;gap:12px;align-items:center}
+.ms-top img{width:96px;aspect-ratio:16/10;object-fit:cover;border-radius:12px;flex:none;background:#16228f}
+.ms-top h2{margin:0;font-size:24px;font-weight:800;font-stretch:80%;line-height:1}
+.ms-top p{margin:4px 0 0;font-size:14px;line-height:1.35;opacity:.75}
+.ms-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ms-modes button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px 14px;border-radius:16px;background:#eef0fb;color:#14166b;text-align:left;box-shadow:0 4px 0 #cfd4f2;transition:transform .12s}
+.ms-modes button.pri{background:#f4b400;box-shadow:0 4px 0 #b07f00}
+.ms-modes button:active{transform:translateY(3px);box-shadow:0 1px 0 #cfd4f2}
+.ms-modes b{font-size:16px;font-weight:800}
+.ms-modes span{font-size:13px;opacity:.75}
+.ms-card .gi-quiz{color:#14166b}
+.ms-foot{display:flex;justify-content:space-between;gap:10px}
+.ms-foot button{font-weight:700;font-size:14px;padding:8px 4px;color:#2339d6}
+.ms-foot .ms-x{color:#14166b;opacity:.6}
+@media (max-width:360px){.ms-modes{grid-template-columns:1fr}}
 .gi-modes button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-radius:16px;background:#2339d6;color:#fff;text-align:left;box-shadow:0 5px 0 #14166b;transition:transform .15s}
 .gi-modes button:nth-child(1){background:#f4b400;color:#14166b;box-shadow:0 5px 0 #b07f00}
 .gi-modes button:active{transform:translateY(3px);box-shadow:0 2px 0 #14166b}
@@ -984,6 +1126,79 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .lp-foxi{width:72px;height:auto;image-rendering:pixelated;margin-bottom:-10px}
 .lp-pd.p1 .lp-foxi{width:84px}
 @media (max-height:520px){ .lp-pd.p1 i{height:48px}.lp-pd.p2 i{height:34px}.lp-pd.p3 i{height:24px}.lp-pd i{font-size:18px}.lp-foxi{width:54px}.lp-pd.p1 .lp-foxi{width:62px}.lp-rc{padding:12px 14px}.lp-rc h2{font-size:22px;margin-bottom:4px}.lp-tb td{padding:4px 6px}.lp-rule{display:none} }
+/* ---------- Låtøya ---------- */
+.oy{position:fixed;inset:0;z-index:55;background:#3fb6d8;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;font-family:"Pixelify","Bricolage",system-ui,sans-serif;--sat:env(safe-area-inset-top)}
+.oy button{font-family:inherit}
+.oy-c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.oy-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));pointer-events:none}
+.oy-top>*{pointer-events:auto}
+.oy-rd{flex:1;display:flex;flex-direction:column;align-items:center;line-height:1.1;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.oy-rd b{font-size:19px;font-weight:700}
+.oy-rd span{font-size:14px;font-weight:600;opacity:.95}
+.oy-ico{width:40px;height:40px;border-radius:6px;border:0;background:rgba(29,20,38,.8);color:#fff;font:700 18px/1 inherit;display:grid;place-items:center;box-shadow:0 0 0 2px #1d1426;cursor:pointer}
+.oy-ico svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round}
+.oy-x.sure{width:auto;padding:0 12px;background:#d6333a}
+.oy-x.sure::after{content:"Avslutt?";font-size:14px;margin-left:6px}
+.oy-card{position:absolute;left:50%;top:calc(56px + env(safe-area-inset-top));transform:translateX(-50%);width:min(560px,calc(100% - 16px));background:#2a1d38;border-radius:6px;padding:9px 10px 10px;box-shadow:0 0 0 3px #1d1426,0 8px 0 3px rgba(0,0,0,.2);pointer-events:auto}
+.oy-card.rev{background:#22303e}
+.oy-qh{display:flex;align-items:center;gap:8px;font-size:17px}
+.oy-qh b{flex:1;font-weight:700}
+.oy-eq{display:inline-flex;gap:2px;align-items:flex-end;height:15px}
+.oy-eq i{width:3px;background:#ffd23f;border-radius:1px;animation:lpEq .6s infinite alternate}
+.oy-eq i:nth-child(2){animation-delay:-.2s}.oy-eq i:nth-child(3){animation-delay:-.4s}.oy-eq i:nth-child(4){animation-delay:-.1s}
+.oy-time{min-width:34px;height:34px;display:grid;place-items:center;border-radius:6px;background:#ffd23f;color:#1d1426;font-size:21px;font-weight:700}
+.oy-time.hot{background:#ff5a5a;color:#fff;animation:lpPulse .4s infinite alternate}
+.oy-card.rev .oy-time{visibility:hidden}
+.oy-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.15);margin:7px 0 8px;overflow:hidden}
+.oy-bar i{display:block;height:100%;background:#ffd23f;transform-origin:left;transition:transform .1s linear}
+.oy-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.oy-opts button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:7px 8px;border-radius:5px;border:0;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 -4px 0 var(--pc);cursor:pointer;min-width:0}
+.oy-opts button em{font-style:normal;font-size:11px;font-weight:700;color:var(--pc)}
+.oy-opts button span{font-size:14.5px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.oy-opts button:active{transform:translateY(2px)}
+.oy-opts button.ok{background:#2fa35a;box-shadow:inset 0 -4px 0 #1b6e3a}
+.oy-opts button.ok em{color:#d9ffd0}
+.oy-opts button.no{opacity:.45}
+.oy-hint{margin:8px 2px 0;font-size:13px;opacity:.85;line-height:1.3}
+.oy-hint.ok{opacity:1;font-weight:700;color:#bff7b0}
+.oy-snd{margin-top:6px;border:0;border-radius:5px;background:#ffd23f;color:#1d1426;font-weight:700;font-size:13px;padding:5px 10px}
+.oy-msg{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.oy-big{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:clamp(30px,9vw,54px);font-weight:700;color:#fff;-webkit-text-stroke:6px #1d1426;paint-order:stroke;text-shadow:0 5px 0 #1d1426;text-align:center;padding:0 12px}
+.oy-big small{font-size:.42em;-webkit-text-stroke:4px #1d1426}
+.oy-big.stop{color:#ffd23f}.oy-big.ok{color:#9cff7a}.oy-big.no{color:#ff8a8a}
+.oy-board{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding:0 8px;pointer-events:none}
+.oy-board span{display:flex;align-items:center;gap:5px;background:rgba(29,20,38,.82);border-radius:5px;padding:3px 8px 3px 3px;font-size:13px;font-weight:600;box-shadow:0 0 0 2px #1d1426}
+.oy-board span.me{background:#f4b400;color:#1d1426}
+.oy-board img{width:22px;height:22px;image-rendering:pixelated;border-radius:3px}
+.oy-board b{font-weight:700;margin-left:2px}
+.oy-res{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,6,30,.55);padding:16px;overflow:auto}
+.oy-rc{width:min(520px,100%);background:#fff;color:#1d1426;border-radius:6px;padding:16px;box-shadow:0 0 0 4px #1d1426,0 10px 0 4px rgba(0,0,0,.3);max-height:calc(100% - 10px);overflow:auto}
+.oy-rc small{font-weight:700;opacity:.6}
+.oy-rc h2{margin:2px 0 8px;font-size:30px;font-weight:700}
+.oy-pod{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:6px 0 12px}
+.oy-pd{display:flex;flex-direction:column;align-items:center;gap:2px;width:30%;max-width:120px}
+.oy-pd img{width:52px;height:52px;image-rendering:pixelated;border-radius:4px;box-shadow:0 0 0 2px #1d1426}
+.oy-pd.p1 img{width:64px;height:64px}
+.oy-pd b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oy-pd em{font-style:normal;font-size:12px;opacity:.65;font-weight:700}
+.oy-pd i{font-style:normal;width:100%;display:grid;place-items:center;font-size:24px;font-weight:700;color:#fff;border-radius:4px 4px 0 0}
+.oy-pd.p1 i{height:70px;background:#ffb800}.oy-pd.p2 i{height:50px;background:#9aa3c7}.oy-pd.p3 i{height:36px;background:#d98b4a}
+.oy-tb{width:100%;border-collapse:collapse;font-size:14px}
+.oy-tb th{text-align:left;font-size:12px;opacity:.55;padding:4px 6px}
+.oy-tb td{padding:6px;border-top:1px solid #eceaf6}
+.oy-tb td small{opacity:.55}
+.oy-tb tr.me td{background:#fff5cc}
+.oy-rule{font-size:12px;opacity:.6;margin:10px 0 0}
+.oy-ra{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.oy-ra button{border:0;border-radius:5px;padding:12px 18px;font:700 16px inherit;background:#eceaf6;color:#1d1426;cursor:pointer;box-shadow:0 4px 0 #1d1426}
+.oy-ra button.pri{background:#ff4fa3;color:#fff;flex:1}
+.oy-ra p{margin:0;font-weight:700;opacity:.7;flex:1}
+.oy-face{width:30px;height:30px;image-rendering:pixelated;border-radius:4px;box-shadow:0 0 0 2px #1d1426}
+.oy.land .oy-card{left:calc(10px + env(safe-area-inset-left));transform:none;width:min(340px,37vw);top:calc(56px + env(safe-area-inset-top))}
+.oy.land .oy-opts{grid-template-columns:1fr}
+.oy.land .oy-opts button{flex-direction:row;align-items:center;gap:8px}
+.oy.land .oy-board{left:auto;width:min(340px,37vw);justify-content:flex-start;left:calc(10px + env(safe-area-inset-left))}
+@media (max-height:430px){.oy.land .oy-hint{display:none}.oy.land .oy-board span:nth-child(n+5){display:none}}
 /* ---------- Låtfotball ---------- */
 html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
 .fb{position:fixed;inset:0;z-index:55;background:#070b26;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;font-family:inherit}
@@ -1251,14 +1466,21 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
         <span class="mbars" id="mbars"></span>
       </button>
     </div>
-    <button class="vsb" id="duelBtn"><span><span class="h">Spill <em>sammen</em></span><span class="p">1 mot 1, alle mot alle eller lag mot lag. Opptil 8 spillere med samme låter og live poeng.</span><span class="live"><i></i>LIVE · ingen innlogging</span></span><span class="recs"><i></i><i></i><b>VS</b></span></button>
-    <div class="wall" id="wall"></div>
-    <div class="hall"><h2>Spillhallen</h2><p>Spill og øv samtidig. Underveis spilles låtene, og riktige svar hjelper deg i spillet. Reglene står før du starter.</p><div class="games" id="games"></div></div>
+    <nav class="hnav" id="hnav" aria-label="Snarveier">
+      <a href="#secOv" data-go="secOv" class="on"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Øving</a>
+      <a href="#secSammen" data-go="secSammen"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M14 15c2.8-.6 5.6.8 7 4"/></svg>Spill sammen</a>
+      <a href="#secHall" data-go="secHall"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/></svg>Spillhallen</a>
+    </nav>
+    <section class="hsec" id="secOv"><h2>Øving</h2><p class="lead">Velg hva du vil øve på. Kortene viser hva du gjør, og «Se hvordan» forklarer det steg for steg.</p><div id="wall"></div></section>
+    <section class="hsec" id="secSammen"><h2>Spill sammen</h2><p class="lead">Spill mot venner, hver på sin mobil. Lag et rom og del koden, så er dere i gang.</p>
+    <button class="vsb" id="duelBtn"><span><span class="h">Quiz <em>sammen</em></span><span class="p">1 mot 1, alle mot alle eller lag mot lag. Opptil 8 spillere med samme låter og live poeng.</span><span class="live"><i></i>LIVE · ingen innlogging</span></span><span class="recs"><i></i><i></i><b>VS</b></span></button>
+    <div class="ggrid" id="ggames"></div></section>
+    <section class="hsec" id="secHall"><h2>Spillhallen</h2><p class="lead">Spill og øv samtidig. Underveis spilles låtene, og riktige svar hjelper deg i spillet.</p><div class="games" id="games"></div></section>
     <div class="study">
       <button class="bigbtn" id="bookBtn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Låtboka: alle 34 låter</button>
       <button class="bigbtn ghost" id="lbBtn2"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg>Toppliste</button>
     </div>
-    <p class="foot">Låtene er 30-sekunders smakebiter fra Apple Music, uten reklame. Har du de trykte kortene, bruk <a href="../">Tidslåt</a> i stedet.<br>3D-modeller: Kenney, Quaternius og Tomás Laulhé (CC0), fotball av jeremy (CC BY 3.0). 2D-effekter: Kenney (CC0). Pikselgrafikk i Låtløypa: Sunny Land av Luis Zuno (ansimuz, CC0), skrift Pixelify Sans (OFL). Sjakkbrikker: Colin M.L. Burnett (CC BY-SA 3.0).</p>
+    <p class="foot">Låtene er 30-sekunders smakebiter fra Apple Music, uten reklame. Har du de trykte kortene, bruk <a href="../">Tidslåt</a> i stedet.<br>3D-modeller: Kenney, Quaternius og Tomás Laulhé (CC0), fotball av jeremy (CC BY 3.0). 2D-effekter: Kenney (CC0). Pikselgrafikk i Låtløypa: Sunny Land av Luis Zuno (ansimuz, CC0). Låtøya: Ninja Adventure av Pixel-boy og AAA (CC0). Skrift Pixelify Sans (OFL). Sjakkbrikker: Colin M.L. Burnett (CC BY-SA 3.0).</p>
   </section>
 
   <!-- ================= GAME ================= -->
@@ -1266,6 +1488,7 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
     <div class="hud">
       <button class="x" id="quit" aria-label="Avslutt runden"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="mname" id="gName">Spill<small id="gSub"></small></div>
+      <button class="hhelp" id="hudHelp" aria-label="Regler">?</button>
       <div class="score"><span id="gScore">0</span><small>poeng</small></div>
     </div>
     <div class="meta" id="gMeta"></div>
@@ -1394,7 +1617,8 @@ const MODES = [
   { id:'kjenne', name:'Kjennetegn', sub:'Hvilke kjennetegn hører du? 10 låter.', c:'#129e9e', icon:'list', kind:'quiz', types:['traits'], n:10, time:25, clip:30, light:true },
   { id:'lyn', name:'Lynrunde', sub:'60 sekunder. Alt blandet. Svar på rad gir dobbel poeng.', c:'#8545c7', icon:'bolt', kind:'quiz', types:['dec', 'artist', 'title', 'traits'], timer:60, time:12, clip:15, light:true },
   { id:'fotball', name:'Låtfotball', sub:'3D-fotball med ekte lag og spillere. Hvert skudd og hver redning avgjøres av et låtspørsmål.', tags:['3D','Sport','Online 1 mot 1'], c:'#1f8a4c', kind:'arcade', game:'football', arc:true },
-  { id:'loypa', name:'Låtløypa', sub:'2D-hinderløp i pikselstil over tre runder. Løp, hopp og dykk, og velg døra med riktig svar om låta.', tags:['2D','Gruppespill','Online 2–8','Mot boter'], c:'#2fa35a', kind:'arcade', game:'loypa', arc:true },
+  { id:'loypa', name:'Låtløypa', sub:'2D-hinderløp i pikselstil over tre runder. Løp, hopp og dykk, og velg døra med riktig svar om låta.', tags:['2D','Online 2–8','Mot boter'], c:'#2fa35a', kind:'arcade', game:'loypa', arc:true, group:true },
+  { id:'oya', name:'Låtøya', sub:'Hør låta og gå til øya med riktig svar før tiden er ute. Feil øy synker!', tags:['2D','Online 2–8','Mot boter','Lett å lære'], c:'#38b6ff', kind:'arcade', game:'oya', arc:true, group:true },
   { id:'lop', name:'Låtløpet', sub:'3D-løpespill: sveip mellom filene og kjør gjennom porten med riktig svar.', tags:['3D','Action'], c:'#dc3389', kind:'arcade', game:'runner', arc:true },
   { id:'straffe', name:'Straffesparket', sub:'3D-straffekonkurranse: sikt på riktig svar og treff i det grønne.', tags:['3D','Sport'], c:'#2fa35a', kind:'arcade', game:'penalty', arc:true },
   { id:'stabel', name:'Stabelen', sub:'Bygg tårnet så høyt du kan. Riktig svar om låta gjør blokka hel igjen.', tags:['Alene'], c:'#a98bd8', kind:'arcade', game:'stack', arc:true },
@@ -1504,7 +1728,7 @@ function cardHTML(n, extra = ''){
 let view = 'hub';
 let wiping = null;
 function show(v, viaWipe = true){
-  const go = () => { ['hub', 'game', 'result', 'book', 'duel'].forEach(id => $(id).hidden = id !== v); view = v; scrollTo(0, 0); };
+  const go = () => { ['hub', 'game', 'result', 'book', 'duel'].forEach(id => $(id).hidden = id !== v); view = v; document.documentElement.classList.toggle('gfs', v === 'game'); scrollTo(0, 0); };
   if (!viaWipe || reduce) { go(); return Promise.resolve(); }
   if (wiping) { wiping.then(go); return wiping; }
   const w = $('wipe'), bars = [...w.children], n = bars.length;
@@ -1523,31 +1747,99 @@ function show(v, viaWipe = true){
 
 /* ================= hub ================= */
 function bestOf(id){ return (store.get('best', {})[id]) || null; }
+/* ================= home ================= */
+// What each practice mode trains, and a short "how it works" for the preview sheet.
+const PINFO = {
+  prove: { skill: 'Hele prøven', meta: '10 låter · tittel, artist, tiår og kjennetegn', group: 'prove',
+    sub: 'Svar på alt for hver låt, akkurat som på lytteprøven.',
+    how: ['Låta spilles. Hør godt etter.', 'Skriv tittel og artist, velg tiår og kryss av tre kjennetegn.', 'Du får poeng for hver del du har riktig, maks 4 per låt.'] },
+  tidsmaskin: { skill: 'Tiår', meta: '10 låter · 15 sek per låt', group: 'del', sub: 'Hør låta og velg riktig tiår.',
+    how: ['Låta spilles.', 'Trykk på tiåret du tror låta er fra.', 'Raskt og riktig svar gir mest poeng.'] },
+  artist: { skill: 'Artist', meta: '10 låter · 15 sek per låt', group: 'del', sub: 'Hvem synger? Velg blant fire artister.',
+    how: ['Låta spilles.', 'Trykk på artisten som synger.', 'Svarer du riktig flere ganger på rad, får du ekstra poeng.'] },
+  tittel: { skill: 'Tittel', meta: '10 låter · 30 sek per låt', group: 'del', sub: 'Skriv hva låta heter. Små skrivefeil er greit.',
+    how: ['Låta spilles.', 'Skriv tittelen i feltet og trykk Svar.', 'Små skrivefeil godtas, så lenge det ligner nok.'] },
+  kjenne: { skill: 'Kjennetegn', meta: '10 låter · 25 sek per låt', group: 'del', sub: 'Hvilke kjennetegn hører du i låta?',
+    how: ['Låta spilles.', 'Velg kjennetegnene som passer, som instrumenter og sjanger.', 'Du får poeng for hvert riktige kjennetegn.'] },
+  tidslinje: { skill: 'Rekkefølge', meta: 'Tre liv · så mange låter du klarer', group: 'test', sub: 'Plasser låta riktig i tidslinja.',
+    how: ['Du får en låt og ser tidslinja med låtene du har plassert.', 'Trykk der du tror låta hører hjemme, før eller etter de andre.', 'Feil plass koster et liv. Tre liv, så er det slutt.'] },
+  lyn: { skill: 'Alt blandet', meta: '60 sekunder', group: 'test', sub: 'Så mange svar du rekker på ett minutt.',
+    how: ['Du har 60 sekunder totalt.', 'Spørsmålene veksler mellom tiår, artist, tittel og kjennetegn.', 'Svar riktig flere ganger på rad, så får du dobbelt poeng.'] },
+  overlev: { skill: 'Alt blandet', meta: 'Tre liv · blir vanskeligere', group: 'test', sub: 'Hvor langt kommer du før du mister tre liv?',
+    how: ['Spørsmålene blir vanskeligere jo lenger du kommer.', 'Feil svar koster et liv.', 'Når alle tre livene er borte, er runden over.'] }
+};
+const TAPE = '<span class="pv-tape"><i></i><span><u></u><u></u><u></u><u></u></span>Låta spilles</span>';
+// A tiny looping screen that shows what you actually do in each mode.
+function previewHTML(id){
+  const tap = () => '<i class="pv-tap"></i>';
+  if (id === 'tidsmaskin') return `<span class="pv">${TAPE}<span class="pv-q">Hvilket tiår er låta fra?</span>
+    <span class="pv-o"><i>70-tallet</i><i class="hit">80-tallet${tap()}</i><i>90-tallet</i><i>2000-tallet</i></span><span class="pv-plus">+120</span></span>`;
+  if (id === 'artist') return `<span class="pv">${TAPE}<span class="pv-q">Hvem er artisten?</span>
+    <span class="pv-o"><i>Queen</i><i>ABBA</i><i class="hit">a-ha${tap()}</i><i>Madonna</i></span><span class="pv-plus">+100</span></span>`;
+  if (id === 'tittel') return `<span class="pv">${TAPE}<span class="pv-q">Hva heter låta?</span>
+    <span class="pv-in"><span class="pv-type" style="--w:7.5em;--n:10">Take On Me</span><span class="ok">✓</span></span><span class="pv-o"><i class="hit" style="text-align:center">Svar</i></span><span class="pv-plus">+100</span></span>`;
+  if (id === 'kjenne') return `<span class="pv">${TAPE}<span class="pv-q">Hvilke kjennetegn hører du?</span>
+    <span class="pv-chips"><i class="pv-chip hit" style="--d:-.5s">Synth</i><i class="pv-chip">Rap</i><i class="pv-chip hit">Trommemaskin</i><i class="pv-chip">Kor</i><i class="pv-chip hit" style="--d:.5s">Lys stemme</i></span><span class="pv-plus">+3</span></span>`;
+  if (id === 'prove') return `<span class="pv">${TAPE}
+    <span class="pv-in"><span class="lbl">Tittel</span><span class="pv-type" style="--w:7em;--n:10">Take On Me</span><span class="ok">✓</span></span>
+    <span class="pv-in"><span class="lbl">Artist</span><span class="pv-type" style="--w:3em;--n:4;--d:.4s">a-ha</span><span class="ok" style="--d:.4s">✓</span></span>
+    <span class="pv-o" style="grid-template-columns:repeat(4,1fr)"><i>70</i><i class="hit">80</i><i>90</i><i>00</i></span>
+    <span class="pv-score"><span>Poeng for låta</span><b style="--d:.3s">4 av 4</b></span></span>`;
+  if (id === 'tidslinje') return `<span class="pv">${TAPE}<span class="pv-q">Hvor hører låta hjemme?</span>
+    <span class="pv-line"><span class="pv-card">1975<small>Bohemian…</small></span><span class="pv-card drop"><span class="yr">1985</span><small>Take On Me</small></span><span class="pv-card">1999<small>…Baby One…</small></span></span></span>`;
+  if (id === 'lyn') return `<span class="pv" style="--pvd:3.4s"><span class="pv-row"><span>0:42</span><span class="pv-x2">x2</span></span><span class="pv-bar"><b style="animation-duration:3.4s"></b></span>
+    <span class="pv-q">Hvem er artisten?</span><span class="pv-o"><i class="hit">Eminem${tap()}</i><i>Drake</i><i>Adele</i><i>Sia</i></span><span class="pv-plus">+200</span></span>`;
+  if (id === 'overlev') return `<span class="pv"><span class="pv-row"><span class="pv-hearts"><i></i><i></i><i class="lose"></i></span><span>Nivå 3</span></span>
+    <span class="pv-q">Hvilket tiår er låta fra?</span><span class="pv-o"><i>60-tallet</i><i class="miss">70-tallet${tap()}</i><i>80-tallet</i><i>90-tallet</i></span></span>`;
+  return '';
+}
+function pcardHTML(m, feat){
+  const info = PINFO[m.id], b = bestOf(m.id);
+  return `<div class="pc ${feat ? 'feat' : ''} ${m.light ? 'light' : ''}" style="--c:${m.c}">
+    <button class="pc-main" data-mode="${m.id}" aria-label="Start ${esc(m.name)}">${previewHTML(m.id)}
+      <span class="pc-tx"><span class="pc-skill">Øver på: ${info.skill}</span><b>${m.name}</b><span class="pc-sub">${info.sub}</span><span class="pc-meta">${info.meta}</span></span></button>
+    <span class="pc-foot"><span class="pc-best">${b ? 'Rekord ' + b.score : ''}</span><button class="pc-how" data-how="${m.id}"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>Se hvordan</button></span></div>`;
+}
+function howPop(id){
+  const m = MODE[id], info = PINFO[id], el = document.createElement('div'); el.className = 'howpop';
+  el.innerHTML = `<div class="how-card ${m.light ? 'light' : ''} pvbig" style="--c:${m.c}" role="dialog" aria-label="Slik funker ${esc(m.name)}"><h2>${m.name}</h2>${previewHTML(id)}
+    <ol>${info.how.map(h => `<li>${h}</li>`).join('')}</ol><div class="how-go"><button class="ghost" id="howX">Lukk</button><button id="howGo">Start ${m.name}</button></div></div>`;
+  document.body.appendChild(el);
+  anim(el.firstChild, [{transform:'translateY(30px) scale(.95)', opacity:0},{transform:'none', opacity:1}], {duration:360, easing:'cubic-bezier(.2,1.2,.35,1)'});
+  const close = () => { anim(el, [{opacity:1},{opacity:0}], {duration:150}); setTimeout(() => el.remove(), 140); };
+  el.onclick = e => { if (e.target === el) close(); };
+  el.querySelector('#howX').onclick = close;
+  el.querySelector('#howGo').onclick = () => { el.remove(); startGame(id); };
+}
 function renderHub(animate = true, base = 0){
-  $('wall').innerHTML = MODES.filter(m => !m.arc).map(m => {
-    const b = bestOf(m.id);
-    return `<button class="sl ${m.feat ? 'feat' : ''} ${m.light ? 'light' : ''}" data-mode="${m.id}" style="--c:${m.c}">
-      ${m.feat ? '<span class="tag">Øv til prøven</span>' : ''}
-      <span class="rec"><i></i></span>
-      <span class="cov"><span class="art">${ICONS[m.icon]}</span>
-        <span class="h">${m.name}</span>
-        <span><span class="p">${m.sub}</span><span class="best"><span>${b ? 'Rekord: ' + b.score : 'Ikke spilt ennå'}</span></span></span>
-      </span></button>`;
-  }).join('');
-  $('wall').querySelectorAll('.sl').forEach((el, i) => {
-    el.onclick = () => startGame(el.dataset.mode, el);
-    if (!animate) return;
-    anim(el, [{opacity:0, transform:'translateY(40px) rotate(4deg) scale(.92)'},{opacity:1, transform:'none'}], {duration:620, delay:base + 120 + i * 70, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
-    const rc = el.querySelector('.rec'), rest = getComputedStyle(rc).transform;
-    anim(rc, [{transform:'translateY(0)'},{transform:'translateY(-58%)', offset:.45},{transform:rest}], {duration:1000, delay:base + 420 + i * 80, easing:'cubic-bezier(.3,1.2,.5,1)', fill:'backwards'});
-    anim(rc.firstChild, [{transform:'rotate(0)'},{transform:'rotate(540deg)'}], {duration:1000, delay:base + 420 + i * 80, easing:'cubic-bezier(.2,.7,.3,1)'});
-  });
-  $('games').innerHTML = MODES.filter(m => m.arc).map(m => { const b = bestOf(m.id);
-    return `<button class="gcard" data-mode="${m.id}"><span class="th"><img src="${GCOVER(m.game)}" alt="" loading="lazy"></span><span class="tx"><b>${m.name}</b><span>${m.sub}</span><span class="tags">${(m.tags || []).map(t => `<i>${t}</i>`).join('')}${b ? `<i class="rec">Rekord ${b.score}</i>` : ''}</span></span></button>`; }).join('');
-  $('games').querySelectorAll('.gcard').forEach((el, i) => { el.onclick = () => startGame(el.dataset.mode); if (animate) anim(el, [{opacity:0, transform:'translateY(30px) scale(.94)'},{opacity:1, transform:'none'}], {duration:560, delay:base + 500 + i * 70, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'}); });
-  if (animate) anim($('duelBtn'), [{opacity:0, transform:'translateX(-40px) skewX(-6deg)'},{opacity:1, transform:'none'}], {duration:620, delay:base + 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
+  const P = MODES.filter(m => !m.arc), byG = g => P.filter(m => (PINFO[m.id] || {}).group === g);
+  $('wall').innerHTML = `
+    <div class="pgrid">${byG('prove').map(m => pcardHTML(m, true)).join('')}</div>
+    <h3 class="hsub">Øv på én del av prøven <small>Én ting om gangen</small></h3>
+    <div class="pgrid">${byG('del').map(m => pcardHTML(m)).join('')}</div>
+    <h3 class="hsub">Test deg selv <small>Alt blandet</small></h3>
+    <div class="pgrid three">${byG('test').map(m => pcardHTML(m)).join('')}</div>`;
+  $('wall').querySelectorAll('.pc-main').forEach(el => el.onclick = () => startGame(el.dataset.mode));
+  $('wall').querySelectorAll('.pc-how').forEach(el => el.onclick = () => howPop(el.dataset.how));
+  const gcard = m => { const b = bestOf(m.id);
+    return `<button class="gcard" data-mode="${m.id}"><span class="th"><img src="${GCOVER(m.game)}" alt="" loading="lazy"></span><span class="tx"><b>${m.name}</b><span>${m.sub}</span><span class="tags">${(m.tags || []).map(t => `<i>${t}</i>`).join('')}${b ? `<i class="rec">Rekord ${b.score}</i>` : ''}</span></span></button>`; };
+  $('ggames').innerHTML = MODES.filter(m => m.group).map(gcard).join('');
+  $('games').innerHTML = MODES.filter(m => m.arc).map(gcard).join('');
+  document.querySelectorAll('#ggames .gcard, #games .gcard').forEach(el => el.onclick = () => startGame(el.dataset.mode));
+  if (animate) {
+    $('wall').querySelectorAll('.pc').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(30px) scale(.95)'},{opacity:1, transform:'none'}], {duration:560, delay:base + 120 + i * 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'}));
+    document.querySelectorAll('#ggames .gcard, #games .gcard').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(24px) scale(.95)'},{opacity:1, transform:'none'}], {duration:520, delay:base + 400 + Math.min(i, 8) * 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'}));
+    anim($('duelBtn'), [{opacity:0, transform:'translateX(-40px) skewX(-6deg)'},{opacity:1, transform:'none'}], {duration:620, delay:base + 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
+  }
   renderMastery(animate, base);
 }
+// Section shortcuts at the top. The chip for the section on screen lights up.
+(() => { const nav = $('hnav'); if (!nav) return;
+  nav.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); const t = $(a.dataset.go); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+  const secs = ['secOv', 'secSammen', 'secHall'].map(id => $(id)).filter(Boolean);
+  const mark = () => { if (view !== 'hub') return; let on = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < 140) on = s;
+    nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.go === on.id)); };
+  addEventListener('scroll', mark, { passive: true }); mark(); })();
 function renderMastery(animate = true, base = 0){
   const sorted = NUMS.slice().sort((a, b) => S(a).y - S(b).y || a - b);
   const sure = NUMS.filter(n => songLevel(n) === 3).length;
@@ -1677,15 +1969,16 @@ function hud(){
   $('gMeta').innerHTML = html;
   $('gSub').textContent = m.kind === 'timeline' ? `${G.line ? G.line.length : 1} kort i tidslinja` : m.timer ? 'Svar så fort du kan' : m.lives || m.kind === 'arcade' ? `${G.correct} riktige svar` : `Låt ${Math.min(G.qi, m.n || 99)} av ${m.n}`;
 }
-function startGame(id, fromEl){
-  if (!validName(FB.name)) { askName(() => startGame(id)); return; }
+function startGame(id, fromEl, modeKey){
+  if (!validName(FB.name)) { askName(() => startGame(id, null, modeKey)); return; }
   const m = MODE[id];
+  if (m.kind === 'arcade' && modeKey == null && gModes(m.game) && !(m.game === 'football')) { modeSheet(m); return; }
   G = { M: m, score: 0, correct: 0, total: 0, streak: 0, bestStreak: 0, combo: 1, lives: m.lives || 0, qi: 0, marks: [], log: [], level: 0,
         timeLeft: m.timer || 0, started: Date.now(), over: false };
   $('gScore').textContent = '0'; $('gScore').dataset.v = 0;
   if (fromEl) { const r = fromEl.querySelector('.rec'); anim(r, [{transform:getComputedStyle(r).transform},{transform:'translateY(-75%) scale(1.08)', offset:.5},{transform:'translateY(-160%) scale(.6)', opacity:0}], {duration:520, easing:'cubic-bezier(.4,0,.6,1)', fill:'forwards'}); anim(r.firstChild, [{transform:'rotate(0)'},{transform:'rotate(720deg)'}], {duration:520}); }
   if (X) gxStop();
-  if (m.kind === 'arcade') { show('game').then(() => gxStart()); hud(); return; }
+  if (m.kind === 'arcade') { G.modeKey = modeKey; show('game').then(() => gxStart(modeKey)); hud(); return; }
   if (m.kind === 'timeline') tlStart(); else if (m.kind === 'exam') exStart(); else nextQ();   // first play inside the tap
   show('game').then(() => { if (!reduce) { wobble.animate([{transform:'translateY(-40%) scale(.85)', opacity:0},{transform:'none', opacity:1}], {duration:650, easing:'cubic-bezier(.2,1.2,.35,1)'}); } });
 }
@@ -1696,6 +1989,7 @@ function quitTap(){
   quitArmed = false; endGame(true);
 }
 $('quit').onclick = quitTap;
+$('hudHelp').onclick = () => gxHelp();
 function goHub(){ if (X) gxStop(); stopSong(); duelLeave(); G = null; renderHub(); show('hub'); }
 
 /* ---------- quiz modes ---------- */
@@ -1865,6 +2159,16 @@ function arcOptions(n, type, k){
 }
 let X = null;
 const RULES = {
+  oya: {
+    lead: 'Et enkelt gruppespill for opptil åtte. Alle står på samme øy, og låtene avgjør hvem som holder seg tørre.',
+    steps: [
+      'En låt spilles, og du ser et spørsmål med tre svar. Hvert svar står på sin egen sandøy.',
+      'Gå til øya med riktig svar. Trykk der du vil gå, trykk på et svar, eller bruk piltastene.',
+      'Du har ti sekunder. Når tiden er ute, synker de gale øyene, og de som står der faller i vannet.',
+      'Etter ti låter vinner den med flest poeng.'
+    ],
+    points: 'Riktig øy gir 100 poeng. Jo tidligere du står på riktig øy, jo flere ekstrapoeng, opptil 50. Alene teller poengene på topplista.'
+  },
   loypa: {
     lead: 'Et hinderløp i tre runder der du kjemper mot vennene dine eller mot boter. Låtene avgjør hvor fort du kommer deg gjennom.',
     steps: [
@@ -1981,7 +2285,7 @@ const RULES = {
     points: 'Mot maskinen: 100 poeng per riktig svar, poeng for brikker du slår, og 1500 for sjakk matt.'
   }
 };
-const SHORT = {"loypa": ["Løp, hopp og dykk gjennom løypa. Faller du, starter du fra siste flagg.", "Ved hver låtport spilles en låt. Løp inn døra med riktig svar.", "Tre runder. Plassering og riktige dører gir poeng."], "football": ["Styr med spaken og hold Sprint for å løpe fort.", "Skyter du, kommer et låtspørsmål. Riktig svar gir et godt skudd.", "Skyter motstanderen, svarer du for å redde."], "runner": ["Sveip til sidene for å bytte fil og opp for å hoppe.", "Kjør gjennom porten med riktig svar om låta.", "Unngå lastebiler og sperringer. Du har tre liv."], "penalty": ["Hør låta og trykk på riktig svar over målet.", "Skyt når pila er i det grønne.", "Ti spark. Riktig svar og godt skudd gir mål."], "stack": ["Trykk for å slippe blokka over tårnet.", "Det som stikker utenfor, blir kuttet bort.", "Hvert sjette lag gjør et riktig svar blokka hel igjen."], "ttt": ["Tre på rad vinner runden.", "Velg en rute og svar på låta for å sette brikken.", "Feil svar, og du mister trekket. Fem runder."], "word": ["Gjett ordet fra tittelen eller artisten.", "Grønn er riktig plass, gul er feil plass, mørk er ikke med.", "Seks forsøk per låt og fem låter."], "memory": ["Snu to kort og finn parene.", "Låtkortene spiller låta når du snur dem.", "Først tittel og artist, så tittel og kjennetegn."], "bingo": ["Hør låta og trykk på den hvis den står på brettet.", "Står den ikke der, trykker du «Låta er ikke på brettet».", "Fire på rad gir bingo."], "chess": ["Vanlig sjakk mot maskinen eller en venn.", "Svar riktig om låta før hvert trekk, ellers mister du trekket.", "Sett kongen sjakk matt for å vinne."]};
+const SHORT = {"oya": ["En låt spilles, og hvert svar står på sin egen øy.", "Gå til øya med riktig svar før tiden er ute.", "De gale øyene synker. Flest poeng etter ti låter vinner."], "loypa": ["Løp, hopp og dykk gjennom løypa. Faller du, starter du fra siste flagg.", "Ved hver låtport spilles en låt. Løp inn døra med riktig svar.", "Tre runder. Plassering og riktige dører gir poeng."], "football": ["Styr med spaken og hold Sprint for å løpe fort.", "Skyter du, kommer et låtspørsmål. Riktig svar gir et godt skudd.", "Skyter motstanderen, svarer du for å redde."], "runner": ["Sveip til sidene for å bytte fil og opp for å hoppe.", "Kjør gjennom porten med riktig svar om låta.", "Unngå lastebiler og sperringer. Du har tre liv."], "penalty": ["Hør låta og trykk på riktig svar over målet.", "Skyt når pila er i det grønne.", "Ti spark. Riktig svar og godt skudd gir mål."], "stack": ["Trykk for å slippe blokka over tårnet.", "Det som stikker utenfor, blir kuttet bort.", "Hvert sjette lag gjør et riktig svar blokka hel igjen."], "ttt": ["Tre på rad vinner runden.", "Velg en rute og svar på låta for å sette brikken.", "Feil svar, og du mister trekket. Fem runder."], "word": ["Gjett ordet fra tittelen eller artisten.", "Grønn er riktig plass, gul er feil plass, mørk er ikke med.", "Seks forsøk per låt og fem låter."], "memory": ["Snu to kort og finn parene.", "Låtkortene spiller låta når du snur dem.", "Først tittel og artist, så tittel og kjennetegn."], "bingo": ["Hør låta og trykk på den hvis den står på brettet.", "Står den ikke der, trykker du «Låta er ikke på brettet».", "Fire på rad gir bingo."], "chess": ["Vanlig sjakk mot maskinen eller en venn.", "Svar riktig om låta før hvert trekk, ellers mister du trekket.", "Sett kongen sjakk matt for å vinne."]};
 const GCOVER = g => `covers/${g}.webp?v=${g === "football" ? 2 : 1}`;
 function rulesHTML(game){
   const R = RULES[game];
@@ -1989,8 +2293,8 @@ function rulesHTML(game){
     ${R.moves ? `<h3>Slik går brikkene</h3><ul class="gi-moves">${R.moves.map(([p, n, t]) => `<li><img src="${PIECE['w' + p]}" alt=""><b>${n}</b><span>${t}</span></li>`).join('')}</ul>` : ''}
     <p class="gi-pts">${R.points}</p>`;
 }
-function gxHelp(){
-  const m = G && G.M; if (!m) return;
+function gxHelp(){ const m = G && G.M; if (m) rulesPop(m); }
+function rulesPop(m){
   const el = document.createElement('div'); el.className = 'gi-pop';
   el.innerHTML = `<div class="gi-card"><button class="gi-x" aria-label="Lukk">×</button><h2>Regler: ${m.name}</h2>${rulesHTML(m.game)}<button class="gi-go">Skjønner</button></div>`;
   document.body.appendChild(el);
@@ -1999,43 +2303,50 @@ function gxHelp(){
   el.querySelector('.gi-x').onclick = el.querySelector('.gi-go').onclick = close; el.onclick = e => { if (e.target === el) close(); };
 }
 
-function gxStart(){
-  const m = G.M;
-  $('gbody').hidden = true; const box = $('gx'); box.hidden = false; box.className = 'gx gx-' + m.game; box.innerHTML = '';
-  if (m.game === 'football') { if (G.pendingBall) { const c = G.pendingBall; G.pendingBall = null; G.mp = true; X = footballOnline(box, c); } else X = footballMenu(box); return; }
-  const modes = m.game === 'chess' ? [['cpu', 'Mot maskinen', 'Teller på topplista'], ['local', 'To spillere her', 'Bytt på samme skjerm'], ['on2', 'Online 1 mot 1', 'Hver på sin skjerm'], ['on4', 'Online 2 mot 2', 'To lag, fire skjermer']]
-    : m.game === 'football' ? [['cpu', 'Mot maskinen', 'Teller på topplista'], ['on2', 'Online 1 mot 1', 'Hver på sin skjerm']]
-    : m.game === 'loypa' ? [['on', 'Spill med venner', '2–8 spillere, hver på sin skjerm'], ['cpu', 'Mot boter', 'Tre runder mot fem boter. Teller på topplista']]
-    : m.game === 'ttt' ? [['cpu', 'Mot maskinen: lett', 'Maskinen bommer av og til'], ['cpuh', 'Mot maskinen: vanskelig', 'Spiller perfekt, dobbel bonus'], ['local', 'To spillere her', 'Bytt på samme skjerm']] : null;
-  box.innerHTML = `<div class="gi"><img class="gi-art" src="${GCOVER(m.game)}" alt=""><div class="gi-body"><h2>${m.name}</h2><p class="gi-lead">${RULES[m.game].lead}</p>
-    <ul class="gi-short">${SHORT[m.game].map(s => `<li>${s}</li>`).join('')}</ul>
-    ${modes ? `<div class="gi-modes">${modes.map(([k, a, b]) => `<button data-k="${k}"><b>${a}</b><span>${b}</span></button>`).join('')}</div>
-      ${m.game === 'chess' ? '<label class="gi-quiz"><input type="checkbox" id="giQuiz" checked><span>Låtspørsmål før hvert trekk (mot andre)</span></label>' : ''}`
-      : '<button class="gi-start" id="giStart">Start</button>'}
-    <details class="gi-more"><summary>Alle regler og poeng</summary>${rulesHTML(m.game).replace(/<p class="gi-lead">.*?<\/p>/, '')}</details></div></div>`;
-  anim(box.firstChild, [{opacity:0, transform:'translateY(20px)'},{opacity:1, transform:'none'}], {duration:420, easing:'cubic-bezier(.2,1.2,.35,1)'});
-  const go = k => {
-    box.innerHTML = ''; G.mp = k !== 'cpu' && k !== 'cpuh';
-    if (m.game === 'loypa') X = k === 'cpu' ? loypaSolo() : loypaOnline(box);
-    else if (m.game === 'stack') X = stackGame(box);
-    else if (m.game === 'runner') X = runnerGame(box);
-    else if (m.game === 'penalty') X = penaltyGame(box);
-    else if (m.game === 'word') X = wordGame(box);
-    else if (m.game === 'memory') X = memoryGame(box);
-    else if (m.game === 'bingo') X = bingoGame(box);
-    else if (m.game === 'ttt') X = tttGame(box, k);
-    else if (m.game === 'football') X = k === 'cpu' ? footballGame({ role: 'solo', gesture: true }) : footballOnline(box);
-    else if (k === 'on2' || k === 'on4') X = chessOnline(box, k === 'on4' ? 4 : 2, $('giQuiz') ? $('giQuiz').checked : true);
-    else X = chessGame(box, k, k === 'cpu' ? true : ($('giQuiz') ? $('giQuiz').checked : true));
-  };
-  if (modes) box.querySelectorAll('.gi-modes button').forEach(b => b.onclick = () => { const q = $('giQuiz'); const qv = q ? q.checked : true; go(b.dataset.k); if (q) store.set('chessQuiz', qv); });
-  else $('giStart').onclick = () => go('cpu');
-  const q = $('giQuiz'); if (q) q.checked = store.get('chessQuiz', true);
-  if (G.pendingBall) { const c = G.pendingBall; G.pendingBall = null; G.mp = true; box.innerHTML = ''; X = footballOnline(box, c); }
-  if (G.pendingLoypa) { const c = G.pendingLoypa; G.pendingLoypa = null; G.mp = true; box.innerHTML = ''; X = loypaOnline(box, c); }
-  if (G.pendingChess) { const c = G.pendingChess; G.pendingChess = null; G.mp = true; box.innerHTML = ''; X = chessOnline(box, 2, true, c); }
+function gModes(game){
+  return game === 'chess' ? [['cpu', 'Mot maskinen', 'Teller på topplista'], ['local', 'To spillere her', 'Bytt på samme skjerm'], ['on2', 'Online 1 mot 1', 'Hver på sin skjerm'], ['on4', 'Online 2 mot 2', 'To lag, fire skjermer']]
+    : game === 'loypa' ? [['on', 'Spill med venner', '2–8 spillere, hver på sin skjerm'], ['cpu', 'Mot boter', 'Tre runder mot fem boter']]
+    : game === 'oya' ? [['on', 'Spill med venner', '2–8 spillere, hver på sin skjerm'], ['cpu', 'Mot boter', 'Ti låter mot fem boter']]
+    : game === 'ttt' ? [['cpu', 'Mot maskinen: lett', 'Maskinen bommer av og til'], ['cpuh', 'Mot maskinen: vanskelig', 'Spiller perfekt, dobbel bonus'], ['local', 'To spillere her', 'Bytt på samme skjerm']] : null;
 }
-function gxStop(){ if (X) { try { X.stop(); } catch(e) {} X = null; } const b = $('gx'); b.hidden = true; b.innerHTML = ''; $('gbody').hidden = false; }
+// A small sheet on the home screen for games with more than one way to play. Choosing starts the game at once.
+function modeSheet(m){
+  document.querySelectorAll('.msheet').forEach(e => e.remove());
+  const modes = gModes(m.game), el = document.createElement('div'); el.className = 'msheet';
+  el.innerHTML = `<div class="ms-card" role="dialog" aria-label="${esc(m.name)}"><div class="ms-top"><img src="${GCOVER(m.game)}" alt=""><div><h2>${m.name}</h2><p>${m.sub}</p></div></div>
+    <div class="ms-modes">${modes.map(([k, a, b], i) => `<button data-k="${k}" class="${i === 0 ? 'pri' : ''}"><b>${a}</b><span>${b}</span></button>`).join('')}</div>
+    ${m.game === 'chess' ? '<label class="gi-quiz"><input type="checkbox" id="giQuiz"><span>Låtspørsmål før hvert trekk (mot andre)</span></label>' : ''}
+    <div class="ms-foot"><button class="ms-rules">Slik spiller du</button><button class="ms-x">Avbryt</button></div></div>`;
+  document.body.appendChild(el);
+  const q = el.querySelector('#giQuiz'); if (q) q.checked = store.get('chessQuiz', true);
+  anim(el, [{opacity:0},{opacity:1}], {duration:160}); anim(el.firstChild, [{transform:'translateY(60px)', opacity:.4},{transform:'none', opacity:1}], {duration:340, easing:'cubic-bezier(.2,1.15,.35,1)'});
+  const close = () => { anim(el, [{opacity:1},{opacity:0}], {duration:150}); setTimeout(() => el.remove(), 140); };
+  el.onclick = e => { if (e.target === el) close(); };
+  el.querySelector('.ms-x').onclick = close;
+  el.querySelector('.ms-rules').onclick = () => rulesPop(m);
+  el.querySelectorAll('.ms-modes button').forEach(b => b.onclick = () => { if (q) store.set('chessQuiz', q.checked); el.remove(); startGame(m.id, null, b.dataset.k); });
+}
+function gxStart(k){
+  const m = G.M;
+  $('gbody').hidden = true; const box = $('gx'); box.hidden = false; box.className = 'gx gx-' + m.game; box.innerHTML = ''; $('game').classList.add('arc');
+  if (k && k.startsWith('join:')) { const c = k.slice(5); G.mp = true; $('game').classList.add('mp');
+    X = m.game === 'football' ? footballOnline(box, c) : m.game === 'loypa' ? loypaOnline(box, c) : m.game === 'oya' ? oyaOnline(box, c) : chessOnline(box, 2, true, c); return; }
+  if (m.game === 'football') { X = footballMenu(box); return; }
+  k = k || 'cpu'; G.mp = k !== 'cpu' && k !== 'cpuh'; $('game').classList.toggle('mp', G.mp);
+  const quiz = store.get('chessQuiz', true);
+  if (m.game === 'loypa') X = k === 'cpu' ? loypaSolo() : loypaOnline(box);
+  else if (m.game === 'oya') X = k === 'cpu' ? oyaSolo() : oyaOnline(box);
+  else if (m.game === 'stack') X = stackGame(box);
+  else if (m.game === 'runner') X = runnerGame(box);
+  else if (m.game === 'penalty') X = penaltyGame(box);
+  else if (m.game === 'word') X = wordGame(box);
+  else if (m.game === 'memory') X = memoryGame(box);
+  else if (m.game === 'bingo') X = bingoGame(box);
+  else if (m.game === 'ttt') X = tttGame(box, k);
+  else if (k === 'on2' || k === 'on4') X = chessOnline(box, k === 'on4' ? 4 : 2, quiz);
+  else X = chessGame(box, k, k === 'cpu' ? true : quiz);
+}
+function gxStop(){ if (X) { try { X.stop(); } catch(e) {} X = null; } const b = $('gx'); b.hidden = true; b.innerHTML = ''; $('gbody').hidden = false; $('game').classList.remove('arc', 'mp'); }
 function gxEnd(delay = 900){ const g = G; setTimeout(() => { if (G === g && !G.over) { stopSong(); if (G.mp) { G.over = true; gxStop(); goHub(); } else endGame(); } }, delay); }
 function gxSong(){
   if (!G.deck || !G.deck.length) G.deck = smartDeck(34);
@@ -2105,8 +2416,8 @@ function stackGame(box){
   const W0 = 100, BH = 18, EVERY = 6;
   const T = { blocks: [], cur: null, falls: [], fx: [], txt: [], dust: [], cam: 0, camT: 0, started: false, paused: false, over: false, hue: 200 + Math.random() * 120, t: 0, last: 0, combo: 0, n: null, placed: 0, perfect: 0, shake: 0 };
   let dpr = 1, Wp = 0, Hp = 0, K = 1;
-  function size(){ const w = Math.min(wrap.parentNode.clientWidth, 520), h = Math.max(440, Math.min(innerHeight - wrap.getBoundingClientRect().top - 24, w * 1.4, 740)); dpr = Math.min(2, devicePixelRatio || 1);
-    cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.width = w * dpr; cv.height = h * dpr; Wp = w; Hp = h; K = w / 400; }
+  function size(){ const w = Math.max(280, wrap.parentNode.clientWidth), h = Math.max(360, innerHeight - wrap.getBoundingClientRect().top - 12); dpr = Math.min(2, devicePixelRatio || 1);
+    cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.width = w * dpr; cv.height = h * dpr; Wp = w; Hp = h; K = Math.min(w / 400, h / 560); }
   size(); const onR = () => size(); addEventListener('resize', onR);
   for (let i = 0; i < 26; i++) T.dust.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 3, v: .01 + Math.random() * .03 });
   T.blocks.push({ x: 0, z: 0, w: W0, d: W0, y: -BH * 40, h: BH * 40, hue: T.hue, base: true });
@@ -2571,7 +2882,7 @@ function g3dRenderer(T, wrap){
   return r;
 }
 function g3dSize(wrap, r, cam){
-  const w = Math.min(wrap.parentNode.clientWidth, 720), h = Math.max(420, Math.min(innerHeight - wrap.getBoundingClientRect().top - 20, w * 1.45, 820));
+  const w = Math.max(280, wrap.parentNode.clientWidth), h = Math.max(360, innerHeight - wrap.getBoundingClientRect().top - 10);
   wrap.style.width = w + 'px'; wrap.style.height = h + 'px'; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
 }
 function g3dMsg(html, cls = '', ms = 1400){ const m = $('g3Msg'); if (!m) return; m.className = 'g3-msg show ' + cls; m.innerHTML = html; clearTimeout(m._t); m._t = setTimeout(() => { m.className = 'g3-msg ' + cls; }, ms); }
@@ -4225,7 +4536,7 @@ function footballOnline(box, joinCode){
 function footballFromHash(){
   const m = location.hash.match(/fotball=([A-Z0-9]{5})/i); if (!m) return;
   const code = m[1].toUpperCase(); history.replaceState(null, '', location.pathname + location.search);
-  const go = () => { startGame('fotball'); G.pendingBall = code; };
+  const go = () => startGame('fotball', null, 'join:' + code);
   if (FB.ready && FB.authKnown) go(); else { const iv = setInterval(() => { if (FB.ready && FB.authKnown) { clearInterval(iv); go(); } }, 200); }
 }
 
@@ -4395,7 +4706,7 @@ function lpStep(C, s, inp, dt, ev){
   if (s.stun > 0) { s.stun -= dt; dir = 0; }
   if (s.hitCD > 0) s.hitCD -= dt;
   if (s.boost > 0) s.boost -= dt;
-  const top = LP.RUN * (s.boost > 0 ? LP.BOOST : 1);
+  const top = LP.RUN * (s.boost > 0 ? LP.BOOST : 1) * (s.spd || 1);
   if (!s.dive) {
     if (dir) s.face = dir;
     if (s.slide > 0) { s.slide -= dt; s.vx *= Math.max(0, 1 - 5 * dt); }
@@ -4450,8 +4761,8 @@ function lpStep(C, s, inp, dt, ev){
     else if (h.k === 'hm') { if (Math.abs(cx - h.px) > h.L + 60) continue;
       const ph = 2 * Math.PI * (s.t / h.per + h.ph), ang = h.amp * Math.sin(ph), bx = h.px + Math.sin(ang) * h.L, by = h.py + Math.cos(ang) * h.L;
       if (Math.abs(cx - bx) < h.r + 13 && Math.abs(cy - by) < h.r + 17 && s.hitCD <= 0) { const w = Math.cos(ph); lpKnock(s, (Math.abs(w) > .15 ? Math.sign(w) : Math.sign(cx - bx) || 1) * 760, -520, ev, h); } }
-    else if (h.k === 'lz') { if (Math.abs(cx - h.x) > 20) continue; const u = ((s.t / h.per + h.ph) % 1 + 1) % 1;
-      if (u < h.on && s.x < h.x + 5 && s.x + PW > h.x - 5 && s.y + PH > h.y0 && s.y < h.y1) { lpDie(s, ev, 'zap'); return; } }
+    else if (h.k === 'lz') { if (Math.abs(cx - h.x) > 30) continue; const u = ((s.t / h.per + h.ph) % 1 + 1) % 1, pad = s.sim ? 8 : 0;
+      if ((s.sim ? u < h.on + .08 || u > .93 : u < h.on) && s.x < h.x + 5 + pad && s.x + PW > h.x - 5 - pad && s.y + PH > h.y0 && s.y < h.y1) { lpDie(s, ev, 'zap'); return; } }
     else if (h.k === 'sp') { if (lpHit(s, h)) { lpDie(s, ev, 'spike'); return; } }
     else if (h.k === 'op') { if (Math.abs(cx - h.x0 - h.span / 2) > h.span + 80) continue; const k2 = s.kills && s.kills[h.id]; if (k2 != null && s.t - k2 < 5) continue;
       lpOp(h, s.t); const ox = h.x - 28, oy = h.y - 40;
@@ -4478,14 +4789,18 @@ function lpDoor(C, s, b, ev){
 }
 
 /* ----- bots: they plan by trying a few inputs a second ahead and keeping the best ----- */
+let LP_BOT_SUB = 1;
 const LP_PLANS = [
   k => ({ r: 1 }), k => ({ r: 1, j: k < 16, jp: k === 0 }), k => ({ r: 1, j: k < 3, jp: k === 0 }), k => ({}),
   k => ({ l: 1 }), k => ({ r: 1, j: k < 8, jp: k === 0, dv: k === 10 }), k => ({ r: 1, j: k >= 4, jp: k === 4 }),
   k => ({ l: 1, j: k < 16, jp: k === 0 }), k => ({ r: k > 6, j: k < 16, jp: k === 0 }),
   k => ({ r: k < 6, j: k < 16, jp: k === 0 }), k => ({ r: k < 11, j: k < 16, jp: k === 0 }), k => ({ r: k < 5, l: k >= 11 && k < 18, j: k < 16, jp: k === 0 }),
   k => ({ r: k < 3 }), k => ({ r: 1, j: k >= 2, jp: k === 2 }), k => ({ r: 1, j: k >= 8, jp: k === 8 }), k => ({ r: 1, j: k < 16, jp: k === 0, dv: k === 6 }),
-  k => ({ r: 1, j: 1 }), k => ({ j: 1 }), k => ({ r: k < 5, j: 1 }), k => ({ l: 1, j: 1 }), k => ({ r: k < 8, l: k >= 8, j: 1 })
+  k => ({ r: 1, j: 1 }), k => ({ j: 1 }), k => ({ r: k < 5, j: 1 }), k => ({ l: 1, j: 1 }), k => ({ r: k < 8, l: k >= 8, j: 1 }),
+  k => ({ r: 1, j: 1, dv: k === 0 }), k => ({ r: 1, j: k < 16, jp: k === 0, dv: k === 3 })
 ];
+// first step at which a plan presses something; the bot sticks to its plan at least until then
+const LP_PLAN_EV = LP_PLANS.map(f => { for (let k = 1; k < 28; k++) { const i = f(k); if (i.jp || i.dv) return k; } return 0; });
 function lpLevel(g, b){ const f = b.y + LP.PH; let best = b.lvl || 0;
   for (let L = 0; L < 3; L++) { const inX = L === 0 || (b.x + LP.PW > g.edge[L] && b.x < g.x); if (inX && Math.abs(f - g.ledge[L]) < 8 && b.on) best = L; } return best; }
 function lpBotTarget(C, b){
@@ -4504,26 +4819,35 @@ function lpBotTarget(C, b){
   }
   return null;
 }
+// Ending a look-ahead parked in a laser beam or under a crusher is a trap the look-ahead cannot see.
+function lpDanger(C, s){ const cx = s.x + LP.PW / 2;
+  for (const h of C.hz) if (h.k === 'lz' && Math.abs(cx - h.x) < LP.PW / 2 + 7) return 500;
+  for (const m of C.mv) if (m.k === 'cr' && s.x + LP.PW > m.x && s.x < m.x + m.w && s.y > m.y) return 300;
+  return 0; }
 function lpBotThink(C, b){
-  const tg = lpBotTarget(C, b), N = 28, dt = 1 / 30;
+  const tg = lpBotTarget(C, b), SUB = LP_BOT_SUB, N = 28 * SUB, dt = 1 / (30 * SUB);
   if (!tg) b.aiOpen = null;
   b.force = tg && tg.force && b.stun <= 0 ? tg.force : null; if (b.force) { b.plan = 0; b.pk = 0; b.pt = 0; return; }
   const score = s => tg ? -Math.hypot(s.x + LP.PW / 2 - tg.x, (s.y + LP.PH / 2 - tg.y) * 1.3) : s.x;
   const res = [];
   for (let p = 0; p < LP_PLANS.length; p++) {
-    const s = { ...b, sim: true }; let bad = 0;
-    for (let k = 0; k < N; k++) { const i = LP_PLANS[p](k); lpStep(C, s, i, dt, null); if (s.dead > 0) { bad = 1e6 - k * 1000; break; } if (s.stun > .3 && b.stun <= 0) bad = Math.max(bad, 260); }
-    res.push([p, score(s) - bad - (p === 3 || p === 4 ? 4 : 0) - (p === 0 ? -2 : 0)]);
+    const s = { ...b, sim: true }; let bad = 0, jumped = false, dived = false;
+    for (let i = 0; i < N; i++) { const k = Math.floor(i / SUB), first = i % SUB === 0, inp = LP_PLANS[p](k);
+      if (!first) { inp.jp = false; inp.dv = false; } if (inp.jp) jumped = true; if (inp.dv && !s.on && !s.dive) dived = true;
+      lpStep(C, s, inp, dt, null); if (s.dead > 0 || s.y + LP.PH > 210) { bad = 1e6 - i * 1000 / SUB; break; } if (s.stun > .3 && b.stun <= 0) bad = Math.max(bad, 260); }
+    // calm runners: a jump has to earn its place, and standing still is the last resort
+    if (!bad) bad = lpDanger(C, s);
+    res.push([p, score(s) - bad - (jumped && b.on ? 8 : 0) - (dived ? 70 : 0) - (p === 3 || p === 4 ? 6 : 0) + (p === 0 ? 3 : 0)]);
   }
   res.sort((a, c) => c[1] - a[1]);
   let pick = res[0][0];
-  if (b.rng() < (1 - b.skill) * .3) { const ok = res.filter(r => r[1] > res[0][1] - 9e5); pick = ok[Math.floor(b.rng() * ok.length)][0]; }
-  else if (b.rng() < (1 - b.skill) * .035) pick = res[res.length - 1][0];
-  b.plan = pick; b.pk = 0; b.pt = 0; b.lastJp = -1;
+  // weaker bots sometimes take a slightly worse line, but never one that kills them
+  if (b.rng() < (1 - b.skill) * .35) { const ok = res.filter(r => r[1] > res[0][1] - 45); pick = ok[Math.floor(b.rng() * ok.length)][0]; }
+  b.plan = pick; b.pk = 0; b.pt = 0; b.lastJp = -1; b.commit = LP_PLAN_EV[pick] ? (LP_PLAN_EV[pick] + 1) / 30 : 0;
 }
 function lpBotStep(C, b, dt, ev){
   if (b.fin != null || b.dead > 0) { lpStep(C, b, {}, dt, ev); return; }
-  b.think -= dt; if (b.think <= 0 || b.plan == null) { lpBotThink(C, b); b.think = .1 + (1 - b.skill) * .12; }
+  b.think -= dt; if ((b.think <= 0 && b.pt >= (b.commit || 0)) || b.plan == null || b.pt > .9) { lpBotThink(C, b); b.think = .1 + (1 - b.skill) * .12; }
   const k = Math.floor(b.pt * 30); b.pt += dt;
   const i = b.force ? { ...b.force } : { ...LP_PLANS[b.plan](k) }; if (i.jp && b.lastJp === k) i.jp = false; if (i.jp) b.lastJp = k; if (i.dv && b.lastDv === k) i.dv = false; if (i.dv) b.lastDv = k;
   lpStep(C, b, i, dt, ev);
@@ -5152,7 +5476,414 @@ function loypaOnline(box, joinCode){
 function loypaFromHash(){
   const m = location.hash.match(/loypa=([A-Z0-9]{5})/i); if (!m) return;
   const code = m[1].toUpperCase(); history.replaceState(null, '', location.pathname + location.search);
-  const go = () => { startGame('loypa'); if (G) G.pendingLoypa = code; };
+  const go = () => startGame('loypa', null, 'join:' + code);
+  if (FB.ready && FB.authKnown) go(); else { const iv = setInterval(() => { if (FB.ready && FB.authKnown) { clearInterval(iv); go(); } }, 200); }
+}
+
+/* ===================== Låtøya: 2D-gruppespill i pikselstil ===================== */
+// Everyone stands on a small island. A song plays and three answers appear, one on each sand pad.
+// Walk to the pad with the right answer before time runs out. Then the wrong pads flood and whoever
+// stands there falls in the water. Art: "Ninja Adventure" by Pixel-boy and AAA (CC0).
+const OY = { TW: 16, COLS: 15, ROWS: 14, SPEED: 58, ROUNDS: 10, TIME: 10 };
+const OY_CHARS = ['NinjaBlue', 'NinjaRed', 'Princess', 'MaskFrog', 'Knight', 'NinjaYellow', 'Skeleton', 'EggBoy', 'Monk', 'Caveman', 'Villager'];
+const OY_PADS = [
+  { c: 2, r: 3, col: '#ffd23f', flag: 'y', name: 'Venstre' },
+  { c: 6, r: 2, col: '#ff5a8a', flag: 'r', name: 'Midten' },
+  { c: 10, r: 3, col: '#38b6ff', flag: 'b', name: 'Høyre' }
+];
+const OY_START = { x: 7.5 * 16, y: 10.6 * 16 };
+const OY_BOUND = { x0: 1.55 * 16, x1: 13.45 * 16, y0: 1.9 * 16, y1: 12.35 * 16 };
+const oyPadAt = (x, y) => OY_PADS.findIndex(p => x > p.c * 16 + 1 && x < (p.c + 3) * 16 - 1 && y > p.r * 16 + 2 && y < (p.r + 3) * 16);
+const oyPadCenter = i => ({ x: (OY_PADS[i].c + 1.5) * 16, y: (OY_PADS[i].r + 1.6) * 16 });
+function oyQuestions(seed){ const rng = lpRng((seed * 2654435761) >>> 0), used = new Set(); return Array.from({ length: OY.ROUNDS }, () => lpQuestion(rng, used)); }
+const OYA = (() => {
+  const A = { ready: false }; let p = null;
+  const img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = 'oy/' + src + '?v=1'; });
+  A.load = () => p || (p = Promise.all([
+    ...['field', 'water', 'nature', 'flag_y', 'flag_r', 'flag_b', 'ripple', 'smoke', 'shadow', 'cup', 'emote7', 'emote16', 'emote22', 'emote25', 'emote27'].map(n => img(n + '.png').then(i => [n, i])),
+    ...OY_CHARS.map(n => img('c/' + n + '.png').then(i => ['c_' + n, i])), ...OY_CHARS.map(n => img('f/' + n + '.png').then(i => ['f_' + n, i]))
+  ]).then(list => { list.forEach(([n, i]) => A[n] = i); A.ready = true; return A; }));
+  return A;
+})();
+
+function oyaMatch(o){
+  // o: { mode: 'solo'|'online', seed, me: { id, name, ch }, players: [{ id, name, ch, bot, skill }], net, onQuit }
+  const online = o.mode === 'online', touch = matchMedia('(pointer:coarse)').matches, A = OYA;
+  const ov = document.createElement('div'); ov.className = 'oy' + (touch ? ' touch' : '');
+  ov.innerHTML = `<canvas class="oy-c"></canvas>
+    <div class="oy-top"><button class="oy-ico oy-x" id="oyX" aria-label="Avslutt"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="oy-rd"><b id="oyRd">Låtøya</b><span id="oyPts">0 poeng</span></div><button class="oy-ico" id="oyHelp" aria-label="Regler">?</button></div>
+    <div class="oy-card" id="oyCard" hidden></div>
+    <div class="oy-msg" id="oyMsg"></div>
+    <div class="oy-board" id="oyBoard"></div>
+    <div class="oy-res" id="oyRes" hidden></div>`;
+  document.body.appendChild(ov); document.documentElement.classList.add('fb-on');
+  const $o = id => ov.querySelector('#' + id), cv = ov.querySelector('canvas'), g = cv.getContext('2d');
+  const pb = document.createElement('canvas'), q = pb.getContext('2d');
+  const M = { r: 0, phase: 'idle', t: 0, dead: false, raf: 0, last: 0, timers: [], parts: [], floats: [], qs: oyQuestions(o.seed), total: {}, right: {}, res: {}, ans: {}, applied: new Set(), flood: [0, 0, 0], frame: 0 };
+  const players = o.players, byId = Object.fromEntries(players.map(p => [p.id, p]));
+  const act = {}; players.forEach((p, i) => { M.total[p.id] = 0; M.right[p.id] = 0; act[p.id] = { id: p.id, x: OY_START.x, y: OY_START.y, tx: null, ty: null, dir: 0, mv: false, ph: Math.random() * 4, sink: 0, emote: null, emT: 0, enter: -1, pad: -1, hop: 0 }; });
+  const me = act[o.me.id];
+  let W = 0, H = 0, DPR = 1, SC = 2, bw = 0, bh = 0, OX = 0, OYY = 0;
+  function layout(){
+    DPR = Math.min(2, devicePixelRatio || 1); W = ov.clientWidth; H = ov.clientHeight; cv.width = W * DPR; cv.height = H * DPR;
+    const land = W > H * 1.15, card = $o('oyCard'), top = 58 + (parseFloat(getComputedStyle(ov).getPropertyValue('--sat')) || 0);
+    let ax, ay, aw, ah;
+    if (land) { const cw = Math.min(360, W * .38); ax = cw + 16; ay = top; aw = W - ax - 8; ah = H - ay - 10; }
+    else { const ch = card.hidden ? 150 : card.offsetHeight; ax = 6; ay = top + ch + 10; aw = W - 12; ah = H - ay - 54; }
+    // fit the island itself (with a thin rim of water), not the whole tile grid
+    const FW = 14 * 16, FH = 13 * 16;
+    SC = Math.max(1, Math.min(aw / FW, ah / FH));
+    bw = Math.ceil(W / SC); bh = Math.ceil(H / SC); pb.width = bw; pb.height = bh; q.imageSmoothingEnabled = false;
+    OX = Math.round((ax + (aw - FW * SC) / 2) / SC - 8); OYY = Math.round((ay + (ah - FH * SC) / 2) / SC - 2);
+    ov.classList.toggle('land', land);
+  }
+  addEventListener('resize', layout);
+
+  /* input: tap where you want to go, tap an answer, or use the arrow keys */
+  const KEYS = {};
+  const toArena = (cx, cy) => ({ x: cx / SC - OX, y: cy / SC - OYY });
+  const setTarget = (x, y) => { if (!canMove()) return; me.tx = Math.max(OY_BOUND.x0, Math.min(OY_BOUND.x1, x)); me.ty = Math.max(OY_BOUND.y0, Math.min(OY_BOUND.y1, y)); M.mark = { x: me.tx, y: me.ty, t: 0 }; sendPos(true); };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); const r = cv.getBoundingClientRect(), a = toArena(e.clientX - r.left, e.clientY - r.top); setTarget(a.x, a.y); });
+  const kd = e => { const k = e.key.toLowerCase(); if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'a', 'd', 'w', 's'].includes(k)) { e.preventDefault(); KEYS[k] = 1; me.tx = null; }
+    if (['1', '2', '3'].includes(k)) goPad(+k - 1); };
+  const ku = e => { KEYS[e.key.toLowerCase()] = 0; };
+  const blur = () => { for (const k in KEYS) KEYS[k] = 0; };
+  addEventListener('keydown', kd); addEventListener('keyup', ku); addEventListener('blur', blur);
+  function goPad(i){ const c = oyPadCenter(i), a = (Math.random() - .5) * 18, b = (Math.random() - .5) * 14; setTarget(c.x + a, c.y + b); }
+  const canMove = () => M.phase === 'go' || M.phase === 'intro';
+  $o('oyHelp').onclick = () => rulesPop(MODE.oya);
+  let armX = 0;
+  $o('oyX').onclick = () => { if (Date.now() - armX > 2600) { armX = Date.now(); $o('oyX').classList.add('sure'); setTimeout(() => $o('oyX') && $o('oyX').classList.remove('sure'), 2600); return; } quit(); };
+
+  /* sound effects */
+  const sfx = (f, d = .08, type = 'square', v = .05) => { try { const AC = M.ac || (M.ac = new (window.AudioContext || window.webkitAudioContext)()); const os = AC.createOscillator(), gn = AC.createGain(); os.type = type; os.frequency.setValueAtTime(f, AC.currentTime);
+    os.frequency.exponentialRampToValueAtTime(f * 1.5, AC.currentTime + d); gn.gain.setValueAtTime(v, AC.currentTime); gn.gain.exponentialRampToValueAtTime(.0001, AC.currentTime + d); os.connect(gn); gn.connect(AC.destination); os.start(); os.stop(AC.currentTime + d); } catch(e) {} };
+  const smoke = (x, y) => M.parts.push({ k: 'smoke', x, y, t: 0, life: .5 });
+  const splash = (x, y) => { M.parts.push({ k: 'rip', x, y, t: 0, life: .9 }); for (let i = 0; i < 8; i++) M.parts.push({ k: 'drop', x, y: y - 6, vx: (Math.random() - .5) * 70, vy: -60 - Math.random() * 60, t: 0, life: .6 }); };
+  const sparkle = (x, y, col) => { for (let i = 0; i < 10; i++) { const a = Math.random() * 6.28, v = 30 + Math.random() * 60; M.parts.push({ k: 'sq', x, y: y - 10, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, t: 0, life: .7, col }); } };
+  const float = (x, y, txt, col) => M.floats.push({ x, y, txt, col, t: 0 });
+
+  /* rounds */
+  function startRound(r){
+    if (M.dead || r <= M.r) return;
+    clearTimers(); M.r = r; M.phase = 'intro'; M.t = 0; M.flood = [0, 0, 0]; M.fl = null; M.result = null;
+    const Q = M.qs[r - 1];
+    for (const id in act) { const a = act[id]; if (a.x !== OY_START.x || a.y !== OY_START.y) smoke(a.x, a.y); Object.assign(a, { x: OY_START.x + (Math.random() - .5) * 26, y: OY_START.y + (Math.random() - .5) * 10, tx: null, ty: null, sink: 0, emote: null, enter: -1, pad: -1, mv: false, hop: 0, dir: 1 }); }
+    me.x = OY_START.x; me.y = OY_START.y;
+    $o('oyRd').textContent = `Låt ${r} av ${OY.ROUNDS}`;
+    paintCard(Q, 'intro'); layout();
+    msg(`<div class="oy-big"><small>Låt ${r} av ${OY.ROUNDS}</small>${ARCQ[Q.type]}</div>`, 1300);
+    playSong(Q.n, { clip: 29, random: false });
+    players.filter(p => p.bot).forEach(p => botPlan(act[p.id], p, Q));
+    M.timers.push(setTimeout(() => { if (M.r !== r || M.dead) return; M.phase = 'go'; M.t = 0; sfx(660, .15, 'square', .05);
+      M.timers.push(setTimeout(() => { if (M.dead || M.r !== r || audio.paused === false) return; const b = $o('oySnd'); if (b) b.hidden = false; }, 1800)); }, 1300));
+  }
+  function paintCard(Q, state){
+    const card = $o('oyCard'); card.hidden = false;
+    const s = S(Q.n), right = state === 'reveal';
+    card.className = 'oy-card' + (right ? ' rev' : '');
+    card.innerHTML = `<div class="oy-qh"><span class="oy-eq"><i></i><i></i><i></i><i></i></span><b>${ARCQ[Q.type]}</b><span class="oy-time" id="oyTime">${OY.TIME}</span></div>
+      <div class="oy-bar"><i id="oyBar"></i></div>
+      <div class="oy-opts">${Q.opts.map((t, i) => `<button data-p="${i}" style="--pc:${OY_PADS[i].col}" class="${right ? (i === Q.ok ? 'ok' : 'no') : ''}"><em>${OY_PADS[i].name}</em><span>${esc(t)}</span></button>`).join('')}</div>
+      ${right ? `<p class="oy-hint ok">${esc(s.t)}, ${esc(s.a)} (${s.y})</p>` : `<p class="oy-hint">Gå til øya med riktig svar før tiden er ute. Trykk på et svar eller der du vil gå.</p>`}
+      <button class="oy-snd" id="oySnd" hidden>Trykk for lyd</button>`;
+    card.querySelectorAll('.oy-opts button').forEach(b => b.onclick = () => goPad(+b.dataset.p));
+    const sb = $o('oySnd'); if (sb) sb.onclick = () => { audio.play().catch(() => {}); sb.hidden = true; };
+  }
+  function msg(html, ms){ const m = $o('oyMsg'); m.innerHTML = html; if (m.firstChild) anim(m.firstChild, [{ transform: 'scale(.6)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,1.4,.4,1)' });
+    clearTimeout(M.msgT); if (ms) M.msgT = setTimeout(() => { if (m.innerHTML === html) m.innerHTML = ''; }, ms); }
+  // time is up: freeze, note where everyone stands
+  function stopRound(){
+    if (M.phase !== 'go') return;
+    M.phase = 'stop'; me.tx = null; for (const k in KEYS) KEYS[k] = 0;
+    msg('<div class="oy-big stop">Stopp!</div>', 900); sfx(220, .25, 'square', .06);
+    const p = oyPadAt(me.x, me.y), left = p >= 0 && me.pad === p ? Math.max(0, OY.TIME - me.enter) : 0;
+    M.myAns = { p, t: Math.round(left * 10) / 10 };
+    if (online) { o.net.answer(M.r, M.myAns); sendPos(true); }
+    else { players.forEach(pl => { const a = act[pl.id], pp = oyPadAt(a.x, a.y); M.ans[pl.id] = pl.id === o.me.id ? M.myAns : { p: pp, t: pp >= 0 && a.pad === pp ? Math.max(0, OY.TIME - a.enter) : 0 }; });
+      M.timers.push(setTimeout(() => reveal(computeRes(M.r, M.ans)), 900)); }
+  }
+  function computeRes(r, ans){ const Q = M.qs[r - 1], out = {};
+    for (const pl of players) { const a = ans[pl.id]; if (!a && online && o.net.left(pl.id)) continue; const p = a ? a.p : -1, ok = p === Q.ok; out[pl.id] = [p, ok ? 100 + Math.round(50 * Math.min(1, (a.t || 0) / OY.TIME)) : 0]; }
+    return out; }
+  // the wrong pads flood; whoever stands on one falls in
+  function reveal(res){
+    if (M.phase !== 'stop' && M.phase !== 'wait') return;
+    const r = M.r, Q = M.qs[r - 1]; M.phase = 'reveal'; M.result = res; M.revT = 0;
+    if (!M.applied.has(r)) { M.applied.add(r); for (const id in res) { M.total[id] = (M.total[id] || 0) + res[id][1]; if (res[id][1] > 0) M.right[id] = (M.right[id] || 0) + 1; } }
+    // put everybody where the result says they stood (online positions can lag a little)
+    for (const id in res) { const a = act[id]; if (!a || id === o.me.id) continue; const p = res[id][0];
+      if (p >= 0 && oyPadAt(a.x, a.y) !== p) { const c = oyPadCenter(p); a.x = c.x + (Math.random() - .5) * 22; a.y = c.y + (Math.random() - .5) * 14; }
+      if (p < 0 && oyPadAt(a.x, a.y) >= 0) { a.x = OY_START.x + (Math.random() - .5) * 30; a.y = OY_START.y - 30; } a.tx = null; }
+    const mine = res[o.me.id] || [M.myAns ? M.myAns.p : -1, 0], ok = mine[1] > 0;
+    if (G && !M.logged) { M.logged = {}; } if (G && !M.logged[r]) { M.logged[r] = 1; G.total++; if (ok) G.correct++; mark(Q.n, FIELD[Q.type], ok); G.log.push({ n: Q.n, ok, pts: mine[1], type: Q.type }); if (!online && ok) gxAdd(mine[1]); }
+    $o('oyPts').textContent = `${M.total[o.me.id]} poeng`;
+    paintCard(Q, 'reveal');
+    M.timers.push(setTimeout(() => { M.fl = Date.now(); sfx(140, .4, 'sawtooth', .05);
+      for (const id in res) { const a = act[id]; if (!a) continue; const [p, pts] = res[id];
+        if (pts > 0) { a.emote = 'emote27'; a.emT = 0; a.hop = 1; float(a.x, a.y - 22, '+' + pts, '#7dff6a'); sparkle(a.x, a.y, '#ffe14d'); }
+        else if (p >= 0) { a.sinkT = .25 + Math.random() * .25; a.emote = 'emote22'; a.emT = 0; }
+        else { a.emote = 'emote25'; a.emT = 0; } }
+      if (ok) { msg(`<div class="oy-big ok">Riktig!<small>+${mine[1]} poeng</small></div>`, 1800); sfx(784, .18, 'triangle', .06); setTimeout(() => sfx(1046, .25, 'triangle', .06), 140); FX.burst({ x: innerWidth / 2, y: innerHeight * .35 }, '#7dff6a'); }
+      else msg(`<div class="oy-big no">${mine[0] < 0 ? 'Du sto ikke på en øy' : 'Plask!'}<small>Riktig var ${esc(Q.opts[Q.ok])}</small></div>`, 1800);
+      board(); }, 700));
+    M.timers.push(setTimeout(() => { stopSong(); if (r >= OY.ROUNDS) finalBoard(); else if (!online) startRound(r + 1); else if (o.net.leader()) o.net.go(r + 1); }, 4600));
+  }
+  function board(){ const ord = players.slice().sort((a, b) => (M.total[b.id] || 0) - (M.total[a.id] || 0)).slice(0, 6);
+    $o('oyBoard').innerHTML = ord.map((p, i) => `<span class="${p.id === o.me.id ? 'me' : ''}"><img src="oy/f/${OY_CHARS[p.ch]}.png?v=1" alt="">${esc(p.name)}<b>${M.total[p.id] || 0}</b></span>`).join(''); }
+  function finalBoard(){
+    M.phase = 'done'; stopSong(); $o('oyCard').hidden = true;
+    const ord = players.filter(p => !(online && o.net.left(p.id))).sort((a, b) => (M.total[b.id] || 0) - (M.total[a.id] || 0)), win = ord[0], box = $o('oyRes');
+    box.hidden = false;
+    box.innerHTML = `<div class="oy-rc"><small>Låtøya · ${OY.ROUNDS} låter</small><h2>${win.id === o.me.id ? 'Du vant!' : esc(win.name) + ' vant!'}</h2>
+      <div class="oy-pod">${[1, 0, 2].map(i => ord[i] ? `<div class="oy-pd p${i + 1}"><img src="oy/f/${OY_CHARS[ord[i].ch]}.png?v=1" alt=""><b>${esc(ord[i].name)}</b><em>${M.total[ord[i].id]} p</em><i>${i + 1}</i></div>` : '').join('')}</div>
+      <table class="oy-tb"><thead><tr><th></th><th>Spiller</th><th>Riktige</th><th>Poeng</th></tr></thead><tbody>
+      ${ord.map((p, i) => `<tr class="${p.id === o.me.id ? 'me' : ''}"><td>${i + 1}</td><td>${esc(p.name)}${p.bot ? ' <small>bot</small>' : ''}</td><td>${M.right[p.id] || 0} av ${OY.ROUNDS}</td><td><b>${M.total[p.id] || 0}</b></td></tr>`).join('')}</tbody></table>
+      <p class="oy-rule">Riktig øy gir 100 poeng, pluss opptil 50 ekstra jo tidligere du står der.</p>
+      <div class="oy-ra">${online ? (o.net.leader() ? '<button class="pri" id="oyAgain">Spill igjen</button>' : '<p>Venter på at verten starter på nytt …</p>') + '<button id="oyOut">Forlat</button>' : '<button class="pri" id="oyDone">Se resultatet</button>'}</div></div>`;
+    anim(box.firstChild, [{ transform: 'translateY(40px) scale(.96)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.2,1.25,.35,1)' });
+    if (win.id === o.me.id) FX.fireworks(6); else FX.burst({ x: innerWidth / 2, y: innerHeight * .3 }, '#ffd23f');
+    if ($o('oyDone')) $o('oyDone').onclick = () => { stop(); endGame(); };
+    if ($o('oyAgain')) $o('oyAgain').onclick = () => o.net.again();
+    if ($o('oyOut')) $o('oyOut').onclick = quit;
+  }
+  function quit(){ if (online) { o.onQuit && o.onQuit(); return; } stop(); if (G && G.total) endGame(true); else { G.over = true; gxStop(); goHub(); } }
+  function clearTimers(){ M.timers.forEach(clearTimeout); M.timers = []; }
+
+  /* bots: they decide after a moment, sometimes wrongly, and some change their mind */
+  function botPlan(a, p, Q){ const rng = Math.random, knows = rng() < p.skill, other = [0, 1, 2].filter(i => i !== Q.ok);
+    const first = knows ? Q.ok : (rng() < .34 ? Q.ok : other[Math.floor(rng() * 2)]);
+    a.plan = { at: .6 + rng() * (knows ? 2.6 : 4.4), pad: first, sw: !knows && rng() < .35 ? 4.5 + rng() * 3.5 : null, pad2: rng() < .5 ? Q.ok : [0, 1, 2].filter(i => i !== first)[Math.floor(rng() * 2)] }; }
+  function botThink(a){ const pl = a.plan; if (!pl) return;
+    const go = i => { const c = oyPadCenter(i); a.tx = c.x + (Math.random() - .5) * 26; a.ty = c.y + (Math.random() - .5) * 18; };
+    if (pl.at != null && M.t >= pl.at) { go(pl.pad); pl.at = null; }
+    if (pl.sw != null && M.t >= pl.sw) { go(pl.pad2); pl.sw = null; } }
+
+  /* online: positions as targets, so others walk smoothly between updates */
+  function sendPos(force){ if (!online) return; const now = performance.now(), iv = Math.max(450, players.length * 180);
+    if (!force && now - (M.lastPos || 0) < iv) return; M.lastPos = now;
+    o.net.pos([Math.round(me.tx != null ? me.tx : me.x), Math.round(me.ty != null ? me.ty : me.y), Math.round(me.x), Math.round(me.y), M.r]); }
+  function ingest(room){
+    const pos = room.pos || {};
+    for (const id in pos) { const a = act[id]; if (!a || id === o.me.id) continue; const v = pos[id]; if (!v || v[4] !== M.r || M.phase === 'reveal') continue;
+      if (Math.hypot(a.x - v[2], a.y - v[3]) > 60) { a.x = v[2]; a.y = v[3]; } a.tx = v[0]; a.ty = v[1]; }
+    const rr = room.res && room.res['r' + M.r];
+    if (rr && (M.phase === 'stop' || M.phase === 'wait')) reveal(rr);
+    // the leader settles the round once everyone has answered, or a moment after time ran out
+    if (o.net.leader() && (M.phase === 'stop' || M.phase === 'wait') && !rr) { const ans = {}, a0 = room.ans || {};
+      for (const id in a0) if (a0[id] && a0[id]['r' + M.r]) ans[id] = a0[id]['r' + M.r];
+      const need = players.filter(p => !o.net.left(p.id)).every(p => ans[p.id]);
+      if (need) o.net.result(M.r, computeRes(M.r, ans));
+      else if (!M.settleT) M.settleT = setTimeout(() => { M.settleT = null; const ans2 = {}, a1 = (o.net.room() || {}).ans || {}; for (const id in a1) if (a1[id] && a1[id]['r' + M.r]) ans2[id] = a1[id]['r' + M.r];
+        if (!((o.net.room() || {}).res || {})['r' + M.r]) o.net.result(M.r, computeRes(M.r, ans2)); }, 2200); }
+  }
+
+  /* loop */
+  function loop(now){
+    if (M.dead) return;
+    const dt = Math.min(.05, M.last ? (now - M.last) / 1000 : .016); M.last = now; M.frame++;
+    if (M.phase === 'go') { M.t += dt; if (M.t >= OY.TIME) { M.t = OY.TIME; stopRound(); } }
+    else if (M.phase === 'stop' && !online) {} else if (M.phase === 'stop' && online) { M.waitT = (M.waitT || 0) + dt; }
+    if (M.phase === 'go' || M.phase === 'intro') { const tl = Math.max(0, OY.TIME - (M.phase === 'go' ? M.t : 0)), te = $o('oyTime'), bar = $o('oyBar');
+      if (te) { const n = Math.ceil(tl); if (te.textContent !== String(n)) { te.textContent = n; if (n <= 3 && M.phase === 'go') { sfx(520, .06, 'square', .04); te.classList.add('hot'); } } }
+      if (bar) bar.style.transform = `scaleX(${tl / OY.TIME})`; }
+    // movement
+    let kx = (KEYS.arrowright || KEYS.d ? 1 : 0) - (KEYS.arrowleft || KEYS.a ? 1 : 0), ky = (KEYS.arrowdown || KEYS.s ? 1 : 0) - (KEYS.arrowup || KEYS.w ? 1 : 0);
+    for (const id in act) { const a = act[id], p = byId[id];
+      if (p && p.bot && M.phase === 'go') botThink(a);
+      let vx = 0, vy = 0;
+      if (canMove() || (id !== o.me.id && M.phase === 'stop')) {
+        if (a === me && (kx || ky)) { const l = Math.hypot(kx, ky); vx = kx / l * OY.SPEED; vy = ky / l * OY.SPEED; }
+        else if (a.tx != null) { const dx = a.tx - a.x, dy = a.ty - a.y, d = Math.hypot(dx, dy), sp = OY.SPEED * (a === me || (p && p.bot) ? 1 : 1.15);
+          if (d < 1.5) { a.tx = null; } else { vx = dx / d * Math.min(sp, d / dt); vy = dy / d * Math.min(sp, d / dt); } } }
+      if (a !== me || M.phase !== 'stop') { a.x = Math.max(OY_BOUND.x0, Math.min(OY_BOUND.x1, a.x + vx * dt)); a.y = Math.max(OY_BOUND.y0, Math.min(OY_BOUND.y1, a.y + vy * dt)); }
+      a.mv = Math.abs(vx) + Math.abs(vy) > 1; if (a.mv) { a.ph += dt * 8; a.dir = Math.abs(vx) > Math.abs(vy) ? (vx > 0 ? 3 : 2) : (vy > 0 ? 0 : 1); }
+      const pd = oyPadAt(a.x, a.y); if (pd !== a.pad) { a.pad = pd; a.enter = M.phase === 'go' ? M.t : 0; }
+      if (a.sinkT != null) { a.sinkT -= dt; if (a.sinkT <= 0) { a.sinkT = null; a.sink = .001; splash(a.x, a.y); if (a === me) { sfx(180, .3, 'sine', .07); if (navigator.vibrate) navigator.vibrate(60); } } }
+      if (a.sink > 0 && a.sink < 1) a.sink = Math.min(1, a.sink + dt * 1.6);
+      if (a.emote) a.emT += dt; if (a.hop) a.hop += dt; }
+    if (M.phase === 'go' && (kx || ky || me.tx != null)) sendPos(false);
+    render(dt, now / 1000);
+    M.raf = requestAnimationFrame(loop);
+  }
+
+  /* drawing at the art's own size, scaled up without smoothing */
+  const tile = (im, c, r, x, y) => q.drawImage(im, c * 16, r * 16, 16, 16, x, y, 16, 16);
+  // 3x3 block of tiles (corners, edges, middle) starting at column c0, row r0 of a tileset
+  function nine(im, c0, r0, x, y, w, h){ for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) tile(im, c0 + (i === 0 ? 0 : i === w - 1 ? 2 : 1), r0 + (j === 0 ? 0 : j === h - 1 ? 2 : 1), x + i * 16, y + j * 16); }
+  const DECOR = [[0, 0, 1, 1, 2, 2], [14, 0, 12, 1, 2, 2], [0, 0, 1, 10, 2, 2], [16, 0, 12, 10, 2, 2], [0, 10, 5, 7, 1, 1], [1, 10, 9, 6, 1, 1], [0, 11, 4, 9, 1, 1], [1, 11, 10, 9, 1, 1], [3, 11, 3, 7, 1, 1], [2, 10, 11, 7, 1, 1], [10, 9, 5, 11, 1, 1], [0, 11, 9, 11, 1, 1], [2, 11, 4, 2, 1, 1], [3, 11, 10, 1, 1, 1]];
+  function render(dt, t){
+    const ox = OX, oy = OYY;
+    // water everywhere, with a few ripples
+    for (let y = -((oy % 16) + 16) % 16 - 16; y < bh; y += 16) for (let x = -((ox % 16) + 16) % 16 - 16; x < bw; x += 16) tile(A.water, 1, 1, x, y);
+    const rf = Math.floor(t * 4) % 4;
+    for (let i = 0; i < 18; i++) { const rx = (i * 61 + i * i * 7) % (bw + 32) - 16, ry = (i * 37 + i * i * 13) % (bh + 32) - 16; q.globalAlpha = .55; q.drawImage(A.ripple, ((rf + i) % 4) * 16, 0, 16, 16, rx, ry, 16, 16); } q.globalAlpha = 1;
+    // island and pads
+    nine(A.field, 0, 3, ox + 16, oy + 16, 13, 12);
+    q.globalAlpha = .9; nine(A.field, 0, 9, ox + Math.round(OY_START.x - 16), oy + Math.round(OY_START.y - 22), 2, 2); q.globalAlpha = 1;
+    const fl = M.fl ? Math.min(1, (Date.now() - M.fl) / 450) : 0;
+    OY_PADS.forEach((p, i) => { const x = ox + p.c * 16, y = oy + p.r * 16, wrong = M.result && i !== M.qs[M.r - 1].ok;
+      nine(A.field, 0, 0, x, y, 3, 3);
+      if (wrong && fl > 0) { q.globalAlpha = fl; nine(A.water, 0, 0, x, y, 3, 3); q.globalAlpha = 1; if (fl > .5) q.drawImage(A.ripple, (Math.floor(t * 6) % 4) * 16, 0, 16, 16, x + 16, y + 16, 16, 16); }
+      if (M.result && i === M.qs[M.r - 1].ok && fl > 0) { q.globalAlpha = .25 + .2 * Math.sin(t * 8); q.fillStyle = '#fff6a8'; q.fillRect(x + 2, y + 2, 44, 44); q.globalAlpha = 1; }
+      const fy = { y: A.flag_y, r: A.flag_r, b: A.flag_b }[p.flag]; q.drawImage(fy, (Math.floor(t * 6) % 4) * 16, 0, 16, 16, x + 1, y - 12, 16, 16); });
+    // decoration
+    for (const [c, r, x, y, w, h] of DECOR) q.drawImage(A.nature, c * 16, r * 16, w * 16, h * 16, ox + x * 16, oy + y * 16, w * 16, h * 16);
+    // target marker
+    if (M.mark && canMove()) { M.mark.t += dt; const k = (M.mark.t * 2) % 1, mx = ox + Math.round(M.mark.x), my = oy + Math.round(M.mark.y); q.strokeStyle = '#fff'; q.globalAlpha = 1 - k; q.lineWidth = 1; q.beginPath(); q.ellipse(mx + .5, my + .5, 3 + k * 5, 2 + k * 3, 0, 0, 6.3); q.stroke(); q.globalAlpha = 1; }
+    // characters, back to front
+    const list = Object.values(act).filter(a => !(online && o.net.left(a.id))).sort((a, b) => a.y - b.y), labels = [];
+    for (const a of list) { const p = byId[a.id]; if (!p) continue; const im = A['c_' + OY_CHARS[p.ch]], x = ox + Math.round(a.x) - 8;
+      let y = oy + Math.round(a.y) - 15, clip = 16;
+      if (a.hop) y -= Math.round(Math.abs(Math.sin(a.hop * 9)) * 5);
+      if (a.sink > 0) { clip = Math.max(0, Math.round(16 * (1 - a.sink))); y += 16 - clip; }
+      if (a.sink <= 0) q.drawImage(A.shadow, x + 2, oy + Math.round(a.y) - 3);
+      const row = a.mv ? Math.floor(a.ph) % 4 : 0, col = a.dir;
+      if (clip > 0) { q.globalAlpha = a === me ? 1 : .95; q.drawImage(im, col * 16, row * 16, 16, clip, x, y, 16, clip); q.globalAlpha = 1; }
+      if (a.sink > 0) q.drawImage(A.ripple, (Math.floor(t * 6) % 4) * 16, 0, 16, 16, x, oy + Math.round(a.y) - 10, 16, 16);
+      if (a.emote && a.emT < 2.6) { const e = A[a.emote]; q.drawImage(e, x + 1, y - 15 - Math.round(Math.sin(Math.min(1, a.emT * 4) * 1.57) * 3)); }
+      labels.push({ x: a.x, y: a.y - (a.sink > 0 ? 6 : 22), name: a === me ? 'Du' : p.name, me: a === me }); }
+    // particles
+    for (let i = M.parts.length - 1; i >= 0; i--) { const p = M.parts[i]; p.t += dt; if (p.t >= p.life) { M.parts.splice(i, 1); continue; }
+      if (p.k === 'smoke') { const f = Math.min(5, Math.floor(p.t / p.life * 6)); q.drawImage(A.smoke, f * 32, 0, 32, 32, ox + Math.round(p.x) - 16, oy + Math.round(p.y) - 24, 32, 32); }
+      else if (p.k === 'rip') { q.drawImage(A.ripple, Math.min(3, Math.floor(p.t / p.life * 4)) * 16, 0, 16, 16, ox + Math.round(p.x) - 8, oy + Math.round(p.y) - 8, 16, 16); }
+      else { p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt; q.fillStyle = p.k === 'drop' ? '#bff3ff' : p.col; q.globalAlpha = 1 - p.t / p.life; q.fillRect(ox + Math.round(p.x), oy + Math.round(p.y), 2, 2); q.globalAlpha = 1; } }
+    // to the screen
+    g.setTransform(DPR, 0, 0, DPR, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(pb, 0, 0, bw, bh, 0, 0, bw * SC, bh * SC);
+    // sharp text: answers on the pads, names, points
+    const X = ax => (ox + ax) * SC, Y = ay => (oy + ay) * SC;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (M.r) { const Q = M.qs[M.r - 1]; OY_PADS.forEach((p, i) => { const cx = X((p.c + 1.5) * 16), cy = Y(p.r * 16) - 14, maxw = Math.max(90, 3.6 * 16 * SC);
+      g.font = `700 ${Math.max(12, Math.min(16, SC * 6))}px Pixelify, Bricolage, system-ui, sans-serif`; let txt = Q.opts[i]; while (g.measureText(txt).width > maxw - 16 && txt.length > 4) txt = txt.slice(0, -2) + '…';
+      const w = g.measureText(txt).width + 16, wrong = M.result && fl > 0 && i !== Q.ok, right = M.result && fl > 0 && i === Q.ok;
+      g.fillStyle = right ? '#2fa35a' : wrong ? 'rgba(30,20,40,.55)' : 'rgba(29,20,38,.86)'; g.fillRect(cx - w / 2, cy - 12, w, 24); g.fillStyle = p.col; g.fillRect(cx - w / 2, cy + 10, w, 3);
+      g.fillStyle = wrong ? 'rgba(255,255,255,.5)' : '#fff'; g.fillText(txt, cx, cy + 1); }); }
+    g.font = `600 ${Math.max(11, Math.min(13, SC * 4.5))}px Pixelify, Bricolage, system-ui, sans-serif`;
+    for (const l of labels) { const x = X(l.x), y = Y(l.y), w = g.measureText(l.name).width + 10; g.fillStyle = l.me ? 'rgba(244,180,0,.95)' : 'rgba(29,20,38,.7)'; g.fillRect(x - w / 2, y - 8, w, 16); g.fillStyle = l.me ? '#1b1446' : '#fff'; g.fillText(l.name, x, y + 1); }
+    for (let i = M.floats.length - 1; i >= 0; i--) { const f = M.floats[i]; f.t += dt; if (f.t > 1.6) { M.floats.splice(i, 1); continue; }
+      g.font = `800 ${Math.round(SC * 7)}px Pixelify, Bricolage, system-ui, sans-serif`; g.globalAlpha = Math.min(1, 2 - f.t * 1.2); g.lineWidth = 4; g.strokeStyle = '#1b1446'; g.strokeText(f.txt, X(f.x), Y(f.y) - f.t * 26); g.fillStyle = f.col; g.fillText(f.txt, X(f.x), Y(f.y) - f.t * 26); g.globalAlpha = 1; }
+  }
+  function stop(){ if (M.dead) return; M.dead = true; cancelAnimationFrame(M.raf); clearTimers(); clearTimeout(M.settleT); stopSong(); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', blur); removeEventListener('resize', layout);
+    ov.remove(); if (!document.querySelector('.fb, .fbm, .lp, .oy')) document.documentElement.classList.remove('fb-on'); try { M.ac && M.ac.close(); } catch(e) {} }
+  layout(); board(); M.raf = requestAnimationFrame(loop);
+  return { M, stop, startRound, ingest, get round(){ return M.r; }, get phase(){ return M.phase; } };
+}
+
+function oyaSolo(){
+  const me = { id: 'me', name: validName(FB.name) ? FB.name : 'Deg', ch: 0 };
+  const names = shuffle(LP_BOTS.slice()), chars = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  const bots = [.45, .55, .65, .72, .82].map((sk, i) => ({ id: 'bot' + i, name: names[i], ch: chars[i], bot: true, skill: sk }));
+  const H = { stop(){ H.dead = true; if (H.match) H.match.stop(); }, match: null, dead: false };
+  OYA.load().then(() => { if (H.dead) return; H.match = oyaMatch({ mode: 'solo', seed: Math.floor(Math.random() * 1e9), me, players: [me, ...bots] }); H.match.startRound(1); })
+    .catch(() => { if (!H.dead) { G.over = true; gxStop(); goHub(); } });
+  return H;
+}
+function oyaOnline(box, joinCode){
+  const O = { dead: false, unsub: null, ref: null, room: null, game: null, code: null };
+  const uid = () => myUid();
+  const bar = () => gxBar('Låtøya sammen');
+  function lobby(err){
+    if (!FB.ready) { box.innerHTML = `${bar()}<div class="co"><p class="co-err">Fikk ikke kontakt med serveren. Sjekk nettet og prøv igjen.</p></div>`; return; }
+    if (!validName(FB.name)) { askName(() => lobby()); return; }
+    box.innerHTML = `${bar()}<div class="co"><h2>Låtøya med venner</h2><p>Opptil åtte spillere på samme øy, hver på sin skjerm. Ti låter. Gå til øya med riktig svar før tiden er ute.</p>
+      <p class="co-me">Du spiller som <b>${esc(FB.name)}</b>.</p>
+      <div class="co-acts"><button class="co-new" id="coNew">Lag nytt spill</button><form class="co-join" id="coJoin"><input id="coCode" maxlength="5" placeholder="KODE" autocomplete="off" value="${esc(joinCode || '')}"><button>Bli med</button></form></div>
+      <p class="co-err" id="coErr">${err || ''}</p></div>`;
+    $('coNew').onclick = create; $('coJoin').onsubmit = e => { e.preventDefault(); join($('coCode').value); };
+    if (joinCode) { const c = joinCode; joinCode = null; join(c); }
+  }
+  async function ensureUser(){ if (FB.user) return true; if (setPlayerName.sync) { try { await setPlayerName.sync; } catch(e) {} } if (FB.user) return true;
+    try { const { auth, au } = FB.api; const r = await auth.signInAnonymously(au); FB.user = r.user; return true; } catch(e) { return false; } }
+  async function create(){
+    const { fs, db } = FB.api; $('coNew').disabled = true;
+    if (!await ensureUser()) { $('coErr').textContent = 'Fikk ikke startet. Sjekk nettet og prøv igjen.'; $('coNew').disabled = false; return; }
+    try { for (let i = 0; i < 5; i++) {
+      const code = Array.from({ length: 5 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join(''), ref = fs.doc(db, 'battles', code);
+      if ((await fs.getDoc(ref)).exists()) continue;
+      await fs.setDoc(ref, { code, host: uid(), players: [uid()], max: 8, mode: 'oya', open: false, state: 'waiting', names: { [uid()]: FB.name }, seed: Math.floor(Math.random() * 1e9), go: {}, ans: {}, res: {}, pos: {}, left: {}, created: fs.serverTimestamp() });
+      return listen(ref, code); } } catch(e) { console.warn(e); }
+    $('coNew').disabled = false; $('coErr').textContent = 'Fikk ikke laget et spill. Prøv igjen.';
+  }
+  async function join(code){
+    code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length !== 5) { $('coErr').textContent = 'Koden har fem tegn.'; return; }
+    if (!await ensureUser()) { $('coErr').textContent = 'Fikk ikke startet. Sjekk nettet og prøv igjen.'; return; }
+    const { fs, db } = FB.api, ref = fs.doc(db, 'battles', code);
+    try {
+      const m = await fs.runTransaction(db, async tx => { const d = await tx.get(ref); if (!d.exists()) return 'Fant ikke noe spill med den koden.'; const r = d.data();
+        if (r.mode !== 'oya') return 'Den koden hører til et annet spill.'; if (r.players.includes(uid())) return '';
+        if (r.state !== 'waiting') return 'Spillet har allerede startet.'; if (r.players.length >= 8) return 'Spillet er fullt.';
+        tx.update(ref, { players: [...r.players, uid()], ['names.' + uid()]: FB.name }); return ''; });
+      if (m) { $('coErr').textContent = m; return; }
+      listen(ref, code);
+    } catch(e) { console.warn(e); $('coErr').textContent = 'Fikk ikke blitt med. Sjekk koden og prøv igjen.'; }
+  }
+  function listen(ref, code){
+    if (O.unsub && O.code === code) return; if (O.unsub) O.unsub();
+    O.ref = ref; O.code = code; const { fs } = FB.api;
+    O.unsub = fs.onSnapshot(ref, d => { if (O.dead) return; if (!d.exists()) { stopAll('Spillet finnes ikke lenger.'); return; } O.room = d.data(); onRoom(O.room); });
+  }
+  const isLeft = id => !!(O.room && O.room.left && O.room.left[id]);
+  const active = () => (O.room ? O.room.players : []).filter(id => !isLeft(id));
+  const leader = () => active()[0] === uid();
+  const up = u => FB.api.fs.updateDoc(O.ref, u).catch(e => console.warn(e));
+  function onRoom(r){
+    if (!r.players.includes(uid())) { stopAll('Du er ikke med i spillet lenger.'); return; }
+    if (r.state === 'left') { stopAll('Verten avsluttet spillet.'); return; }
+    if (r.state === 'waiting') { if (O.game) { O.game.stop(); O.game = null; G.over = false; } paintWait(); return; }
+    if (r.state === 'playing') {
+      if (!O.game && !OYA.ready) { if (!O.loading) { O.loading = true; OYA.load().then(() => { O.loading = false; if (O.room && !O.dead) onRoom(O.room); }); } return; }
+      if (!O.game) {
+        const players = r.players.map((id, i) => ({ id, name: (r.names && r.names[id]) || 'Spiller', ch: i % OY_CHARS.length }));
+        box.innerHTML = `${bar()}<div class="co"><p class="co-wait">Spillet pågår.</p></div>`;
+        O.game = oyaMatch({ mode: 'online', seed: r.seed, me: players.find(p => p.id === uid()), players, onQuit: leave, net: {
+          pos: v => up({ ['pos.' + uid()]: v }),
+          answer: (rd, a) => up({ ['ans.' + uid() + '.r' + rd]: a }),
+          result: (rd, res) => { if (!(O.room.res && O.room.res['r' + rd])) up({ ['res.r' + rd]: res }); },
+          go: rd => { if (leader() && !(O.room.go && O.room.go['r' + rd])) up({ ['go.r' + rd]: true }); },
+          again: () => up({ state: 'waiting', go: {}, ans: {}, res: {}, pos: {}, left: {}, seed: Math.floor(Math.random() * 1e9), players: active() }),
+          left: isLeft, leader, room: () => O.room }
+        });
+      }
+      for (let k = 1; k <= OY.ROUNDS; k++) if (r.go && r.go['r' + k] && O.game.round < k) O.game.startRound(k);
+      O.game.ingest(r);
+      // if the leader drops out between rounds, the next one in line moves the game on
+      clearTimeout(O.nudge);
+      if (leader() && O.game.phase === 'reveal' && O.game.round < OY.ROUNDS) O.nudge = setTimeout(() => { const k = O.game && O.game.round + 1; if (O.game && O.game.phase === 'reveal' && !(O.room.go || {})['r' + k]) up({ ['go.r' + k]: true }); }, 9000);
+    }
+  }
+  function paintWait(){
+    const r = O.room; if (!r || O.game) return; const host = leader(), n = active().length;
+    const link = location.origin + location.pathname + '#oya=' + r.code;
+    box.innerHTML = `${bar()}<div class="co"><p class="co-lbl">Koden til spillet</p><div class="co-code">${r.code}</div>
+      <div class="co-share"><button id="coCopy">Kopier lenke</button>${navigator.share ? '<button id="coShare">Del</button>' : ''}</div>
+      <ul class="lp-lob">${active().map((id, i) => `<li><img class="oy-face" src="oy/f/${OY_CHARS[r.players.indexOf(id) % OY_CHARS.length]}.png?v=1" alt="">${esc((r.names && r.names[id]) || 'Spiller')}${id === uid() ? ' <small>(deg)</small>' : ''}${i === 0 ? ' <small>vert</small>' : ''}</li>`).join('')}
+        ${Array.from({ length: Math.max(0, Math.min(2, 8 - n)) }, () => '<li class="empty">Venter på spiller …</li>').join('')}</ul>
+      <p class="co-note">${n < 2 ? 'Del koden. Dere må være minst to.' : n + ' av 8 spillere er med.'}</p>
+      ${host ? `<div class="co-host"><button class="co-go" id="coGo" ${n >= 2 ? '' : 'disabled'}>${n >= 2 ? 'Start spillet' : 'Venter på spillere'}</button></div>` : '<p class="co-wait">Venter på at verten starter …</p>'}
+      <button class="co-leave" id="coLeave">Forlat</button></div>`;
+    $('coCopy').onclick = async () => { try { await navigator.clipboard.writeText(link); $('coCopy').textContent = 'Kopiert!'; } catch(e) { prompt('Kopier lenken:', link); } };
+    if ($('coShare')) $('coShare').onclick = () => navigator.share({ title: 'Låtøya', text: 'Bli med på Låtøya i Tidslåt Arkade. Kode ' + r.code, url: link }).catch(() => {});
+    if (host && $('coGo')) $('coGo').onclick = () => { $('coGo').disabled = true; up({ state: 'playing', players: active(), left: {}, go: { r1: true }, ans: {}, res: {}, pos: {} }); };
+    $('coLeave').onclick = leave;
+  }
+  function stopAll(m){ if (O.unsub) O.unsub(); O.unsub = null; if (O.game) O.game.stop(); O.game = null; O.room = null; O.code = null; lobby(m); }
+  async function leave(){
+    if (O.left) return; O.left = true;
+    const r = O.room;
+    try { if (r) { if (r.state === 'waiting') { const rest = r.players.filter(id => id !== uid()); await FB.api.fs.updateDoc(O.ref, rest.length ? { players: rest, host: rest[0] } : { players: rest, state: 'left' }); }
+      else await FB.api.fs.updateDoc(O.ref, { ['left.' + uid()]: true }); } } catch(e) {}
+    if (O.unsub) O.unsub(); O.unsub = null; if (O.game) { O.game.stop(); O.game = null; }
+    stopSong(); G.over = true; gxStop(); goHub();
+  }
+  lobby();
+  return { stop(){ O.dead = true; clearTimeout(O.nudge); if (O.unsub) O.unsub(); if (O.game) O.game.stop(); }, leave, get game(){ return O.game; } };
+}
+function oyaFromHash(){
+  const m = location.hash.match(/oya=([A-Z0-9]{5})/i); if (!m) return;
+  const code = m[1].toUpperCase(); history.replaceState(null, '', location.pathname + location.search);
+  const go = () => startGame('oya', null, 'join:' + code);
   if (FB.ready && FB.authKnown) go(); else { const iv = setInterval(() => { if (FB.ready && FB.authKnown) { clearInterval(iv); go(); } }, 200); }
 }
 
@@ -5531,7 +6262,7 @@ function chessOnline(box, max, quiz, joinCode){
 function chessFromHash(){
   const m = location.hash.match(/sjakk=([A-Z0-9]{5})/i); if (!m) return;
   const code = m[1].toUpperCase(); history.replaceState(null, '', location.pathname + location.search);
-  const go = () => { startGame('sjakk'); G.pendingChess = code; };
+  const go = () => startGame('sjakk', null, 'join:' + code);
   if (FB.ready && FB.authKnown) go(); else { const iv = setInterval(() => { if (FB.ready && FB.authKnown) { clearInterval(iv); go(); } }, 200); }
 }
 
@@ -6164,7 +6895,7 @@ function duelLobby(msg){
       <button class="mcard" id="dTeam" style="--c:#2e6be0;--ink:#fff"><span class="mi">${ICONS.heart}</span><b>Lag mot lag</b><span>Gul mot rosa. Poengene på laget legges sammen.</span></button>
     </div>
     <h3 class="moreh">Flere spillmoduser for grupper</h3>
-    <div class="modes3 more">${['buzz', 'lives', 'lyn'].map(k => `<button class="mcard" data-v="${k}" style="--c:${VARIANTS[k].c};--ink:#fff"><span class="mi">${ICONS[VARIANTS[k].icon]}</span><b>${VARIANTS[k].name}</b><span>${VARIANTS[k].desc}</span></button>`).join('')}<button class="mcard" id="dLoypa" style="--c:#2fa35a;--ink:#fff"><span class="mi">${ICONS.wing}</span><b>Låtløypa</b><span>2D-hinderløp for 2–8 spillere. Løp inn døra med riktig svar.</span></button></div>
+    <div class="modes3 more">${['buzz', 'lives', 'lyn'].map(k => `<button class="mcard" data-v="${k}" style="--c:${VARIANTS[k].c};--ink:#fff"><span class="mi">${ICONS[VARIANTS[k].icon]}</span><b>${VARIANTS[k].name}</b><span>${VARIANTS[k].desc}</span></button>`).join('')}<button class="mcard" id="dLoypa" style="--c:#2fa35a;--ink:#fff"><span class="mi">${ICONS.wing}</span><b>Låtløypa</b><span>2D-hinderløp for 2–8 spillere. Løp inn døra med riktig svar.</span></button><button class="mcard" id="dOya" style="--c:#38b6ff;--ink:#fff"><span class="mi">${ICONS.heart}</span><b>Låtøya</b><span>Gå til øya med riktig svar. Feil øy synker!</span></button></div>
     <div class="dbox"><b>Har du fått en kode?</b>
       <form class="codef" id="dJoinF" autocomplete="off"><input id="dCode" maxlength="5" placeholder="KODE" autocapitalize="characters" spellcheck="false"><button>Bli med</button></form></div>
     <div class="err2" id="dErr">${msg ? esc(msg) : ''}</div>
@@ -6174,9 +6905,10 @@ function duelLobby(msg){
   $('dTeam').onclick = () => createRoom({ mode: 'team', max: MAXP, open: false });
   b.querySelectorAll('.mcard[data-v]').forEach(x => x.onclick = () => { FX.twirl(x, VARIANTS[x.dataset.v].c); createRoom({ mode: 'ffa', max: MAXP, open: false, variant: x.dataset.v }); });
   $('dJoinF').onsubmit = async e => { e.preventDefault(); const c = $('dCode').value.trim().toUpperCase(); if (c.length !== 5) { shake($('dCode')); return; }
-    try { const d = await FB.api.fs.getDoc(FB.api.fs.doc(FB.api.db, 'battles', c)); if (d.exists() && d.data().mode === 'loypa') { startGame('loypa'); if (G) G.pendingLoypa = c; return; } } catch(err) {}
+    try { const d = await FB.api.fs.getDoc(FB.api.fs.doc(FB.api.db, 'battles', c)); if (d.exists() && ['loypa', 'oya'].includes(d.data().mode)) { startGame(d.data().mode, null, 'join:' + c); return; } } catch(err) {}
     joinRoom(c); };
   if ($('dLoypa')) $('dLoypa').onclick = () => startGame('loypa');
+  if ($('dOya')) $('dOya').onclick = () => startGame('oya');
   $('dBack').onclick = goHub;
   stagger(b);
   b.querySelectorAll('.mcard').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(30px) rotate(3deg) scale(.92)'},{opacity:1, transform:'none'}], {duration:560, delay:150 + i * 90, easing:'cubic-bezier(.2,1.3,.35,1)', fill:'backwards'}));
@@ -6216,7 +6948,7 @@ async function joinRoom(code, quiet){
       if (!s.exists()) throw new Error('Fant ikke noe rom med koden ' + code + '.');
       const r = s.data(), players = r.players || [];
       if (players.includes(uid)) return;
-      if (r.mode === 'fotball' || r.mode === 'chess' || r.mode === 'loypa') throw new Error('Den koden hører til et annet spill.');
+      if (['fotball', 'chess', 'loypa', 'oya'].includes(r.mode)) throw new Error('Den koden hører til et annet spill.');
       if (r.state !== 'waiting') throw new Error('Det spillet har allerede startet.');
       if (players.length >= (r.max || 2)) throw new Error('Rommet er fullt.');
       const a = players.filter(u => (r.teams || {})[u] === 'A').length, bb = players.length - a;
@@ -6590,7 +7322,7 @@ async function boot(){
     $('head').classList.remove('pre');
     hubEntrance(0);
   }
-  duelFromHash(); chessFromHash(); footballFromHash(); loypaFromHash();
+  duelFromHash(); chessFromHash(); footballFromHash(); loypaFromHash(); oyaFromHash();
 }
 boot();
 </script>

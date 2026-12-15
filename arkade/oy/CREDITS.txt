@@ -1,0 +1,3 @@
+Låtøya – grafikk
+- "Ninja Adventure - Asset Pack" av Pixel-boy og AAA, CC0 1.0 (se LICENSE-NinjaAdventure.txt).
+  https://pixel-boy.itch.io/ninja-adventure-asset-pack  (hentet via github.com/Untersander/Gladiator)
