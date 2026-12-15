@@ -116,113 +116,6 @@ html.gfs #game.arc .hhelp{display:grid;place-items:center}
 .sl.feat .rec,.wall .sl.wide .rec{left:auto;right:7%;width:38%}
 .tag{position:absolute;left:12px;top:-9px;z-index:2;background:#fff;color:var(--ink);font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;transform:rotate(-4deg);box-shadow:0 4px 10px rgba(0,0,0,.2)}
 
-/* ================= home: clearer sections, live previews ================= */
-.hnav{position:sticky;top:0;z-index:8;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 6px;padding:10px 16px;background:linear-gradient(var(--cobalt) 70%,rgba(35,57,214,0))}
-.hnav::-webkit-scrollbar{display:none}
-.hnav a{flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;font-size:14px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);transition:background .2s}
-.hnav a.on{background:#fff;color:var(--ink)}
-.hnav a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@media (min-width:900px){.hnav{margin:0 -40px 6px;padding:12px 40px}}
-.hsec{scroll-margin-top:64px;margin-top:26px}
-.hsec>h2{margin:0;font-weight:800;font-stretch:75%;font-size:clamp(34px,9vw,58px);line-height:.9;letter-spacing:-.02em}
-.hsec>p.lead{margin:8px 0 14px;font-size:16px;opacity:.9;max-width:36em;line-height:1.4}
-.hsub{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;font-size:19px;font-weight:800}
-.hsub small{font-size:14px;font-weight:600;opacity:.75}
-.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media (min-width:760px){.pgrid{grid-template-columns:repeat(4,1fr)}.pgrid.three{grid-template-columns:repeat(3,1fr)}}
-.pc{position:relative;display:flex;flex-direction:column;border-radius:20px;background:var(--c);color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.22),0 14px 28px rgba(8,12,70,.3);overflow:hidden;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
-.pc.light{color:#fff}
-.pc:hover{transform:translateY(-4px)}
-.pc-main{display:flex;flex-direction:column;text-align:left;color:inherit;padding:10px 10px 0;gap:9px;flex:1}
-.pc-main:active{transform:scale(.985)}
-.pc-tx{display:flex;flex-direction:column;gap:3px;padding:0 3px}
-.pc-skill{align-self:flex-start;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.85);color:var(--ink)}
-.pc.light .pc-skill{background:rgba(0,0,0,.22);color:#fff}
-.pc-tx b{font-size:22px;font-weight:800;font-stretch:80%;line-height:1;margin-top:2px}
-.pc-sub{font-size:13.5px;line-height:1.3;font-weight:600;opacity:.92}
-.pc-meta{font-size:12px;font-weight:700;opacity:.75}
-.pc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px 10px 13px}
-.pc-best{font-size:12px;font-weight:700;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pc-how{flex:none;display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:99px;background:rgba(0,0,0,.18);color:inherit}
-.pc.light .pc-how{background:rgba(255,255,255,.2)}
-.pc-how svg{width:11px;height:11px;fill:currentColor}
-.pc.feat{grid-column:1/-1}
-.pc.feat .pc-main{display:grid;grid-template-columns:minmax(0,440px) 1fr;align-items:center;gap:18px;padding:12px 12px 0}
-.pc.feat .pc-tx b{font-size:clamp(30px,8vw,46px)}
-.pc.feat .pc-sub{font-size:15px}
-@media (max-width:560px){.pc.feat .pc-main{grid-template-columns:1fr}}
-/* the little screen inside each card */
-.pv{--pvd:5.2s;position:relative;display:flex;flex-direction:column;gap:6%;aspect-ratio:16/10.5;border-radius:13px;background:#101654;color:#fff;overflow:hidden;padding:7% 7% 6%;font-size:clamp(8.5px,2.45vw,12px);line-height:1.15;box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);container-type:inline-size;pointer-events:none}
-.pc.feat .pv{font-size:clamp(9px,2.8vw,13px)}
-.pvbig .pv{font-size:clamp(12px,3.6vw,17px)}
-.pv-tape{display:flex;align-items:center;gap:5%;font-size:.85em;font-weight:700;opacity:.85}
-.pv-tape i{width:1.25em;height:1.25em;border-radius:50%;border:2px dashed #fff;animation:spin 1.6s linear infinite;flex:none}
-.pv-tape span{display:flex;align-items:flex-end;gap:2px;height:1em}
-.pv-tape span u{width:2px;background:#f4b400;animation:pvEq .7s ease-in-out infinite alternate}
-.pv-tape span u:nth-child(2){animation-delay:-.3s}.pv-tape span u:nth-child(3){animation-delay:-.5s}.pv-tape span u:nth-child(4){animation-delay:-.15s}
-@keyframes pvEq{from{height:20%}to{height:100%}}
-.pv-q{font-weight:800;font-size:1.15em}
-.pv-o{display:grid;grid-template-columns:1fr 1fr;gap:5%}
-.pv-o.col{grid-template-columns:1fr;gap:4%}
-.pv-o i,.pv-in,.pv-chip{position:relative;font-style:normal;font-weight:700;background:rgba(255,255,255,.13);border-radius:.55em;padding:.45em .6em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pv .hit{animation:pvHit var(--pvd) infinite;animation-delay:var(--d,0s)}
-@keyframes pvHit{0%,46%{background:rgba(255,255,255,.13)}50%,90%{background:#2fa35a}96%,100%{background:rgba(255,255,255,.13)}}
-.pv .miss{animation:pvMiss var(--pvd) infinite;animation-delay:var(--d,0s)}
-@keyframes pvMiss{0%,46%{background:rgba(255,255,255,.13)}50%,90%{background:#d6333a}96%,100%{background:rgba(255,255,255,.13)}}
-.pv-o i{overflow:visible}
-.pv-tap{position:absolute;width:1.9em;height:1.9em;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 .35em rgba(255,255,255,.25);transform:translate(-50%,-50%) scale(0);opacity:0;animation:pvTap var(--pvd) infinite;animation-delay:var(--d,0s);left:70%;top:60%;pointer-events:none}
-@keyframes pvTap{0%,28%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}36%{opacity:.95;transform:translate(-50%,-50%) scale(1)}44%{opacity:.95;transform:translate(-50%,-50%) scale(.72)}52%,100%{opacity:0;transform:translate(-50%,-50%) scale(.72)}}
-.pv-plus{position:absolute;right:7%;top:8%;font-weight:800;font-size:1.3em;color:#7dff6a;opacity:0;animation:pvPlus var(--pvd) infinite;animation-delay:var(--d,0s)}
-@keyframes pvPlus{0%,48%{opacity:0;transform:translateY(40%)}56%,84%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-40%)}}
-.pv-type{display:inline-block;vertical-align:bottom;overflow:hidden;white-space:nowrap;max-width:0;animation:pvType var(--pvd) steps(var(--n,10)) infinite;animation-delay:var(--d,0s)}
-@keyframes pvType{0%,12%{max-width:0}42%,94%{max-width:var(--w,9em)}100%{max-width:0}}
-.pv-in{display:flex;align-items:center;gap:.4em;background:#fff;color:#14166b}
-.pv-in .lbl{opacity:.5;font-weight:700;flex:none}
-.pv-in .ok{margin-left:auto;color:#2fa35a;font-weight:900;opacity:0;animation:pvShow var(--pvd) infinite;animation-delay:var(--d,0s)}
-@keyframes pvShow{0%,46%{opacity:0}52%,92%{opacity:1}100%{opacity:0}}
-.pv-chips{display:flex;flex-wrap:wrap;gap:.4em}
-.pv-chip{padding:.35em .6em;border-radius:99px}
-.pv-bar{height:.55em;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
-.pv-bar b{display:block;height:100%;width:100%;background:#f4b400;transform-origin:left;animation:pvBar var(--pvd) linear infinite}
-@keyframes pvBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.pv-row{display:flex;align-items:center;justify-content:space-between;gap:.5em;font-weight:800}
-.pv-x2{color:#f4b400;font-weight:900;font-size:1.25em;animation:pvPulse .7s ease-in-out infinite alternate}
-@keyframes pvPulse{to{transform:scale(1.18)}}
-.pv-hearts{display:flex;gap:.3em}
-.pv-hearts i{width:1.2em;height:1.1em;background:#ff4d6a;clip-path:path('M6 10.6 1.2 6A3 3 0 0 1 6 2.4 3 3 0 0 1 10.8 6z');-webkit-clip-path:polygon(50% 100%,0 35%,15% 5%,50% 20%,85% 5%,100% 35%)}
-.pv-hearts i.lose{animation:pvLose var(--pvd) infinite}
-@keyframes pvLose{0%,52%{opacity:1;transform:none}60%{opacity:1;transform:scale(1.4)}68%,92%{opacity:.18;transform:scale(.8)}100%{opacity:1;transform:none}}
-.pv-line{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:4%;margin-top:auto;padding-bottom:4%}
-.pv-line::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
-.pv-card{flex:1;display:flex;flex-direction:column;align-items:center;gap:.2em;padding:.5em .3em;border-radius:.5em;background:#fff;color:#14166b;font-weight:800;font-size:.95em}
-.pv-card small{font-size:.75em;opacity:.6;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pv-card.drop{background:#f4b400;animation:pvDrop var(--pvd) infinite}
-@keyframes pvDrop{0%,14%{transform:translateY(-170%) rotate(-6deg);opacity:0}22%{opacity:1}40%{transform:translateY(-170%) rotate(-6deg)}48%,92%{transform:none;background:#2fa35a;color:#fff}100%{transform:translateY(-170%);opacity:0}}
-.pv-card.drop .yr{opacity:0;animation:pvShow var(--pvd) infinite}
-.pv-score{margin-top:auto;display:flex;justify-content:space-between;font-weight:800}
-.pv-score b{color:#7dff6a;opacity:0;animation:pvShow var(--pvd) infinite;animation-delay:var(--d,0s)}
-@media (prefers-reduced-motion:reduce){.pv *{animation:none !important}.pv .hit{background:#2fa35a}.pv-type{max-width:var(--w,9em)}.pv-tap{display:none}}
-/* "Se hvordan" */
-.howpop{position:fixed;inset:0;z-index:72;background:rgba(8,10,50,.6);display:flex;align-items:center;justify-content:center;padding:14px}
-.how-card{width:min(480px,100%);max-height:calc(100dvh - 28px);overflow:auto;border-radius:24px;background:var(--c);color:var(--ink);padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.how-card.light{color:#fff}
-.how-card h2{margin:0;font-size:30px;font-weight:800;font-stretch:80%;line-height:1}
-.how-card ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:hw}
-.how-card li{counter-increment:hw;display:flex;gap:10px;align-items:flex-start;font-size:15.5px;font-weight:600;line-height:1.35}
-.how-card li::before{content:counter(hw);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.85);color:#14166b;font-weight:800;font-size:14px}
-.how-card .how-go{display:flex;gap:10px}
-.how-card .how-go button{flex:1;padding:14px;border-radius:16px;font-weight:800;font-size:17px;background:#fff;color:#14166b;box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.how-card .how-go button.ghost{flex:none;background:rgba(0,0,0,.18);color:inherit;box-shadow:none}
-/* group games */
-.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.ggrid .gcard .tx{padding:10px 12px 12px}
-.ggrid .gcard b{font-size:20px}
-.vsb{margin:0}
-@media (max-width:560px){#games{grid-template-columns:1fr 1fr;gap:12px}#games .gcard b,.ggrid .gcard b{font-size:18px}#games .gcard .tx,.ggrid .gcard .tx{padding:9px 10px 11px;gap:3px}
-  #games .gcard .tx>span:not(.tags),.ggrid .gcard .tx>span:not(.tags){font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#games .gcard .tags i,.ggrid .gcard .tags i{font-size:11px;padding:2px 7px}}
-@media (min-width:760px){#games{grid-template-columns:repeat(3,1fr)}.ggrid{grid-template-columns:repeat(3,1fr)}}
-@media (min-width:1100px){#games{grid-template-columns:repeat(4,1fr)}}
-
 .study{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .bigbtn{display:flex;align-items:center;gap:10px;height:56px;padding:0 24px 0 18px;border-radius:99px;background:var(--mustard);color:var(--ink);font-weight:800;font-size:18px;box-shadow:0 5px 0 #a87b00;transition:transform .12s,box-shadow .12s}
 .bigbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #a87b00}
@@ -1466,16 +1359,9 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
         <span class="mbars" id="mbars"></span>
       </button>
     </div>
-    <nav class="hnav" id="hnav" aria-label="Snarveier">
-      <a href="#secOv" data-go="secOv" class="on"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Øving</a>
-      <a href="#secSammen" data-go="secSammen"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M14 15c2.8-.6 5.6.8 7 4"/></svg>Spill sammen</a>
-      <a href="#secHall" data-go="secHall"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M15.5 12h.01M18 14h.01"/></svg>Spillhallen</a>
-    </nav>
-    <section class="hsec" id="secOv"><h2>Øving</h2><p class="lead">Velg hva du vil øve på. Kortene viser hva du gjør, og «Se hvordan» forklarer det steg for steg.</p><div id="wall"></div></section>
-    <section class="hsec" id="secSammen"><h2>Spill sammen</h2><p class="lead">Spill mot venner, hver på sin mobil. Lag et rom og del koden, så er dere i gang.</p>
-    <button class="vsb" id="duelBtn"><span><span class="h">Quiz <em>sammen</em></span><span class="p">1 mot 1, alle mot alle eller lag mot lag. Opptil 8 spillere med samme låter og live poeng.</span><span class="live"><i></i>LIVE · ingen innlogging</span></span><span class="recs"><i></i><i></i><b>VS</b></span></button>
-    <div class="ggrid" id="ggames"></div></section>
-    <section class="hsec" id="secHall"><h2>Spillhallen</h2><p class="lead">Spill og øv samtidig. Underveis spilles låtene, og riktige svar hjelper deg i spillet.</p><div class="games" id="games"></div></section>
+    <button class="vsb" id="duelBtn"><span><span class="h">Spill <em>sammen</em></span><span class="p">1 mot 1, alle mot alle eller lag mot lag. Opptil 8 spillere med samme låter og live poeng.</span><span class="live"><i></i>LIVE · ingen innlogging</span></span><span class="recs"><i></i><i></i><b>VS</b></span></button>
+    <div class="wall" id="wall"></div>
+    <div class="hall"><h2>Spillhallen</h2><p>Spill og øv samtidig. Underveis spilles låtene, og riktige svar hjelper deg i spillet. Reglene finner du under ? i hvert spill.</p><div class="games" id="games"></div></div>
     <div class="study">
       <button class="bigbtn" id="bookBtn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Låtboka: alle 34 låter</button>
       <button class="bigbtn ghost" id="lbBtn2"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg>Toppliste</button>
@@ -1747,99 +1633,31 @@ function show(v, viaWipe = true){
 
 /* ================= hub ================= */
 function bestOf(id){ return (store.get('best', {})[id]) || null; }
-/* ================= home ================= */
-// What each practice mode trains, and a short "how it works" for the preview sheet.
-const PINFO = {
-  prove: { skill: 'Hele prøven', meta: '10 låter · tittel, artist, tiår og kjennetegn', group: 'prove',
-    sub: 'Svar på alt for hver låt, akkurat som på lytteprøven.',
-    how: ['Låta spilles. Hør godt etter.', 'Skriv tittel og artist, velg tiår og kryss av tre kjennetegn.', 'Du får poeng for hver del du har riktig, maks 4 per låt.'] },
-  tidsmaskin: { skill: 'Tiår', meta: '10 låter · 15 sek per låt', group: 'del', sub: 'Hør låta og velg riktig tiår.',
-    how: ['Låta spilles.', 'Trykk på tiåret du tror låta er fra.', 'Raskt og riktig svar gir mest poeng.'] },
-  artist: { skill: 'Artist', meta: '10 låter · 15 sek per låt', group: 'del', sub: 'Hvem synger? Velg blant fire artister.',
-    how: ['Låta spilles.', 'Trykk på artisten som synger.', 'Svarer du riktig flere ganger på rad, får du ekstra poeng.'] },
-  tittel: { skill: 'Tittel', meta: '10 låter · 30 sek per låt', group: 'del', sub: 'Skriv hva låta heter. Små skrivefeil er greit.',
-    how: ['Låta spilles.', 'Skriv tittelen i feltet og trykk Svar.', 'Små skrivefeil godtas, så lenge det ligner nok.'] },
-  kjenne: { skill: 'Kjennetegn', meta: '10 låter · 25 sek per låt', group: 'del', sub: 'Hvilke kjennetegn hører du i låta?',
-    how: ['Låta spilles.', 'Velg kjennetegnene som passer, som instrumenter og sjanger.', 'Du får poeng for hvert riktige kjennetegn.'] },
-  tidslinje: { skill: 'Rekkefølge', meta: 'Tre liv · så mange låter du klarer', group: 'test', sub: 'Plasser låta riktig i tidslinja.',
-    how: ['Du får en låt og ser tidslinja med låtene du har plassert.', 'Trykk der du tror låta hører hjemme, før eller etter de andre.', 'Feil plass koster et liv. Tre liv, så er det slutt.'] },
-  lyn: { skill: 'Alt blandet', meta: '60 sekunder', group: 'test', sub: 'Så mange svar du rekker på ett minutt.',
-    how: ['Du har 60 sekunder totalt.', 'Spørsmålene veksler mellom tiår, artist, tittel og kjennetegn.', 'Svar riktig flere ganger på rad, så får du dobbelt poeng.'] },
-  overlev: { skill: 'Alt blandet', meta: 'Tre liv · blir vanskeligere', group: 'test', sub: 'Hvor langt kommer du før du mister tre liv?',
-    how: ['Spørsmålene blir vanskeligere jo lenger du kommer.', 'Feil svar koster et liv.', 'Når alle tre livene er borte, er runden over.'] }
-};
-const TAPE = '<span class="pv-tape"><i></i><span><u></u><u></u><u></u><u></u></span>Låta spilles</span>';
-// A tiny looping screen that shows what you actually do in each mode.
-function previewHTML(id){
-  const tap = () => '<i class="pv-tap"></i>';
-  if (id === 'tidsmaskin') return `<span class="pv">${TAPE}<span class="pv-q">Hvilket tiår er låta fra?</span>
-    <span class="pv-o"><i>70-tallet</i><i class="hit">80-tallet${tap()}</i><i>90-tallet</i><i>2000-tallet</i></span><span class="pv-plus">+120</span></span>`;
-  if (id === 'artist') return `<span class="pv">${TAPE}<span class="pv-q">Hvem er artisten?</span>
-    <span class="pv-o"><i>Queen</i><i>ABBA</i><i class="hit">a-ha${tap()}</i><i>Madonna</i></span><span class="pv-plus">+100</span></span>`;
-  if (id === 'tittel') return `<span class="pv">${TAPE}<span class="pv-q">Hva heter låta?</span>
-    <span class="pv-in"><span class="pv-type" style="--w:7.5em;--n:10">Take On Me</span><span class="ok">✓</span></span><span class="pv-o"><i class="hit" style="text-align:center">Svar</i></span><span class="pv-plus">+100</span></span>`;
-  if (id === 'kjenne') return `<span class="pv">${TAPE}<span class="pv-q">Hvilke kjennetegn hører du?</span>
-    <span class="pv-chips"><i class="pv-chip hit" style="--d:-.5s">Synth</i><i class="pv-chip">Rap</i><i class="pv-chip hit">Trommemaskin</i><i class="pv-chip">Kor</i><i class="pv-chip hit" style="--d:.5s">Lys stemme</i></span><span class="pv-plus">+3</span></span>`;
-  if (id === 'prove') return `<span class="pv">${TAPE}
-    <span class="pv-in"><span class="lbl">Tittel</span><span class="pv-type" style="--w:7em;--n:10">Take On Me</span><span class="ok">✓</span></span>
-    <span class="pv-in"><span class="lbl">Artist</span><span class="pv-type" style="--w:3em;--n:4;--d:.4s">a-ha</span><span class="ok" style="--d:.4s">✓</span></span>
-    <span class="pv-o" style="grid-template-columns:repeat(4,1fr)"><i>70</i><i class="hit">80</i><i>90</i><i>00</i></span>
-    <span class="pv-score"><span>Poeng for låta</span><b style="--d:.3s">4 av 4</b></span></span>`;
-  if (id === 'tidslinje') return `<span class="pv">${TAPE}<span class="pv-q">Hvor hører låta hjemme?</span>
-    <span class="pv-line"><span class="pv-card">1975<small>Bohemian…</small></span><span class="pv-card drop"><span class="yr">1985</span><small>Take On Me</small></span><span class="pv-card">1999<small>…Baby One…</small></span></span></span>`;
-  if (id === 'lyn') return `<span class="pv" style="--pvd:3.4s"><span class="pv-row"><span>0:42</span><span class="pv-x2">x2</span></span><span class="pv-bar"><b style="animation-duration:3.4s"></b></span>
-    <span class="pv-q">Hvem er artisten?</span><span class="pv-o"><i class="hit">Eminem${tap()}</i><i>Drake</i><i>Adele</i><i>Sia</i></span><span class="pv-plus">+200</span></span>`;
-  if (id === 'overlev') return `<span class="pv"><span class="pv-row"><span class="pv-hearts"><i></i><i></i><i class="lose"></i></span><span>Nivå 3</span></span>
-    <span class="pv-q">Hvilket tiår er låta fra?</span><span class="pv-o"><i>60-tallet</i><i class="miss">70-tallet${tap()}</i><i>80-tallet</i><i>90-tallet</i></span></span>`;
-  return '';
-}
-function pcardHTML(m, feat){
-  const info = PINFO[m.id], b = bestOf(m.id);
-  return `<div class="pc ${feat ? 'feat' : ''} ${m.light ? 'light' : ''}" style="--c:${m.c}">
-    <button class="pc-main" data-mode="${m.id}" aria-label="Start ${esc(m.name)}">${previewHTML(m.id)}
-      <span class="pc-tx"><span class="pc-skill">Øver på: ${info.skill}</span><b>${m.name}</b><span class="pc-sub">${info.sub}</span><span class="pc-meta">${info.meta}</span></span></button>
-    <span class="pc-foot"><span class="pc-best">${b ? 'Rekord ' + b.score : ''}</span><button class="pc-how" data-how="${m.id}"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>Se hvordan</button></span></div>`;
-}
-function howPop(id){
-  const m = MODE[id], info = PINFO[id], el = document.createElement('div'); el.className = 'howpop';
-  el.innerHTML = `<div class="how-card ${m.light ? 'light' : ''} pvbig" style="--c:${m.c}" role="dialog" aria-label="Slik funker ${esc(m.name)}"><h2>${m.name}</h2>${previewHTML(id)}
-    <ol>${info.how.map(h => `<li>${h}</li>`).join('')}</ol><div class="how-go"><button class="ghost" id="howX">Lukk</button><button id="howGo">Start ${m.name}</button></div></div>`;
-  document.body.appendChild(el);
-  anim(el.firstChild, [{transform:'translateY(30px) scale(.95)', opacity:0},{transform:'none', opacity:1}], {duration:360, easing:'cubic-bezier(.2,1.2,.35,1)'});
-  const close = () => { anim(el, [{opacity:1},{opacity:0}], {duration:150}); setTimeout(() => el.remove(), 140); };
-  el.onclick = e => { if (e.target === el) close(); };
-  el.querySelector('#howX').onclick = close;
-  el.querySelector('#howGo').onclick = () => { el.remove(); startGame(id); };
-}
 function renderHub(animate = true, base = 0){
-  const P = MODES.filter(m => !m.arc), byG = g => P.filter(m => (PINFO[m.id] || {}).group === g);
-  $('wall').innerHTML = `
-    <div class="pgrid">${byG('prove').map(m => pcardHTML(m, true)).join('')}</div>
-    <h3 class="hsub">Øv på én del av prøven <small>Én ting om gangen</small></h3>
-    <div class="pgrid">${byG('del').map(m => pcardHTML(m)).join('')}</div>
-    <h3 class="hsub">Test deg selv <small>Alt blandet</small></h3>
-    <div class="pgrid three">${byG('test').map(m => pcardHTML(m)).join('')}</div>`;
-  $('wall').querySelectorAll('.pc-main').forEach(el => el.onclick = () => startGame(el.dataset.mode));
-  $('wall').querySelectorAll('.pc-how').forEach(el => el.onclick = () => howPop(el.dataset.how));
-  const gcard = m => { const b = bestOf(m.id);
-    return `<button class="gcard" data-mode="${m.id}"><span class="th"><img src="${GCOVER(m.game)}" alt="" loading="lazy"></span><span class="tx"><b>${m.name}</b><span>${m.sub}</span><span class="tags">${(m.tags || []).map(t => `<i>${t}</i>`).join('')}${b ? `<i class="rec">Rekord ${b.score}</i>` : ''}</span></span></button>`; };
-  $('ggames').innerHTML = MODES.filter(m => m.group).map(gcard).join('');
-  $('games').innerHTML = MODES.filter(m => m.arc).map(gcard).join('');
-  document.querySelectorAll('#ggames .gcard, #games .gcard').forEach(el => el.onclick = () => startGame(el.dataset.mode));
-  if (animate) {
-    $('wall').querySelectorAll('.pc').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(30px) scale(.95)'},{opacity:1, transform:'none'}], {duration:560, delay:base + 120 + i * 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'}));
-    document.querySelectorAll('#ggames .gcard, #games .gcard').forEach((el, i) => anim(el, [{opacity:0, transform:'translateY(24px) scale(.95)'},{opacity:1, transform:'none'}], {duration:520, delay:base + 400 + Math.min(i, 8) * 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'}));
-    anim($('duelBtn'), [{opacity:0, transform:'translateX(-40px) skewX(-6deg)'},{opacity:1, transform:'none'}], {duration:620, delay:base + 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
-  }
+  $('wall').innerHTML = MODES.filter(m => !m.arc).map(m => {
+    const b = bestOf(m.id);
+    return `<button class="sl ${m.feat ? 'feat' : ''} ${m.light ? 'light' : ''}" data-mode="${m.id}" style="--c:${m.c}">
+      ${m.feat ? '<span class="tag">Øv til prøven</span>' : ''}
+      <span class="rec"><i></i></span>
+      <span class="cov"><span class="art">${ICONS[m.icon]}</span>
+        <span class="h">${m.name}</span>
+        <span><span class="p">${m.sub}</span><span class="best"><span>${b ? 'Rekord: ' + b.score : 'Ikke spilt ennå'}</span></span></span>
+      </span></button>`;
+  }).join('');
+  $('wall').querySelectorAll('.sl').forEach((el, i) => {
+    el.onclick = () => startGame(el.dataset.mode, el);
+    if (!animate) return;
+    anim(el, [{opacity:0, transform:'translateY(40px) rotate(4deg) scale(.92)'},{opacity:1, transform:'none'}], {duration:620, delay:base + 120 + i * 70, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
+    const rc = el.querySelector('.rec'), rest = getComputedStyle(rc).transform;
+    anim(rc, [{transform:'translateY(0)'},{transform:'translateY(-58%)', offset:.45},{transform:rest}], {duration:1000, delay:base + 420 + i * 80, easing:'cubic-bezier(.3,1.2,.5,1)', fill:'backwards'});
+    anim(rc.firstChild, [{transform:'rotate(0)'},{transform:'rotate(540deg)'}], {duration:1000, delay:base + 420 + i * 80, easing:'cubic-bezier(.2,.7,.3,1)'});
+  });
+  $('games').innerHTML = MODES.filter(m => m.arc).map(m => { const b = bestOf(m.id);
+    return `<button class="gcard" data-mode="${m.id}"><span class="th"><img src="${GCOVER(m.game)}" alt="" loading="lazy"></span><span class="tx"><b>${m.name}</b><span>${m.sub}</span><span class="tags">${(m.tags || []).map(t => `<i>${t}</i>`).join('')}${b ? `<i class="rec">Rekord ${b.score}</i>` : ''}</span></span></button>`; }).join('');
+  $('games').querySelectorAll('.gcard').forEach((el, i) => { el.onclick = () => startGame(el.dataset.mode); if (animate) anim(el, [{opacity:0, transform:'translateY(30px) scale(.94)'},{opacity:1, transform:'none'}], {duration:560, delay:base + 500 + i * 70, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'}); });
+  if (animate) anim($('duelBtn'), [{opacity:0, transform:'translateX(-40px) skewX(-6deg)'},{opacity:1, transform:'none'}], {duration:620, delay:base + 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
   renderMastery(animate, base);
 }
-// Section shortcuts at the top. The chip for the section on screen lights up.
-(() => { const nav = $('hnav'); if (!nav) return;
-  nav.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); const t = $(a.dataset.go); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
-  const secs = ['secOv', 'secSammen', 'secHall'].map(id => $(id)).filter(Boolean);
-  const mark = () => { if (view !== 'hub') return; let on = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < 140) on = s;
-    nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.go === on.id)); };
-  addEventListener('scroll', mark, { passive: true }); mark(); })();
 function renderMastery(animate = true, base = 0){
   const sorted = NUMS.slice().sort((a, b) => S(a).y - S(b).y || a - b);
   const sure = NUMS.filter(n => songLevel(n) === 3).length;
