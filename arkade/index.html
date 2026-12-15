@@ -5287,7 +5287,7 @@ function loypaOnline(box, joinCode){
     try { for (let i = 0; i < 5; i++) {
       const code = Array.from({ length: 5 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join(''), ref = fs.doc(db, 'battles', code);
       if ((await fs.getDoc(ref)).exists()) continue;
-      await fs.setDoc(ref, { code, host: uid(), players: [uid()], max: 8, mode: 'loypa', open: false, state: 'waiting', names: { [uid()]: FB.name }, pool: netPool(), seed: Math.floor(Math.random() * 1e9), round: 0, go: {}, g: {}, f: {}, res: {}, left: {}, created: fs.serverTimestamp() });
+      { const doc = { code, host: uid(), players: [uid()], max: 8, mode: 'loypa', open: false, state: 'waiting', names: { [uid()]: FB.name }, pool: netPool(), seed: Math.floor(Math.random() * 1e9), round: 0, go: {}, g: {}, f: {}, res: {}, left: {}, created: fs.serverTimestamp() }; try { await fs.setDoc(ref, doc); } catch(err) { if (err && err.code !== 'permission-denied') throw err; delete doc.pool; await fs.setDoc(ref, doc); } }
       return listen(ref, code); } } catch(e) { console.warn(e); }
     $('coNew').disabled = false; $('coErr').textContent = 'Fikk ikke laget et løp. Prøv igjen.';
   }
@@ -5329,7 +5329,7 @@ function loypaOnline(box, joinCode){
           finish: (rd, x) => up({ ['f.' + uid() + '.r' + rd]: x }),
           result: (rd, st) => { if (!(O.room.res && O.room.res['r' + rd])) up({ ['res.r' + rd]: st }); },
           go: rd => { if (leader() && !(O.room.go && O.room.go['r' + rd])) up({ round: rd, ['go.r' + rd]: true }); },
-          again: () => up({ state: 'waiting', round: 0, go: {}, g: {}, f: {}, res: {}, pool: netPool(), seed: Math.floor(Math.random() * 1e9), players: active(), left: {} }),
+          again: () => up({ state: 'waiting', round: 0, go: {}, g: {}, f: {}, res: {}, seed: Math.floor(Math.random() * 1e9), players: active(), left: {} }),
           left: isLeft, leader }
         });
       }
@@ -5697,7 +5697,7 @@ function oyaOnline(box, joinCode){
     try { for (let i = 0; i < 5; i++) {
       const code = Array.from({ length: 5 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join(''), ref = fs.doc(db, 'battles', code);
       if ((await fs.getDoc(ref)).exists()) continue;
-      await fs.setDoc(ref, { code, host: uid(), players: [uid()], max: 8, mode: 'oya', open: false, state: 'waiting', names: { [uid()]: FB.name }, pool: netPool(), seed: Math.floor(Math.random() * 1e9), go: {}, ans: {}, res: {}, pos: {}, left: {}, created: fs.serverTimestamp() });
+      { const doc = { code, host: uid(), players: [uid()], max: 8, mode: 'oya', open: false, state: 'waiting', names: { [uid()]: FB.name }, pool: netPool(), seed: Math.floor(Math.random() * 1e9), go: {}, ans: {}, res: {}, pos: {}, left: {}, created: fs.serverTimestamp() }; try { await fs.setDoc(ref, doc); } catch(err) { if (err && err.code !== 'permission-denied') throw err; delete doc.pool; await fs.setDoc(ref, doc); } }
       return listen(ref, code); } } catch(e) { console.warn(e); }
     $('coNew').disabled = false; $('coErr').textContent = 'Fikk ikke laget et spill. Prøv igjen.';
   }
@@ -5739,7 +5739,7 @@ function oyaOnline(box, joinCode){
           answer: (rd, a) => up({ ['ans.' + uid() + '.r' + rd]: a }),
           result: (rd, res) => { if (!(O.room.res && O.room.res['r' + rd])) up({ ['res.r' + rd]: res }); },
           go: rd => { if (leader() && !(O.room.go && O.room.go['r' + rd])) up({ ['go.r' + rd]: true }); },
-          again: () => up({ state: 'waiting', go: {}, ans: {}, res: {}, pos: {}, left: {}, pool: netPool(), seed: Math.floor(Math.random() * 1e9), players: active() }),
+          again: () => up({ state: 'waiting', go: {}, ans: {}, res: {}, pos: {}, left: {}, seed: Math.floor(Math.random() * 1e9), players: active() }),
           left: isLeft, leader, room: () => O.room }
         });
       }
