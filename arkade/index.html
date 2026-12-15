@@ -555,21 +555,55 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .hall{margin-top:44px}
 .hall h2{margin:0;font-weight:800;font-stretch:75%;font-size:clamp(34px,9vw,58px);line-height:.9;letter-spacing:-.02em}
 .hall>p{margin:8px 0 16px;font-size:16px;opacity:.88;max-width:34em;line-height:1.4}
-.games{display:grid;grid-template-columns:1fr;gap:16px}
-@media (min-width:640px){.games{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1000px){.games{grid-template-columns:repeat(3,1fr)}}
-.gcard{position:relative;display:flex;flex-direction:column;text-align:left;border-radius:20px;overflow:hidden;background:#fff;color:#14166b;box-shadow:0 6px 0 rgba(0,0,0,.2),0 18px 34px rgba(8,12,70,.35);transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
-.gcard:hover{transform:translateY(-6px);box-shadow:0 10px 0 rgba(0,0,0,.2),0 26px 40px rgba(8,12,70,.4)}
-.gcard:active{transform:scale(.98)}
-.gcard .th{display:block;aspect-ratio:16/10;width:100%;overflow:hidden}
-.gcard .th svg{display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,1,.3,1)}
-.gcard:hover .th svg{transform:scale(1.06)}
-.gcard .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
-.gcard b{font-size:22px;font-weight:800;font-stretch:85%;line-height:1.05}
-.gcard span{font-size:14px;line-height:1.35;opacity:.75}
-.gcard .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.gcard .tags i{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#eef0fb;color:#2339d6}
-.gcard .tags i.rec{background:#fff4cc;color:#8a5a00}
+.games{container-type:inline-size;display:grid;--cols:2;--g:12px;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:22px var(--g);grid-auto-flow:row dense}
+@media (min-width:760px){.games{--cols:3;--g:18px}}
+@media (min-width:1120px){.games{--cols:4}}
+.gc{position:relative;display:flex;flex-direction:column;gap:9px;text-align:left;color:#fff;-webkit-tap-highlight-color:transparent}
+.gc.L,.gc.party{grid-column:span 2}
+.gc .art{position:relative;display:block;height:calc((100cqw - (var(--cols) - 1) * var(--g)) / var(--cols) * 4 / 3);border-radius:16px;overflow:hidden;background:var(--deeper);box-shadow:0 7px 0 var(--deeper);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .35s cubic-bezier(.2,1.3,.4,1),box-shadow .35s}
+.gc .art img{display:block;width:100%;height:100%;object-fit:cover}
+.gc.L .art img{object-position:30% 50%}
+.gc .art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,var(--sh,0)) 50%,transparent 65%);background-size:250% 100%;background-position:var(--sx,100%) 0;pointer-events:none}
+.gc:hover .art,.gc:focus-visible .art{--ty:-6px;box-shadow:0 13px 0 var(--deeper);--sh:.22}
+.gc:active .art{--ty:2px;box-shadow:0 3px 0 var(--deeper);transition-duration:.08s}
+.gc:focus-visible{outline:none}.gc:focus-visible .art{outline:3px solid var(--mustard);outline-offset:3px}
+.gc .cap{display:flex;flex-wrap:wrap;gap:4px 10px;padding:0 4px;font-size:13px;line-height:1.25;font-weight:600;opacity:.82}
+.gc .cap i{font-style:normal;white-space:nowrap}
+.gc .cap i:not(:last-child)::after{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6;margin:0 0 2px 10px;vertical-align:middle}
+.gc .stk{position:absolute;top:-10px;right:-8px;z-index:2;width:62px;height:62px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--mustard);color:var(--ink);font-size:10px;font-weight:700;line-height:1.05;transform:rotate(12deg);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.gc .stk b{display:block;font-size:20px;font-weight:800;font-stretch:80%}
+.gc.party .art{background:var(--mustard);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px 20px;box-shadow:0 7px 0 #9c7300}
+.gc.party:hover .art{box-shadow:0 13px 0 #9c7300}.gc.party:active .art{box-shadow:0 3px 0 #9c7300}
+.gc.party .pv{display:flex;gap:6px;flex-wrap:wrap}
+.gc.party .pv i{width:clamp(44px,6cqw,72px);aspect-ratio:1;border-radius:14px;background:var(--u) 0 0/400% auto;image-rendering:pixelated;background-color:rgba(255,255,255,.55)}
+.gc.party .pt{display:block;font-size:clamp(30px,7.5cqw,58px);font-weight:800;font-stretch:75%;line-height:.92;letter-spacing:-.01em;max-width:9em}
+.gc.party .pp{display:block;margin:8px 0 0;font-size:15px;line-height:1.35;max-width:24em;font-weight:600}
+@media (min-width:760px){.gc.party{grid-column:span 1}.gc.party .pt{font-size:clamp(28px,3.4cqw,44px)}}
+@media (min-width:1120px){.gc.party{grid-column:span 2}}
+@media (prefers-reduced-motion:reduce){.gc .art{transition:none}}
+
+/* ===== class picker ===== */
+.klchip{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 8px 0 12px;margin-right:4px;border-radius:99px;background:var(--mustard);color:var(--ink);font-weight:800;font-size:15px;vertical-align:1px;box-shadow:0 3px 0 #9c7300}
+.klchip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.klchip.new{animation:klp 1.6s ease-in-out infinite}
+@keyframes klp{50%{box-shadow:0 3px 0 #9c7300,0 0 0 7px rgba(244,180,0,.35)}}
+.klg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+.klg button{height:58px;border-radius:14px;background:var(--mid);font-weight:800;font-size:22px;font-stretch:80%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.klg button.on{background:var(--mustard);color:var(--ink);box-shadow:0 4px 0 #9c7300}
+.kl-h{margin:18px 0 8px;font-size:15px;font-weight:800}
+.kl-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.kl-list li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--deeper);font-size:14.5px;line-height:1.3}
+.kl-list li b{display:block;font-weight:700}
+.kl-list li span{opacity:.75;font-size:13px}
+.kl-list li button{height:34px;padding:0 12px;border-radius:99px;background:var(--mid);font-weight:700;font-size:13px}
+.kl-list li button.add{background:var(--mustard);color:var(--ink)}
+.kl-list li input{width:64px;height:34px;border-radius:9px;border:0;padding:0 6px;font:inherit;font-weight:700;color:var(--ink);text-align:center}
+.kl-list li .yr{display:flex;gap:6px;align-items:center}
+.kl-empty{padding:12px 14px;border-radius:12px;background:rgba(244,180,0,.14);box-shadow:inset 0 0 0 2px rgba(244,180,0,.4);font-size:14.5px;line-height:1.4;margin:0 0 10px}
+.kl-find .codef input{font-size:17px;letter-spacing:0;text-transform:none;font-weight:600;height:50px}
+.kl-find .codef button{height:50px}
+.kl-msg{min-height:20px;margin:6px 0 0;font-size:14px;font-weight:600;color:#ffd86b}
+.kl-share{width:100%;height:48px;border-radius:99px;background:var(--mid);font-weight:800;font-size:16px;margin:6px 0 14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
 
 /* ===== shared ===== */
 .gx{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:4px}
@@ -603,7 +637,7 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .msheet{position:fixed;inset:0;z-index:70;background:rgba(8,10,50,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 .ms-card{width:min(520px,100%);background:#fff;color:#14166b;border-radius:24px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:12px;max-height:calc(100dvh - 24px);overflow:auto}
 .ms-top{display:flex;gap:12px;align-items:center}
-.ms-top img{width:96px;aspect-ratio:16/10;object-fit:cover;border-radius:12px;flex:none;background:#16228f}
+.ms-top img{width:96px;aspect-ratio:16/10;object-fit:cover;object-position:50% 20%;border-radius:12px;flex:none;background:#16228f}
 .ms-top h2{margin:0;font-size:24px;font-weight:800;font-stretch:80%;line-height:1}
 .ms-top p{margin:4px 0 0;font-size:14px;line-height:1.35;opacity:.75}
 .ms-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -824,8 +858,6 @@ button.half{background:var(--mustard) !important;color:var(--ink) !important}
 .gi-more summary::after{content:" +";}
 .gi-more[open] summary::after{content:" –"}
 .gi-more .gi-steps{margin-top:6px}
-.gcard .th img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,1,.3,1)}
-.gcard:hover .th img{transform:scale(1.06)}
 .tt-status{min-height:44px;display:block;text-align:center;padding:10px 14px;border-radius:14px;background:var(--deep);font-size:15px}
 .tt-status.good,.cx-status.good{background:#2fa35a}
 .tt-status.bad,.cx-status.bad{background:#a8283a}
@@ -1353,7 +1385,7 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
   <section class="view" id="hub">
     <div class="hero">
       <h1 id="heroH"><span>Øv</span> <span>til</span> <span>lytteprøven.</span></h1>
-      <p>34 låter fra 1954 til 2025. Velg et spill, hør låta og svar så fort du kan. Alt er digitalt, du trenger ingen kort.</p>
+      <p><button class="klchip" id="klChip" aria-label="Bytt klasse"><span id="klName">10D</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button> <span id="heroP">34 låter fra 1954 til 2025.</span> Velg et spill, hør låta og svar så fort du kan. Alt er digitalt, du trenger ingen kort.</p>
       <button class="mastery" id="mastery" aria-label="Åpne låtboka">
         <span class="mt"><b>Låtboka di</b><span id="mText">0 av 34 låter sitter</span></span>
         <span class="mbars" id="mbars"></span>
@@ -1361,9 +1393,9 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
     </div>
     <button class="vsb" id="duelBtn"><span><span class="h">Spill <em>sammen</em></span><span class="p">1 mot 1, alle mot alle eller lag mot lag. Opptil 8 spillere med samme låter og live poeng.</span><span class="live"><i></i>LIVE · ingen innlogging</span></span><span class="recs"><i></i><i></i><b>VS</b></span></button>
     <div class="wall" id="wall"></div>
-    <div class="hall"><h2>Spillhallen</h2><p>Spill og øv samtidig. Underveis spilles låtene, og riktige svar hjelper deg i spillet. Reglene finner du under ? i hvert spill.</p><div class="games" id="games"></div></div>
+    <div class="hall"><h2>Spillhallen</h2><p>Spill og øv samtidig. Låtene spilles underveis, og riktige svar hjelper deg å vinne. Reglene finner du under ? i hvert spill.</p><div class="games" id="games"></div></div>
     <div class="study">
-      <button class="bigbtn" id="bookBtn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Låtboka: alle 34 låter</button>
+      <button class="bigbtn" id="bookBtn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Låtboka: alle <span id="bookN">34</span> låter</button>
       <button class="bigbtn ghost" id="lbBtn2"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg>Toppliste</button>
     </div>
     <p class="foot">Låtene er 30-sekunders smakebiter fra Apple Music, uten reklame. Har du de trykte kortene, bruk <a href="../">Tidslåt</a> i stedet.<br>3D-modeller: Kenney, Quaternius og Tomás Laulhé (CC0), fotball av jeremy (CC BY 3.0). 2D-effekter: Kenney (CC0). Pikselgrafikk i Låtløypa: Sunny Land av Luis Zuno (ansimuz, CC0). Låtøya: Ninja Adventure av Pixel-boy og AAA (CC0). Skrift Pixelify Sans (OFL). Sjakkbrikker: Colin M.L. Burnett (CC BY-SA 3.0).</p>
@@ -1443,9 +1475,16 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
   </div>
   <div class="mebar" id="meBar" hidden></div>
 </section>
+<section class="sheet" id="klSheet" aria-hidden="true" aria-label="Velg klasse">
+  <h2>Hvilken klasse går du i?</h2>
+  <p>Alle klassene har de samme 28 låtene. I tillegg har hver klasse sine egne klasselåter.</p>
+  <div class="klg" id="klGrid"></div>
+  <div id="klBody"></div>
+  <button class="done-btn" data-close>Ferdig</button>
+</section>
 <section class="sheet" id="meSheet" aria-hidden="true" aria-label="Profil">
   <div id="meBody"></div>
-  <div class="row"><span><b>Tidsbegrensning</b><small>Slå av hvis du vil tenke i ro, eller hvis reklame spiser av tiden. Du får litt færre fartspoeng.</small></span><label class="sw"><input type="checkbox" id="optTime"><span></span></label></div>
+  <div class="row"><span><b>Tidsbegrensning</b><small>Slå av hvis du vil tenke i ro. Du får litt færre fartspoeng.</small></span><label class="sw"><input type="checkbox" id="optTime"><span></span></label></div>
   <div class="row"><span><b>Start klippet et tilfeldig sted</b><small>Vanskeligere: du hører ikke alltid introen.</small></span><label class="sw"><input type="checkbox" id="optRandom"><span></span></label></div>
   <button class="done-btn" data-close>Lukk</button>
 </section>
@@ -1458,11 +1497,21 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
 <div class="flash" id="flash"></div>
 
 <script>
+/* Game key handlers listen on window. While someone types in a text field (a name, a room code),
+   those keystrokes belong to the field, so window keydown listeners skip them. */
+(() => { const wrapped = new WeakMap(), add = window.addEventListener, rem = window.removeEventListener;
+  const editable = t => !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''));
+  window.addEventListener = function(type, fn, opt){
+    if (type === 'keydown' && typeof fn === 'function') { let w = wrapped.get(fn); if (!w) { w = function(e){ if (editable(e.target) && e.key !== 'Escape') return; return fn.call(this, e); }; wrapped.set(fn, w); } return add.call(this, type, w, opt); }
+    return add.call(this, type, fn, opt); };
+  window.removeEventListener = function(type, fn, opt){ return rem.call(this, type, (typeof fn === 'function' && wrapped.get(fn)) || fn, opt); };
+})();
+
 'use strict';
 const SONGS = JSON.parse(decodeURIComponent(escape(atob('eyIxIjogeyJ0IjogIkpvaG5ueSBCLiBHb29kZSIsICJhIjogIkNodWNrIEJlcnJ5IiwgInkiOiAiMTk1OCIsICJkIjogIjUwIiwgImciOiAiUm9jayduJ3JvbGwiLCAiayI6IFsiUmFza3QgdGVtcG8gb2cgc3Rlcmsgcnl0bWUiLCAiS2plbnQgZ2l0YXJpbnRybywgcmlmZiBvZyBnaXRhcnNvbG8iLCAiQmx1ZXNww6V2aXJrZXQsIGVuZXJnaXNrIHZva2FsIl19LCAiMiI6IHsidCI6ICJSb2NrIEFyb3VuZCB0aGUgQ2xvY2siLCAiYSI6ICJCaWxsIEhhbGV5ICYgSGlzIENvbWV0cyIsICJ5IjogIjE5NTQiLCAiZCI6ICI1MCIsICJnIjogIlJvY2snbidyb2xsIiwgImsiOiBbIlR5ZGVsaWcgc2xhZyBww6UgMiBvZyA0IOKAkyBsZXR0IMOlIGRhbnNlIHRpbCIsICJTb2xvZXIgcMOlIGVsZ2l0YXIgb2cgc2Frc29mb24iLCAiQmx1ZXMgKyBjb3VudHJ5IOKAkyBlbiBhdiBkZSBmw7hyc3RlIHN0b3JlIHJvY2snbidyb2xsLWhpdGVuZSJdfSwgIjMiOiB7InQiOiAiRm9sc29tIFByaXNvbiBCbHVlcyIsICJhIjogIkpvaG5ueSBDYXNoIiwgInkiOiAiMTk1NSIsICJkIjogIjUwIiwgImciOiAiQ291bnRyeSIsICJrIjogWyJIaXN0b3JpZWZvcnRlbGxlbmRlIHRla3N0IG9tIGVuIGZhbmdlIiwgIsKrQm9vbS1jaGlja2EtYm9vbcK7LWtvbXAiLCAiRW5rZWwsIGRyaXZlbmRlIHJ5dG1lIl19LCAiNCI6IHsidCI6ICJKYWlsaG91c2UgUm9jayIsICJhIjogIkVsdmlzIFByZXNsZXkiLCAieSI6ICIxOTU3IiwgImQiOiAiNTAiLCAiZyI6ICJSb2NrJ24ncm9sbCIsICJrIjogWyJTdGVyayByeXRtZTogZWxnaXRhciwgcGlhbm8sIGJhc3Mgb2cgdHJvbW1lciIsICJCbHVlc3DDpXZpcmtuaW5nIG9nIGVuZXJnaXNrIHNhbmciLCAiRWx2aXM6IGh2aXQgYXJ0aXN0IGluc3BpcmVydCBhdiBzdmFydCBSJkIiXX0sICI1IjogeyJ0IjogIkkgV2FudCB0byBIb2xkIFlvdXIgSGFuZCIsICJhIjogIlRoZSBCZWF0bGVzIiwgInkiOiAiMTk2MyIsICJkIjogIjYwIiwgImciOiAiTWVyc2V5YmVhdCIsICJrIjogWyJUb3N0ZW10IHZva2FsIChMZW5ub24gb2cgTWNDYXJ0bmV5KSIsICJWZWtzbGVyIG1lbGxvbSB1bmlzb24gb2cgdGVycy1oYXJtb25pZXIiLCAiRmFsc2V0dCBww6UgwqtJIGNhbid0IGhpZGXCuyDigJMgQmVhdGxlbWFuaWEiXX0sICI2IjogeyJ0IjogIlJlc3BlY3QiLCAiYSI6ICJBcmV0aGEgRnJhbmtsaW4iLCAieSI6ICIxOTY3IiwgImQiOiAiNjAiLCAiZyI6ICJTb3VsIiwgImsiOiBbIkNhbGwgYW5kIHJlc3BvbnNlIG1lZCBrb3JldCAowqtTb2NrIGl0IHRvIG1lIcK7KSIsICJLcmFmdGlnLCBmw7hsZWxzZXNsYWRldCB2b2thbCDigJMgcsO4dHRlciBpIGdvc3BlbCIsICJCdWRza2FwOiByZXNwZWt0LCBsaWtldmVyZCwgYm9yZ2VycmV0dGlnaGV0ZXIiXX0sICI3IjogeyJ0IjogIlB1cnBsZSBIYXplIiwgImEiOiAiSmltaSBIZW5kcml4IiwgInkiOiAiMTk2NyIsICJkIjogIjYwIiwgImciOiAiUHN5a2VkZWxpc2sgcm9jayIsICJrIjogWyJGb3J2cmVuZ3QgZWxnaXRhciAoZGlzdG9ydGlvbikiLCAiS2plbnQgZ2l0YXJyaWZmIHNvbSBnamVudGFzIiwgIkltcHJvdmlzZXJ0IHNvbG8sIGRyw7htbWVha3RpZyBzdGVtbmluZyJdfSwgIjgiOiB7InQiOiAiQmxvd2luJyBpbiB0aGUgV2luZCIsICJhIjogIkJvYiBEeWxhbiIsICJ5IjogIjE5NjMiLCAiZCI6ICI2MCIsICJnIjogIkZvbGsiLCAiayI6IFsiQWt1c3Rpc2sgZ2l0YXIgb2cgbXVubnNwaWxsLCByb2xpZyB0ZW1wbyIsICJSZXRvcmlza2Ugc3DDuHJzbcOlbCBvbSBmcmVkIG9nIGZyaWhldCIsICJTeW5nZXIgbsOmciBzbmFra2VsZWllIOKAkyBwcm90ZXN0dmlzZSJdfSwgIjkiOiB7InQiOiAiU2d0LiBQZXBwZXIncyBMb25lbHkgSGVhcnRzIENsdWIgQmFuZCIsICJhIjogIlRoZSBCZWF0bGVzIiwgInkiOiAiMTk2NyIsICJkIjogIjYwIiwgImciOiAiUHN5a2VkZWxpc2sgcm9jayIsICJrIjogWyJLb25zZXJ0c3RlbW5pbmc6IHB1Ymxpa3VtLCBzdGVtbWluZywga29uZmVyYW5zaWVyIiwgIkJsw6VzZXJlIChob3JuKSDigJMgbXVzaWMgaGFsbC1rbGFuZyIsICJLb25zZXB0YWxidW0gb2cgbnlza2FwZW5kZSBzdHVkaW9hcmJlaWQiXX0sICIxMCI6IHsidCI6ICJTdGFpcndheSB0byBIZWF2ZW4iLCAiYSI6ICJMZWQgWmVwcGVsaW4iLCAieSI6ICIxOTcxIiwgImQiOiAiNzAiLCAiZyI6ICJQcm9ncm9jayIsICJrIjogWyJMYW5nIGzDpXQgKGNhLiA4IG1pbikgc29tIGJ5Z2dlciBzZWcgb3BwIiwgIlN0YXJ0ZXIgcm9saWc6IGFrdXN0aXNrIGdpdGFyIG9nIGJsb2trZmzDuHl0ZXIiLCAiRW5kZXIgaSBoYXJkcm9jayBtZWQgc3RvciBnaXRhcnNvbG8iXX0sICIxMSI6IHsidCI6ICJCb2hlbWlhbiBSaGFwc29keSIsICJhIjogIlF1ZWVuIiwgInkiOiAiMTk3NSIsICJkIjogIjcwIiwgImciOiAiUHJvZ3JvY2svaGFyZHJvY2siLCAiayI6IFsiSW5nZW4gcmVmcmVuZyDigJMgZmxlcmUgZGVsZXI6IGJhbGxhZGUsIG9wZXJhLCByb2NrIiwgIkZsZXJzdGVtdCBrb3IgaSBtYW5nZSBsYWcgaSBzdHVkaW8iLCAiQ2EuIDYgbWludXR0ZXIgbGFuZyBvZyB0ZWF0cmFsc2siXX0sICIxMiI6IHsidCI6ICJTdGFybWFuIiwgImEiOiAiRGF2aWQgQm93aWUiLCAieSI6ICIxOTcyIiwgImQiOiAiNzAiLCAiZyI6ICJHbGFtcm9jayIsICJrIjogWyJGcmEgYWxidW1ldCBvbSByb21maWd1cmVuIFppZ2d5IFN0YXJkdXN0IiwgIkFrdXN0aXNrIGdpdGFyLCBzdHJ5a2VyZSwgYWxsc2FuZ3JlZnJlbmciLCAiR2xhbToga29zdHltZXIsIHNtaW5rZSBvZyBzaG93Il19LCAiMTMiOiB7InQiOiAiRGFuY2luZyBRdWVlbiIsICJhIjogIkFCQkEiLCAieSI6ICIxOTc2IiwgImQiOiAiNzAiLCAiZyI6ICJEaXNjbyIsICJrIjogWyJEYW5zYmFyIMKrZmlyZS1ww6UtZ3VsdmV0wrstdGFrdCIsICJQaWFuby1nbGlzc2FuZG8sIHN0cnlrZXJlLCBmeWxkaWcgbHlkIiwgIlN2ZW5zayBncnVwcGUsIGZsZXJzdGVtdCBrdmlubmV2b2thbCJdfSwgIjE0IjogeyJ0IjogIkdvZCBTYXZlIHRoZSBRdWVlbiIsICJhIjogIlNleCBQaXN0b2xzIiwgInkiOiAiMTk3NyIsICJkIjogIjcwIiwgImciOiAiUHVuayIsICJrIjogWyJSw6UsIGVua2VsIGdpdGFyIG1lZCBmw6UgYWtrb3JkZXIiLCAiU2ludCwgcHJvdm9zZXJlbmRlIHRla3N0IG1vdCBkcm9ubmluZ2VuIiwgIkdqw7hyLWRldC1zZWx2OiBvcHByw7hyIG1vdCBwcm9nIG9nIGdsYW0iXX0sICIxNSI6IHsidCI6ICJUaGUgRmluYWwgQ291bnRkb3duIiwgImEiOiAiRXVyb3BlIiwgInkiOiAiMTk4NiIsICJkIjogIjgwIiwgImciOiAiSGFyZHJvY2siLCAiayI6IFsiQmVyw7htdCBzeW50aC1yaWZmIGkgaW50cm9lbiIsICJFbGdpdGFyICsgc3ludGggb2cgaMO4eSB2b2thbCIsICJTdmVuc2sgYmFuZCDigJMgc3RvciBhcmVuYXJvY2siXX0sICIxNiI6IHsidCI6ICJUYWtlIE9uIE1lIiwgImEiOiAiYS1oYSIsICJ5IjogIjE5ODUiLCAiZCI6ICI4MCIsICJnIjogIlBvcCIsICJrIjogWyJTeW50aC1yaWZmIG9nIHRyb21tZW1hc2tpbiIsICJNb3J0ZW4gSGFya2V0cyBow7h5ZSBmYWxzZXR0LXRvbmUiLCAiTm9yc2sgYmFuZCDigJMga2plbnQgdGVnbmVzZXJpZS1tdXNpa2t2aWRlbyJdfSwgIjE3IjogeyJ0IjogIkJpbGxpZSBKZWFuIiwgImEiOiAiTWljaGFlbCBKYWNrc29uIiwgInkiOiAiMTk4MyIsICJkIjogIjgwIiwgImciOiAiUG9wIiwgImsiOiBbIktqZW50IGJhc3NsaW5qZSBvZyBzdHJhbXQgdHJvbW1lZ3Jvb3ZlIiwgIkZ1bmsvZGlzY28tcMOldmlya2V0IChwcm9kdXNlbnQgUXVpbmN5IEpvbmVzKSIsICJNVFYtdmlkZW8gb2cgbW9vbndhbGsiXX0sICIxOCI6IHsidCI6ICJMaWtlIGEgUHJheWVyIiwgImEiOiAiTWFkb25uYSIsICJ5IjogIjE5ODkiLCAiZCI6ICI4MCIsICJnIjogIlBvcCIsICJrIjogWyJHb3NwZWxrb3Igb2cgb3JnZWwgYmxhbmRldCBtZWQgcG9wIiwgIlByb3Zvc2VyZW5kZSBtdXNpa2t2aWRlbyIsICJNYWRvbm5hIOKAkyA4MC10YWxsZXRzIHBvcGRyb25uaW5nIl19LCAiMTkiOiB7InQiOiAiV2UgQXJlIHRoZSBXb3JsZCIsICJhIjogIlVTQSBmb3IgQWZyaWNhIiwgInkiOiAiMTk4NSIsICJkIjogIjgwIiwgImciOiAiUG9wIiwgImsiOiBbIlZlbGRlZGlnaGV0c2zDpXQgbW90IHN1bHQgaSBBZnJpa2EiLCAiTWFuZ2Ugc3VwZXJzdGplcm5lciBzeW5nZXIgaHZlciBzaW4gbGluamUiLCAiU2tyZXZldCBhdiBNaWNoYWVsIEphY2tzb24gb2cgTGlvbmVsIFJpY2hpZSJdfSwgIjIwIjogeyJ0IjogIkljZSBJY2UgQmFieSIsICJhIjogIlZhbmlsbGEgSWNlIiwgInkiOiAiMTk4OSIsICJkIjogIjgwIiwgImciOiAiUmFwL2hpcGhvcCIsICJrIjogWyJTYW1wbGVyIGJhc3NsaW5qYSBmcmEgwqtVbmRlciBQcmVzc3VyZcK7IiwgIlJhcCBvdmVyIHRyb21tZW1hc2tpbi1iZWF0IiwgIlNsbyBnamVubm9tIDE5OTAg4oCTIGbDuHJzdGUgcmFwLWzDpXQgcMOlIHRvcHAgaSBVU0EiXX0sICIyMSI6IHsidCI6ICJTbWVsbHMgTGlrZSBUZWVuIFNwaXJpdCIsICJhIjogIk5pcnZhbmEiLCAieSI6ICIxOTkxIiwgImQiOiAiOTAiLCAiZyI6ICJHcnVuZ2UiLCAiayI6IFsiU3RpbGxlIHZlcnMg4oCTIGVrc3Bsb3NpdnQsIGJyw6VrZXRlIHJlZnJlbmciLCAiRm9ydnJlbmd0IGdpdGFyIG9nIHLDpSB2b2thbCAoS3VydCBDb2JhaW4pIiwgIkdydW5nZSBmcmEgU2VhdHRsZS1vbXLDpWRldCDigJMgdW5nZG9tc29wcHLDuHIiXX0sICIyMiI6IHsidCI6ICJJIFdhbnQgSXQgVGhhdCBXYXkiLCAiYSI6ICJCYWNrc3RyZWV0IEJveXMiLCAieSI6ICIxOTk5IiwgImQiOiAiOTAiLCAiZyI6ICJCb3liYW5kIiwgImsiOiBbIkZlbSBndXR0ZXIgc29tIHZla3NsZXIgcMOlIHZva2FsZW4iLCAiR2xhdHRlIGhhcm1vbmllciwgYmFsbGFkZS1wcmVnIiwgIlN2ZW5zayBwcm9kdXNlbnQgKE1heCBNYXJ0aW4pIl19LCAiMjMiOiB7InQiOiAiV2FubmFiZSIsICJhIjogIlNwaWNlIEdpcmxzIiwgInkiOiAiMTk5NiIsICJkIjogIjkwIiwgImciOiAiR2lybHBvd2VyIiwgImsiOiBbIkZlbmdlbmRlIHZlcnMgbWVkIGLDpWRlIHJhcCBvZyBzYW5nIiwgIkJ1ZHNrYXAgb20gdmVubnNrYXAgb2cgwqtnaXJsIHBvd2VywrsiLCAiRmVtIGplbnRlciBtZWQgaHZlciBzaW4gwqtTcGljZcK7LXJvbGxlIl19LCAiMjQiOiB7InQiOiAiV29uZGVyd2FsbCIsICJhIjogIk9hc2lzIiwgInkiOiAiMTk5NSIsICJkIjogIjkwIiwgImciOiAiQnJpdHBvcCIsICJrIjogWyJBa3VzdGlzayBnaXRhciBtZWQgZmFzdCBzdHJ1bW1lLW3DuG5zdGVyIiwgIkJyaXRpc2sgdm9rYWwsIGluc3BpcmVydCBhdiBCZWF0bGVzIiwgIkJyaXRwb3A6IGJyaXRpc2sgOTAtdGFsbHNyb2NrIl19LCAiMjUiOiB7InQiOiAiT29wcyEuLi4gSSBEaWQgSXQgQWdhaW4iLCAiYSI6ICJCcml0bmV5IFNwZWFycyIsICJ5IjogIjIwMDAiLCAiZCI6ICIwMCIsICJnIjogIlBvcCIsICJrIjogWyJUZW7DpXJpbmdzcG9wIG1lZCBzdmVuc2sgcHJvZHVzZW50IChNYXggTWFydGluKSIsICJUeWRlbGlnLCBnbGF0dCBzeW50aC1wb3AtcHJvZHVrc2pvbiIsICJTdG9yIG11c2lra3ZpZGVvIGkgcsO4ZCBkcmVzcyJdfSwgIjI2IjogeyJ0IjogIkhlYXJ0bGVzcyIsICJhIjogIkthbnllIFdlc3QiLCAieSI6ICIyMDA4IiwgImQiOiAiMDAiLCAiZyI6ICJSYXAvaGlwaG9wIiwgImsiOiBbIkF1dG8tVHVuZSBww6Ugdm9rYWxlbiIsICJUdW5nIDgwOC10cm9tbWVtYXNraW4sIGVsZWt0cm9uaXNrIGx5ZCIsICJNZWxhbmtvbHNrIHRla3N0IG9tIGV0IGJydWRkIl19LCAiMjciOiB7InQiOiAiV2FrZSBNZSBVcCIsICJhIjogIkF2aWNpaSIsICJ5IjogIjIwMTMiLCAiZCI6ICIxMCIsICJnIjogIkVETSIsICJrIjogWyJBa3VzdGlzayBnaXRhciBvZyBmb2xrIG3DuHRlciBFRE0iLCAiU3ludGgtwqtkcm9wwrsgaSByZWZyZW5nZXQiLCAiU3ZlbnNrIERKIOKAkyBBbG9lIEJsYWNjIHN5bmdlciJdfSwgIjI4IjogeyJ0IjogIlNoYWtlIEl0IE9mZiIsICJhIjogIlRheWxvciBTd2lmdCIsICJ5IjogIjIwMTQiLCAiZCI6ICIxMCIsICJnIjogIkNvdW50cnlwb3AiLCAiayI6IFsiVGF5bG9yIGfDpXIgZnJhIGNvdW50cnkgdGlsIHJlbiBwb3AiLCAiQmzDpXNlcmUsIHNha3NvZm9uIG9nIGtsYXBwIOKAkyBmZW5nZW5kZSByZWZyZW5nIiwgIlRla3N0IG9tIMOlIGlnbm9yZXJlIGtyaXRpa2VyZSJdfSwgIjI5IjogeyJ0IjogIkhleSBKdWRlIiwgImEiOiAiVGhlIEJlYXRsZXMiLCAieSI6ICIxOTY4IiwgImQiOiAiNjAiLCAiZyI6ICJQb3Byb2NrIiwgImsiOiBbIlN0YXJ0ZXIgbWVkIHBpYW5vIG9nIHZva2FsLCBieWdnZXIgc2VnIG9wcCIsICJPdmVyIDcgbWluIOKAkyBsYW5ndCDCq25hIG5hIG5hwrstYWxsc2FuZ3BhcnRpIiwgIk9ya2VzdGVyIGtvbW1lciBpbm4gbW90IHNsdXR0ZW4iXX0sICIzMCI6IHsidCI6ICJUaGVyZSBJcyBhIExpZ2h0IFRoYXQgTmV2ZXIgR29lcyBPdXQiLCAiYSI6ICJUaGUgU21pdGhzIiwgInkiOiAiMTk4NiIsICJkIjogIjgwIiwgImciOiAiUm9jay9pbmRpZXJvY2siLCAiayI6IFsiS2xpbXByZW5kZSDCq2phbmdsZcK7LWdpdGFyIG9nIHN0cnlrZXJlIiwgIk1lbGFua29sc2ssIHBvZXRpc2sgdGVrc3QgKE1vcnJpc3NleSkiLCAiQnJpdGlzayBpbmRpZXJvY2sgZnJhIE1hbmNoZXN0ZXIiXX0sICIzMSI6IHsidCI6ICJIb21lY29taW5nIiwgImEiOiAiS2FueWUgV2VzdCBmdC4gQ2hyaXMgTWFydGluIiwgInkiOiAiMjAwNyIsICJkIjogIjAwIiwgImciOiAiSGlwaG9wL3BvcC1yYXAiLCAiayI6IFsiUGlhbm9yaWZmIGdqZW5ub20gaGVsZSBsw6V0YSIsICJDaHJpcyBNYXJ0aW4gKENvbGRwbGF5KSBzeW5nZXIgcmVmcmVuZ2V0IiwgIkVuIGtqw6ZybGlnaGV0c2Vya2zDpnJpbmcgdGlsIENoaWNhZ28iXX0sICIzMiI6IHsidCI6ICJFbXBpcmUgU3RhdGUgb2YgTWluZCIsICJhIjogIkpheS1aIGZ0LiBBbGljaWEgS2V5cyIsICJ5IjogIjIwMDkiLCAiZCI6ICIwMCIsICJnIjogIkhpcGhvcC9wb3AtcmFwIiwgImsiOiBbIlBpYW5vYmFzZXJ0IGJlYXQiLCAiQWxpY2lhIEtleXMnIGtyYWZ0aWdlIHJlZnJlbmcgb20gTmV3IFlvcmsiLCAiUmFwLXZlcnMgKyBzdW5nZXQgcmVmcmVuZyA9IHBvcC1yYXAiXX0sICIzMyI6IHsidCI6ICJHcmVuYWRlIiwgImEiOiAiQnJ1bm8gTWFycyIsICJ5IjogIjIwMTAiLCAiZCI6ICIxMCIsICJnIjogIlBvcCIsICJrIjogWyJEcmFtYXRpc2sgcG9wYmFsbGFkZSIsICJLcmFmdGlnIHZva2FsIG1lZCBow7h5ZSB0b25lciIsICJUZWtzdCBvbSB1YmVzdmFydCBrasOmcmxpZ2hldCJdfSwgIjM0IjogeyJ0IjogIlNvIEdvb2QiLCAiYSI6ICJidW5paSIsICJ5IjogIjIwMjUiLCAiZCI6ICIyMCIsICJnIjogIlBvcC9pbmRpZXJvY2siLCAiayI6IFsiTnkgdW5kZXJncnVubnNhcnRpc3Qgc29tIGRlYnV0ZXJ0ZSBpIDIwMjQiLCAiR2l0YXJiYXNlcnQgYWx0ZXJuYXRpdi9pbmRpZXJvY2siLCAiRnJhIGFsYnVtZXQgwqtiYXN0YXJkwrsgKGp1bGkgMjAyNSkiXX19'))));   // { nr: {t, a, y, d, g, k:[...] } }
 const DECTXT = JSON.parse(decodeURIComponent(escape(atob('eyI1MCI6IHsibiI6ICI1MC10YWxsZXQiLCAic3BhbiI6ICIxOTUw4oCTMTk1OSIsICJrIjogWyJSb2NrJ24ncm9sbCB2b2tzZXIgZnJhbSIsICJTdmFydCBtdXNpa2sgKGJsdWVzLCBSJkIsIGdvc3BlbCkgKyBodml0IG11c2lrayAoY291bnRyeSkiLCAiRWxnaXRhciwgcGlhbm8sIGJhc3MsIHRyb21tZXIsIHNheCIsICJTdGVyayByeXRtZSDigJMgc2xhZyBww6UgMiBvZyA0IiwgIlVuZ2RvbSBmw6VyIHBlbmdlciBvZyBmcml0aWQgZXR0ZXIga3JpZ2VuIiwgIkJ5ZXIgc29tIHNtZWx0ZWRpZ2xlciAoR3JlYXQgTWlncmF0aW9uKSIsICJFbHZpcywgQ2h1Y2sgQmVycnksIEpvaG5ueSBDYXNoIl19LCAiNjAiOiB7Im4iOiAiNjAtdGFsbGV0IiwgInNwYW4iOiAiMTk2MOKAkzE5NjkiLCAiayI6IFsiQnJpdGlzaCBJbnZhc2lvbiBvZyBCZWF0bGVtYW5pYSIsICJCYW5kIHNrcml2ZXIgZWduZSBsw6V0ZXIiLCAiU3R1ZGlvZXQgc29tIGluc3RydW1lbnQg4oCTIGtvbnNlcHRhbGJ1bSIsICJTb3VsL01vdG93biBvZyBib3JnZXJyZXR0aWdoZXRlciIsICJIaXBwaWUsIHBzeWtlZGVsaWEsIHByb3Rlc3R2aXNlciIsICJGdXp6IG9nIGZvcnZyZW5ndCBnaXRhciIsICJGbGVyc3RlbXQgc2FuZywgY2FsbCBhbmQgcmVzcG9uc2UiXX0sICI3MCI6IHsibiI6ICI3MC10YWxsZXQiLCAic3BhbiI6ICIxOTcw4oCTMTk3OSIsICJrIjogWyJMYW5nZSBsw6V0ZXI6IHByb2dyb2NrIG9nIGhhcmRyb2NrIiwgIkdsYW1yb2NrOiBrb3N0eW1lciBvZyBzaG93IChCb3dpZSkiLCAiRGlzY286IGRhbnMgb2cgwqtmaXJlLXDDpS1ndWx2ZXTCuyIsICJQdW5rOiByw6V0dCwgZW5rZWx0IG9nIHNpbnQgb3BwcsO4ciIsICJTdG9yZSBrb25zZXJ0ZXIgaSBhcmVuYWVyIiwgIkxlZCBaZXBwZWxpbiwgUXVlZW4sIEFCQkEsIFNleCBQaXN0b2xzIl19LCAiODAiOiB7Im4iOiAiODAtdGFsbGV0IiwgInNwYW4iOiAiMTk4MOKAkzE5ODkiLCAiayI6IFsiU3ludGhlc2l6ZXIgb2cgdHJvbW1lbWFza2luIiwgIk1UViDigJMgbXVzaWtrdmlkZW9lbiBibGlyIHZpa3RpZyIsICJTdXBlcnN0amVybmVyOiBNaWNoYWVsIEphY2tzb24sIE1hZG9ubmEiLCAiVmVsZGVkaWdoZXQ6IFdlIEFyZSB0aGUgV29ybGQiLCAiSGlwaG9wIG9nIHJhcCB2b2tzZXIgZnJhbSIsICJIYXJkcm9jay9hcmVuYXJvY2sg4oCTIG9nIGEtaGEgZnJhIE5vcmdlIl19LCAiOTAiOiB7Im4iOiAiOTAtdGFsbGV0IiwgInNwYW4iOiAiMTk5MOKAkzE5OTkiLCAiayI6IFsiR3J1bmdlIGZyYSBTZWF0dGxlIChOaXJ2YW5hKSIsICJCcml0cG9wIChPYXNpcywgQmx1cikiLCAiQm95YmFuZCBvZyBnaXJsYmFuZCIsICJIaXBob3Agb2cgUiZCIGJsaXIgbWFpbnN0cmVhbSIsICJDRC1lbiBlciBkZXQgc3RvcmUgZm9ybWF0ZXQiXX0sICIwMCI6IHsibiI6ICIyMDAwLXRhbGxldCIsICJzcGFuIjogIjIwMDDigJMyMDA5IiwgImsiOiBbIkludGVybmV0dCwgTVAzIG9nIGlQb2QiLCAiVGVuw6VyaW5nc3BvcCAoQnJpdG5leSBTcGVhcnMpIiwgIkhpcGhvcCBkb21pbmVyZXIgbGlzdGVuZSIsICJBdXRvLVR1bmUgb2cgZWxla3Ryb25pc2sgbHlkIiwgIk1hbmdlIMKrZmVhdHVyaW5nwrstc2FtYXJiZWlkIl19LCAiMTAiOiB7Im4iOiAiMjAxMC10YWxsZXQiLCAic3BhbiI6ICIyMDEw4oCTMjAxOSIsICJrIjogWyJTdHLDuG1taW5nOiBTcG90aWZ5IG9nIFlvdVR1YmUiLCAiRURNIOKAkyBESi1lciBibGlyIHN0amVybmVyIChBdmljaWkpIiwgIlNqYW5nZXJibGFuZGluZyAoY291bnRyeXBvcCwgZm9sayArIEVETSkiLCAiU29zaWFsZSBtZWRpZXIgYnlnZ2VyIGFydGlzdGVyIl19LCAiMjAiOiB7Im4iOiAiMjAyMC10YWxsZXQiLCAic3BhbiI6ICIyMDIw4oCTIiwgImsiOiBbIlRpa1RvayBvZyBrb3J0ZSBrbGlwcCBnasO4ciBsw6V0ZXIgdmlyYWxlIiwgIkFydGlzdGVyIHNsaXBwZXIgbXVzaWtrIHNlbHYgdmlhIHN0csO4bW1pbmciLCAiQmVkcm9vbS0vbG8tZmktcHJvZHVrc2pvbiBoamVtbWUiLCAiU2phbmdyZSBibGFuZGVzIGZyaXR0Il19fQ=='))));    // { '50': {n, span, k:[...] } }
 const FB_CONFIG = {"apiKey":"AIzaSyAJS_m8evfWsBvMOC4RFrhm5hpEoU-EGUo","authDomain":"tidslat-arkade.firebaseapp.com","projectId":"tidslat-arkade","storageBucket":"tidslat-arkade.firebasestorage.app","messagingSenderId":"171275903633","appId":"1:171275903633:web:094788e1f9aadd16b5d530"};
-const NUMS = Object.keys(SONGS).map(Number);
+const BASE_NUMS = Object.keys(SONGS).map(Number);          // built-in songs: every phone has these
 const DECS = ['50', '60', '70', '80', '90', '00', '10', '20'];
 const DNAME = {50:'50-tallet', 60:'60-tallet', 70:'70-tallet', 80:'80-tallet', 90:'90-tallet', '00':'2000-tallet', 10:'2010-tallet', 20:'2020-tallet'};
 const DSHORT = {50:'50', 60:'60', 70:'70', 80:'80', 90:'90', '00':'00', 10:'10', 20:'20'};
@@ -1479,6 +1528,20 @@ const store = {
   get(k, d){ try{ const v = localStorage.getItem('arkade.'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
   set(k, v){ try{ localStorage.setItem('arkade.'+k, JSON.stringify(v)); }catch(e){} }
 };
+const COMMON = BASE_NUMS.filter(n => n <= 28);               // the 28 songs every class has
+const CLASSES = ['10A', '10B', '10C', '10D', '10E', '10F'];
+const CLASS_BUILTIN = { '10D': [29, 30, 31, 32, 33, 34] };   // class songs we have the list for
+const CUSTOM = store.get('customSongs', {});                 // songs someone added: id -> {t,a,y,d,g,k,u}
+const CLASS_ADD = store.get('classAdd', {});                 // class -> [song ids added on this phone]
+for (const id in CUSTOM) SONGS[id] = CUSTOM[id];
+let KLASSE = CLASSES.includes(store.get('klasse')) ? store.get('klasse') : '10D';
+const NUMS = [];
+const classNums = k => [...COMMON, ...(CLASS_BUILTIN[k] || []), ...(CLASS_ADD[k] || []).filter(id => SONGS[id])];
+function applyClass(){ NUMS.length = 0; NUMS.push(...classNums(KLASSE)); }
+applyClass();
+// Online games build their questions on every phone from the same list, so they only use songs every phone knows.
+const netPool = () => NUMS.filter(n => BASE_NUMS.includes(n));
+let QP = NUMS;
 const S = n => SONGS[n];
 
 /* ================= modes ================= */
@@ -1652,16 +1715,26 @@ function renderHub(animate = true, base = 0){
     anim(rc, [{transform:'translateY(0)'},{transform:'translateY(-58%)', offset:.45},{transform:rest}], {duration:1000, delay:base + 420 + i * 80, easing:'cubic-bezier(.3,1.2,.5,1)', fill:'backwards'});
     anim(rc.firstChild, [{transform:'rotate(0)'},{transform:'rotate(540deg)'}], {duration:1000, delay:base + 420 + i * 80, easing:'cubic-bezier(.2,.7,.3,1)'});
   });
-  $('games').innerHTML = MODES.filter(m => m.arc).map(m => { const b = bestOf(m.id);
-    return `<button class="gcard" data-mode="${m.id}"><span class="th"><img src="${GCOVER(m.game)}" alt="" loading="lazy"></span><span class="tx"><b>${m.name}</b><span>${m.sub}</span><span class="tags">${(m.tags || []).map(t => `<i>${t}</i>`).join('')}${b ? `<i class="rec">Rekord ${b.score}</i>` : ''}</span></span></button>`; }).join('');
-  $('games').querySelectorAll('.gcard').forEach((el, i) => { el.onclick = () => startGame(el.dataset.mode); if (animate) anim(el, [{opacity:0, transform:'translateY(30px) scale(.94)'},{opacity:1, transform:'none'}], {duration:560, delay:base + 500 + i * 70, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'}); });
+  const HALL = ['fotball', 'lop', 'straffe', 'loypa', 'oya', 'stabel', 'ordet', 'sjakk', 'bingo', 'huske', 'bondesjakk'], WIDE = new Set(['fotball', 'loypa', 'oya']);
+  const crew = ['NinjaBlue', 'Princess', 'MaskFrog', 'Knight', 'NinjaRed', 'EggBoy'];
+  $('games').innerHTML = HALL.map(id => MODE[id]).map(m => { const b = bestOf(m.id);
+    return `<button class="gc ${WIDE.has(m.id) ? 'L' : ''}" data-mode="${m.id}" aria-label="${esc(m.name + '. ' + m.sub)}"><span class="art"><img src="${GCOVER(m.game)}" alt="" loading="lazy" decoding="async"></span>${b ? `<span class="stk">Rekord<b>${b.score}</b></span>` : ''}<span class="cap">${(m.tags || []).map(t => `<i>${t}</i>`).join('')}</span></button>`; }).join('')
+    + `<button class="gc party" data-party="1"><span class="art"><span class="pv">${crew.map(c => `<i style="--u:url(oy/c/${c}.png)"></i>`).join('')}</span><span><span class="pt">Spill med hele klassen</span><span class="pp">Lag et rom og del koden. Opptil 8 spillere, ingen innlogging.</span></span></span><span class="cap"><i>Låtøya</i><i>Låtløypa</i><i>Quiz</i></span></button>`;
+  $('games').querySelectorAll('.gc').forEach((el, i) => {
+    el.onclick = () => el.dataset.party ? openDuel() : startGame(el.dataset.mode);
+    const art = el.querySelector('.art');
+    el.onpointermove = e => { if (e.pointerType !== 'mouse') return; const r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; art.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg'); art.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg'); art.style.setProperty('--sx', (100 - x * 100).toFixed(0) + '%'); };
+    el.onpointerleave = () => { art.style.removeProperty('--rx'); art.style.removeProperty('--ry'); art.style.removeProperty('--sx'); };
+    if (animate) anim(el, [{opacity:0, transform:'translateY(36px) rotate(' + (i % 2 ? 2 : -2) + 'deg)'},{opacity:1, transform:'none'}], {duration:620, delay:base + 500 + i * 55, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
+  });
   if (animate) anim($('duelBtn'), [{opacity:0, transform:'translateX(-40px) skewX(-6deg)'},{opacity:1, transform:'none'}], {duration:620, delay:base + 60, easing:'cubic-bezier(.2,1.2,.35,1)', fill:'backwards'});
   renderMastery(animate, base);
 }
 function renderMastery(animate = true, base = 0){
   const sorted = NUMS.slice().sort((a, b) => S(a).y - S(b).y || a - b);
   const sure = NUMS.filter(n => songLevel(n) === 3).length;
-  $('mText').textContent = `${sure} av 34 låter sitter`;
+  $('mText').textContent = `${sure} av ${NUMS.length} låter sitter`;
+  $('mbars').style.gridTemplateColumns = `repeat(${NUMS.length},1fr)`; paintClass();
   $('mbars').innerHTML = sorted.map(n => `<i title="${esc(S(n).t)}"><b style="background:${DCOL[S(n).d]};height:0"></b></i>`).join('');
   requestAnimationFrame(() => $('mbars').querySelectorAll('b').forEach((b, i) => { const n = sorted[i]; const lv = songLevel(n);
     setTimeout(() => { b.style.height = (lv ? 18 + lv * 27 : (M[n] ? 10 : 0)) + '%'; }, (reduce || !animate) ? 0 : base + 500 + i * 18); }));
@@ -1691,6 +1764,7 @@ function needleDrop(){ anim(wobble, [{transform:'none'},{transform:'translateY(2
 
 /* ================= audio: Apple's official 30-second previews (no ads) ================= */
 const PREV = {"1": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/d8/d6/16d8d658-ae49-013f-363d-30767dd27ca4/mzaf_6604756314526994525.plus.aac.p.m4a", "q": "Chuck Berry Johnny B. Goode"}, "2": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/8f/48/82/8f488230-36f0-d203-24e2-95629c777ce7/mzaf_4642205556955071058.plus.aac.p.m4a", "q": "Bill Haley & His Comets Rock Around the Clock"}, "3": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/c3/06/f2c306fe-4f32-2ca5-a311-4cd95996b3bc/mzaf_6752332020960652739.plus.aac.p.m4a", "q": "Johnny Cash Folsom Prison Blues"}, "4": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/ec/2a/c6ec2a92-ffe4-2c99-a7fe-7184ad6c422e/mzaf_18174769531383869947.plus.aac.p.m4a", "q": "Elvis Presley Jailhouse Rock"}, "5": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/f2/52/acf2524f-9f07-933f-e099-42a8d0f45c64/mzaf_16527119621893589884.plus.aac.p.m4a", "q": "The Beatles I Want to Hold Your Hand"}, "6": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/69/a4/fd/69a4fd25-dc51-b269-057d-42720d9c2ee5/mzaf_7895690065245675140.plus.aac.p.m4a", "q": "Aretha Franklin Respect"}, "7": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/84/b6/1e84b643-21da-77dd-78e0-ea088862fb8c/mzaf_8170213678898931277.plus.aac.p.m4a", "q": "Jimi Hendrix Purple Haze"}, "8": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/c4/33/98c433b9-46f7-e554-6089-14558c7d8175/mzaf_16805051007550467902.plus.aac.p.m4a", "q": "Bob Dylan Blowin' in the Wind"}, "9": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/91/d7/a691d7a7-61cb-c299-efd9-9a7eb0669523/mzaf_747994897546992804.plus.aac.p.m4a", "q": "The Beatles Sgt. Pepper's Lonely Hearts Club Band"}, "10": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/3e/cf/fc3ecfde-a878-2d65-5929-cf325bcc234a/mzaf_17376241315973674081.plus.aac.p.m4a", "q": "Led Zeppelin Stairway to Heaven"}, "11": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/10/de/4410de9b-4b10-c763-baf8-c4911c032248/mzaf_3700911105004619705.plus.aac.p.m4a", "q": "Queen Bohemian Rhapsody"}, "12": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/d7/b2/36d7b215-c629-dbe8-5c2f-f40542c429a9/mzaf_2637975352400496114.plus.aac.p.m4a", "q": "David Bowie Starman"}, "13": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/c1/a4/9ac1a457-6b2d-91f2-a74a-5e2ee7241d69/mzaf_15132640738584640960.plus.aac.p.m4a", "q": "ABBA Dancing Queen"}, "14": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/df/7a/6a/df7a6a54-f26f-9a8b-d312-ee072e372a76/mzaf_1125639964365685863.plus.aac.p.m4a", "q": "Sex Pistols God Save the Queen"}, "15": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d3/5b/d9/d35bd9a3-d105-95d8-ba29-0f5c6b8e764b/mzaf_7609183394807520180.plus.aac.p.m4a", "q": "Europe The Final Countdown"}, "16": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/03/4f/f2034f41-707f-7111-bc63-e5d3cf7f2240/mzaf_17215043934336702540.plus.aac.p.m4a", "q": "a-ha Take On Me"}, "17": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a0/20/1b/a0201bf3-e6a7-f2fc-a836-a536593c3e51/mzaf_3717140176449046337.plus.aac.p.m4a", "q": "Michael Jackson Billie Jean"}, "18": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0b/23/82/0b238289-52e2-2107-5531-181836267ed2/mzaf_6726729811402686020.plus.aac.p.m4a", "q": "Madonna Like a Prayer"}, "19": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6d/06/2f/6d062f45-9075-b108-ae07-abc8468a800a/mzaf_14078627042936418856.plus.aac.p.m4a", "q": "USA for Africa We Are the World"}, "20": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2d/e2/7c/2de27ce7-0673-f8e0-30e7-c79084ea5a11/mzaf_9504996243608700414.plus.aac.p.m4a", "q": "Vanilla Ice Ice Ice Baby"}, "21": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/36/9c/b0369c24-5047-1f93-a228-64ecec779cdc/mzaf_17479720470163953122.plus.aac.p.m4a", "q": "Nirvana Smells Like Teen Spirit"}, "22": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/cd/f8/12cdf81c-f174-cd45-9a56-9b2388df9e63/mzaf_2642298639219088626.plus.aac.p.m4a", "q": "Backstreet Boys I Want It That Way"}, "23": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/15/ef/7615ef0c-0db4-93ec-992b-05fa55745c4a/mzaf_2018813520783989466.plus.aac.p.m4a", "q": "Spice Girls Wannabe"}, "24": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ea/e6/de/eae6de59-5000-da21-c882-f52fc2492428/mzaf_12629158787072767220.plus.aac.p.m4a", "q": "Oasis Wonderwall"}, "25": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d8/fa/77/d8fa770b-a342-c0e9-9af2-8807c8e236b8/mzaf_16428789446546576226.plus.aac.p.m4a", "q": "Britney Spears Oops!... I Did It Again"}, "26": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f0/aa/00/f0aa0003-42a5-b79e-d524-f40bcd55f0b8/mzaf_6312821299885041859.plus.aac.p.m4a", "q": "Kanye West Heartless"}, "27": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/ad/5d/67ad5df9-c09a-4266-8aa5-01966bea4d8e/mzaf_14967349509285576473.plus.aac.p.m4a", "q": "Avicii Wake Me Up"}, "28": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f7/18/af/f718afd0-1a4f-410d-bafa-809d548edb34/mzaf_10394250021096638941.plus.aac.p.m4a", "q": "Taylor Swift Shake It Off"}, "29": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/79/29/0b79298a-62dd-0b35-b93e-8530f5a7711a/mzaf_7245259407320973793.plus.aac.p.m4a", "q": "The Beatles Hey Jude"}, "30": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/c9/1d/4ec91df8-8524-b6ac-812c-fb38054be09d/mzaf_3253228293752173874.plus.aac.p.m4a", "q": "The Smiths There Is a Light That Never Goes Out"}, "31": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/29/d2/b229d2e4-b151-a843-3582-edeb5172a197/mzaf_11876620842438510483.plus.aac.p.m4a", "q": "Kanye West ft. Chris Martin Homecoming"}, "32": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/bc/cb/aebccb04-d478-ec54-db5c-584cb98d837d/mzaf_9745470800380850630.plus.aac.p.m4a", "q": "Jay-Z ft. Alicia Keys Empire State of Mind"}, "33": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1e/6e/8f/1e6e8f49-78fd-9698-1695-500c6fca0732/mzaf_6544273501395670591.plus.aac.p.m4a", "q": "Bruno Mars Grenade"}, "34": {"u": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/90/6b/83/906b83a7-4a78-4b43-8955-0c1e80f4514d/mzaf_15324238844974843519.plus.aac.p.m4a", "q": "bunii So Good"}};
+for (const id in CUSTOM) PREV[id] = { u: CUSTOM[id].u, q: CUSTOM[id].a + ' ' + CUSTOM[id].t };
 const audio = new Audio(); audio.preload = 'auto';
 audio.muted = store.get('muted', false);
 let curNum = null, clipLen = 25, clipStart = 0, tick = null, playing = false, clipDone = false, stopped = true;
@@ -1821,7 +1895,7 @@ function nextQ(){
   if (m.n && G.qi >= m.n) return endGame();
   let n, type, preset = null;
   if (m.kind === 'duel') { const qd = D.room.qs[G.qi]; n = qd.n; type = qd.type; preset = qd.opts || null; G.qi++; }
-  else { if (!G.deck || G.deck.length === 0) G.deck = smartDeck(m.n || 34); n = G.deck.shift(); G.qi++; type = pickType(); }
+  else { if (!G.deck || G.deck.length === 0) G.deck = smartDeck(m.n || NUMS.length); n = G.deck.shift(); G.qi++; type = pickType(); }
   const p = m.id === 'overlev' ? overlevParams() : { time: m.time, clip: m.clip };
   G.q = { n, type, t0: null, done: false, time: p.time, preset };
   setLabel(`<span class="no">Låt ${G.qi}</span><span class="sm">${m.n ? 'av ' + m.n : ''}</span>`, m.c);
@@ -2104,7 +2178,7 @@ const RULES = {
   }
 };
 const SHORT = {"oya": ["En låt spilles, og hvert svar står på sin egen øy.", "Gå til øya med riktig svar før tiden er ute.", "De gale øyene synker. Flest poeng etter ti låter vinner."], "loypa": ["Løp, hopp og dykk gjennom løypa. Faller du, starter du fra siste flagg.", "Ved hver låtport spilles en låt. Løp inn døra med riktig svar.", "Tre runder. Plassering og riktige dører gir poeng."], "football": ["Styr med spaken og hold Sprint for å løpe fort.", "Skyter du, kommer et låtspørsmål. Riktig svar gir et godt skudd.", "Skyter motstanderen, svarer du for å redde."], "runner": ["Sveip til sidene for å bytte fil og opp for å hoppe.", "Kjør gjennom porten med riktig svar om låta.", "Unngå lastebiler og sperringer. Du har tre liv."], "penalty": ["Hør låta og trykk på riktig svar over målet.", "Skyt når pila er i det grønne.", "Ti spark. Riktig svar og godt skudd gir mål."], "stack": ["Trykk for å slippe blokka over tårnet.", "Det som stikker utenfor, blir kuttet bort.", "Hvert sjette lag gjør et riktig svar blokka hel igjen."], "ttt": ["Tre på rad vinner runden.", "Velg en rute og svar på låta for å sette brikken.", "Feil svar, og du mister trekket. Fem runder."], "word": ["Gjett ordet fra tittelen eller artisten.", "Grønn er riktig plass, gul er feil plass, mørk er ikke med.", "Seks forsøk per låt og fem låter."], "memory": ["Snu to kort og finn parene.", "Låtkortene spiller låta når du snur dem.", "Først tittel og artist, så tittel og kjennetegn."], "bingo": ["Hør låta og trykk på den hvis den står på brettet.", "Står den ikke der, trykker du «Låta er ikke på brettet».", "Fire på rad gir bingo."], "chess": ["Vanlig sjakk mot maskinen eller en venn.", "Svar riktig om låta før hvert trekk, ellers mister du trekket.", "Sett kongen sjakk matt for å vinne."]};
-const GCOVER = g => `covers/${g}.webp?v=${g === "football" ? 2 : 1}`;
+const GCOVER = g => `covers/${g}.webp?v=3`;
 function rulesHTML(game){
   const R = RULES[game];
   return `<p class="gi-lead">${R.lead}</p><h3>Slik spiller du</h3><ol class="gi-steps">${R.steps.map(s => `<li>${s}</li>`).join('')}</ol>
@@ -2167,7 +2241,7 @@ function gxStart(k){
 function gxStop(){ if (X) { try { X.stop(); } catch(e) {} X = null; } const b = $('gx'); b.hidden = true; b.innerHTML = ''; $('gbody').hidden = false; $('game').classList.remove('arc', 'mp'); }
 function gxEnd(delay = 900){ const g = G; setTimeout(() => { if (G === g && !G.over) { stopSong(); if (G.mp) { G.over = true; gxStop(); goHub(); } else endGame(); } }, delay); }
 function gxSong(){
-  if (!G.deck || !G.deck.length) G.deck = smartDeck(34);
+  if (!G.deck || !G.deck.length) G.deck = smartDeck(NUMS.length);
   const n = G.deck.shift(); G.qi++;
   playSong(n, { clip: 29, random: false });
   return n;
@@ -2459,6 +2533,7 @@ function tttGame(box, mode){
 }
 
 /* ===================== Låtordet: Wordle med låtene ===================== */
+const wordOf = n => WORDS[n] || (() => { const s = S(n); const pick = (txt, f) => { const w = String(txt).toUpperCase().split(/[^A-ZÆØÅ]+/).filter(x => x.length >= 4 && x.length <= 7).sort((a, b) => b.length - a.length)[0]; return w ? [w, f] : null; }; return pick(s.a, 'a') || pick(s.t, 't') || [String(s.t).toUpperCase().replace(/[^A-ZÆØÅ]/g, '').slice(0, 7).padEnd(4, 'O'), 't']; })();
 const WORDS = { 1:['BERRY','a'], 2:['CLOCK','t'], 3:['CASH','a'], 4:['ELVIS','a'], 5:['BEATLES','a'], 6:['RESPECT','t'], 7:['HENDRIX','a'], 8:['DYLAN','a'], 9:['PEPPER','t'],
   10:['HEAVEN','t'], 11:['QUEEN','a'], 12:['STARMAN','t'], 13:['ABBA','a'], 14:['PISTOLS','a'], 15:['EUROPE','a'], 16:['AHA','a'], 17:['JACKSON','a'], 18:['MADONNA','a'],
   19:['WORLD','t'], 20:['VANILLA','a'], 21:['NIRVANA','a'], 22:['BOYS','a'], 23:['WANNABE','t'], 24:['OASIS','a'], 25:['BRITNEY','a'], 26:['KANYE','a'], 27:['AVICII','a'],
@@ -2480,9 +2555,9 @@ function wordGame(box){
   const tiles = r => [...board.children[r].children];
   function start(){
     W.round++; if (W.round > ROUNDS) return finish();
-    if (!G.deck || !G.deck.length) G.deck = smartDeck(34);
-    W.n = G.deck.shift(); G.qi++; W.ans = WORDS[W.n][0]; W.row = 0; W.cur = ''; W.done = false; W.keys = {};
-    const len = W.ans.length, from = WORDS[W.n][1] === 'a' ? 'artistnavnet' : 'tittelen';
+    if (!G.deck || !G.deck.length) G.deck = smartDeck(NUMS.length);
+    W.n = G.deck.shift(); G.qi++; W.ans = wordOf(W.n)[0]; W.row = 0; W.cur = ''; W.done = false; W.keys = {};
+    const len = W.ans.length, from = wordOf(W.n)[1] === 'a' ? 'artistnavnet' : 'tittelen';
     $('wdRound').textContent = `Låt ${W.round} av ${ROUNDS}`;
     $('wdHint').innerHTML = `Hør på låta. Ordet er fra <b>${from}</b> og har <b>${len} bokstaver</b>.`;
     board.style.setProperty('--len', len);
@@ -2520,7 +2595,7 @@ function wordGame(box){
     $('wdDots').children[W.round - 1].className = won ? 'x' : 'o';
     if (won) { tiles(W.row).forEach((t, i) => anim(t, [{transform:'none'},{transform:'translateY(-14px)'},{transform:'none'}], {duration:400, delay:i * 70, easing:'ease-out'})); notesFrom(board, 10); }
     else { flashRed(); }
-    gxScore(won, W.n, WORDS[W.n][1] === 'a' ? 'artist' : 'title', pts);
+    gxScore(won, W.n, wordOf(W.n)[1] === 'a' ? 'artist' : 'title', pts);
     msg(`<b>${won ? (tries === 1 ? 'Første forsøk!' : 'Riktig!') + ` +${pts}` : 'Ordet var ' + W.ans + '.'}</b><span>${esc(s.t)}, ${esc(s.a)} (${s.y}, ${DNAME[s.d]})</span><small>Kjennetegn: ${s.k.map(esc).join(', ')}</small><button id="wdNext">Bonusspørsmål</button>`, won ? 'good' : 'bad');
     $('wdNext').onclick = async () => {
       $('wdNext').remove();
@@ -2565,7 +2640,7 @@ function memoryGame(box){
   function deal(){
     const R = ROUNDS[M.round]; M.found = 0; M.open = []; M.seen = {};
     $('meRound').textContent = `Runde ${M.round + 1} av ${ROUNDS.length}: ${R.name}`;
-    const pool = smartDeck(34), picked = [], arts = new Set();
+    const pool = smartDeck(NUMS.length), picked = [], arts = new Set();
     for (const n of pool) { if (picked.length === PAIRS) break; const a = S(n).a.split(' ft.')[0]; if (arts.has(a)) continue; arts.add(a); picked.push(n); }
     M.cards = shuffle(picked.flatMap(n => [{ n, kind: 't', html: esc(S(n).t), lbl: 'Låt' }, { n, kind: 'b', html: R.b(n), lbl: R.bl }]));
     grid.innerHTML = M.cards.map((c, i) => `<button class="mc" data-i="${i}"><span class="mc-in"><span class="mc-back"><i>♪</i></span><span class="mc-front ${c.kind}"><small>${c.lbl}</small><b>${c.html}</b></span></span></button>`).join('');
@@ -2795,7 +2870,7 @@ function runnerGame(box){
     const hearts = () => { $('ruLives').innerHTML = [0, 1, 2].map(i => `<i class="${i < S0.lives ? '' : 'gone'}">♥</i>`).join(''); };
     hearts();
     function newSong(){
-      if (!G.deck || !G.deck.length) G.deck = smartDeck(34);
+      if (!G.deck || !G.deck.length) G.deck = smartDeck(NUMS.length);
       const n = G.deck.shift(); G.qi++; S0.songs++;
       const type = ['dec', 'artist', 'title'][S0.songs % 3];
       S0.q = g3dQuestion(type, n); S0.phase = 'listen'; S0.qT = 0; S0.heard = false;
@@ -2937,7 +3012,7 @@ function penaltyGame(box){
     function next(){
       if (P.shot >= SHOTS) return finish();
       P.shot++; reset(); st.aim = -1; st.res = null;
-      if (!G.deck || !G.deck.length) G.deck = smartDeck(34);
+      if (!G.deck || !G.deck.length) G.deck = smartDeck(NUMS.length);
       const n = G.deck.shift(); G.qi++;
       st.q = g3dQuestion(['dec', 'artist', 'title'][P.shot % 3], n); zoneLabels();
       $('g3Q').innerHTML = `<b>Spark ${P.shot} av ${SHOTS}: ${ARCQ[st.q.type]}</b><span>Trykk på svaret over målet (eller tast 1–3) for å sikte dit.</span>`; $('g3Q').className = 'g3-q show';
@@ -3797,7 +3872,7 @@ function footballGame(opt){
     const pg = mine ? (r.ok ? shotQuality(p) : .1) : (r.ok ? DF.gc : DF.gw);
     fire(p, Math.random() < pg ? 'goal' : Math.random() < .55 ? 'save' : 'wide');
   }
-  function nextN(){ if (!G.deck || !G.deck.length) G.deck = smartDeck(34); G.qi++; return G.deck.shift(); }
+  function nextN(){ if (!G.deck || !G.deck.length) G.deck = smartDeck(NUMS.length); G.qi++; return G.deck.shift(); }
   function hostQuiz(p){
     const n = nextN(), q = gxMakeQ(n), id = ++F.qid, m = { k: 'q', id, n, q, att: p.t, nm: p.name };
     F.ans = { id, a: [null, null] }; net.send(m); onQuestion(m);
@@ -4372,8 +4447,9 @@ const LP_ROUNDS = [null, { name: 'Oppvarming', d: .22, segs: 6, gates: 2 }, { na
 function lpRng(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 // Seeded question: the same song, type and door order on every phone. No random calls inside sort comparators.
 function lpQuestion(rng, used){
-  let n = NUMS[Math.floor(rng() * NUMS.length)], tries = 0;
-  while (used.has(n) && tries++ < 60) n = NUMS[Math.floor(rng() * NUMS.length)];
+  const P = QP.length ? QP : BASE_NUMS;
+  let n = P[Math.floor(rng() * P.length)], tries = 0;
+  while (used.has(n) && tries++ < 60) n = P[Math.floor(rng() * P.length)];
   used.add(n);
   const type = ['artist', 'dec', 'title'][Math.floor(rng() * 3)], s = S(n);
   let opts;
@@ -4382,7 +4458,7 @@ function lpQuestion(rng, used){
     opts = [DNAME[s.d], DNAME[pool[0][0]], DNAME[pool[1][0]]];
   } else {
     const f = type === 'artist' ? 'a' : 't', seen = new Set([norm(s[f])]);
-    const cand = NUMS.filter(k => k !== n).map(k => [k, S(k).d === s.d ? 0 : 1, rng()]).sort((a, b) => a[1] - b[1] || a[2] - b[2]);
+    const cand = P.filter(k => k !== n).map(k => [k, S(k).d === s.d ? 0 : 1, rng()]).sort((a, b) => a[1] - b[1] || a[2] - b[2]);
     opts = [s[f]];
     for (const [k] of cand) { const v = S(k)[f]; if (!seen.has(norm(v))) { seen.add(norm(v)); opts.push(v); } if (opts.length === 3) break; }
   }
@@ -5184,7 +5260,7 @@ function loypaSolo(){
   const me = { id: 'me', name: validName(FB.name) ? FB.name : 'Deg', col: LP_COLS[0] };
   const names = shuffle(LP_BOTS.slice()), bots = [.62, .7, .76, .82, .9].map((sk, i) => ({ id: 'bot' + i, name: names[i], col: LP_COLS[i + 1], bot: true, skill: sk }));
   const H = { stop(){ H.dead = true; if (H.match) H.match.stop(); }, match: null, dead: false };
-  LPA.load().then(() => { if (H.dead) return; H.match = loypaMatch({ mode: 'solo', seed: Math.floor(Math.random() * 1e9), me, players: [me, ...bots] }); H.match.startRound(1); })
+  LPA.load().then(() => { if (H.dead) return; QP = NUMS; H.match = loypaMatch({ mode: 'solo', seed: Math.floor(Math.random() * 1e9), me, players: [me, ...bots] }); H.match.startRound(1); })
     .catch(() => { if (!H.dead) { G.over = true; gxStop(); goHub(); } });
   return H;
 }
@@ -5211,7 +5287,7 @@ function loypaOnline(box, joinCode){
     try { for (let i = 0; i < 5; i++) {
       const code = Array.from({ length: 5 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join(''), ref = fs.doc(db, 'battles', code);
       if ((await fs.getDoc(ref)).exists()) continue;
-      await fs.setDoc(ref, { code, host: uid(), players: [uid()], max: 8, mode: 'loypa', open: false, state: 'waiting', names: { [uid()]: FB.name }, seed: Math.floor(Math.random() * 1e9), round: 0, go: {}, g: {}, f: {}, res: {}, left: {}, created: fs.serverTimestamp() });
+      await fs.setDoc(ref, { code, host: uid(), players: [uid()], max: 8, mode: 'loypa', open: false, state: 'waiting', names: { [uid()]: FB.name }, pool: netPool(), seed: Math.floor(Math.random() * 1e9), round: 0, go: {}, g: {}, f: {}, res: {}, left: {}, created: fs.serverTimestamp() });
       return listen(ref, code); } } catch(e) { console.warn(e); }
     $('coNew').disabled = false; $('coErr').textContent = 'Fikk ikke laget et løp. Prøv igjen.';
   }
@@ -5247,12 +5323,13 @@ function loypaOnline(box, joinCode){
         const players = r.players.map((id, i) => ({ id, name: (r.names && r.names[id]) || 'Spiller', col: LP_COLS[i % LP_COLS.length] }));
         const me = players.find(p => p.id === uid());
         box.innerHTML = `${bar()}<div class="co"><p class="co-wait">Løpet pågår.</p></div>`;
+        QP = Array.isArray(r.pool) && r.pool.length >= 10 ? r.pool.filter(n => SONGS[n]) : BASE_NUMS;
         O.game = loypaMatch({ mode: 'online', seed: r.seed, me, players, onQuit: leave, net: {
           ghost: (rd, s) => up({ ['g.' + uid()]: { r: rd, s } }),
           finish: (rd, x) => up({ ['f.' + uid() + '.r' + rd]: x }),
           result: (rd, st) => { if (!(O.room.res && O.room.res['r' + rd])) up({ ['res.r' + rd]: st }); },
           go: rd => { if (leader() && !(O.room.go && O.room.go['r' + rd])) up({ round: rd, ['go.r' + rd]: true }); },
-          again: () => up({ state: 'waiting', round: 0, go: {}, g: {}, f: {}, res: {}, seed: Math.floor(Math.random() * 1e9), players: active(), left: {} }),
+          again: () => up({ state: 'waiting', round: 0, go: {}, g: {}, f: {}, res: {}, pool: netPool(), seed: Math.floor(Math.random() * 1e9), players: active(), left: {} }),
           left: isLeft, leader }
         });
       }
@@ -5594,7 +5671,7 @@ function oyaSolo(){
   const names = shuffle(LP_BOTS.slice()), chars = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   const bots = [.45, .55, .65, .72, .82].map((sk, i) => ({ id: 'bot' + i, name: names[i], ch: chars[i], bot: true, skill: sk }));
   const H = { stop(){ H.dead = true; if (H.match) H.match.stop(); }, match: null, dead: false };
-  OYA.load().then(() => { if (H.dead) return; H.match = oyaMatch({ mode: 'solo', seed: Math.floor(Math.random() * 1e9), me, players: [me, ...bots] }); H.match.startRound(1); })
+  OYA.load().then(() => { if (H.dead) return; QP = NUMS; H.match = oyaMatch({ mode: 'solo', seed: Math.floor(Math.random() * 1e9), me, players: [me, ...bots] }); H.match.startRound(1); })
     .catch(() => { if (!H.dead) { G.over = true; gxStop(); goHub(); } });
   return H;
 }
@@ -5620,7 +5697,7 @@ function oyaOnline(box, joinCode){
     try { for (let i = 0; i < 5; i++) {
       const code = Array.from({ length: 5 }, () => ABC[Math.floor(Math.random() * ABC.length)]).join(''), ref = fs.doc(db, 'battles', code);
       if ((await fs.getDoc(ref)).exists()) continue;
-      await fs.setDoc(ref, { code, host: uid(), players: [uid()], max: 8, mode: 'oya', open: false, state: 'waiting', names: { [uid()]: FB.name }, seed: Math.floor(Math.random() * 1e9), go: {}, ans: {}, res: {}, pos: {}, left: {}, created: fs.serverTimestamp() });
+      await fs.setDoc(ref, { code, host: uid(), players: [uid()], max: 8, mode: 'oya', open: false, state: 'waiting', names: { [uid()]: FB.name }, pool: netPool(), seed: Math.floor(Math.random() * 1e9), go: {}, ans: {}, res: {}, pos: {}, left: {}, created: fs.serverTimestamp() });
       return listen(ref, code); } } catch(e) { console.warn(e); }
     $('coNew').disabled = false; $('coErr').textContent = 'Fikk ikke laget et spill. Prøv igjen.';
   }
@@ -5656,12 +5733,13 @@ function oyaOnline(box, joinCode){
       if (!O.game) {
         const players = r.players.map((id, i) => ({ id, name: (r.names && r.names[id]) || 'Spiller', ch: i % OY_CHARS.length }));
         box.innerHTML = `${bar()}<div class="co"><p class="co-wait">Spillet pågår.</p></div>`;
+        QP = Array.isArray(r.pool) && r.pool.length >= 10 ? r.pool.filter(n => SONGS[n]) : BASE_NUMS;
         O.game = oyaMatch({ mode: 'online', seed: r.seed, me: players.find(p => p.id === uid()), players, onQuit: leave, net: {
           pos: v => up({ ['pos.' + uid()]: v }),
           answer: (rd, a) => up({ ['ans.' + uid() + '.r' + rd]: a }),
           result: (rd, res) => { if (!(O.room.res && O.room.res['r' + rd])) up({ ['res.r' + rd]: res }); },
           go: rd => { if (leader() && !(O.room.go && O.room.go['r' + rd])) up({ ['go.r' + rd]: true }); },
-          again: () => up({ state: 'waiting', go: {}, ans: {}, res: {}, pos: {}, left: {}, seed: Math.floor(Math.random() * 1e9), players: active() }),
+          again: () => up({ state: 'waiting', go: {}, ans: {}, res: {}, pos: {}, left: {}, pool: netPool(), seed: Math.floor(Math.random() * 1e9), players: active() }),
           left: isLeft, leader, room: () => O.room }
         });
       }
@@ -6127,7 +6205,7 @@ const GTHUMB = {
 
 /* ---------- timeline ---------- */
 function tlStart(){
-  G.deck = smartDeck(34); const first = G.deck.shift();
+  G.deck = smartDeck(NUMS.length); const first = G.deck.shift();
   G.line = [first];
   G.marks = []; tlNext();
 }
@@ -6679,7 +6757,7 @@ function duelOppName(){ const o = activeOthers(); return o.length === 1 ? nameOf
 function modeLabel(r){ return !r ? '' : variantOf(r) !== 'classic' ? VARIANTS[r.variant].name : r.mode === 'team' ? 'Lag mot lag' : (r.max === 2 ? '1 mot 1' : 'Alle mot alle'); }
 
 function makeQs(count = DUEL.n){
-  return shuffle(NUMS.slice()).slice(0, count).map(n => {
+  return shuffle(netPool()).slice(0, count).map(n => {
     const type = DUEL.types[Math.floor(Math.random() * DUEL.types.length)];
     const q = { n, type };
     if (type === 'artist' || type === 'title') q.opts = optionsFor(n, type === 'artist' ? 'a' : 't');
@@ -6697,14 +6775,14 @@ function duelLobby(msg){
   if (!FB.user || !validName(FB.name)) {
     b.innerHTML = `<h1>Spill <em>sammen</em></h1><p>1 mot 1, alle mot alle eller lag mot lag. Alle får de samme låtene og spørsmålene og ser poengene live.</p>
       <div class="dbox"><b>Spill uten å logge inn</b><span style="opacity:.8;font-size:14px;margin:-4px 0 4px">Skriv bare navnet ditt. Det er alt.</span>
-        <form class="codef" id="gForm" autocomplete="off"><input id="gName" maxlength="20" placeholder="Navnet ditt" value="${esc(FB.name || store.get('guestName', ''))}" style="letter-spacing:0;text-transform:none;font-size:18px"><button>Spill</button></form>
+        <form class="codef" id="gForm" autocomplete="off"><input id="guestIn" maxlength="20" placeholder="Navnet ditt" autocomplete="nickname" autocapitalize="words" enterkeyhint="go" value="${esc(FB.name || store.get('guestName', ''))}" style="letter-spacing:0;text-transform:none;font-size:18px"><button>Spill</button></form>
         ${FB.user ? '' : '<button class="linkbtn" id="dLogin">Eller logg inn med Apple eller Google</button>'}</div>
       <div class="err2" id="dErr">${!FB.ready && FB.err ? 'Fikk ikke kontakt. Sjekk nettet.' : ''}</div>
       <button class="bigbtn ghost" id="dBack" style="align-self:flex-start">Tilbake</button>`;
-    $('gForm').onsubmit = async e => { e.preventDefault(); await playAsGuest($('gName').value); };
+    $('gForm').onsubmit = async e => { e.preventDefault(); await playAsGuest($('guestIn').value); };
     if ($('dLogin')) $('dLogin').onclick = () => { renderMe(); openSheet($('meSheet')); };
     $('dBack').onclick = goHub; stagger(b);
-    if (matchMedia('(pointer:fine)').matches) setTimeout(() => $('gName') && $('gName').focus(), 300);
+    if (matchMedia('(pointer:fine)').matches) setTimeout(() => $('guestIn') && $('guestIn').focus(), 300);
     return;
   }
   b.innerHTML = `<h1>Spill <em>sammen</em></h1><p>Ti låter, samme spørsmål for alle. Riktig svar gir 100 poeng, og jo raskere du svarer, jo flere bonuspoeng.</p>
@@ -6734,16 +6812,20 @@ function duelLobby(msg){
 }
 let pendingCode = null;
 async function playAsGuest(v){
-  v = String(v).trim().replace(/\s+/g, ' ').slice(0, 20);
-  if (v.length < 2) { duelErr('Skriv et navn med minst to tegn.'); shake($('gName')); return; }
-  if (!FB.ready) { duelErr('Fikk ikke kontakt. Sjekk nettet og prøv igjen.'); return; }
+  v = String(v == null ? '' : v).trim().replace(/\s+/g, ' ').slice(0, 20);
+  if (!validName(v)) { duelErr(v.length < 2 ? 'Skriv et navn med minst to tegn.' : 'Velg et annet navn.'); shake($('guestIn')); return; }
   const btn = $('gForm').querySelector('button'); btn.disabled = true; btn.textContent = '…';
+  // Firebase can still be loading on a slow phone: wait a little before giving up
+  for (let i = 0; i < 40 && !FB.ready; i++) await new Promise(r => setTimeout(r, 250));
   try {
-    await setPlayerName(v); await setPlayerName.sync;
+    if (!FB.ready) throw new Error('offline');
+    if (!(await setPlayerName(v))) throw new Error('name');
+    await setPlayerName.sync;
+    if (!FB.user) { const r = await FB.api.auth.signInAnonymously(FB.api.au); FB.user = r.user; }
     if (!FB.user) throw new Error('no user');
     duelLobby();
     if (pendingCode) { const c = pendingCode; pendingCode = null; joinRoom(c); }
-  } catch(e) { console.warn(e); btn.disabled = false; btn.textContent = 'Spill'; duelErr((e.code || '').includes('operation-not-allowed') ? 'Gjestespill er ikke slått på ennå.' : 'Fikk ikke startet. Sjekk nettet og prøv igjen.'); }
+  } catch(e) { console.warn(e); if (!$('gForm')) return; btn.disabled = false; btn.textContent = 'Spill'; duelErr((e.code || '').includes('operation-not-allowed') ? 'Gjestespill er ikke slått på ennå.' : 'Fikk ikke kontakt. Sjekk nettet og prøv igjen.'); }
 }
 async function createRoom({ mode, max, open, variant = 'classic' }){
   const { fs, db } = FB.api, uid = myUid();
@@ -7071,6 +7153,86 @@ function duelFromHash(){
   if (FB.ready && FB.authKnown) go(); else { const iv = setInterval(() => { if (FB.ready && FB.authKnown) { clearInterval(iv); go(); } }, 200); }
 }
 
+
+/* ================= class songs ================= */
+const decOf = y => y < 1960 ? '50' : y < 1970 ? '60' : y < 1980 ? '70' : y < 1990 ? '80' : y < 2000 ? '90' : y < 2010 ? '00' : y < 2020 ? '10' : '20';
+function saveClassData(){ store.set('customSongs', CUSTOM); store.set('classAdd', CLASS_ADD); }
+function paintClass(){
+  if (!$('klName')) return;
+  $('klName').textContent = KLASSE; $('klChip').classList.toggle('new', !store.get('klasse'));
+  const ys = NUMS.map(n => S(n).y).filter(Number);
+  $('heroP').textContent = `${NUMS.length} låter fra ${Math.min(...ys)} til ${Math.max(...ys)}.`;
+  $('bookN').textContent = NUMS.length;
+}
+function setClass(k){ KLASSE = k; store.set('klasse', k); applyClass(); renderHub(false); renderClassSheet(); }
+function addCustom(k, o){
+  // a song we already have (by title and artist) is reused instead of copied
+  const key = norm(o.t) + '|' + norm(o.a);
+  let id = Object.keys(SONGS).find(n => norm(S(n).t) + '|' + norm(S(n).a) === key);
+  if (id && classNums(k).includes(+id)) return 'finnes';
+  if (!id) {
+    id = String(Math.max(100, ...Object.keys(SONGS).map(Number)) + 1);
+    const y = +o.y || 2000, d = decOf(y);
+    CUSTOM[id] = SONGS[id] = { t: o.t, a: o.a, y, d, g: o.g || 'Pop', k: (DECTXT[d] ? DECTXT[d].k : []).slice(0, 4), u: o.u };
+    PREV[id] = { u: o.u, q: o.a + ' ' + o.t };
+  }
+  (CLASS_ADD[k] = CLASS_ADD[k] || []).includes(+id) || CLASS_ADD[k].push(+id);
+  saveClassData(); if (k === KLASSE) applyClass(); return 'ok';
+}
+function removeCustom(k, id){
+  CLASS_ADD[k] = (CLASS_ADD[k] || []).filter(x => x !== id);
+  if (!Object.values(CLASS_ADD).some(l => l.includes(id)) && CUSTOM[id]) { delete CUSTOM[id]; delete SONGS[id]; }
+  saveClassData(); if (k === KLASSE) applyClass();
+}
+function itunesFind(term){
+  return new Promise((res, rej) => {
+    const cb = 'klcb' + Date.now(), sc = document.createElement('script'), t = setTimeout(() => { delete window[cb]; sc.remove(); rej(new Error('timeout')); }, 9000);
+    window[cb] = r => { clearTimeout(t); delete window[cb]; sc.remove(); res((r.results || []).filter(x => x.previewUrl && x.trackName)); };
+    sc.onerror = () => { clearTimeout(t); delete window[cb]; rej(new Error('net')); };
+    sc.src = 'https://itunes.apple.com/search?media=music&entity=song&limit=8&country=NO&term=' + encodeURIComponent(term) + '&callback=' + cb;
+    document.head.appendChild(sc);
+  });
+}
+const b64u = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = t => JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/')))));
+function classLink(k){ const l = (CLASS_ADD[k] || []).map(id => SONGS[id]).filter(Boolean).map(s => [s.t, s.a, s.y, s.g, s.u]); return location.origin + location.pathname + '#klasse=' + k + '.' + b64u(l); }
+function renderClassSheet(){
+  $('klGrid').innerHTML = CLASSES.map(k => `<button class="${k === KLASSE ? 'on' : ''}" data-k="${k}" aria-pressed="${k === KLASSE}">${k}</button>`).join('');
+  $('klGrid').querySelectorAll('button').forEach(b => b.onclick = () => setClass(b.dataset.k));
+  const k = KLASSE, built = CLASS_BUILTIN[k] || [], added = (CLASS_ADD[k] || []).filter(id => SONGS[id]);
+  const row = (n, rm) => `<li><span><b>${esc(S(n).t)}</b><span>${esc(S(n).a)}, ${S(n).y} (${DNAME[S(n).d]})</span></span>${rm ? `<button data-rm="${n}">Fjern</button>` : ''}</li>`;
+  $('klBody').innerHTML = `<div class="kl-h">Klasselåter for ${k}</div>
+    ${built.length || added.length ? `<ul class="kl-list">${built.map(n => row(n, false)).join('')}${added.map(n => row(n, true)).join('')}</ul>` : `<div class="kl-empty">Vi har ikke klasselåtene for ${k} ennå. Legg dem til under, eller be læreren om lista. Du øver på de 28 felles låtene så lenge.</div>`}
+    ${added.length ? `<button class="kl-share" id="klShare">Del klasselåtene med ${k}</button>` : ''}
+    <div class="kl-h">Mangler det en låt?</div>
+    <div class="kl-find"><form class="codef" id="klForm" autocomplete="off"><input id="klQ" placeholder="Søk på låt eller artist" enterkeyhint="search"><button>Søk</button></form>
+    <div class="kl-msg" id="klMsg"></div><ul class="kl-list" id="klRes"></ul></div>`;
+  $('klBody').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { removeCustom(k, +b.dataset.rm); renderHub(false); renderClassSheet(); });
+  if ($('klShare')) $('klShare').onclick = async () => { const url = classLink(k);
+    try { if (navigator.share) { await navigator.share({ title: 'Klasselåter ' + k, text: 'Klasselåtene for ' + k + ' i Tidslåt Arkade', url }); return; } } catch(e) { if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(url); $('klShare').textContent = 'Lenken er kopiert'; } catch(e) { prompt('Kopier lenken', url); } };
+  $('klForm').onsubmit = async e => { e.preventDefault(); const q = $('klQ').value.trim(); if (q.length < 2) { shake($('klQ')); return; }
+    $('klMsg').textContent = 'Søker …'; $('klRes').innerHTML = '';
+    let hits; try { hits = await itunesFind(q); } catch(err) { $('klMsg').textContent = 'Fikk ikke søkt. Sjekk nettet.'; return; }
+    if (!hits.length) { $('klMsg').textContent = 'Fant ingen låter. Prøv å skrive både tittel og artist.'; return; }
+    $('klMsg').textContent = 'Sjekk året. Står det feil år, kan du rette det før du legger til.';
+    $('klRes').innerHTML = hits.map((h, i) => `<li><span><b>${esc(h.trackName)}</b><span>${esc(h.artistName)}</span></span><span class="yr"><input type="number" inputmode="numeric" min="1940" max="2030" value="${(h.releaseDate || '').slice(0, 4)}" aria-label="År"><button class="add" data-i="${i}">Legg til</button></span></li>`).join('');
+    $('klRes').querySelectorAll('button.add').forEach(b => b.onclick = () => { const h = hits[+b.dataset.i], y = +b.previousElementSibling.value;
+      if (!(y >= 1940 && y <= 2030)) { shake(b.previousElementSibling); return; }
+      const r = addCustom(k, { t: h.trackName, a: h.artistName, y, g: h.primaryGenreName, u: h.previewUrl });
+      if (r === 'finnes') { $('klMsg').textContent = 'Den låta er allerede med.'; return; }
+      renderHub(false); renderClassSheet(); $('klMsg').textContent = `${h.trackName} er lagt til.`; }); };
+}
+function openClassSheet(){ renderClassSheet(); openSheet($('klSheet')); }
+$('klChip').onclick = e => { e.stopPropagation(); openClassSheet(); };
+function classFromHash(){
+  const m = location.hash.match(/klasse=(10[A-F])\.([A-Za-z0-9_-]*)/); if (!m) return;
+  try { const k = m[1], list = unb64u(m[2]); let n = 0;
+    for (const [t, a, y, g, u] of list) if (t && a && /^https:\/\/[a-z0-9.-]*(apple|mzstatic)\.com\//.test(u || '') && addCustom(k, { t: String(t).slice(0, 80), a: String(a).slice(0, 80), y, g: String(g || '').slice(0, 30), u }) === 'ok') n++;
+    history.replaceState(null, '', location.pathname); setClass(k); openClassSheet(); $('klMsg') && ($('klMsg').textContent = n ? `${n} klasselåter for ${k} er lagt til.` : 'Klasselåtene var allerede lagt til.');
+  } catch(e) { console.warn(e); }
+}
+
 /* ================= keyboard ================= */
 addEventListener('keydown', e => {
   if (view !== 'game' || !G || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -7141,7 +7303,7 @@ async function boot(){
     $('head').classList.remove('pre');
     hubEntrance(0);
   }
-  duelFromHash(); chessFromHash(); footballFromHash(); loypaFromHash(); oyaFromHash();
+  duelFromHash(); chessFromHash(); footballFromHash(); loypaFromHash(); oyaFromHash(); classFromHash();
 }
 boot();
 </script>
