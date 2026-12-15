@@ -5311,7 +5311,7 @@ const OY_PADS = [
 ];
 const OY_START = { x: 7.5 * 16, y: 10.6 * 16 };
 const OY_BOUND = { x0: 1.55 * 16, x1: 13.45 * 16, y0: 1.9 * 16, y1: 12.35 * 16 };
-const oyPadAt = (x, y) => OY_PADS.findIndex(p => x > p.c * 16 + 1 && x < (p.c + 3) * 16 - 1 && y > p.r * 16 + 2 && y < (p.r + 3) * 16);
+const oyPadAt = (x, y) => OY_PADS.findIndex(p => x > p.c * 16 - 3 && x < (p.c + 3) * 16 + 3 && y > p.r * 16 && y < (p.r + 3) * 16 + 4);
 const oyPadCenter = i => ({ x: (OY_PADS[i].c + 1.5) * 16, y: (OY_PADS[i].r + 1.6) * 16 });
 function oyQuestions(seed){ const rng = lpRng((seed * 2654435761) >>> 0), used = new Set(); return Array.from({ length: OY.ROUNDS }, () => lpQuestion(rng, used)); }
 const OYA = (() => {
@@ -5414,7 +5414,7 @@ function oyaMatch(o){
   // time is up: freeze, note where everyone stands
   function stopRound(){
     if (M.phase !== 'go') return;
-    M.phase = 'stop'; me.tx = null; for (const k in KEYS) KEYS[k] = 0;
+    M.phase = 'stop'; me.tx = null; for (const k in KEYS) KEYS[k] = 0; if (!online) for (const id in act) act[id].tx = null;
     msg('<div class="oy-big stop">Stopp!</div>', 900); sfx(220, .25, 'square', .06);
     const p = oyPadAt(me.x, me.y), left = p >= 0 && me.pad === p ? Math.max(0, OY.TIME - me.enter) : 0;
     M.myAns = { p, t: Math.round(left * 10) / 10 };
@@ -5493,8 +5493,9 @@ function oyaMatch(o){
       for (const id in a0) if (a0[id] && a0[id]['r' + M.r]) ans[id] = a0[id]['r' + M.r];
       const need = players.filter(p => !o.net.left(p.id)).every(p => ans[p.id]);
       if (need) o.net.result(M.r, computeRes(M.r, ans));
-      else if (!M.settleT) M.settleT = setTimeout(() => { M.settleT = null; const ans2 = {}, a1 = (o.net.room() || {}).ans || {}; for (const id in a1) if (a1[id] && a1[id]['r' + M.r]) ans2[id] = a1[id]['r' + M.r];
-        if (!((o.net.room() || {}).res || {})['r' + M.r]) o.net.result(M.r, computeRes(M.r, ans2)); }, 2200); }
+      else if (!M.settleT) M.settleT = setTimeout(() => { M.settleT = null; const rm = o.net.room() || {}, ans2 = {}, a1 = rm.ans || {}, ps = rm.pos || {}; for (const id in a1) if (a1[id] && a1[id]['r' + M.r]) ans2[id] = a1[id]['r' + M.r];
+        for (const pl of players) if (!ans2[pl.id] && !o.net.left(pl.id) && ps[pl.id] && ps[pl.id][4] === M.r) ans2[pl.id] = { p: oyPadAt(ps[pl.id][2], ps[pl.id][3]), t: 0 };
+        if (!(rm.res || {})['r' + M.r]) o.net.result(M.r, computeRes(M.r, ans2)); }, 4000); }
   }
 
   /* loop */
@@ -5511,7 +5512,7 @@ function oyaMatch(o){
     for (const id in act) { const a = act[id], p = byId[id];
       if (p && p.bot && M.phase === 'go') botThink(a);
       let vx = 0, vy = 0;
-      if (canMove() || (id !== o.me.id && M.phase === 'stop')) {
+      if (canMove() || (online && id !== o.me.id && M.phase === 'stop' && !(p && p.bot))) {
         if (a === me && (kx || ky)) { const l = Math.hypot(kx, ky); vx = kx / l * OY.SPEED; vy = ky / l * OY.SPEED; }
         else if (a.tx != null) { const dx = a.tx - a.x, dy = a.ty - a.y, d = Math.hypot(dx, dy), sp = OY.SPEED * (a === me || (p && p.bot) ? 1 : 1.15);
           if (d < 1.5) { a.tx = null; } else { vx = dx / d * Math.min(sp, d / dt); vy = dy / d * Math.min(sp, d / dt); } } }
