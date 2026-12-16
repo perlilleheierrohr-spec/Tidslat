@@ -2824,36 +2824,6 @@ function g3dQuestion(type, n){ const s = S(n); const opts = type === 'dec' ? arc
 // Models: robot by Tomás Laulhé (CC0, three.js examples), trucks, buildings, trees and coins by Kenney (CC0).
 const G3M = {};
 async function g3Model(T, f){ if (!G3M[f]) G3M[f] = new T.GLTFLoader().loadAsync('models/' + f); return G3M[f]; }
-// Carry an animation from one rigged character to another (the footballer's Run onto Per's player, say).
-// Each target bone gets the source bone's rotation relative to its rest pose, after the rest poses are lined up limb by limb.
-const RT_MAP = { Hips: 'Hips_01', Abdomen: 'Spine_02', Torso: 'Spine1_03', Chest: 'Spine2_04', Neck: 'Neck_05', Head: 'Head_08',
-  ShoulderL: 'LeftShoulder_012', UpperArmL: 'LeftArm_013', LowerArmL: 'LeftForeArm_014', WristL: 'LeftHand_017',
-  ShoulderR: 'RightShoulder_038', UpperArmR: 'RightArm_039', LowerArmR: 'RightForeArm_040', WristR: 'RightHand_043',
-  UpperLegL: 'LeftUpLeg_063', LowerLegL: 'LeftLeg_064', FootL: 'LeftFoot_065', UpperLegR: 'RightUpLeg_068', LowerLegR: 'RightLeg_069', FootR: 'RightFoot_070' };
-const RT_CHILD = { UpperArmL: 'LowerArmL', LowerArmL: 'WristL', UpperArmR: 'LowerArmR', LowerArmR: 'WristR', ShoulderL: 'UpperArmL', ShoulderR: 'UpperArmR',
-  UpperLegL: 'LowerLegL', LowerLegL: 'FootL', UpperLegR: 'LowerLegR', LowerLegR: 'FootR' };
-function retargetClip(T, src, srcClip, dst, fps = 30){
-  const sObj = T.SkeletonUtils.clone(src.scene); sObj.updateMatrixWorld(true); dst.updateMatrixWorld(true);
-  const pairs = Object.entries(RT_MAP).map(([a, b]) => [sObj.getObjectByName(a), dst.getObjectByName(b)]).filter(p => p[0] && p[1]);
-  const wq = o => o.getWorldQuaternion(new T.Quaternion()), wp = o => o.getWorldPosition(new T.Vector3());
-  const restS = pairs.map(p => wq(p[0])), restD = pairs.map(p => wq(p[1])), restL = pairs.map(p => p[1].quaternion.clone());
-  pairs.forEach((p, i) => { const cn = RT_CHILD[p[0].name]; if (!cn) return; const sc = sObj.getObjectByName(cn), dc = dst.getObjectByName(RT_MAP[cn]); if (!sc || !dc) return;
-    restD[i] = new T.Quaternion().setFromUnitVectors(wp(dc).sub(wp(p[1])).normalize(), wp(sc).sub(wp(p[0])).normalize()).multiply(restD[i]); });
-  const sH = sObj.getObjectByName('Hips'), dH = dst.getObjectByName('Hips_01'), sH0 = wp(sH), dH0 = wp(dH), dHL = dH.position.clone();
-  const sb = new T.Box3().setFromObject(sObj), db = new T.Box3().setFromObject(dst), k = (db.max.y - db.min.y) / (sb.max.y - sb.min.y);
-  const mx = new T.AnimationMixer(sObj), act = mx.clipAction(srcClip); act.play();
-  const n = Math.max(2, Math.round(srcClip.duration * fps) + 1), times = [], qv = pairs.map(() => []), hp = [], pq = new T.Quaternion();
-  for (let f = 0; f < n; f++) {
-    const t = Math.min(srcClip.duration, f / fps); times.push(t); act.time = t; mx.update(0); sObj.updateMatrixWorld(true);
-    pairs.forEach((p, i) => { const target = wq(p[0]).multiply(restS[i].clone().invert()).multiply(restD[i]);
-      p[1].parent.getWorldQuaternion(pq); p[1].quaternion.copy(pq.invert().multiply(target)); p[1].updateMatrixWorld(true); qv[i].push(...p[1].quaternion.toArray()); });
-    const inv = new T.Matrix4().copy(dH.parent.matrixWorld).invert(); hp.push(...dH0.clone().add(wp(sH).sub(sH0).multiplyScalar(k)).applyMatrix4(inv).toArray());
-  }
-  pairs.forEach((p, i) => p[1].quaternion.copy(restL[i])); dH.position.copy(dHL); dst.updateMatrixWorld(true);
-  const tracks = pairs.map((p, i) => new T.QuaternionKeyframeTrack(p[1].name + '.quaternion', times, qv[i]));
-  tracks.push(new T.VectorKeyframeTrack(dH.name + '.position', times, hp));
-  return new T.AnimationClip(srcClip.name, srcClip.duration, tracks);
-}
 // Turn a bone so the line to its child points along dir (world space), blended by w. Used to pose the keeper on top of his idle.
 function pointBone(T, bone, child, dir, w = 1){
   bone.updateWorldMatrix(true, true);
@@ -2861,6 +2831,60 @@ function pointBone(T, bone, child, dir, w = 1){
   const target = new T.Quaternion().setFromUnitVectors(a, dir.clone().normalize()).multiply(bone.getWorldQuaternion(new T.Quaternion()));
   bone.quaternion.slerp(bone.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(target), w); bone.updateWorldMatrix(false, true);
 }
+// Per's player has no animations of his own, so the taker and the keeper are posed limb by limb in code:
+// every frame the skeleton goes back to its rest pose and each limb is turned to point a given way.
+// Directions are in the player's own frame: +z forward, +y up, +x to his left.
+const PE_BONES = { sp: 'Spine_02', neck: 'Neck_05', la: 'LeftArm_013', lf: 'LeftForeArm_014', lh: 'LeftHand_017', ra: 'RightArm_039', rf: 'RightForeArm_040', rh: 'RightHand_043',
+  lu: 'LeftUpLeg_063', ll: 'LeftLeg_064', lt: 'LeftFoot_065', lte: 'LeftToeBase_066', ru: 'RightUpLeg_068', rl: 'RightLeg_069', rt: 'RightFoot_070', rte: 'RightToeBase_071' };
+const PE_CHAIN = [['sp', 'neck'], ['la', 'lf'], ['lf', 'lh'], ['ra', 'rf'], ['rf', 'rh'], ['lu', 'll'], ['ll', 'lt'], ['lt', 'lte'], ['ru', 'rl'], ['rl', 'rt'], ['rt', 'rte']];
+const peAng = (a, x = 0) => [x, -Math.cos(a), Math.sin(a)];   // a limb hanging down, swung forward by angle a
+const PE_STAND = { sp: [0, 1, .06], la: [.22, -1, .02], lf: [.16, -1, .3], ra: [-.22, -1, .02], rf: [-.16, -1, .3],
+  lu: [.07, -1, .02], ll: [.05, -1, -.03], lt: [0, -.3, 1], ru: [-.07, -1, .02], rl: [-.05, -1, -.03], rt: [0, -.3, 1] };
+function peRun(ph){
+  const leg = (p, side) => { const s = Math.sin(p), a = .6 * s, k = .25 + .85 * Math.max(0, -s) + .5 * Math.max(0, Math.cos(p)); return [peAng(a, side * .05), peAng(a - k, side * .03), [0, -.35 + .2 * Math.max(0, -s), 1]]; };
+  const arm = (p, side) => { const b = -.65 * Math.sin(p); return [peAng(b, side * .2), peAng(b + 1.35, side * .08)]; };
+  const [lu, ll, lt] = leg(ph, 1), [ru, rl, rt] = leg(ph + Math.PI, -1), [la, lf] = arm(ph, 1), [ra, rf] = arm(ph + Math.PI, -1);
+  return { sp: [0, 1, .22], lu, ll, lt, ru, rl, rt, la, lf, ra, rf };
+}
+// the kick: plant the left foot, swing the right leg through the ball, follow through high
+const PE_KICK = [
+  [.22, { sp: [0, 1, .18], lu: peAng(.3, .1), ll: peAng(.15, .05), lt: [0, -.2, 1], ru: peAng(-.5, -.06), rl: peAng(-2.0, -.03), rt: [0, .3, 1],
+    la: [1, -.25, .3], lf: [1, 0, .45], ra: [-.45, -.8, -.35], rf: [-.3, -.6, .1] }],
+  [.5, { sp: [0, 1, .1], lu: peAng(.1, .12), ll: peAng(.02, .06), lt: [0, -.25, 1], ru: peAng(.15, -.02), rl: peAng(-.05, 0), rt: [0, -.75, .65],
+    la: [1, .05, .2], lf: [1, .15, .3], ra: [-.5, -.7, .1], rf: [-.3, -.5, .55] }],
+  [.64, { sp: [0, 1, -.02], lu: peAng(-.05, .12), ll: peAng(-.12, .06), lt: [0, -.3, 1], ru: peAng(.7, .02), rl: peAng(.6, .02), rt: [0, -.55, .85],
+    la: [1, .15, .15], lf: [1, .3, .2], ra: [-.6, -.6, .35], rf: [-.3, -.4, .75] }],
+  [.8, { sp: [0, 1, -.12], lu: peAng(-.15, .12), ll: peAng(-.22, .06), lt: [0, -.3, 1], ru: peAng(1.3, .05), rl: peAng(1.2, .05), rt: [0, -.3, 1],
+    la: [1, .2, .05], lf: [1, .3, .1], ra: [-.65, -.55, .45], rf: [-.3, -.35, .85] }],
+  [1, { sp: [0, 1, .05], lu: peAng(-.05, .1), ll: peAng(-.1, .05), lt: [0, -.3, 1], ru: peAng(.45, -.04), rl: peAng(.3, -.02), rt: [0, -.35, 1],
+    la: [.7, -.6, .2], lf: [.5, -.6, .5], ra: [-.4, -.9, .1], rf: [-.25, -.9, .35] }]
+];
+const PE_CONTACT_U = .5;
+function peMix(a, b, k){ const o = {}; for (const key in b) { const p = a[key] || b[key], q = b[key]; o[key] = [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k]; } return o; }
+function peKickPose(from, u){
+  const keys = [[0, from], ...PE_KICK];
+  for (let i = 1; i < keys.length; i++) if (u <= keys[i][0]) { const [t0, p0] = keys[i - 1], [t1, p1] = keys[i], k = (u - t0) / (t1 - t0), e = k * k * (3 - 2 * k); return peMix(p0, p1, e); }
+  return PE_KICK[PE_KICK.length - 1][1];
+}
+function peRig(T, o){
+  const B = {}; for (const k in PE_BONES) B[k] = o.getObjectByName(PE_BONES[k]);
+  const rest = []; o.traverse(n => { if (n.isBone) rest.push([n, n.quaternion.clone()]); });
+  const v = new T.Vector3(), q = new T.Quaternion();
+  return { B,
+    apply(P, root){
+      for (const [n, rq] of rest) n.quaternion.copy(rq);
+      root.updateMatrixWorld(true); root.getWorldQuaternion(q);
+      for (const [b, c] of PE_CHAIN) { const d = P[b]; if (!d || !B[b] || !B[c]) continue; v.set(d[0], d[1], d[2]).normalize().applyQuaternion(q); pointBone(T, B[b], B[c], v, 1); }
+    } };
+}
+
+// the keeper: a crouched stance, and dives with both gloves stretched out past his head
+const PE_READY = { sp: [0, 1, .2], lu: [.2, -.6, .8], ll: [.05, -.8, -.6], lt: [0, -.3, 1], ru: [-.2, -.6, .8], rl: [-.05, -.8, -.6], rt: [0, -.3, 1],
+  la: [.55, -.5, .65], lf: [.3, .2, .95], ra: [-.55, -.5, .65], rf: [-.3, .2, .95] };
+const PE_DIVE = { sp: [0, 1, .05], lu: [.12, -1, .05], ll: [.1, -1, -.1], lt: [0, -.4, 1], ru: [-.25, -.9, .3], rl: [-.1, -1, -.35], rt: [0, -.4, 1],
+  la: [.28, 1, .3], lf: [.22, 1, .35], ra: [-.28, 1, .3], rf: [-.22, 1, .35] };
+const PE_JUMP = { sp: [0, 1, .1], lu: [.15, -.9, .35], ll: [.1, -.9, -.4], lt: [0, -.4, 1], ru: [-.15, -.9, .35], rl: [-.1, -.9, -.4], rt: [0, -.4, 1],
+  la: [.35, .9, .45], lf: [.25, .95, .4], ra: [-.35, .9, .45], rf: [-.25, .95, .4] };
 function fitHeight(T, obj, h){ const b = new T.Box3().setFromObject(obj), s = b.getSize(new T.Vector3()); obj.scale.multiplyScalar(h / s.y); return obj; }
 function runnerGame(box){
   const R = { dead: false, raf: 0, timers: [], started: false };
@@ -3116,10 +3140,11 @@ function penaltyGame(box){
         pos.setXYZ(v, bx, by - w * .15, bz - w * .75); } pos.needsUpdate = true; }
 
     /* LED boards behind the goal and along the sides, the same invented brands as in Låtfotball */
-    const led = new T.CanvasTexture(fbAdCanvas()); led.colorSpace = T.SRGBColorSpace; led.wrapS = T.RepeatWrapping; led.anisotropy = 4;
+    // the strip is 1960 × 64, so one copy fits a board 30.6 times as wide as it is high; more copies would squash the letters
+    const led = new T.CanvasTexture(fbAdCanvas(3)); led.colorSpace = T.SRGBColorSpace; led.wrapS = T.RepeatWrapping; led.anisotropy = ren.capabilities.getMaxAnisotropy();
     const leds = [], ledBox = (w, x, z, ry, rep) => { const t = led.clone(); t.repeat.set(rep, 1); t.needsUpdate = true;
       const m = new T.Mesh(new T.BoxGeometry(w, .95, .14), [backM, backM, backM, backM, new T.MeshBasicMaterial({ map: t }), backM]); m.position.set(x, .48, z); m.rotation.y = ry; scene.add(m); leds.push(t); };
-    ledBox(44, 0, -4.2, 0, 4.5); ledBox(30, -26, 9, Math.PI / 2 - .12, 3); ledBox(30, 26, 9, -Math.PI / 2 + .12, 3);
+    ledBox(44, 0, -4.2, 0, 44 / (.95 * 30.6)); ledBox(30, -26, 9, Math.PI / 2 - .12, 30 / (.95 * 30.6)); ledBox(30, 26, 9, -Math.PI / 2 + .12, 30 / (.95 * 30.6));
 
     /* the stadium: Per's "Modern Stadium" (Razny, Sketchfab) rendered in Blender as a backdrop from exactly this camera spot,
        with floodlights. Fans are cards made from the 3D footballer, standing on the model's real seats. */
@@ -3149,8 +3174,6 @@ function penaltyGame(box){
     // It comes without animations, so Idle, Run and Kick are carried over from the Låtfotball footballer, and the keeper's
     // stance and dives are posed limb by limb on top. If the file is missing, the footballer plays both parts.
     const REAL = !!PRM, SC = REAL ? 1.8 / 1.43 : 1;
-    const ref = REAL ? T.SkeletonUtils.clone(PRM.scene) : null;
-    const RC = REAL ? { idle: retargetClip(T, PM, clipOf(PM, 'Idle'), ref), run: retargetClip(T, PM, clipOf(PM, 'Run'), ref), kick: retargetClip(T, PM, clipOf(PM, 'Kick_Right'), ref) } : null;
     const person = (top, bottom) => {
       const o = T.SkeletonUtils.clone((REAL ? PRM : PM).scene);
       o.traverse(n => { if (!n.isMesh) return; n.castShadow = true; n.frustumCulled = false;
@@ -3158,40 +3181,65 @@ function penaltyGame(box){
         if (REAL && bottom && n.material.name === 'outfit_bottom') { n.material = n.material.clone(); n.material.map = null; n.material.color.set(bottom); } });
       if (!REAL) kit(o, top || '#c8102e', bottom || '#ffffff', top || '#c8102e');
       const g = new T.Group(); g.add(o); g.scale.setScalar(SC); scene.add(g);
-      const mx = new T.AnimationMixer(o), act = n => mx.clipAction(REAL ? RC[n] : clipOf(PM, { idle: 'Idle', run: 'Run', kick: 'Kick_Right' }[n]));
-      return { g, o, mx, act };
+      return { g, o };
     };
-    // the penalty taker, seen from behind
-    const TK = person(null, null), taker = TK.g, tmix = TK.mx;
-    const tIdle = TK.act('idle'), tRun = TK.act('run'), tKick = TK.act('kick'); tKick.setLoop(T.LoopOnce); tKick.clampWhenFinished = true;
-    const PE_CONTACT = Math.round(tKick.getClip().duration * .45 * 1000);
-    const TAKER0 = new T.Vector3(-1.25, 0, SPOT + 1.7), TAKER1 = new T.Vector3(-.36, 0, SPOT + .3);
-    // the keeper
+    // keep the lowest foot on the grass after a pose
+    const footMin = rig => Math.min(rig.B.lt.getWorldPosition(V3()).y, rig.B.rt.getWorldPosition(V3()).y, rig.B.lte.getWorldPosition(V3()).y, rig.B.rte.getWorldPosition(V3()).y);
+    const TAKER0 = new T.Vector3(-1.25, 0, SPOT + 1.75);
+    /* the penalty taker, seen from behind: a few running steps, plant the left foot, right foot through the ball */
+    const TK = (() => {
+      const p = person(null, null), g = p.g;
+      if (!REAL) {   // the Låtfotball footballer with his own animations
+        const mx = new T.AnimationMixer(p.o), A = n => mx.clipAction(clipOf(PM, n)), idle = A('Idle'), run = A('Run'), kickA = A('Kick_Right'); kickA.setLoop(T.LoopOnce); kickA.clampWhenFinished = true;
+        const END = new T.Vector3(-.36, 0, SPOT + .3); let mode = 'stand', t = 0, cb = null;
+        return { g, reset(){ mode = 'stand'; g.position.copy(TAKER0); g.rotation.y = Math.atan2(END.x - TAKER0.x, END.z - TAKER0.z); kickA.stop(); run.stop(); idle.reset().play(); },
+          go(onContact){ cb = onContact; mode = 'run'; t = 0; idle.stop(); run.reset().play(); },
+          update(dt){ mx.update(dt); if (mode === 'run') { t = Math.min(1, t + dt / .62); g.position.lerpVectors(TAKER0, END, t); if (t >= 1) { mode = 'kick'; t = 0; run.stop(); kickA.reset().play(); } }
+            else if (mode === 'kick') { t += dt; if (t > .26 && cb) { const c = cb; cb = null; c(); } } } };
+      }
+      const rig = peRig(T, p.o), f = V3(-TAKER0.x, 0, SPOT - TAKER0.z).normalize(), yaw = Math.atan2(f.x, f.z);
+      g.rotation.y = yaw; g.position.set(0, 0, 0);
+      rig.apply(PE_STAND, g); const FOOT0 = footMin(rig);
+      // where he must stand so his right toe meets the back of the ball at the moment of contact
+      rig.apply(peKickPose(peRun(0), PE_CONTACT_U), g); const toe = rig.B.rte.getWorldPosition(V3());
+      const back = V3(0, 0, SPOT).addScaledVector(f, -.12), KICK = V3(back.x - toe.x, 0, back.z - toe.z);
+      const RUN = .72, KICKT = .62; let mode = 'stand', t = 0, ph = 0, from = null, cb = null, clock = 0;
+      const place = P => { g.position.y = 0; rig.apply(P, g); g.position.y = FOOT0 - footMin(rig); };
+      return { g,
+        reset(){ mode = 'stand'; g.position.copy(TAKER0); g.rotation.y = yaw; },
+        go(onContact){ cb = onContact; mode = 'run'; t = 0; ph = -.6; },
+        update(dt){ clock += dt;
+          if (mode === 'stand') { const b = Math.sin(clock * 1.7) * .025; place(Object.assign({}, PE_STAND, { sp: [0, 1, .06 + b] })); return; }
+          if (mode === 'run') { t = Math.min(1, t + dt / RUN); ph += dt * 2 * Math.PI * 1.55; const e = t * t * (3 - 2 * t) * .4 + t * .6;
+            g.position.x = TAKER0.x + (KICK.x - TAKER0.x) * e; g.position.z = TAKER0.z + (KICK.z - TAKER0.z) * e;
+            const P = peRun(ph); place(P); g.position.y += Math.abs(Math.cos(ph)) * .03; if (t >= 1) { mode = 'kick'; t = 0; from = P; } return; }
+          if (mode === 'kick') { t = Math.min(1, t + dt / KICKT); place(peKickPose(from, t)); if (t >= PE_CONTACT_U && cb) { const c = cb; cb = null; c(); } }
+        } };
+    })();
+    const taker = TK.g;
+    /* the keeper: crouched and ready, then a full-stretch dive (or a jump for the middle) */
     const K = (() => {
-      const P2 = person('#b8f53a', '#15151b'), g = P2.g, o = P2.o, idle = P2.act('idle'); idle.play();
-      const bone = n => o.getObjectByName(n), B = REAL ? {
-        la: bone('LeftArm_013'), lf: bone('LeftForeArm_014'), lh: bone('LeftHand_017'), ra: bone('RightArm_039'), rf: bone('RightForeArm_040'), rh: bone('RightHand_043'),
-        lu: bone('LeftUpLeg_063'), ll: bone('LeftLeg_064'), lt: bone('LeftFoot_065'), ru: bone('RightUpLeg_068'), rl: bone('RightLeg_069'), rt: bone('RightFoot_070') } :
-        { la: bone('UpperArmL'), lf: bone('LowerArmL'), lh: bone('WristL'), ra: bone('UpperArmR'), rf: bone('LowerArmR'), rh: bone('WristR'), lu: bone('UpperLegL'), ll: bone('LowerLegL'), lt: bone('FootL'), ru: bone('UpperLegR'), rl: bone('LowerLegR'), rt: bone('FootR') };
-      const V = (x, y, z) => new T.Vector3(x, y, z);
-      let ready = 1, readyT = 1, dv = null;
-      const pose = (w, list) => { if (w <= .01) return; for (const [b, c, d] of list) if (b && c) pointBone(T, b, c, d, w); };
-      return { g, real: REAL,
-        idle(){ dv = null; readyT = 1; g.rotation.set(0, 0, 0); g.position.set(0, 0, .25); },
-        dive(side, h){ dv = { side, h: Math.max(0, Math.min(1, h)), t: 0 }; readyT = 0; },
-        update(dt){ P2.mx.update(dt); ready += (readyT - ready) * Math.min(1, dt * 10);
-          let y = 0;
-          if (dv) { dv.t = Math.min(1.6, dv.t + dt / .55); const k = Math.min(1, dv.t), e = 1 - (1 - k) ** 3, s = dv.side;
-            if (s) { g.position.x = s * 2.15 * e; g.rotation.z = -s * 1.25 * e; y = Math.max(0, Math.sin(k * Math.PI) * (.25 + dv.h * .55)) + e * .1; }
-            else y = Math.sin(k * Math.PI) * (.25 + dv.h * .35); }
-          g.position.y = y - .15 * SC * ready; g.updateMatrixWorld(true);
-          // stance: knees bent, gloves out in front
-          pose(ready, [[B.lu, B.ll, V(.2, -.6, .8)], [B.ll, B.lt, V(.05, -.8, -.6)], [B.ru, B.rl, V(-.2, -.6, .8)], [B.rl, B.rt, V(-.05, -.8, -.6)],
-            [B.la, B.lf, V(.55, -.5, .65)], [B.lf, B.lh, V(.3, .2, .95)], [B.ra, B.rf, V(-.55, -.5, .65)], [B.rf, B.rh, V(-.3, .2, .95)]]);
-          if (dv) { const w = Math.min(1, dv.t * 2.5), rz = g.rotation.z, up = V(-Math.sin(rz), Math.cos(rz), 0);
-            const reach = dv.side ? up.clone().add(V(0, 0, .25)) : V(0, 1, .25), spread = V(.25, 0, 0);
-            pose(w, [[B.la, B.lf, reach.clone().add(spread)], [B.lf, B.lh, reach.clone().add(spread)], [B.ra, B.rf, reach.clone().sub(spread)], [B.rf, B.rh, reach.clone().sub(spread)]]); } },
-        hand: () => (B.lh || o).getWorldPosition(new T.Vector3()) };
+      const p = person('#b8f53a', '#15151b'), g = p.g, o = p.o;
+      if (!REAL) {
+        const mx = new T.AnimationMixer(o), idle = mx.clipAction(clipOf(PM, 'Idle')); idle.play(); let dv = null;
+        const UAL = o.getObjectByName('UpperArmL'), UAR = o.getObjectByName('UpperArmR'); let armT = .8, arm = .8;
+        return { g, real: false, idle(){ dv = null; armT = .8; g.rotation.set(0, 0, 0); g.position.set(0, 0, .25); }, dive(side, h){ dv = { side, h, t: 0 }; armT = 2.75; },
+          update(dt){ mx.update(dt); arm += (armT - arm) * Math.min(1, dt * 12); if (UAL && UAR) { UAL.rotateX(arm); UAR.rotateX(arm); }
+            if (!dv) return; dv.t = Math.min(1, dv.t + dt * 2.4); const e = 1 - (1 - dv.t) ** 3;
+            if (dv.side) { g.position.x = dv.side * 2.2 * e; g.position.y = Math.sin(dv.t * Math.PI) * (.3 + dv.h * .45) + e * .15; g.rotation.z = -dv.side * e * 1.3; } else g.position.y = Math.sin(dv.t * Math.PI) * .45; } };
+      }
+      const rig = peRig(T, o); g.position.set(0, 0, 0); rig.apply(PE_READY, g); const FOOT0 = footMin(rig);
+      let dv = null, clock = 0;
+      return { g, real: true,
+        idle(){ dv = null; g.rotation.set(0, 0, 0); g.position.set(0, 0, .25); },
+        dive(side, h){ dv = { side, h: Math.max(0, Math.min(1, h)), t: 0 }; },
+        update(dt){ clock += dt;
+          const b = Math.sin(clock * 2.1) * .04, base = Object.assign({}, PE_READY, { sp: [0, 1, .2 + b * .5], lf: [.3, .2 + b, .95], rf: [-.3, .2 - b, .95] });
+          if (!dv) { g.position.y = 0; rig.apply(base, g); g.position.y = FOOT0 - footMin(rig); return; }
+          dv.t = Math.min(1.6, dv.t + dt / .55); const k = Math.min(1, dv.t), e = 1 - (1 - k) ** 3, s = dv.side, w = Math.min(1, dv.t * 3);
+          if (s) { g.position.x = s * 2.1 * e; g.rotation.z = -s * 1.3 * e; g.position.y = Math.max(0, Math.sin(k * Math.PI) * (.2 + dv.h * .55)) + e * .12; }
+          else g.position.y = Math.sin(k * Math.PI) * (.2 + dv.h * .35);
+          rig.apply(peMix(base, s ? PE_DIVE : PE_JUMP, w), g); } };
     })();
     K.g.position.set(0, 0, .25); P.dbg = { taker, K, scene, cam, T, ball, get ren(){ return ren; } };
     // it faces the penalty taker
@@ -3211,8 +3259,7 @@ function penaltyGame(box){
     const setOpt = (i, cls) => { optEls[i].className = 'pe-opt' + (cls ? ' ' + cls : ''); };
     function reset(){
       ball.position.set(0, BR, SPOT); ball.rotation.set(0, 0, 0); st.vel.set(0, 0, 0); netPush(0, 0, 0); bulge = null;
-      taker.position.copy(TAKER0); taker.rotation.y = Math.atan2(-(TAKER1.x - TAKER0.x), -(TAKER1.z - TAKER0.z)) + Math.PI;
-      tKick.stop(); tRun.stop(); tIdle.reset().play(); K.idle(); K.g.position.set(0, 0, .25); glow.forEach(g => g.material.opacity = 0);
+      TK.reset(); K.idle(); glow.forEach(g => g.material.opacity = 0);
     }
     function next(){
       if (P.shot >= SHOTS) return finish();
@@ -3244,11 +3291,10 @@ function penaltyGame(box){
       const inFrame = Math.abs(st.to.x) < GW / 2 - .12 && st.to.y < GH - .1;
       st.res = !inFrame ? 'wide' : (st.guess === st.aim && acc < .92) ? 'saved' : 'goal';
       if (st.res === 'saved') st.to.set(st.aim === 1 ? (Math.random() - .5) * .5 : (st.aim - 1) * (1.6 + Math.random() * .9), st.aim === 1 ? 1.1 + Math.random() * .5 : .5 + Math.random() * .9, .3);
-      st.run = 0; tIdle.stop(); tRun.reset().play();
+      st.phase = 'runup'; TK.go(kick);
     }
     function kick(){
-      st.phase = 'kick'; tRun.stop(); tKick.reset().play();
-      later(() => { st.phase = 'fly'; st.from.copy(ball.position); st.t = 0; st.dur = .78 - st.acc * .2; later(() => K.dive(st.guess - 1, st.to.y / GH), 70); }, PE_CONTACT);
+      st.phase = 'fly'; st.from.copy(ball.position); st.t = 0; st.dur = .78 - st.acc * .2; later(() => K.dive(st.guess - 1, st.to.y / GH), 70);
     }
     const ray = new T.Raycaster(), ptr = new T.Vector2(), cv = wrap.querySelector('canvas');
     cv.addEventListener('pointerdown', e => {
@@ -3288,11 +3334,10 @@ function penaltyGame(box){
     function loop(now){
       if (P.dead) return;
       const dt = Math.min(.033, last ? (now - last) / 1000 : 0); last = now;
-      tmix.update(dt); K.update(dt); crowd.update(dt, st.phase === 'fly' ? .35 : .08); crowd.mesh.material.uniforms.uTime.value = now / 1000;
+      TK.update(dt); K.update(dt); crowd.update(dt, st.phase === 'fly' ? .35 : .08); crowd.mesh.material.uniforms.uTime.value = now / 1000;
       leds.forEach(t => { t.offset.x = (t.offset.x + dt * .02) % 1; });
       if (st.phase === 'aim' || st.phase === 'power') place();
       if (st.phase === 'power') { st.needle += st.nd * dt * 1.4; if (st.needle > 1) { st.needle = 1; st.nd = -1; } if (st.needle < 0) { st.needle = 0; st.nd = 1; } $('peNeedle').style.left = (st.needle * 100) + '%'; }
-      if (st.phase === 'runup') { st.run = Math.min(1, st.run + dt / .62); taker.position.lerpVectors(TAKER0, TAKER1, st.run); if (st.run >= 1) kick(); }
       if (st.phase === 'fly') {
         st.t += dt / st.dur; const k = Math.min(1, st.t);
         ball.position.lerpVectors(st.from, st.to, k); ball.position.y += Math.sin(k * Math.PI) * .45 * (1 - st.to.y / 3); ball.rotation.x -= dt * 22;
@@ -3720,8 +3765,8 @@ const fbClamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const fbTime = c => `${String(Math.floor(c / 60)).padStart(2, '0')}:${String(Math.floor(c % 60)).padStart(2, '0')}`;
 
 // The LED boards: invented brands only (Frisk Brus is our own soda), drawn side by side on one strip.
-function fbAdCanvas(){
-  const lc = document.createElement('canvas'); lc.width = 1960; lc.height = 64; const lg = lc.getContext('2d');
+function fbAdCanvas(S = 1){
+  const lc = document.createElement('canvas'); lc.width = 1960 * S; lc.height = 64 * S; const lg = lc.getContext('2d'); lg.scale(S, S);
   const F = (w, sz, it) => `${it ? 'italic ' : ''}${w} ${sz}px Bricolage, system-ui, sans-serif`;
   const ads = [
     { w: 300, bg: '#e9f6df', draw(x){ lg.fillStyle = '#1f7a3a'; lg.beginPath(); lg.ellipse(x + 34, 32, 13, 20, -.5, 0, 7); lg.fill(); lg.fillStyle = '#e9f6df'; lg.fillRect(x + 33, 16, 2, 30);
