@@ -61,7 +61,7 @@ html.gfs #gbody{flex:1;min-height:0}
 html.gfs #game.arc .hhelp{display:grid;place-items:center}
 .hvol svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hvol svg path:first-child{fill:#fff}
 .hvol .m{display:none}.hvol.off .m{display:inline}.hvol.off .w{display:none}.hvol.off{background:#c8324a}
-.gx-tap{position:absolute;left:50%;top:50%;z-index:40;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:16px 24px;border-radius:99px;background:var(--mustard);color:var(--ink);font-weight:800;font-size:18px;box-shadow:0 6px 0 #9c7300,0 0 0 8px rgba(244,180,0,.25);animation:gxt 1.4s ease-in-out infinite}
+.gx-tap{position:absolute;left:50%;bottom:max(96px,14%);z-index:40;transform:translateX(-50%);white-space:nowrap;max-width:92%;display:flex;align-items:center;gap:10px;padding:13px 20px;border-radius:99px;background:var(--mustard);color:var(--ink);font-weight:800;font-size:16px;box-shadow:0 6px 0 #9c7300,0 0 0 8px rgba(244,180,0,.25);animation:gxt 1.4s ease-in-out infinite}
 .gx-tap svg{width:24px;height:24px;fill:var(--ink)}
 @keyframes gxt{50%{box-shadow:0 6px 0 #9c7300,0 0 0 16px rgba(244,180,0,.12)}}
 @media (prefers-reduced-motion:reduce){.gx-tap{animation:none}}
@@ -1414,7 +1414,7 @@ html.fb-on,html.fb-on body{overflow:hidden;overscroll-behavior:none}
       <button class="bigbtn" id="bookBtn"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Låtboka: alle <span id="bookN">34</span> låter</button>
       <button class="bigbtn ghost" id="lbBtn2"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg>Toppliste</button>
     </div>
-    <p class="foot">Låtene er 30-sekunders smakebiter fra Apple Music, uten reklame. Har du de trykte kortene, bruk <a href="../">Tidslåt</a> i stedet.<br>3D-modeller: Kenney, Quaternius og Tomás Laulhé (CC0), fotball av jeremy (CC BY 3.0). 2D-effekter: Kenney (CC0). Pikselgrafikk i Låtløypa: Sunny Land av Luis Zuno (ansimuz, CC0). Låtøya: Ninja Adventure av Pixel-boy og AAA (CC0). Skrift Pixelify Sans (OFL). Sjakkbrikker: Colin M.L. Burnett (CC BY-SA 3.0).</p>
+    <p class="foot">Låtene er 30-sekunders smakebiter fra Apple Music, uten reklame. Har du de trykte kortene, bruk <a href="../">Tidslåt</a> i stedet.<br>3D-modeller: Kenney, Quaternius og Tomás Laulhé (CC0), I Straffesparket: «Football» av BSlegt (CC BY 4.0), «Modern Stadium» av Razny (Sketchfab Standard) og «Lionel Messi 2014 Barcelona 3d Model» av Peter Charles (CC BY 4.0), alle fra Sketchfab, uten sponsor- og klubblogoer. 2D-effekter: Kenney (CC0). Pikselgrafikk i Låtløypa: Sunny Land av Luis Zuno (ansimuz, CC0). Låtøya: Ninja Adventure av Pixel-boy og AAA (CC0). Skrift Pixelify Sans (OFL). Sjakkbrikker: Colin M.L. Burnett (CC BY-SA 3.0).</p>
   </section>
 
   <!-- ================= GAME ================= -->
@@ -2217,7 +2217,7 @@ const RULES = {
   }
 };
 const SHORT = {"oya": ["En låt spilles, og hvert svar står på sin egen øy.", "Gå til øya med riktig svar før tiden er ute.", "De gale øyene synker. Flest poeng etter ti låter vinner."], "loypa": ["Løp, hopp og dykk gjennom løypa. Faller du, starter du fra siste flagg.", "Ved hver låtport spilles en låt. Løp inn døra med riktig svar.", "Tre runder. Plassering og riktige dører gir poeng."], "football": ["Styr med spaken og hold Sprint for å løpe fort.", "Skyter du, kommer et låtspørsmål. Riktig svar gir et godt skudd.", "Skyter motstanderen, svarer du for å redde."], "runner": ["Sveip til sidene for å bytte fil og opp for å hoppe.", "Kjør gjennom porten med riktig svar om låta.", "Unngå lastebiler og sperringer. Du har tre liv."], "penalty": ["Hør låta og trykk på riktig svar over målet.", "Skyt når pila er i det grønne.", "Ti spark. Riktig svar og godt skudd gir mål."], "stack": ["Trykk for å slippe blokka over tårnet.", "Det som stikker utenfor, blir kuttet bort.", "Hvert sjette lag gjør et riktig svar blokka hel igjen."], "ttt": ["Tre på rad vinner runden.", "Velg en rute og svar på låta for å sette brikken.", "Feil svar, og du mister trekket. Fem runder."], "word": ["Gjett ordet fra tittelen eller artisten.", "Grønn er riktig plass, gul er feil plass, mørk er ikke med.", "Seks forsøk per låt og fem låter."], "memory": ["Snu to kort og finn parene.", "Låtkortene spiller låta når du snur dem.", "Først tittel og artist, så tittel og kjennetegn."], "bingo": ["Hør låta og trykk på den hvis den står på brettet.", "Står den ikke der, trykker du «Låta er ikke på brettet».", "Fire på rad gir bingo."], "chess": ["Vanlig sjakk mot maskinen eller en venn.", "Svar riktig om låta før hvert trekk, ellers mister du trekket.", "Sett kongen sjakk matt for å vinne."]};
-const GCOVER = g => `covers/${g}.webp?v=3`;
+const GCOVER = g => `covers/${g}.webp?v=4`;
 function rulesHTML(game){
   const R = RULES[game];
   return `<p class="gi-lead">${R.lead}</p><h3>Slik spiller du</h3><ol class="gi-steps">${R.steps.map(s => `<li>${s}</li>`).join('')}</ol>
@@ -2824,6 +2824,43 @@ function g3dQuestion(type, n){ const s = S(n); const opts = type === 'dec' ? arc
 // Models: robot by Tomás Laulhé (CC0, three.js examples), trucks, buildings, trees and coins by Kenney (CC0).
 const G3M = {};
 async function g3Model(T, f){ if (!G3M[f]) G3M[f] = new T.GLTFLoader().loadAsync('models/' + f); return G3M[f]; }
+// Carry an animation from one rigged character to another (the footballer's Run onto Per's player, say).
+// Each target bone gets the source bone's rotation relative to its rest pose, after the rest poses are lined up limb by limb.
+const RT_MAP = { Hips: 'Hips_01', Abdomen: 'Spine_02', Torso: 'Spine1_03', Chest: 'Spine2_04', Neck: 'Neck_05', Head: 'Head_08',
+  ShoulderL: 'LeftShoulder_012', UpperArmL: 'LeftArm_013', LowerArmL: 'LeftForeArm_014', WristL: 'LeftHand_017',
+  ShoulderR: 'RightShoulder_038', UpperArmR: 'RightArm_039', LowerArmR: 'RightForeArm_040', WristR: 'RightHand_043',
+  UpperLegL: 'LeftUpLeg_063', LowerLegL: 'LeftLeg_064', FootL: 'LeftFoot_065', UpperLegR: 'RightUpLeg_068', LowerLegR: 'RightLeg_069', FootR: 'RightFoot_070' };
+const RT_CHILD = { UpperArmL: 'LowerArmL', LowerArmL: 'WristL', UpperArmR: 'LowerArmR', LowerArmR: 'WristR', ShoulderL: 'UpperArmL', ShoulderR: 'UpperArmR',
+  UpperLegL: 'LowerLegL', LowerLegL: 'FootL', UpperLegR: 'LowerLegR', LowerLegR: 'FootR' };
+function retargetClip(T, src, srcClip, dst, fps = 30){
+  const sObj = T.SkeletonUtils.clone(src.scene); sObj.updateMatrixWorld(true); dst.updateMatrixWorld(true);
+  const pairs = Object.entries(RT_MAP).map(([a, b]) => [sObj.getObjectByName(a), dst.getObjectByName(b)]).filter(p => p[0] && p[1]);
+  const wq = o => o.getWorldQuaternion(new T.Quaternion()), wp = o => o.getWorldPosition(new T.Vector3());
+  const restS = pairs.map(p => wq(p[0])), restD = pairs.map(p => wq(p[1])), restL = pairs.map(p => p[1].quaternion.clone());
+  pairs.forEach((p, i) => { const cn = RT_CHILD[p[0].name]; if (!cn) return; const sc = sObj.getObjectByName(cn), dc = dst.getObjectByName(RT_MAP[cn]); if (!sc || !dc) return;
+    restD[i] = new T.Quaternion().setFromUnitVectors(wp(dc).sub(wp(p[1])).normalize(), wp(sc).sub(wp(p[0])).normalize()).multiply(restD[i]); });
+  const sH = sObj.getObjectByName('Hips'), dH = dst.getObjectByName('Hips_01'), sH0 = wp(sH), dH0 = wp(dH), dHL = dH.position.clone();
+  const sb = new T.Box3().setFromObject(sObj), db = new T.Box3().setFromObject(dst), k = (db.max.y - db.min.y) / (sb.max.y - sb.min.y);
+  const mx = new T.AnimationMixer(sObj), act = mx.clipAction(srcClip); act.play();
+  const n = Math.max(2, Math.round(srcClip.duration * fps) + 1), times = [], qv = pairs.map(() => []), hp = [], pq = new T.Quaternion();
+  for (let f = 0; f < n; f++) {
+    const t = Math.min(srcClip.duration, f / fps); times.push(t); act.time = t; mx.update(0); sObj.updateMatrixWorld(true);
+    pairs.forEach((p, i) => { const target = wq(p[0]).multiply(restS[i].clone().invert()).multiply(restD[i]);
+      p[1].parent.getWorldQuaternion(pq); p[1].quaternion.copy(pq.invert().multiply(target)); p[1].updateMatrixWorld(true); qv[i].push(...p[1].quaternion.toArray()); });
+    const inv = new T.Matrix4().copy(dH.parent.matrixWorld).invert(); hp.push(...dH0.clone().add(wp(sH).sub(sH0).multiplyScalar(k)).applyMatrix4(inv).toArray());
+  }
+  pairs.forEach((p, i) => p[1].quaternion.copy(restL[i])); dH.position.copy(dHL); dst.updateMatrixWorld(true);
+  const tracks = pairs.map((p, i) => new T.QuaternionKeyframeTrack(p[1].name + '.quaternion', times, qv[i]));
+  tracks.push(new T.VectorKeyframeTrack(dH.name + '.position', times, hp));
+  return new T.AnimationClip(srcClip.name, srcClip.duration, tracks);
+}
+// Turn a bone so the line to its child points along dir (world space), blended by w. Used to pose the keeper on top of his idle.
+function pointBone(T, bone, child, dir, w = 1){
+  bone.updateWorldMatrix(true, true);
+  const a = child.getWorldPosition(new T.Vector3()).sub(bone.getWorldPosition(new T.Vector3())).normalize();
+  const target = new T.Quaternion().setFromUnitVectors(a, dir.clone().normalize()).multiply(bone.getWorldQuaternion(new T.Quaternion()));
+  bone.quaternion.slerp(bone.parent.getWorldQuaternion(new T.Quaternion()).invert().multiply(target), w); bone.updateWorldMatrix(false, true);
+}
 function fitHeight(T, obj, h){ const b = new T.Box3().setFromObject(obj), s = b.getSize(new T.Vector3()); obj.scale.multiplyScalar(h / s.y); return obj; }
 function runnerGame(box){
   const R = { dead: false, raf: 0, timers: [], started: false };
@@ -2992,8 +3029,7 @@ function runnerGame(box){
 }
 
 /* ---------- Straffesparket: 3D straffekonkurranse ---------- */
-// Keeper and penalty taker: Bryce with goalkeeper and penalty animations from Mixamo (Adobe, free to use in games).
-// If that file is missing, the footballer from Låtfotball stands in goal. Ball, grass and net are drawn here.
+// Per's models: the ball, the stadium and the player (see the credits in the footer). Grass and net are drawn here.
 function penaltyGame(box){
   const SHOTS = 10, P = { dead: false, raf: 0, timers: [], shot: 0, goals: 0 };
   const wrap = g3dShell(box, 'Straffesparket', `<div class="g3-score"><b id="peScore">0</b><span>poeng</span></div><div class="g3-shots" id="peShots">${'<i></i>'.repeat(SHOTS)}</div>`);
@@ -3001,9 +3037,9 @@ function penaltyGame(box){
   const later = (fn, ms) => { const t = setTimeout(() => { if (!P.dead) fn(); }, ms); P.timers.push(t); };
   const mobile = matchMedia('(pointer:coarse)').matches;
   (async () => {
-    let T, PM, KM = null;
-    let BM = null;
-    try { T = await three(); [PM, KM, BM] = await Promise.all([g3Model(T, 'footballer.glb'), g3Model(T, 'keeper.glb').catch(() => null), g3Model(T, 'football.glb').catch(() => null)]); }
+    let T, PM;
+    let BM = null, PRM = null;
+    try { T = await three(); [PM, PRM, BM] = await Promise.all([g3Model(T, 'footballer.glb'), g3Model(T, 'player_real.glb').catch(() => null), g3Model(T, 'football.glb').catch(() => null)]); }
     catch(e) { console.warn(e); $('g3Load').textContent = 'Fikk ikke lastet 3D. Last siden på nytt.'; return; }
     if (P.dead) return;
     const ren = g3dRenderer(T, wrap), scene = new T.Scene();
@@ -3012,9 +3048,9 @@ function penaltyGame(box){
 
     /* sky: deep evening blue, lighter at the horizon */
     { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
-      gr.addColorStop(0, '#050a22'); gr.addColorStop(.55, '#122058'); gr.addColorStop(1, '#2b3f86'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+      gr.addColorStop(0, '#0d1838'); gr.addColorStop(1, '#1d2d55'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
       const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; scene.background = t; }
-    scene.fog = new T.Fog(0x16245e, 70, 150);
+    scene.fog = new T.Fog(0x1d2d55, 90, 220);
     const cam = new T.PerspectiveCamera(42, 1, .1, 300);
 
     /* lights: floodlights from behind the stands, one of them casts the shadows */
@@ -3033,7 +3069,7 @@ function penaltyGame(box){
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vPeW;')
         .replace('#include <map_fragment>', '#include <map_fragment>\nfloat band = step(.5, fract(vPeW.z / 11.0));\nfloat across = .03 * step(.5, fract(vPeW.x / 14.0));\ndiffuseColor.rgb *= mix(.82, 1.0, band) * (1.0 - across);');
     };
-    const pitch = new T.Mesh(new T.PlaneGeometry(160, 160), grassM); pitch.rotation.x = -Math.PI / 2; pitch.position.z = 30; pitch.receiveShadow = true; scene.add(pitch);
+    const pitch = new T.Mesh(new T.PlaneGeometry(85, 130), grassM); pitch.rotation.x = -Math.PI / 2; pitch.position.z = 55.4; pitch.receiveShadow = true; scene.add(pitch);
     const lineM = new T.MeshStandardMaterial({ color: 0xf4f6ee, roughness: .9, transparent: true, opacity: .92, polygonOffset: true, polygonOffsetFactor: -2 });
     const LW = .12, line = (x1, z1, x2, z2) => { const len = Math.hypot(x2 - x1, z2 - z1), m = new T.Mesh(new T.PlaneGeometry(len + LW, LW), lineM);
       m.rotation.x = -Math.PI / 2; m.rotation.z = -Math.atan2(z2 - z1, x2 - x1); m.position.set((x1 + x2) / 2, .006, (z1 + z2) / 2); m.receiveShadow = true; scene.add(m); };
@@ -3085,35 +3121,18 @@ function penaltyGame(box){
       const m = new T.Mesh(new T.BoxGeometry(w, .95, .14), [backM, backM, backM, backM, new T.MeshBasicMaterial({ map: t }), backM]); m.position.set(x, .48, z); m.rotation.y = ry; scene.add(m); leds.push(t); };
     ledBox(44, 0, -4.2, 0, 4.5); ledBox(30, -26, 9, Math.PI / 2 - .12, 3); ledBox(30, 26, 9, -Math.PI / 2 + .12, 3);
 
-    /* the stands: stepped rows with seats, a roof and floodlights; fans are cards made from the 3D footballer */
-    const ROWS = mobile ? 18 : 24, RISE = .48, STEP = .9, concrete = new T.MeshStandardMaterial({ color: 0x3b4466, roughness: .95 });
-    const seatCols = [0x1e2a78, 0x22308a, 0xc8102e];
-    const spots = [], seatGap = mobile ? .78 : .6;
-    const stand = (cx, cz, ry, width, z0) => {
-      const grp = new T.Group(); grp.position.set(cx, 0, cz); grp.rotation.y = ry; scene.add(grp);
-      const wall = new T.Mesh(new T.BoxGeometry(width, 1.3, .3), new T.MeshStandardMaterial({ color: 0x141a46, roughness: .9 })); wall.position.set(0, .65, z0); grp.add(wall);
-      const stepGeo = new T.BoxGeometry(width, RISE, STEP), seatGeo = new T.BoxGeometry(width, .22, .26);
-      for (let k = 0; k < ROWS; k++) { const y = 1.3 + k * RISE, z = z0 - .3 - k * STEP;
-        const st = new T.Mesh(stepGeo, concrete); st.position.set(0, y - RISE / 2, z - STEP / 2); grp.add(st);
-        const se = new T.Mesh(seatGeo, new T.MeshStandardMaterial({ color: seatCols[(k >> 2) % 3 === 2 ? 2 : k % 2], roughness: .7 })); se.position.set(0, y + .11, z - STEP * .7); grp.add(se);
-        for (let x = -width / 2 + .4; x < width / 2 - .4; x += seatGap) { if (Math.random() < .08) continue;
-          const p = new T.Vector3(x + (Math.random() - .5) * .1, y - .2, z - STEP * .45).applyEuler(grp.rotation).add(grp.position); spots.push(p.x, p.y, p.z, ry); } }
-      const backWall = new T.Mesh(new T.BoxGeometry(width, 6, .4), concrete); backWall.position.set(0, 1.3 + ROWS * RISE + 2.6, z0 - ROWS * STEP - .6); grp.add(backWall);
-      const roof = new T.Mesh(new T.BoxGeometry(width + 2, .7, ROWS * STEP * .75), new T.MeshStandardMaterial({ color: 0x0c1030, roughness: .8 }));
-      roof.position.set(0, 1.3 + ROWS * RISE + 5.6, z0 - ROWS * STEP * .62); grp.add(roof);
-      const strip = new T.Mesh(new T.BoxGeometry(width, .25, .25), new T.MeshBasicMaterial({ color: 0xfff4d6 })); strip.position.set(0, roof.position.y - .45, roof.position.z + ROWS * STEP * .37); grp.add(strip);
-    };
-    stand(0, 0, 0, 64, -7);
-    stand(-31, 14, Math.PI / 2, 46, 0); stand(31, 14, -Math.PI / 2, 46, 0);
-    const crowd = crowdSprites(T, ren, scene, PM, (r, n) => r < .5 ? '#c8102e' : r < .72 ? '#f4f4f4' : r < .84 ? '#0b2a63' : n, spots, mobile ? 28 : 56);
-    // floodlight towers with glare
-    const glc = document.createElement('canvas'); glc.width = glc.height = 128; { const g = glc.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-      gr.addColorStop(0, 'rgba(255,255,240,1)'); gr.addColorStop(.2, 'rgba(255,248,215,.75)'); gr.addColorStop(.5, 'rgba(255,235,180,.15)'); gr.addColorStop(1, 'rgba(255,235,180,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
-    const glare = new T.CanvasTexture(glc);
-    for (const s of [-1, 1]) { const x = s * 30, z = -24;
-      const mast = new T.Mesh(new T.CylinderGeometry(.45, .7, 30, 8), new T.MeshStandardMaterial({ color: 0x2a2f55, roughness: .6, metalness: .3 })); mast.position.set(x, 15, z); scene.add(mast);
-      const panel = new T.Mesh(new T.BoxGeometry(7, 4, .5), new T.MeshBasicMaterial({ color: 0xfff6dc })); panel.position.set(x, 31, z); panel.lookAt(0, 0, 10); scene.add(panel);
-      const sp = new T.Sprite(new T.SpriteMaterial({ map: glare, blending: T.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); sp.scale.set(26, 26, 1); sp.position.set(x, 31, z + 1); scene.add(sp); }
+    /* the stadium: Per's "Modern Stadium" (Razny, Sketchfab) rendered in Blender as a backdrop from exactly this camera spot,
+       with floodlights. Fans are cards made from the 3D footballer, standing on the model's real seats. */
+    const pano = TL.load('pe/stadium.jpg'); pano.colorSpace = T.SRGBColorSpace; pano.wrapS = T.RepeatWrapping; pano.repeat.x = -1; pano.offset.x = 1;
+    const CAMP = new T.Vector3(.9, 1.95, SPOT + 5.8), toLook = new T.Vector3(0 - CAMP.x, 0, 0 - CAMP.z).normalize();
+    const phiC = Math.atan2(toLook.z, -toLook.x), LON = 80 * Math.PI / 180;
+    const dome = new T.Mesh(new T.SphereGeometry(240, 96, 48, phiC - LON, 2 * LON, (90 - 58) * Math.PI / 180, 88 * Math.PI / 180),
+      new T.MeshBasicMaterial({ map: pano, side: T.BackSide, depthWrite: false, fog: false, toneMapped: false }));
+    dome.renderOrder = -1; dome.position.copy(CAMP); scene.add(dome);
+    let crowd = { update(){}, cheer(){}, mesh: { material: { uniforms: { uTime: {} } } } };
+    fetch('pe/seats.json').then(r => r.json()).then(a => { if (P.dead) return;
+      const spots = [], keep = mobile ? .55 : .85; for (let i = 0; i < a.length; i += 4) if (Math.random() < keep) spots.push(a[i], a[i + 1], a[i + 2], a[i + 3]);
+      crowd = crowdSprites(T, ren, scene, PM, (r, n) => r < .5 ? '#c8102e' : r < .72 ? '#f4f4f4' : r < .84 ? '#0b2a63' : n, spots, mobile ? 28 : 56); }).catch(() => {});
 
     /* the ball: classic panels and seams on a sphere */
     // Per's ball: "Football" by BSlegt on Sketchfab (CC BY 4.0). Our own drawn ball if the file is missing.
@@ -3126,32 +3145,55 @@ function penaltyGame(box){
     const kit = (obj, shirt, shorts, socks) => obj.traverse(n => { if (!n.isMesh) return; n.castShadow = true; n.frustumCulled = false;
       const mt = n.material.clone(); n.material = mt; if (mt.name === 'LightBrown') mt.color.set(shirt); else if (mt.name === 'LightBlue') mt.color.set(shorts); else if (mt.name === 'Red_Dark') mt.color.set('#15151b'); else if (mt.name === 'White') mt.color.set(socks || '#f4f4f4'); });
     const clipOf = (M, n) => M.animations.find(a => a.name === n || a.name.endsWith('|' + n) || a.name.toLowerCase().includes(n.toLowerCase()));
+    // Per's player model ("Lionel Messi 2014 Barcelona" by Peter Charles, Sketchfab, CC BY 4.0) for both the taker and the keeper.
+    // It comes without animations, so Idle, Run and Kick are carried over from the Låtfotball footballer, and the keeper's
+    // stance and dives are posed limb by limb on top. If the file is missing, the footballer plays both parts.
+    const REAL = !!PRM, SC = REAL ? 1.8 / 1.43 : 1;
+    const ref = REAL ? T.SkeletonUtils.clone(PRM.scene) : null;
+    const RC = REAL ? { idle: retargetClip(T, PM, clipOf(PM, 'Idle'), ref), run: retargetClip(T, PM, clipOf(PM, 'Run'), ref), kick: retargetClip(T, PM, clipOf(PM, 'Kick_Right'), ref) } : null;
+    const person = (top, bottom) => {
+      const o = T.SkeletonUtils.clone((REAL ? PRM : PM).scene);
+      o.traverse(n => { if (!n.isMesh) return; n.castShadow = true; n.frustumCulled = false;
+        if (REAL && top && n.material.name === 'outfit_top') { n.material = n.material.clone(); n.material.map = null; n.material.color.set(top); n.material.roughness = .75; }
+        if (REAL && bottom && n.material.name === 'outfit_bottom') { n.material = n.material.clone(); n.material.map = null; n.material.color.set(bottom); } });
+      if (!REAL) kit(o, top || '#c8102e', bottom || '#ffffff', top || '#c8102e');
+      const g = new T.Group(); g.add(o); g.scale.setScalar(SC); scene.add(g);
+      const mx = new T.AnimationMixer(o), act = n => mx.clipAction(REAL ? RC[n] : clipOf(PM, { idle: 'Idle', run: 'Run', kick: 'Kick_Right' }[n]));
+      return { g, o, mx, act };
+    };
     // the penalty taker, seen from behind
-    const taker = T.SkeletonUtils.clone(PM.scene); kit(taker, '#c8102e', '#ffffff', '#c8102e'); scene.add(taker);
-    const tmix = new T.AnimationMixer(taker), tA = n => tmix.clipAction(clipOf(PM, n));
-    const tIdle = tA('Idle'), tRun = tA('Run'), tKick = tA('Kick_Right'); tKick.setLoop(T.LoopOnce); tKick.clampWhenFinished = true;
-    const PE_CONTACT = 260;
-    const TAKER0 = new T.Vector3(-1.25, 0, SPOT + 1.7), TAKER1 = new T.Vector3(-.34, 0, SPOT + .32);
-    // the keeper: Mixamo Bryce if the file is there, otherwise the Låtfotball footballer in a keeper kit
+    const TK = person(null, null), taker = TK.g, tmix = TK.mx;
+    const tIdle = TK.act('idle'), tRun = TK.act('run'), tKick = TK.act('kick'); tKick.setLoop(T.LoopOnce); tKick.clampWhenFinished = true;
+    const PE_CONTACT = Math.round(tKick.getClip().duration * .45 * 1000);
+    const TAKER0 = new T.Vector3(-1.25, 0, SPOT + 1.7), TAKER1 = new T.Vector3(-.36, 0, SPOT + .3);
+    // the keeper
     const K = (() => {
-      if (KM) {
-        const o = T.SkeletonUtils.clone(KM.scene); o.traverse(n => { if (n.isMesh) { n.castShadow = true; n.frustumCulled = false; } });
-        o.rotation.y = 0; const g = new T.Group(); g.add(o); scene.add(g);
-        const mx = new T.AnimationMixer(o), A = n => { const c = clipOf(KM, n); return c ? mx.clipAction(c) : null; };
-        const idle = A('idle'), dl = A('dive_left'), dr = A('dive_right'), cat = A('catch'), miss = A('miss');
-        [dl, dr, cat, miss].forEach(a => { if (a) { a.setLoop(T.LoopOnce); a.clampWhenFinished = true; } });
-        let cur = idle; idle.play();
-        const to = a => { if (!a || a === cur) return; a.reset().play(); if (cur) a.crossFadeFrom(cur, .12, false); cur = a; };
-        return { g, real: true, idle(){ g.position.x = 0; to(idle); }, dive(side){ to(side < 0 ? dl : side > 0 ? dr : cat); }, sway(t){ }, update(dt){ mx.update(dt); }, hand: () => { const h = o.getObjectByName('mixamorigRightHand') || o; return h.getWorldPosition(new T.Vector3()); } };
-      }
-      const o = T.SkeletonUtils.clone(PM.scene); kit(o, '#b8f53a', '#15151b', '#b8f53a'); const g = new T.Group(); g.add(o); scene.add(g); o.rotation.y = 0;
-      const mx = new T.AnimationMixer(o), idle = mx.clipAction(clipOf(PM, 'Idle')); idle.play(); let dv = null;
-      return { g, real: false, idle(){ dv = null; g.rotation.set(0, 0, 0); g.position.set(0, 0, .25); },
-        dive(side, h){ dv = { side, h, t: 0 }; }, update(dt){ mx.update(dt); if (!dv) return; dv.t = Math.min(1, dv.t + dt * 2.2); const e = 1 - (1 - dv.t) ** 3;
-          if (dv.side) { g.position.x = dv.side * 2.3 * e; g.position.y = Math.sin(dv.t * Math.PI) * (.25 + dv.h * .35); g.rotation.z = -dv.side * e * 1.35; }
-          else { g.position.y = Math.sin(dv.t * Math.PI) * .35; } }, hand: () => g.position.clone().add(new T.Vector3(0, 1.2, 0)) };
+      const P2 = person('#b8f53a', '#15151b'), g = P2.g, o = P2.o, idle = P2.act('idle'); idle.play();
+      const bone = n => o.getObjectByName(n), B = REAL ? {
+        la: bone('LeftArm_013'), lf: bone('LeftForeArm_014'), lh: bone('LeftHand_017'), ra: bone('RightArm_039'), rf: bone('RightForeArm_040'), rh: bone('RightHand_043'),
+        lu: bone('LeftUpLeg_063'), ll: bone('LeftLeg_064'), lt: bone('LeftFoot_065'), ru: bone('RightUpLeg_068'), rl: bone('RightLeg_069'), rt: bone('RightFoot_070') } :
+        { la: bone('UpperArmL'), lf: bone('LowerArmL'), lh: bone('WristL'), ra: bone('UpperArmR'), rf: bone('LowerArmR'), rh: bone('WristR'), lu: bone('UpperLegL'), ll: bone('LowerLegL'), lt: bone('FootL'), ru: bone('UpperLegR'), rl: bone('LowerLegR'), rt: bone('FootR') };
+      const V = (x, y, z) => new T.Vector3(x, y, z);
+      let ready = 1, readyT = 1, dv = null;
+      const pose = (w, list) => { if (w <= .01) return; for (const [b, c, d] of list) if (b && c) pointBone(T, b, c, d, w); };
+      return { g, real: REAL,
+        idle(){ dv = null; readyT = 1; g.rotation.set(0, 0, 0); g.position.set(0, 0, .25); },
+        dive(side, h){ dv = { side, h: Math.max(0, Math.min(1, h)), t: 0 }; readyT = 0; },
+        update(dt){ P2.mx.update(dt); ready += (readyT - ready) * Math.min(1, dt * 10);
+          let y = 0;
+          if (dv) { dv.t = Math.min(1.6, dv.t + dt / .55); const k = Math.min(1, dv.t), e = 1 - (1 - k) ** 3, s = dv.side;
+            if (s) { g.position.x = s * 2.15 * e; g.rotation.z = -s * 1.25 * e; y = Math.max(0, Math.sin(k * Math.PI) * (.25 + dv.h * .55)) + e * .1; }
+            else y = Math.sin(k * Math.PI) * (.25 + dv.h * .35); }
+          g.position.y = y - .15 * SC * ready; g.updateMatrixWorld(true);
+          // stance: knees bent, gloves out in front
+          pose(ready, [[B.lu, B.ll, V(.2, -.6, .8)], [B.ll, B.lt, V(.05, -.8, -.6)], [B.ru, B.rl, V(-.2, -.6, .8)], [B.rl, B.rt, V(-.05, -.8, -.6)],
+            [B.la, B.lf, V(.55, -.5, .65)], [B.lf, B.lh, V(.3, .2, .95)], [B.ra, B.rf, V(-.55, -.5, .65)], [B.rf, B.rh, V(-.3, .2, .95)]]);
+          if (dv) { const w = Math.min(1, dv.t * 2.5), rz = g.rotation.z, up = V(-Math.sin(rz), Math.cos(rz), 0);
+            const reach = dv.side ? up.clone().add(V(0, 0, .25)) : V(0, 1, .25), spread = V(.25, 0, 0);
+            pose(w, [[B.la, B.lf, reach.clone().add(spread)], [B.lf, B.lh, reach.clone().add(spread)], [B.ra, B.rf, reach.clone().sub(spread)], [B.rf, B.rh, reach.clone().sub(spread)]]); } },
+        hand: () => (B.lh || o).getWorldPosition(new T.Vector3()) };
     })();
-    K.g.position.set(0, 0, .25); P.dbg = { taker, K, scene, cam, T };
+    K.g.position.set(0, 0, .25); P.dbg = { taker, K, scene, cam, T, ball, get ren(){ return ren; } };
     // it faces the penalty taker
     K.g.rotation.y = 0;
 
@@ -3235,7 +3277,7 @@ function penaltyGame(box){
       later(next, 2800);
     }
     /* camera: behind and to the right of the taker, wide enough that the whole goal fits on any screen */
-    const CAM = new T.Vector3(.9, 1.95, SPOT + 5.8), LOOKY = .95;
+    const CAM = CAMP.clone(), LOOKY = .95;
     const onR = () => { g3dSize(wrap, ren, cam);
       const dist = CAM.z, half = Math.atan((GW / 2 + .9 + Math.abs(CAM.x) * .5) / dist), vf = 2 * Math.atan(Math.tan(half) / cam.aspect) * 180 / Math.PI;
       cam.fov = Math.max(34, Math.min(78, vf)); cam.position.copy(CAM); cam.lookAt(st.look); cam.updateProjectionMatrix(); place(); };
@@ -3269,7 +3311,7 @@ function penaltyGame(box){
       if (bulge) { bulge.t += dt; const k = bulge.t < .12 ? bulge.t / .12 : Math.exp(-(bulge.t - .12) * 3) * Math.cos((bulge.t - .12) * 9); netPush(bulge.x, bulge.y, k); if (bulge.t > 2) { bulge = null; netPush(0, 0, 0); } }
       // the camera eases a little towards the ball when it flies
       const want = st.phase === 'fly' || st.phase === 'after' ? new T.Vector3(ball.position.x * .25, LOOKY + Math.max(0, ball.position.y - 1) * .15, 0) : new T.Vector3(0, LOOKY, 0);
-      st.look.lerp(want, Math.min(1, dt * 3)); cam.position.set(CAM.x + Math.sin(now / 2300) * .04, CAM.y + Math.sin(now / 1700) * .03, CAM.z); cam.lookAt(st.look);
+      st.look.lerp(want, Math.min(1, dt * 3)); cam.position.set(CAM.x + Math.sin(now / 2300) * .04, CAM.y + Math.sin(now / 1700) * .03, CAM.z); dome.position.copy(cam.position); cam.lookAt(st.look);
       ren.render(scene, cam);
       P.raf = requestAnimationFrame(loop);
     }
@@ -3663,7 +3705,7 @@ function footballMenu(box){
 }
 
 /* ===================== Låtfotball: 3D-fotball fem mot fem ===================== */
-// Players: "Casual Character" by Quaternius (CC0). Ball: "Soccer Ball" by jeremy (CC BY 3.0). Both found on poly.pizza.
+// Players: "Casual Character" by Quaternius (CC0). Ball: "Football" by BSlegt on Sketchfab (CC BY 4.0), the file Per picked.
 const FBL = { L: 34, W: 22, GW: 6.4, GH: 2.3, GD: 1.8 };
 const FB_TEAMS = [
   { code: 'TFC', name: 'Tidslåt FC', shirt: '#f4b400', shorts: '#14166b', gk: '#2fa35a', ring: '#ffd23f' },
